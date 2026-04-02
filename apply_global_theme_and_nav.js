@@ -31,12 +31,12 @@ const toolsDropdown = indexHtmlContent.substring(dropdownStart, dropdownEnd);
 const newNavHTML = `<nav class="flex items-center gap-3 xl:gap-5 text-[10px] sm:text-xs xl:text-sm font-bold tracking-[0.15em] uppercase text-white">
                 ${toolsDropdown}
                 <a href="/" class="hover:text-[#ff2040] transition duration-200">Home</a>
-                <a href="/about" class="hover:text-[#ff2040] transition duration-200">About</a>
-                <a href="/src/pages/info/faq" class="hover:text-[#ff2040] transition duration-200">FAQ</a>
-                <a href="/src/pages/info/contact" class="hover:text-[#ff2040] transition duration-200">Contact</a>
-                <a href="/src/pages/info/privacy" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Privacy</a>
-                <a href="/src/pages/info/terms" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Terms</a>
-                <a href="/src/pages/info/disclaimer" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Disclaimer</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200">About</a>
+                <a href="/faq" class="hover:text-[#ff2040] transition duration-200">FAQ</a>
+                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200">Contact</a>
+                <a href="/privacy-policy" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Privacy</a>
+                <a href="/terms-and-conditions" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Terms</a>
+                <a href="/disclaimer" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Disclaimer</a>
             </nav>`;
 
 // 3. Define the exact new Footer HTML
@@ -46,12 +46,12 @@ const newFooterHTML = `<footer class="w-full bg-white dark:bg-gray-800 border-t 
             <div class="flex flex-wrap justify-center gap-4 mt-4 md:mt-0 font-medium">
                 <a href="/" class="hover:text-indigo-600 transition">Tools</a>
                 <a href="/" class="hover:text-indigo-600 transition">Home</a>
-                <a href="/about" class="hover:text-indigo-600 transition">About</a>
-                <a href="/src/pages/info/faq" class="hover:text-indigo-600 transition">FAQ</a>
-                <a href="/src/pages/info/contact" class="hover:text-indigo-600 transition">Contact</a>
-                <a href="/src/pages/info/privacy" class="hover:text-indigo-600 transition">Privacy</a>
-                <a href="/src/pages/info/terms" class="hover:text-indigo-600 transition">Terms</a>
-                <a href="/src/pages/info/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+                <a href="/about-us" class="hover:text-indigo-600 transition">About</a>
+                <a href="/faq" class="hover:text-indigo-600 transition">FAQ</a>
+                <a href="/contact-us" class="hover:text-indigo-600 transition">Contact</a>
+                <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy</a>
+                <a href="/terms-and-conditions" class="hover:text-indigo-600 transition">Terms</a>
+                <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
             </div>
         </div>
     </footer>`;

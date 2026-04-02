@@ -49,11 +49,11 @@ const newNav = `
     <a href="/index.html" class="hover:text-indigo-600 transition">Home</a>
     ${megaMenuHTML}
     <a href="/src/pages/info/blog.html" class="hover:text-indigo-600 transition">Blog</a>
-    <a href="/src/pages/info/faq.html" class="hover:text-indigo-600 transition">FAQ</a>
-    <a href="/src/pages/info/contact.html" class="hover:text-indigo-600 transition">Contact</a>
-    <a href="/src/pages/info/privacy.html" class="hover:text-indigo-600 transition">Privacy</a>
-    <a href="/src/pages/info/terms.html" class="hover:text-indigo-600 transition">Terms</a>
-    <a href="/src/pages/info/disclaimer.html" class="hover:text-indigo-600 transition">Disclaimer</a>
+    <a href="/faq" class="hover:text-indigo-600 transition">FAQ</a>
+    <a href="/contact-us" class="hover:text-indigo-600 transition">Contact</a>
+    <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy</a>
+    <a href="/terms-and-conditions" class="hover:text-indigo-600 transition">Terms</a>
+    <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
 </nav>
 
 <button id="theme-toggle" class="md:ml-4 p-2 rounded-full border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition shadow-sm">
@@ -98,11 +98,11 @@ if (footerStart !== -1 && footerEnd > footerStart) {
                 <a href="/index.html" class="hover:text-indigo-600 transition">Home</a>
                 <a href="/index.html" class="hover:text-indigo-600 transition">Tools</a>
                 <a href="/src/pages/info/blog.html" class="hover:text-indigo-600 transition">Blog</a>
-                <a href="/src/pages/info/faq.html" class="hover:text-indigo-600 transition">FAQ</a>
-                <a href="/src/pages/info/contact.html" class="hover:text-indigo-600 transition">Contact</a>
-                <a href="/src/pages/info/privacy.html" class="hover:text-indigo-600 transition">Privacy</a>
-                <a href="/src/pages/info/terms.html" class="hover:text-indigo-600 transition">Terms</a>
-                <a href="/src/pages/info/disclaimer.html" class="hover:text-indigo-600 transition">Disclaimer</a>
+                <a href="/faq" class="hover:text-indigo-600 transition">FAQ</a>
+                <a href="/contact-us" class="hover:text-indigo-600 transition">Contact</a>
+                <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy</a>
+                <a href="/terms-and-conditions" class="hover:text-indigo-600 transition">Terms</a>
+                <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
             </div>
         </div>
     </footer>`;

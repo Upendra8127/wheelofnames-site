@@ -61,11 +61,11 @@ function processHtmlFiles(dir) {
           <div class="space-y-1 mb-2 border-b border-gray-100 dark:border-gray-700 pb-2">
             <a href="${dots}public/index.html" class="hover:text-brand transition block p-2">Home</a>
             <a href="${dots}src/pages/info/blog.html" class="hover:text-brand transition block p-2">Blog</a>
-            <a href="${dots}src/pages/info/faq.html" class="hover:text-brand transition block p-2">FAQ</a>
-            <a href="${dots}src/pages/info/contact.html" class="hover:text-brand transition block p-2">Contact</a>
-            <a href="${dots}src/pages/info/privacy.html" class="hover:text-brand transition block p-2">Privacy Policy</a>
-            <a href="${dots}src/pages/info/terms.html" class="hover:text-brand transition block p-2">Terms</a>
-            <a href="${dots}src/pages/info/disclaimer.html" class="hover:text-brand transition block p-2">Disclaimer</a>
+            <a href="${dots}/faq" class="hover:text-brand transition block p-2">FAQ</a>
+            <a href="${dots}/contact" class="hover:text-brand transition block p-2">Contact</a>
+            <a href="${dots}/privacy" class="hover:text-brand transition block p-2">Privacy Policy</a>
+            <a href="${dots}/terms" class="hover:text-brand transition block p-2">Terms</a>
+            <a href="${dots}/disclaimer" class="hover:text-brand transition block p-2">Disclaimer</a>
           </div>
           <div class="font-bold text-gray-900 dark:text-white px-2 mb-1">All Tools</div>
           <div class="space-y-1">

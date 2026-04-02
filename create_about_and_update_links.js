@@ -76,16 +76,16 @@ function addAboutLinks() {
         // Desktop Nav Insertion: Right after Home
         // <a href="/" class="hover:text-[#ff2040] transition duration-200">Home</a>
         const desktopNavRegex = /(<a href="\/"[^>]*>Home<\/a>)/g;
-        if (content.match(desktopNavRegex) && !content.includes('>About</a>') && !content.includes('href="/about"')) {
-            content = content.replace(desktopNavRegex, '$1\n                <a href="/about" class="hover:text-[#ff2040] transition duration-200">About</a>');
+        if (content.match(desktopNavRegex) && !content.includes('>About</a>') && !content.includes('href="/about-us"')) {
+            content = content.replace(desktopNavRegex, '$1\n                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200">About</a>');
             changed = true;
         }
 
         // Mobile Nav Insertion: Right after Home
         // <a href="/" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Home</a>
         const mobileNavRegex = /(<a href="\/" class="block p-4 border-b border-gray-800 hover:text-\[#ff2040\] transition">Home<\/a>)/g;
-        if (content.match(mobileNavRegex) && !content.includes('href="/about" class="block p-4')) {
-            content = content.replace(mobileNavRegex, '$1\n        <a href="/about" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">About</a>');
+        if (content.match(mobileNavRegex) && !content.includes('href="/about-us" class="block p-4')) {
+            content = content.replace(mobileNavRegex, '$1\n        <a href="/about-us" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">About</a>');
             changed = true;
         }
 
@@ -134,7 +134,7 @@ function addAboutLinksSafer() {
         const desktopNavHome = Array.from(doc.querySelectorAll('nav a')).find(a => a.textContent.trim() === 'Home');
         if (desktopNavHome && !Array.from(doc.querySelectorAll('nav a')).some(a => a.textContent.trim() === 'About')) {
             const aboutLink = doc.createElement('a');
-            aboutLink.href = "/about";
+            aboutLink.href = "/about-us";
             aboutLink.className = "hover:text-[#ff2040] transition duration-200";
             aboutLink.textContent = "About";
             desktopNavHome.after(aboutLink);
@@ -149,7 +149,7 @@ function addAboutLinksSafer() {
             const mobileHome = Array.from(mobileMenu.querySelectorAll('a')).find(a => a.textContent.trim() === 'Home');
             if (mobileHome && !Array.from(mobileMenu.querySelectorAll('a')).some(a => a.textContent.trim() === 'About')) {
                 const aboutLink = doc.createElement('a');
-                aboutLink.href = "/about";
+                aboutLink.href = "/about-us";
                 aboutLink.className = "block p-4 border-b border-gray-800 hover:text-[#ff2040] transition";
                 aboutLink.textContent = "About";
                 mobileHome.after(aboutLink);
@@ -163,7 +163,7 @@ function addAboutLinksSafer() {
             const footerHome = Array.from(footerLinks).find(a => a.textContent.trim() === 'Home');
             if (footerHome && !Array.from(footerLinks).some(a => a.textContent.trim() === 'About')) {
                 const aboutLink = doc.createElement('a');
-                aboutLink.href = "/about";
+                aboutLink.href = "/about-us";
                 aboutLink.className = "hover:text-indigo-600 transition";
                 aboutLink.textContent = "About";
                 footerHome.after(aboutLink);

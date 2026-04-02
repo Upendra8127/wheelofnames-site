@@ -74,14 +74,14 @@ function processHtmlFiles(dir) {
     <div id="mobile-menu" class="hidden flex-col bg-[#0B0628] border-t border-white/10 lg:hidden font-bold tracking-widest uppercase text-white absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[75vh] min-h-[50vh] overflow-y-auto">
         <a href="${dots}public/index.html" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Home</a>
         <a href="${dots}src/pages/info/blog.html" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Blog</a>
-        <a href="${dots}src/pages/info/faq.html" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">FAQ</a>
-        <a href="${dots}src/pages/info/contact.html" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Contact Us</a>
+        <a href="${dots}/faq" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">FAQ</a>
+        <a href="${dots}/contact" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Contact Us</a>
         <div class="px-4 py-3 bg-gray-900 border-b border-gray-800 text-gray-400 text-xs">All Tools Collection</div>
         ${mobileToolsList}
         <div class="p-4 grid grid-cols-3 gap-2 border-t border-white/10 text-xs text-gray-400 text-center">
-            <a href="${dots}src/pages/info/privacy.html" class="hover:text-[#ff2040]">Privacy</a>
-            <a href="${dots}src/pages/info/terms.html" class="hover:text-[#ff2040] border-l border-r border-gray-700">Terms</a>
-            <a href="${dots}src/pages/info/disclaimer.html" class="hover:text-[#ff2040]">Disclaimer</a>
+            <a href="${dots}/privacy" class="hover:text-[#ff2040]">Privacy</a>
+            <a href="${dots}/terms" class="hover:text-[#ff2040] border-l border-r border-gray-700">Terms</a>
+            <a href="${dots}/disclaimer" class="hover:text-[#ff2040]">Disclaimer</a>
         </div>
     </div>
     `;

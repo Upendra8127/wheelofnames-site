@@ -141,11 +141,11 @@ function processHtmlFiles(dir) {
                 HOME: '/',
                 TOOLS_DIR: '/tools',
                 BLOG: '/src/pages/info/blog',
-                FAQ: '/src/pages/info/faq',
-                CONTACT: '/src/pages/info/contact',
-                PRIVACY: '/src/pages/info/privacy',
-                TERMS: '/src/pages/info/terms',
-                DISCLAIMER: '/src/pages/info/disclaimer'
+                FAQ: '/faq',
+                CONTACT: '/contact-us',
+                PRIVACY: '/privacy-policy',
+                TERMS: '/terms-and-conditions',
+                DISCLAIMER: '/disclaimer'
             };
 
             let finalHeader = headerTemplate
@@ -195,11 +195,11 @@ function processSingleFile(fullPath) {
         HOME: '/',
         TOOLS_DIR: '/tools',
         BLOG: '/src/pages/info/blog',
-        FAQ: '/src/pages/info/faq',
-        CONTACT: '/src/pages/info/contact',
-        PRIVACY: '/src/pages/info/privacy',
-        TERMS: '/src/pages/info/terms',
-        DISCLAIMER: '/src/pages/info/disclaimer'
+        FAQ: '/faq',
+        CONTACT: '/contact-us',
+        PRIVACY: '/privacy-policy',
+        TERMS: '/terms-and-conditions',
+        DISCLAIMER: '/disclaimer'
     };
 
     let finalHeader = headerTemplate

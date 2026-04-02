@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://wheelofnames-usa.com/about</loc>
+    <loc>https://wheelofnames-usa.com/about-us</loc>
+    <lastmod>2026-04-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wheelofnames-usa.com/contact-us</loc>
+    <lastmod>2026-04-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wheelofnames-usa.com/disclaimer</loc>
+    <lastmod>2026-04-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wheelofnames-usa.com/faq</loc>
     <lastmod>2026-04-02</lastmod>
     <priority>0.6</priority>
   </url>
@@ -11,17 +26,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://wheelofnames-usa.com/src/pages/info/contact</loc>
-    <lastmod>2026-04-02</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wheelofnames-usa.com/src/pages/info/disclaimer</loc>
-    <lastmod>2026-04-02</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wheelofnames-usa.com/src/pages/info/faq</loc>
+    <loc>https://wheelofnames-usa.com/privacy-policy</loc>
     <lastmod>2026-04-02</lastmod>
     <priority>0.6</priority>
   </url>
@@ -31,12 +36,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wheelofnames-usa.com/src/pages/info/privacy</loc>
-    <lastmod>2026-04-02</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wheelofnames-usa.com/src/pages/info/terms</loc>
+    <loc>https://wheelofnames-usa.com/terms-and-conditions</loc>
     <lastmod>2026-04-02</lastmod>
     <priority>0.6</priority>
   </url>

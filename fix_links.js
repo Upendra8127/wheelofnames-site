@@ -35,14 +35,14 @@ htmlFiles.forEach(file => {
     const links = {
         'Home': relativeTo('public/index.html'),
         'Blog': relativeTo('src/pages/info/blog.html'),
-        'FAQ': relativeTo('src/pages/info/faq.html'),
-        'Contact Us': relativeTo('src/pages/info/contact.html'),
-        'Contact': relativeTo('src/pages/info/contact.html'),
-        'Privacy Policy': relativeTo('src/pages/info/privacy.html'),
-        'Privacy': relativeTo('src/pages/info/privacy.html'),
-        'Terms & Conditions': relativeTo('src/pages/info/terms.html'),
-        'Terms': relativeTo('src/pages/info/terms.html'),
-        'Disclaimer': relativeTo('src/pages/info/disclaimer.html'),
+        'FAQ': relativeTo('/faq'),
+        'Contact Us': relativeTo('/contact-us'),
+        'Contact': relativeTo('/contact-us'),
+        'Privacy Policy': relativeTo('/privacy-policy'),
+        'Privacy': relativeTo('/privacy-policy'),
+        'Terms & Conditions': relativeTo('/terms-and-conditions'),
+        'Terms': relativeTo('/terms-and-conditions'),
+        'Disclaimer': relativeTo('/disclaimer'),
         'Back to Wheel': relativeTo('public/index.html'),
     };
 

@@ -71,11 +71,11 @@ htmlFiles.forEach(file => {
     const links = {
         HOME: rootRel('public/index.html'),
         BLOG: rootRel('src/pages/info/blog.html'),
-        FAQ: rootRel('src/pages/info/faq.html'),
-        CONTACT: rootRel('src/pages/info/contact.html'),
-        PRIVACY: rootRel('src/pages/info/privacy.html'),
-        TERMS: rootRel('src/pages/info/terms.html'),
-        DISCLAIMER: rootRel('src/pages/info/disclaimer.html'),
+        FAQ: rootRel('/faq'),
+        CONTACT: rootRel('/contact-us'),
+        PRIVACY: rootRel('/privacy-policy'),
+        TERMS: rootRel('/terms-and-conditions'),
+        DISCLAIMER: rootRel('/disclaimer'),
         TOOLS_DIR: rootRel('tools').replace(/\/$/, '') // tools folder path
     };
 
