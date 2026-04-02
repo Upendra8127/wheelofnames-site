@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <!-- Dark Mode Initialization Script -->
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2SVWNYX7NG');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improv Prompts: Unlocking Creativity with the Wheel of Names - Wheel of Names Blog</title>
+    <meta name="google-adsense-account" content="ca-pub-2379426096017353">
+    <meta name="description" content="The ultimate guide to using a random wheel spinner for improv comedy. Generate characters, scenes, emotions, and scenarios instantly to boost creativity and beat stage fright.">
+    
+    
+    
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+    <style>
+
+        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
+        .wheel-pointer {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
+            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+        }
+        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
+        textarea { resize: none; }
+        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        
+        
+        .use-case-card:hover { transform: translateY(-4px); }
+    
+
+        body { font-family: 'Poppins', sans-serif; }
+        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
+        .prose li { margin-bottom: 0.75rem; }
+        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
+        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
+        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
+        .prose strong { color: #111827; font-weight: 600; }
+        .prose blockquote { border-left: 4px solid #4f46e5; padding-left: 1rem; font-style: italic; color: #4b5563; background-color: #f9fafb; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; }
+        
+        
+    
+
+        /* Dark Mode overrides for prose typography */
+        html.dark .prose p { color: #d1d5db; }
+        html.dark .prose ul { color: #d1d5db; }
+        html.dark .prose ol { color: #d1d5db; }
+        html.dark .prose h2 { color: #f9fafb; }
+        html.dark .prose h3 { color: #f3f4f6; }
+        html.dark .prose strong { color: #f9fafb; }
+</style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#0B0628' }
+          }
+        }
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2379426096017353" crossorigin="anonymous"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 flex flex-col min-h-screen">
+<div id="google_translate_element" style="display:none; height:0; width:0; overflow:hidden;"></div>
+
+            <header class="w-full bg-[#0B0628] shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 hover:opacity-90 transition transform hover:scale-105">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1e0a6e] flex items-center justify-center relative shadow-inner overflow-hidden border-2 border-[#ff2040]/30">
+                <span class="text-[#ff2040] font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 2px 2px 0px #0B0628;">W</span>
+            </div>
+            <div class="flex flex-col text-white font-sans justify-center">
+                <span class="text-[0.6rem] sm:text-[0.65rem] tracking-[0.2em] mb-0.5 font-medium text-gray-300 uppercase">wheel of names</span>
+                <span class="text-lg sm:text-2xl font-black tracking-widest leading-none">USA</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation & Actions -->
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-8">
+            <!-- Nav Links -->
+            <nav class="flex items-center gap-3 xl:gap-5 text-[10px] sm:text-xs xl:text-sm font-bold tracking-[0.15em] uppercase text-white">
+                <!-- Tools Dropdown -->
+                <div class="relative group cursor-pointer py-6">
+                    <div class="flex items-center gap-1 hover:text-[#ff2040] transition duration-200">
+                        Tools 
+                        <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="fixed left-1/2 -translate-x-1/2 top-[72px] mt-0 w-[95vw] max-w-6xl bg-white dark:bg-gray-800 border-t-4 border-[#ff2040] shadow-2xl rounded-b-xl p-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 pointer-events-none group-hover:pointer-events-auto">
+                        <div class="col-span-full mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                            <h3 class="text-gray-400 dark:text-gray-500 font-bold text-xs uppercase tracking-widest w-full text-center">Select a Tool</h3>
+                        </div>
+        <a href="/tools/picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎡</span> <span>Picker Wheel</span></a>
+        <a href="/tools/yes-no-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">⚖️</span> <span>Yes No Picker Wheel</span></a>
+        <a href="/tools/number-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🔢</span> <span>Number Picker Wheel</span></a>
+        <a href="/tools/dinner-decider" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍔</span> <span>Dinner Decider</span></a>
+        <a href="/tools/secret-santa" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎅</span> <span>Secret Santa</span></a>
+        <a href="/tools/team-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">👥</span> <span>Team Picker Wheel</span></a>
+        <a href="/tools/instagram-comment-picker" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📸</span> <span>Instagram Comment Picker</span></a>
+        <a href="/tools/color-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎨</span> <span>Color Picker Wheel</span></a>
+        <a href="/tools/country-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🌍</span> <span>Country Picker Wheel</span></a>
+        <a href="/tools/date-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📅</span> <span>Date Picker Wheel</span></a>
+        <a href="/tools/travel-destination" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">✈️</span> <span>Travel Destination</span></a>
+        <a href="/tools/movie-night" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍿</span> <span>Movie Night</span></a>
+        <a href="/tools/classroom-picker" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏫</span> <span>Classroom Picker</span></a>
+        <a href="/tools/streamer-giveaways" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎁</span> <span>Streamer Giveaways</span></a>
+        <a href="/tools/truth-or-dare" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">😜</span> <span>Truth Or Dare</span></a>
+        <a href="/tools/chore-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🧹</span> <span>Chore Wheel</span></a>
+        <a href="/tools/workout-roulette" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏋️</span> <span>Workout Roulette</span></a>
+        <a href="/tools/outfit-planner" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">👗</span> <span>Outfit Planner</span></a>
+        <a href="/tools/book-club" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📚</span> <span>Book Club</span></a>
+        <a href="/tools/music-practice" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎵</span> <span>Music Practice</span></a>
+        <a href="/tools/pizza-toppings" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍕</span> <span>Pizza Toppings</span></a>
+        <a href="/tools/art-challenges" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🖌️</span> <span>Art Challenges</span></a>
+        <a href="/tools/writing-prompts" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">✍️</span> <span>Writing Prompts</span></a>
+        <a href="/tools/coding-topics" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">💻</span> <span>Coding Topics</span></a>
+        <a href="/tools/improv-prompts" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎭</span> <span>Improv Prompts</span></a>
+        <a href="/tools/team-standups" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🗣️</span> <span>Team Standups</span></a>
+        <a href="/tools/board-game-starter" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎲</span> <span>Board Game Starter</span></a>
+        <a href="/tools/nba-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏀</span> <span>Nba Picker Wheel</span></a>
+        <a href="/tools/nfl-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏈</span> <span>Nfl Picker Wheel</span></a>
+        <a href="/tools/mlb-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">⚾</span> <span>Mlb Picker Wheel</span></a>
+        <a href="/tools/fantasy-draft" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏆</span> <span>Fantasy Draft</span></a>
+        <a href="/tools/flag-quiz-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🚩</span> <span>Flag Quiz Picker Wheel</span></a>
+        <a href="/tools/letter-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🔠</span> <span>Letter Picker Wheel</span></a>
+        <a href="/tools/state-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🗺️</span> <span>State Picker Wheel</span></a>
+        <a href="/tools/image-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🖼️</span> <span>Image Picker Wheel</span></a>
+
+                    </div>
+                </div>
+                <a href="/" class="hover:text-[#ff2040] transition duration-200">Home</a>
+                <a href="/about" class="hover:text-[#ff2040] transition duration-200">About</a>
+                <a href="/src/pages/info/faq" class="hover:text-[#ff2040] transition duration-200">FAQ</a>
+                <a href="/src/pages/info/contact" class="hover:text-[#ff2040] transition duration-200">Contact</a>
+                <a href="/src/pages/info/privacy" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Privacy</a>
+                <a href="/src/pages/info/terms" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Terms</a>
+                <a href="/src/pages/info/disclaimer" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Disclaimer</a>
+            </nav>
+
+            <!-- Actions Container -->
+            <div class="flex items-center gap-5 ml-4 border-l border-white/20 pl-8">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white transition duration-200" title="Toggle Dark Mode">
+                    <span id="theme-icon" class="text-lg leading-none">🌙</span>
+                </button>
+                
+                <!-- CTA Button -->
+                <a href="/" class="bg-[#ff2040] hover:bg-[#e61c39] text-white font-bold tracking-widest uppercase text-sm py-3 px-8 rounded-full transition duration-300 shadow-[0_0_15px_rgba(255,32,64,0.4)] hover:shadow-[0_0_25px_rgba(255,32,64,0.6)] transform hover:-translate-y-0.5">
+                    Spin Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Layout Actions (Visible < lg) -->
+        <div class="flex lg:hidden items-center gap-4">
+            <button id="theme-toggle-mobile" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                <span id="theme-icon-mobile" class="text-lg leading-none">🌙</span>
+            </button>
+            <button id="menu-toggle" class="text-white hover:text-[#ff2040] focus:outline-none p-2 transition">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden flex-col bg-[#0B0628] border-t border-white/10 lg:hidden font-bold tracking-widest uppercase text-white absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[75vh] min-h-[50vh] overflow-y-auto">
+        <a href="/" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Home</a><a href="/about" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">About</a>
+        <a href="/src/pages/info/faq" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">FAQ</a>
+        <a href="/src/pages/info/contact" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Contact Us</a>
+        <div class="px-4 py-3 bg-gray-900 border-b border-gray-800 text-gray-400 text-xs">All Tools Collection</div>
+<a href="/tools/picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎡 Picker Wheel</a>
+<a href="/tools/yes-no-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">⚖️ Yes No Picker Wheel</a>
+<a href="/tools/number-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🔢 Number Picker Wheel</a>
+<a href="/tools/dinner-decider" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍔 Dinner Decider</a>
+<a href="/tools/secret-santa" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎅 Secret Santa</a>
+<a href="/tools/team-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">👥 Team Picker Wheel</a>
+<a href="/tools/instagram-comment-picker" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📸 Instagram Comment Picker</a>
+<a href="/tools/color-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎨 Color Picker Wheel</a>
+<a href="/tools/country-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🌍 Country Picker Wheel</a>
+<a href="/tools/date-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📅 Date Picker Wheel</a>
+<a href="/tools/travel-destination" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">✈️ Travel Destination</a>
+<a href="/tools/movie-night" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍿 Movie Night</a>
+<a href="/tools/classroom-picker" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏫 Classroom Picker</a>
+<a href="/tools/streamer-giveaways" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎁 Streamer Giveaways</a>
+<a href="/tools/truth-or-dare" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">😜 Truth Or Dare</a>
+<a href="/tools/chore-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🧹 Chore Wheel</a>
+<a href="/tools/workout-roulette" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏋️ Workout Roulette</a>
+<a href="/tools/outfit-planner" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">👗 Outfit Planner</a>
+<a href="/tools/book-club" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📚 Book Club</a>
+<a href="/tools/music-practice" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎵 Music Practice</a>
+<a href="/tools/pizza-toppings" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍕 Pizza Toppings</a>
+<a href="/tools/art-challenges" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🖌️ Art Challenges</a>
+<a href="/tools/writing-prompts" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">✍️ Writing Prompts</a>
+<a href="/tools/coding-topics" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">💻 Coding Topics</a>
+<a href="/tools/improv-prompts" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎭 Improv Prompts</a>
+<a href="/tools/team-standups" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🗣️ Team Standups</a>
+<a href="/tools/board-game-starter" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎲 Board Game Starter</a>
+<a href="/tools/nba-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏀 Nba Picker Wheel</a>
+<a href="/tools/nfl-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏈 Nfl Picker Wheel</a>
+<a href="/tools/mlb-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">⚾ Mlb Picker Wheel</a>
+<a href="/tools/fantasy-draft" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏆 Fantasy Draft</a>
+<a href="/tools/flag-quiz-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🚩 Flag Quiz Picker Wheel</a>
+<a href="/tools/letter-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🔠 Letter Picker Wheel</a>
+<a href="/tools/state-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🗺️ State Picker Wheel</a>
+<a href="/tools/image-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🖼️ Image Picker Wheel</a>
+
+        <div class="p-4 grid grid-cols-3 gap-2 border-t border-white/10 text-xs text-gray-400 text-center">
+            <a href="/src/pages/info/privacy" class="hover:text-[#ff2040]">Privacy</a>
+            <a href="/src/pages/info/terms" class="hover:text-[#ff2040] border-l border-r border-gray-700">Terms</a>
+            <a href="/src/pages/info/disclaimer" class="hover:text-[#ff2040]">Disclaimer</a>
+        </div>
+    </div>
+</header>
+
+    <main class="flex-grow flex flex-col items-center justify-start p-4 md:p-8 space-y-8 w-full overflow-hidden">
+        <div class="w-full max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-8 items-center lg:items-start">
+            <div class="w-full lg:w-1/3 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+                <h1 class="text-xl sm:text-2xl font-bold text-center mb-4 text-indigo-600 dark:text-indigo-400">Enter Names</h1>
+                <p class="text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">One name per line.</p>
+                <textarea id="name-input" class="w-full h-48 sm:h-64 p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 transition text-sm sm:text-base" placeholder="Talking dog
+Time traveler
+Lost in space
+Awkward date
+Job interview
+Alien invasion
+Magic spell
+Secret agent"></textarea>
+                <div class="grid grid-cols-3 gap-2 mt-4">
+                    <button id="shuffle-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 rounded-lg text-xs sm:text-sm transition">Shuffle</button>
+                    <button id="sort-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 rounded-lg text-xs sm:text-sm transition">Sort</button>
+                    <button id="history-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 rounded-lg text-xs sm:text-sm transition">History</button>
+                </div>
+                <div class="mt-4 text-center text-sm text-gray-600 dark:text-gray-300">
+                    <span id="entry-count" class="font-semibold">0</span> entries
+                </div>
+            </div>
+            
+            <div class="w-full lg:w-2/3 flex flex-col items-center justify-center">
+                <div class="relative w-[90vw] h-[90vw] max-w-[500px] max-h-[500px] aspect-square mx-auto">
+                    <div class="wheel-pointer"></div>
+                    <canvas id="wheel-canvas"></canvas>
+                </div>
+                <button id="spin-button" class="mt-6 sm:mt-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 sm:py-4 sm:px-12 rounded-full text-lg sm:text-2xl shadow-lg transform hover:scale-105 active:scale-100 transition-all duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none">SPIN!</button>
+            </div>
+        </div>
+
+        <section class="w-full bg-gray-50 dark:bg-gray-900 py-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Explore Ways to Use the Wheel</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Creative ideas for teachers, teams, and fun.</p>
+                </div>
+
+<div class="w-full max-w-7xl mx-auto mt-12 mb-12 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+
+            
+            <div class="flex items-center gap-4 mb-6">
+                <span class="text-5xl">🎭</span>
+                <h1 class="text-3xl md:text-4xl font-bold leading-tight">Improv Prompts: Unlocking Infinite Creativity with the Wheel of Names</h1>
+            </div>
+
+            <div class="prose max-w-none">
+                <p>
+                    Improvisational theater, or "improv," is the art of creating scenes, characters, and dialogue on the spot without a script. It is an exhilarating high-wire act that requires quick thinking, deep listening, and boundless creativity. However, even the most seasoned performers sometimes hit a wall. The dreaded "blank mind" can strike anyone—whether you are a student in a drama class, a professional comedian on stage, or a writer looking for a spark.
+                </p>
+
+                <p>
+                    Traditionally, improv relies on audience suggestions to get the ball rolling. "Can I get a location?" "Give me a relationship!" But what happens when you are practicing alone, or when the audience keeps shouting "Bathroom!" or "Coffee Shop!" for the hundredth time?
+                </p>
+
+                <p>
+                    This is where technology meets theater. Using a <strong>Wheel of Names</strong> as a digital improv engine transforms the way performers practice and play. It provides an endless stream of unbiased, varied, and unexpected prompts that push actors out of their comfort zones and into bold new creative territories.
+                </p>
+
+                <h2>The Science of Spontaneity: Why Randomness Works</h2>
+                
+                <p>
+                    Creativity thrives on constraints. When you are told "do anything," the possibilities are paralyzing. When you are told "do a scene about two astronauts who are secretly afraid of heights," your brain instantly lights up with specific ideas. This is known as <strong>divergent thinking</strong>.
+                </p>
+                
+                <p>
+                    A random wheel is the perfect tool for generating these constraints because it bypasses your internal filter. Our brains are wired to follow patterns; left to our own devices, we tend to pick the same safe choices over and over. By externalizing the decision-making process to a spinning wheel, you force your brain to react to something it didn't choose. This reaction is the core of authentic improv.
+                </p>
+
+                
+
+                <h2>How to Set Up Your Improv Wheel</h2>
+                
+                <p>
+                    Setting up a digital prompt generator on <strong>wheelofnames-usa.com</strong> is simple. The key is to curate lists that are specific enough to be inspiring but vague enough to allow for interpretation. Here are the four essential categories you should create:
+                </p>
+
+                <h3>1. The Relationship Wheel</h3>
+                <p>
+                    Great scenes are about the dynamic between characters. Populate this wheel with interesting pairings:
+                </p>
+                <ul>
+                    <li>Boss and employee on their first day.</li>
+                    <li>Estranged siblings meeting at a funeral.</li>
+                    <li>Two spies who think the other is a double agent.</li>
+                    <li>A driving instructor and a terrified student.</li>
+                    <li>Roommates where one is a ghost.</li>
+                </ul>
+
+                <h3>2. The Location Wheel</h3>
+                <p>
+                    Environment dictates behavior. A conversation happens very differently in a library than it does in a mosh pit. Try these locations:
+                </p>
+                <ul>
+                    <li>Inside a sinking submarine.</li>
+                    <li>The waiting room of heaven.</li>
+                    <li>A crowded elevator that is stuck.</li>
+                    <li>The top of Mount Everest.</li>
+                    <li>A toddler's birthday party.</li>
+                </ul>
+
+                <h3>3. The Emotion/Status Wheel</h3>
+                <p>
+                    This wheel dictates the emotional undercurrent of the scene. It helps actors practice "playing against" the text:
+                </p>
+                <ul>
+                    <li><strong>Paranoia:</strong> Everyone is out to get you.</li>
+                    <li><strong>High Status:</strong> You are the most important person in the room.</li>
+                    <li><strong>Ecstasy:</strong> Everything is the best news ever.</li>
+                    <li><strong>Apathy:</strong> You literally could not care less.</li>
+                </ul>
+
+                <h2>5 Creative Improv Games Using the Wheel</h2>
+                
+                <p>
+                    Once your lists are ready, it's time to play. Here are five game formats that utilize the spinning wheel to supercharge your rehearsals or drama classes.
+                </p>
+
+                <h3>Game 1: The Genre Switch</h3>
+                <p>
+                    <strong>The Setup:</strong> Two actors start a neutral scene (e.g., folding laundry).<br>
+                    <strong>The Twist:</strong> Create a wheel filled with genres (Film Noir, Western, Soap Opera, Sci-Fi, Musical, Horror). Every 60 seconds, the moderator spins the wheel. The actors must immediately transition the scene into that genre without stopping the action.
+                </p>
+                <blockquote>
+                    <em>Why it works:</em> It forces actors to commit instantly to stylistic changes, focusing on voice, physicality, and tropes.
+                </blockquote>
+
+                <h3>Game 2: Character Roulette</h3>
+                <p>
+                    <strong>The Setup:</strong> Before the scene begins, each actor spins a "Character Quirk" wheel.<br>
+                    <strong>The Twist:</strong> One actor might get "Allergic to the letter 'S'", while the other gets "Thinks they are a chicken." They must play the scene trying to achieve a normal objective (like ordering a pizza) while strictly adhering to their hidden quirks.
+                </p>
+
+                
+
+                <h3>Game 3: The Secret</h3>
+                <p>
+                    <strong>The Setup:</strong> Create a wheel of "Secrets." <br>
+                    <strong>The Twist:</strong> One actor spins the wheel and sees their secret (e.g., "I stole your wallet," "I am secretly in love with you," "I am an alien"). The other actor does not know. The scene must go on for 3 minutes, with the first actor dropping subtle hints until the second actor correctly guesses the secret or the timer runs out.
+                </p>
+
+                <h3>Game 4: Emotional Rollercoaster</h3>
+                <p>
+                    <strong>The Setup:</strong> Similar to Genre Switch, but with emotions.<br>
+                    <strong>The Twist:</strong> Actors start a scene. When the wheel spins and lands on an emotion (e.g., "Rage"), <strong>both</strong> actors must justify a shift to that emotion immediately. The challenge is making the transition logical within the narrative. "I'm so angry that you folded that shirt because... I love wrinkles!"
+                </p>
+
+                <h3>Game 5: Alphabet Soup</h3>
+                <p>
+                    <strong>The Setup:</strong> A wheel with all 26 letters of the alphabet.<br>
+                    <strong>The Twist:</strong> Spin the wheel to get a starting letter (e.g., 'M'). The first line of dialogue must start with 'M'. The next line must start with 'N', then 'O', and so on. If an actor messes up the alphabetical order, they are "out" and a new actor rotates in.
+                </p>
+
+                <h2>Tips for Drama Teachers and Troupe Leaders</h2>
+                
+                <p>
+                    If you are running a classroom or a workshop, the Wheel of Names is an invaluable facilitation tool.
+                </p>
+                <ul>
+                    <li><strong>Warm-Ups:</strong> Use the wheel to pair up students who don't usually work together. This breaks up cliques and fosters a sense of ensemble.</li>
+                    <li><strong>Spotlight Handling:</strong> For shy students, the wheel removes the pressure of volunteering. It frames participation as "destiny" rather than a choice, which can paradoxically lower anxiety.</li>
+                    <li><strong>Assessment:</strong> Create a wheel of technical skills you've taught (e.g., "Pantomime," "Projection," "Blocking"). Spin the wheel and ask the student to demonstrate that specific skill in a 30-second solo improvisation.</li>
+                </ul>
+
+                <h2>Using Multiple Tabs for Advanced Sets</h2>
+                
+                <p>
+                    Pro tip for advanced users: Open <strong>wheelofnames-usa.com</strong> in three separate browser tabs or windows. 
+                </p>
+                <ol>
+                    <li><strong>Tab 1:</strong> The Relationship Wheel</li>
+                    <li><strong>Tab 2:</strong> The Location Wheel</li>
+                    <li><strong>Tab 3:</strong> The Conflict Wheel</li>
+                </ol>
+                <p>
+                    Arrange them side-by-side on your screen. When you need a prompt, spin all three. The combination of "Ex-Lovers" + "Inside a Volcano" + "Fighting over a remote control" creates a complex, high-stakes scenario instantly that no human would likely come up with on their own.
+                </p>
+
+                <h2>Final Thoughts</h2>
+
+                <p>
+                    Improv is about saying "Yes, And..." to the moment. The Wheel of Names is the ultimate partner because it gives you a bold, clear "offer" every single time. It doesn't judge, it doesn't hesitate, and it never runs out of ideas.
+                </p>
+                <p>
+                    Whether you are using it to break writer's block, energize a drama class, or add chaos to a live performance, the wheel is a bridge to your own creativity. So go ahead—spin the wheel, take a breath, and step into the unknown. The scene starts now.
+                </p>
+            </div>
+            
+        </div>
+    </div></section></main>
+
+            <footer class="w-full bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 mt-auto py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center px-4 gap-4">
+            <p>© 2026 wheelofnames-usa.com. All rights reserved.</p>
+            <div class="flex flex-wrap justify-center gap-4 mt-4 md:mt-0 font-medium">
+                <a href="/" class="hover:text-indigo-600 transition">Tools</a>
+                <a href="/" class="hover:text-indigo-600 transition">Home</a>
+                <a href="/about" class="hover:text-indigo-600 transition">About</a>
+                <a href="/src/pages/info/faq" class="hover:text-indigo-600 transition">FAQ</a>
+                <a href="/src/pages/info/contact" class="hover:text-indigo-600 transition">Contact</a>
+                <a href="/src/pages/info/privacy" class="hover:text-indigo-600 transition">Privacy</a>
+                <a href="/src/pages/info/terms" class="hover:text-indigo-600 transition">Terms</a>
+                <a href="/src/pages/info/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    
+
+<canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <div id="winner-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-animate bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 text-center max-w-md w-full relative">
+            <p class="text-xl text-gray-500 dark:text-gray-400 mb-2">The winner is...</p>
+            <h2 id="winner-name" class="text-4xl sm:text-5xl font-bold text-indigo-600 dark:text-indigo-400 break-words"></h2>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                <button id="remove-winner-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg hover:scale-105 transition">Remove</button>
+                <button id="close-modal-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 px-6 rounded-lg hover:scale-105 transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="history-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-animate bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative flex flex-col max-h-[80vh]">
+            <h2 class="text-2xl font-bold text-center mb-4 text-indigo-600 dark:text-indigo-400">Winner History</h2>
+            <div id="history-list-container" class="flex-grow overflow-y-auto pr-2"><ul id="history-list" class="space-y-2 text-left"></ul></div>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                 <button id="clear-history-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg">Clear History</button>
+                <button id="close-history-modal-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 px-6 rounded-lg">Close</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+<script>
+    const els = {
+        nameInput: document.getElementById('name-input'),
+        entryCount: document.getElementById('entry-count'),
+        wheelCanvas: document.getElementById('wheel-canvas'),
+        spinButton: document.getElementById('spin-button'),
+        winnerModal: document.getElementById('winner-modal'),
+        winnerName: document.getElementById('winner-name'),
+        confettiCanvas: document.getElementById('confetti-canvas'),
+        historyList: document.getElementById('history-list')
+    };
+
+    if (els.wheelCanvas) {
+        const ctx = els.wheelCanvas.getContext('2d');
+        const confettiCtx = els.confettiCanvas.getContext('2d');
+        let names = [], winnerHistory = [], isSpinning = false, lastWinner = null;
+        let currentRotation = 0, lastSoundSegment = 0, lastSoundTime = 0;
+        const colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'];
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let synth;
+        try {
+            if (window.Tone) {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.2, release: 2.5 }
+                }).toDestination();
+                synth.volume.value = -3;
+            }
+        } catch(e) {}
+
+        const unlockAudio = async () => { 
+            if (audioCtx.state === 'suspended') await audioCtx.resume(); 
+            if (window.Tone && Tone.context.state !== 'running') await Tone.start(); 
+        };
+        ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, unlockAudio, { once: true }));
+
+        const playTick = () => {
+            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(900, audioCtx.currentTime); gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        };
+        
+        const playCelebration = () => {
+             if (!window.Tone || !synth) return;
+             // Sweet Majestic Triumphant Fanfare
+             const now = Tone.now();
+             const notes = ["C4", "E4", "G4", "B4", "C5", "E5"];
+             notes.forEach((note, i) => {
+                 synth.triggerAttackRelease(note, "8n", now + (i * 0.1));
+             });
+             synth.triggerAttackRelease(["C4", "E4", "G4", "C5", "E5"], "2n", now + (notes.length * 0.1));
+        };
+        const updateNames = () => {
+            names = els.nameInput.value.split('\n').filter(n => n.trim() !== '');
+            els.entryCount.textContent = names.length;
+            if(!isSpinning) els.spinButton.disabled = names.length < 2;
+            if(names.length > 0) { 
+                const anglePerSeg = (2 * Math.PI) / names.length; 
+                lastSoundSegment = Math.floor(currentRotation / anglePerSeg); 
+            }
+            drawWheel();
+        };
+
+        const drawWheel = () => {
+            const dpr = window.devicePixelRatio || 1; 
+            const radius = els.wheelCanvas.width / 2;
+            ctx.clearRect(0, 0, els.wheelCanvas.width, els.wheelCanvas.height);
+            if (names.length === 0) { 
+                ctx.textAlign = 'center'; ctx.fillStyle = '#9ca3af'; ctx.font = 'bold 16px Poppins'; ctx.fillText('Add names!', radius, radius); return; 
+            }
+            const anglePerSeg = (2 * Math.PI) / names.length;
+            ctx.save(); ctx.translate(radius, radius); ctx.rotate(currentRotation);
+            names.forEach((name, i) => {
+                const start = i * anglePerSeg;
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, radius, start, start + anglePerSeg);
+                ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+                ctx.save(); ctx.rotate(start + anglePerSeg / 2); ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
+                const fontSize = Math.max(12, radius * 0.08); ctx.font = `bold ${fontSize}px Poppins`;
+                ctx.fillText(name.length > 15 ? name.substring(0, 15) + '...' : name, radius * 0.9, fontSize * 0.35);
+                ctx.restore();
+            });
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(radius, radius, radius * 0.2, 0, 2*Math.PI); ctx.fillStyle = 'white'; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#e5e7eb'; ctx.stroke();
+            if(!isSpinning) { 
+                ctx.fillStyle = '#4f46e5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${radius * 0.1}px Poppins`; ctx.fillText('SPIN', radius, radius); 
+            }
+        };
+
+        const spin = async () => {
+            if (isSpinning || names.length < 2) return;
+            await unlockAudio(); isSpinning = true; els.spinButton.disabled = true;
+            const spinAmount = (5 * 2 * Math.PI) + (Math.random() * 2 * Math.PI);
+            const startRotation = currentRotation;
+            const finalTarget = startRotation + spinAmount;
+            const duration = 14000; const start = performance.now();
+            
+            const animate = (time) => {
+                const elapsed = time - start;
+                if (elapsed >= duration) { currentRotation = finalTarget; finishSpin(); return; }
+                const progress = 1 - Math.pow(1 - elapsed/duration, 4);
+                currentRotation = startRotation + (progress * spinAmount);
+                
+                const anglePerSeg = (2 * Math.PI) / names.length;
+                const currentSegIndex = Math.floor(currentRotation / anglePerSeg);
+                if (currentSegIndex > lastSoundSegment) {
+                    if (time > lastSoundTime + 50) { playTick(); lastSoundTime = time; }
+                    lastSoundSegment = currentSegIndex;
+                }
+                drawWheel(); requestAnimationFrame(animate);
+            };
+            requestAnimationFrame(animate);
+        };
+
+        const finishSpin = () => {
+            isSpinning = false; els.spinButton.disabled = false;
+            const normalizedRotation = currentRotation % (2 * Math.PI);
+            const effectiveAngle = (2 * Math.PI) - normalizedRotation + (3 * Math.PI / 2);
+            const winningIndex = Math.floor((effectiveAngle % (2 * Math.PI)) / ((2 * Math.PI) / names.length));
+            lastWinner = names[winningIndex]; winnerHistory.unshift(lastWinner);
+            els.winnerName.textContent = lastWinner; els.winnerModal.classList.remove('hidden');
+            playCelebration(); drawWheel();
+            startConfetti();
+        };
+
+        const startConfetti = () => {
+              if (typeof confetti === 'undefined') return;
+              var duration = 5 * 1000;
+              var animationEnd = Date.now() + duration;
+              var skew = 1;
+              function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+              (function frame() {
+                var timeLeft = animationEnd - Date.now();
+                var ticks = Math.max(200, 500 * (timeLeft / duration));
+                skew = Math.max(0.8, skew - 0.001);
+                confetti({
+                  particleCount: 2,
+                  startVelocity: 0,
+                  ticks: ticks,
+                  origin: { x: Math.random(), y: (Math.random() * skew) - 0.2 },
+                  colors: ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'],
+                  shapes: ['circle', 'square'],
+                  gravity: randomInRange(0.4, 0.6),
+                  scalar: randomInRange(0.4, 1),
+                  drift: randomInRange(-0.4, 0.4),
+                  zIndex: 2000
+                });
+                if (timeLeft > 0 && els.winnerModal && !els.winnerModal.classList.contains('hidden')) {
+                  requestAnimationFrame(frame);
+                }
+              }());
+          };
+
+        const resize = () => {
+            if(!els.wheelCanvas || !els.wheelCanvas.parentElement) return;
+            const dpr = window.devicePixelRatio || 1;
+            const container = els.wheelCanvas.parentElement; const rect = container.getBoundingClientRect();
+            els.wheelCanvas.width = rect.width * dpr; els.wheelCanvas.height = rect.height * dpr;
+            ctx.setTransform(1, 0, 0, 1, 0, 0); 
+            els.confettiCanvas.width = window.innerWidth * dpr; els.confettiCanvas.height = window.innerHeight * dpr; 
+            confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWheel();
+        };
+
+        els.wheelCanvas.addEventListener('click', (e) => {
+            if (isSpinning || names.length < 2) return;
+            const rect = els.wheelCanvas.getBoundingClientRect(); const cx = els.wheelCanvas.width/2; const cy = els.wheelCanvas.height/2;
+            const x = (e.clientX - rect.left) * (els.wheelCanvas.width/rect.width); const y = (e.clientY - rect.top) * (els.wheelCanvas.height/rect.height);
+            if (Math.sqrt((x-cx)**2 + (y-cy)**2) < cx * 0.2) spin();
+        });
+
+        els.nameInput.addEventListener('input', updateNames);
+        els.spinButton.addEventListener('click', spin);
+        document.getElementById('shuffle-button').addEventListener('click', () => { names.sort(() => Math.random() - 0.5); els.nameInput.value = names.join('\n'); updateNames(); });
+        document.getElementById('sort-button').addEventListener('click', () => { names.sort((a,b) => a.localeCompare(b)); els.nameInput.value = names.join('\n'); updateNames(); });
+        document.getElementById('close-modal-button').addEventListener('click', () => { els.winnerModal.classList.add('hidden'); updateNames(); });
+        document.getElementById('remove-winner-button').addEventListener('click', () => { names = names.filter(n => n !== lastWinner); els.nameInput.value = names.join('\n'); els.winnerModal.classList.add('hidden'); updateNames(); });
+        document.getElementById('history-button').addEventListener('click', () => { 
+            els.historyList.innerHTML = winnerHistory.map((w,i) => `<li class="border-b dark:border-gray-700 p-2">#${winnerHistory.length-i} ${w}</li>`).join('') || '<li class="p-2 text-center text-gray-500 dark:text-gray-500">No winners yet</li>'; 
+            document.getElementById('history-modal').classList.remove('hidden'); 
+        });
+        document.getElementById('close-history-modal-button').addEventListener('click', () => document.getElementById('history-modal').classList.add('hidden'));
+        document.getElementById('clear-history-button').addEventListener('click', () => { winnerHistory=[]; document.getElementById('history-modal').classList.add('hidden'); });
+
+        window.addEventListener('resize', resize);
+        
+        // DYNAMIC DEFAULTS
+        if(els.nameInput && !els.nameInput.value) { els.nameInput.value = `Job Interview\nFirst Date\nAlien Invasion\nLost in the Woods\nTime Travel\nCooking Show\nSuperheroes\nGhost Hunting`; }
+
+        setTimeout(() => { updateNames(); resize(); }, 100);
+    }
+</script>
+
+
+    
+
+
+    <!-- Header UI Listeners -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuToggle && mobileMenu) {
+                // Direct bind, no node detachments
+                menuToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('flex');
+                });
+            }
+
+            const toggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
+            toggles.forEach(toggle => {
+                if(toggle) {
+                    toggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Toggle class on root
+                        document.documentElement.classList.toggle('dark');
+                        const isDark = document.documentElement.classList.contains('dark');
+                        // Save memory
+                        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                        // Sync Icons
+                        document.querySelectorAll('#theme-icon, #theme-icon-mobile').forEach(i => i.textContent = isDark ? '☀️' : '🌙');
+                    });
+                }
+            });
+
+            // Initial memory alignment check
+            const isDarkModeActived = document.documentElement.classList.contains('dark');
+            document.querySelectorAll('#theme-icon, #theme-icon-mobile').forEach(i => {
+                if(i) i.textContent = isDarkModeActived ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+
+</body></html>

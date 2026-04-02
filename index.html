@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <!-- Dark Mode Initialization Script -->
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2SVWNYX7NG');
+    </script>
+    <link rel="canonical" href="https://wheelofnames-usa.com/">
+    <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheel of Names USA - Spin the Wheel of Fortune</title>
+    <meta name="description" content="Spin the Wheel of Names USA! Create your own spinning wheel for fun, raffles, classroom games, or giveaways.">
+    <meta name="theme-color" content="#1E90FF">
+    <meta name="google-adsense-account" content="ca-pub-2379426096017353">
+    
+    
+    <meta property="og:image" content="https://wheelofnames-usa.com/favicon.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/favicon.png">
+    
+    
+    
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+        <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2379426096017353" crossorigin="anonymous"></script>
+    <script async="" src="https://cmp.gatekeeperconsent.com/min.js" data-cfasync="false"></script>
+    <script async="" src="https://the.gatekeeperconsent.com/cmp.min.js" data-cfasync="false"></script>
+    <script async="" src="https://www.ezojs.com/ezoic/sa.min.js"></script>
+    <script>window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];</script>
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
+        .wheel-pointer {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
+            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+        }
+        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
+        textarea { resize: none; }
+        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        
+        
+        .use-case-card:hover { transform: translateY(-4px); }
+    </style>
+
+
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#0B0628' }
+          }
+        }
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 flex flex-col min-h-screen">
+
+<div id="google_translate_element" style="display:none; height:0; width:0; overflow:hidden;"></div>
+
+
+            <header class="w-full bg-[#0B0628] shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 hover:opacity-90 transition transform hover:scale-105">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1e0a6e] flex items-center justify-center relative shadow-inner overflow-hidden border-2 border-[#ff2040]/30">
+                <span class="text-[#ff2040] font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 2px 2px 0px #0B0628;">W</span>
+            </div>
+            <div class="flex flex-col text-white font-sans justify-center">
+                <span class="text-[0.6rem] sm:text-[0.65rem] tracking-[0.2em] mb-0.5 font-medium text-gray-300 uppercase">wheel of names</span>
+                <span class="text-lg sm:text-2xl font-black tracking-widest leading-none">USA</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation & Actions -->
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-8">
+            <!-- Nav Links -->
+            <nav class="flex items-center gap-3 xl:gap-5 text-[10px] sm:text-xs xl:text-sm font-bold tracking-[0.15em] uppercase text-white">
+                <!-- Tools Dropdown -->
+                <div class="relative group cursor-pointer py-6">
+                    <div class="flex items-center gap-1 hover:text-[#ff2040] transition duration-200">
+                        Tools 
+                        <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="fixed left-1/2 -translate-x-1/2 top-[72px] mt-0 w-[95vw] max-w-6xl bg-white dark:bg-gray-800 border-t-4 border-[#ff2040] shadow-2xl rounded-b-xl p-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 pointer-events-none group-hover:pointer-events-auto">
+                        <div class="col-span-full mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                            <h3 class="text-gray-400 dark:text-gray-500 font-bold text-xs uppercase tracking-widest w-full text-center">Select a Tool</h3>
+                        </div>
+        <a href="/tools/picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎡</span> <span>Picker Wheel</span></a>
+        <a href="/tools/yes-no-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">⚖️</span> <span>Yes No Picker Wheel</span></a>
+        <a href="/tools/number-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🔢</span> <span>Number Picker Wheel</span></a>
+        <a href="/tools/dinner-decider" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍔</span> <span>Dinner Decider</span></a>
+        <a href="/tools/secret-santa" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎅</span> <span>Secret Santa</span></a>
+        <a href="/tools/team-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">👥</span> <span>Team Picker Wheel</span></a>
+        <a href="/tools/instagram-comment-picker" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📸</span> <span>Instagram Comment Picker</span></a>
+        <a href="/tools/color-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎨</span> <span>Color Picker Wheel</span></a>
+        <a href="/tools/country-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🌍</span> <span>Country Picker Wheel</span></a>
+        <a href="/tools/date-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📅</span> <span>Date Picker Wheel</span></a>
+        <a href="/tools/travel-destination" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">✈️</span> <span>Travel Destination</span></a>
+        <a href="/tools/movie-night" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍿</span> <span>Movie Night</span></a>
+        <a href="/tools/classroom-picker" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏫</span> <span>Classroom Picker</span></a>
+        <a href="/tools/streamer-giveaways" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎁</span> <span>Streamer Giveaways</span></a>
+        <a href="/tools/truth-or-dare" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">😜</span> <span>Truth Or Dare</span></a>
+        <a href="/tools/chore-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🧹</span> <span>Chore Wheel</span></a>
+        <a href="/tools/workout-roulette" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏋️</span> <span>Workout Roulette</span></a>
+        <a href="/tools/outfit-planner" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">👗</span> <span>Outfit Planner</span></a>
+        <a href="/tools/book-club" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📚</span> <span>Book Club</span></a>
+        <a href="/tools/music-practice" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎵</span> <span>Music Practice</span></a>
+        <a href="/tools/pizza-toppings" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍕</span> <span>Pizza Toppings</span></a>
+        <a href="/tools/art-challenges" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🖌️</span> <span>Art Challenges</span></a>
+        <a href="/tools/writing-prompts" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">✍️</span> <span>Writing Prompts</span></a>
+        <a href="/tools/coding-topics" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">💻</span> <span>Coding Topics</span></a>
+        <a href="/tools/improv-prompts" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎭</span> <span>Improv Prompts</span></a>
+        <a href="/tools/team-standups" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🗣️</span> <span>Team Standups</span></a>
+        <a href="/tools/board-game-starter" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎲</span> <span>Board Game Starter</span></a>
+        <a href="/tools/nba-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏀</span> <span>Nba Picker Wheel</span></a>
+        <a href="/tools/nfl-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏈</span> <span>Nfl Picker Wheel</span></a>
+        <a href="/tools/mlb-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">⚾</span> <span>Mlb Picker Wheel</span></a>
+        <a href="/tools/fantasy-draft" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏆</span> <span>Fantasy Draft</span></a>
+        <a href="/tools/flag-quiz-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🚩</span> <span>Flag Quiz Picker Wheel</span></a>
+        <a href="/tools/letter-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🔠</span> <span>Letter Picker Wheel</span></a>
+        <a href="/tools/state-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🗺️</span> <span>State Picker Wheel</span></a>
+        <a href="/tools/image-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🖼️</span> <span>Image Picker Wheel</span></a>
+
+                    </div>
+                </div>
+                <a href="/" class="hover:text-[#ff2040] transition duration-200">Home</a>
+                <a href="/about" class="hover:text-[#ff2040] transition duration-200">About</a>
+                <a href="/src/pages/info/faq" class="hover:text-[#ff2040] transition duration-200">FAQ</a>
+                <a href="/src/pages/info/contact" class="hover:text-[#ff2040] transition duration-200">Contact</a>
+                <a href="/src/pages/info/privacy" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Privacy</a>
+                <a href="/src/pages/info/terms" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Terms</a>
+                <a href="/src/pages/info/disclaimer" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Disclaimer</a>
+            </nav>
+
+            <!-- Actions Container -->
+            <div class="flex items-center gap-5 ml-4 border-l border-white/20 pl-8">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white transition duration-200" title="Toggle Dark Mode">
+                    <span id="theme-icon" class="text-lg leading-none">🌙</span>
+                </button>
+                
+                <!-- CTA Button -->
+                <a href="/" class="bg-[#ff2040] hover:bg-[#e61c39] text-white font-bold tracking-widest uppercase text-sm py-3 px-8 rounded-full transition duration-300 shadow-[0_0_15px_rgba(255,32,64,0.4)] hover:shadow-[0_0_25px_rgba(255,32,64,0.6)] transform hover:-translate-y-0.5">
+                    Spin Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Layout Actions (Visible < lg) -->
+        <div class="flex lg:hidden items-center gap-4">
+            <button id="theme-toggle-mobile" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                <span id="theme-icon-mobile" class="text-lg leading-none">🌙</span>
+            </button>
+            <button id="menu-toggle" class="text-white hover:text-[#ff2040] focus:outline-none p-2 transition">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden flex-col bg-[#0B0628] border-t border-white/10 lg:hidden font-bold tracking-widest uppercase text-white absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[75vh] min-h-[50vh] overflow-y-auto">
+        <a href="/" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Home</a><a href="/about" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">About</a>
+        <a href="/src/pages/info/faq" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">FAQ</a>
+        <a href="/src/pages/info/contact" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Contact Us</a>
+        <div class="px-4 py-3 bg-gray-900 border-b border-gray-800 text-gray-400 text-xs">All Tools Collection</div>
+<a href="/tools/picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎡 Picker Wheel</a>
+<a href="/tools/yes-no-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">⚖️ Yes No Picker Wheel</a>
+<a href="/tools/number-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🔢 Number Picker Wheel</a>
+<a href="/tools/dinner-decider" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍔 Dinner Decider</a>
+<a href="/tools/secret-santa" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎅 Secret Santa</a>
+<a href="/tools/team-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">👥 Team Picker Wheel</a>
+<a href="/tools/instagram-comment-picker" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📸 Instagram Comment Picker</a>
+<a href="/tools/color-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎨 Color Picker Wheel</a>
+<a href="/tools/country-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🌍 Country Picker Wheel</a>
+<a href="/tools/date-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📅 Date Picker Wheel</a>
+<a href="/tools/travel-destination" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">✈️ Travel Destination</a>
+<a href="/tools/movie-night" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍿 Movie Night</a>
+<a href="/tools/classroom-picker" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏫 Classroom Picker</a>
+<a href="/tools/streamer-giveaways" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎁 Streamer Giveaways</a>
+<a href="/tools/truth-or-dare" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">😜 Truth Or Dare</a>
+<a href="/tools/chore-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🧹 Chore Wheel</a>
+<a href="/tools/workout-roulette" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏋️ Workout Roulette</a>
+<a href="/tools/outfit-planner" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">👗 Outfit Planner</a>
+<a href="/tools/book-club" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📚 Book Club</a>
+<a href="/tools/music-practice" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎵 Music Practice</a>
+<a href="/tools/pizza-toppings" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍕 Pizza Toppings</a>
+<a href="/tools/art-challenges" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🖌️ Art Challenges</a>
+<a href="/tools/writing-prompts" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">✍️ Writing Prompts</a>
+<a href="/tools/coding-topics" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">💻 Coding Topics</a>
+<a href="/tools/improv-prompts" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎭 Improv Prompts</a>
+<a href="/tools/team-standups" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🗣️ Team Standups</a>
+<a href="/tools/board-game-starter" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎲 Board Game Starter</a>
+<a href="/tools/nba-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏀 Nba Picker Wheel</a>
+<a href="/tools/nfl-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏈 Nfl Picker Wheel</a>
+<a href="/tools/mlb-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">⚾ Mlb Picker Wheel</a>
+<a href="/tools/fantasy-draft" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏆 Fantasy Draft</a>
+<a href="/tools/flag-quiz-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🚩 Flag Quiz Picker Wheel</a>
+<a href="/tools/letter-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🔠 Letter Picker Wheel</a>
+<a href="/tools/state-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🗺️ State Picker Wheel</a>
+<a href="/tools/image-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🖼️ Image Picker Wheel</a>
+
+        <div class="p-4 grid grid-cols-3 gap-2 border-t border-white/10 text-xs text-gray-400 text-center">
+            <a href="/src/pages/info/privacy" class="hover:text-[#ff2040]">Privacy</a>
+            <a href="/src/pages/info/terms" class="hover:text-[#ff2040] border-l border-r border-gray-700">Terms</a>
+            <a href="/src/pages/info/disclaimer" class="hover:text-[#ff2040]">Disclaimer</a>
+        </div>
+    </div>
+</header>
+
+    <main class="flex-grow flex flex-col items-center justify-start p-4 md:p-8 space-y-8 w-full overflow-hidden">
+        <div class="w-full max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-8 items-center lg:items-start">
+            <div class="w-full lg:w-1/3 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+                <h1 class="text-xl sm:text-2xl font-bold text-center mb-4 text-indigo-600 dark:text-indigo-400">Enter Names</h1>
+                <p class="text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">One name per line.</p>
+                <textarea id="name-input" class="w-full h-48 sm:h-64 p-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 transition text-sm sm:text-base" placeholder="Alice
+Bob
+Charlie
+Dave"></textarea>
+                <div class="grid grid-cols-3 gap-2 mt-4">
+                    <button id="shuffle-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 rounded-lg text-xs sm:text-sm transition">Shuffle</button>
+                    <button id="sort-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 rounded-lg text-xs sm:text-sm transition">Sort</button>
+                    <button id="history-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 rounded-lg text-xs sm:text-sm transition">History</button>
+                </div>
+                <div class="mt-4 text-center text-sm text-gray-600 dark:text-gray-300">
+                    <span id="entry-count" class="font-semibold">0</span> entries
+                </div>
+            </div>
+            
+            <div class="w-full lg:w-2/3 flex flex-col items-center justify-center">
+                <div class="relative w-[90vw] h-[90vw] max-w-[500px] max-h-[500px] aspect-square mx-auto">
+                    <div class="wheel-pointer"></div>
+                    <canvas id="wheel-canvas"></canvas>
+                </div>
+                <button id="spin-button" class="mt-6 sm:mt-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 sm:py-4 sm:px-12 rounded-full text-lg sm:text-2xl shadow-lg transform hover:scale-105 active:scale-100 transition-all duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none">SPIN!</button>
+            </div>
+        </div>
+
+        <section class="w-full bg-gray-50 dark:bg-gray-900 py-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Explore Ways to Use the Wheel</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Creative ideas for teachers, teams, and fun.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🏫</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Classroom Picker</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Teachers can utilize this interactive wheel to randomly call on students during lessons without any perceived bias. It keeps the entire classroom engaged and alert, knowing anyone could be chosen next. Beyond answering questions, it's perfect for assigning group projects or selecting the daily line leader. This ensures every single student gets a fair opportunity to participate throughout the school year.</p>
+                        <a href="/tools/classroom-picker" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🍽️</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Dinner Decider</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Deciding what to eat shouldn't involve endless scrolling or tedious household debates. By adding your favorite local restaurants to this wheel, you let fate decide your next delicious meal instantly. It completely removes the friction of decision fatigue after a long workday. Whether you are craving pizza, sushi, or tacos, this spinning decider brings excitement back to your dining routine.</p>
+                        <a href="/tools/dinner-decider" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎮</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Streamer Giveaways</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Twitch and YouTube creators often need a provably fair method to randomly select viewers for valuable giveaways. This dynamic wheel guarantees absolute transparency during your live broadcasts, building immense trust with your community. You can easily paste your entire subscriber list and watch the excitement build as it spins. It is the ultimate tool to boost audience retention, reward loyalty, and make your streams unforgettable.</p>
+                        <a href="/tools/streamer-giveaways" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🏢</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Team Standups</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Say goodbye to awkward pauses and confusion about who should speak next in your daily software engineering or team meetings. Randomize the speaking order instantly and start your day without friction or hesitation. This method breaks the ice and creates a fun dynamic for agile scrums and check-ins. Every team member will stay alert and prepared when their turn arrives unexpectedly.</p>
+                        <a href="/tools/team-standups" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🏋️</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Workout Roulette</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Add a massive spark of excitement and unpredictable variety to your stale fitness regimen. By mapping out a wheel of difficult exercises, you can let chance guide your intense training sessions. You will never have a boring gym visit again when you surrender to the spinning wheel. Transform your home workouts by randomly integrating burpees, planks, or sprints to keep your muscles constantly guessing.</p>
+                        <a href="/tools/workout-roulette" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎬</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Movie Night</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Stop endlessly scrolling through enormous catalog interfaces on multiple streaming platforms and wasting the entire evening. Input your diverse movie watchlist into this cinematic wheel and spin to instantly settle on tonight's feature presentation. It's the perfect way to eliminate family arguments and discover underappreciated films. Take away the pressure of picking the perfect film and simply enjoy sitting back to watch great cinema.</p>
+                        <a href="/tools/movie-night" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎲</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Board Game Starter</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Every memorable board game night should commence fairly, avoiding the classic debate regarding who takes the very first turn. Let the wheel impartially adjudicate so everyone begins with an equal opportunity from the onset. This swift resolution means less arguing and far more time enjoying your tabletop adventures. Forget rolling massive dice or drawing straws when you can resolve the dilemma with one quick, colorful spin.</p>
+                        <a href="/tools/board-game-starter" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🧹</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Chore Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Turn mundane, everyday household chores and weekend cleaning into a surprisingly fun and entirely fair game. Assign tedious tasks to grumpy roommates or reluctant family members completely by the luck of the spin. Suddenly, dividing up the dishwashing, vacuuming, or laundry doesn't feel like a heavy burden anymore. This ensures total domestic harmony and peace by removing human bias from assigning annoying responsibilities.</p>
+                        <a href="/tools/chore-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎁</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Secret Santa</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Organizing a seamless holiday gift exchange is now entirely effortless without needing complex slips of paper in a hat. Let the randomizer fairly assign mysterious gift targets for everyone in your celebratory group festivities. It perfectly conceals identities and guarantees a delightfully smooth distribution of names for your upcoming Christmas party. Make your corporate office swap or intimate family gathering perfectly magical and extremely organized.</p>
+                        <a href="/tools/secret-santa" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">✈️</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Travel Destination</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Feeling wildly adventurous and entirely ready to turn your upcoming vacation into a spectacular surprise? Let the wheel indiscriminately pick your next exotic global getaway or quick weekend domestic road trip. Take the immense stress out of travel planning by surrendering your itinerary to the thrilling randomness of the spin. Pack your bags for the unknown and embark on an unforgettable journey completely chosen by fate.</p>
+                        <a href="/tools/travel-destination" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎭</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Improv Prompts</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Actors, aspiring comedians, and dedicated theatre students can use this wheel to instantly generate unpredictable comedic scenarios. Keep your stage scenes unbelievably fresh, dynamic, and wonderfully chaotic with every single unique spin. It forces performers out of their comfort zones, leading to brilliant artistic breakthroughs and genuine laughter. Perfect for classroom exercises, dramatic rehearsals, or spontaneous weekend improv jams with your talented friends.</p>
+                        <a href="/tools/improv-prompts" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">📚</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Book Club Picks</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Resolve your passionate book club's reading debates immediately and finally escape the rut of reading identical genres. Spin the wheel to randomly select the next captivating novel from your trusted group's diverse recommendation list. It effectively prevents the loudest member from always dictating what everyone is forced to study next month. Broaden your literary horizons by embracing unpredictable storytelling and uncovering hidden literary masterpieces together.</p>
+                        <a href="/tools/book-club" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🏈</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Fantasy Draft</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">The drafting order plays an absolutely crucial role in shaping the ultimate outcome of your hyper-competitive fantasy sports season. Randomize the picking sequence with absolute, unquestionable fairness to prevent annoying league disputes before the kickoff. Ensure every dedicated manager feels equally respected and excited by utilizing a transparent selection mechanism. Start your thrilling NFL, NBA, or MLB season on the perfect foot with incredible spinning tension.</p>
+                        <a href="/tools/fantasy-draft" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎨</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Art Challenges</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Overcome debilitating creative blocks and overwhelming empty canvas syndrome by spinning the wheel for incredible artistic direction. Discover your next complex drawing prompt, obscure color palette constraint, or ambitious mixed media challenge easily. It forcibly pushes artists past their mental barriers and ignites magnificent inspiration in entirely unexpected creative directions. Great for participating in month-long challenges, daily sketches, or pushing your imaginative boundaries.</p>
+                        <a href="/tools/art-challenges" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">💻</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Coding Topics</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Can't decide exactly what obscure framework, powerful programming language, or complex library you need to learn next weekend? Let the wheel miraculously dictate your next ambitious side project or deep technical study topic. It randomly selects between frontend, backend, or full-stack concepts to profoundly expand your software engineering skillset. Stop experiencing analysis paralysis and simply start developing whatever fascinating topic the spinner ultimately lands upon.</p>
+                        <a href="/tools/coding-topics" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                    <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎵</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Music Practice</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Break violently out of the unproductive habit of exclusively playing the exact same familiar, comfortable pieces every afternoon. Spin to randomly mandate specific major scales, complex arpeggios, or challenging technical rudiments for your dedicated practice session. This heavily encourages well-rounded instrumental mastery and prevents your crucial daily routine from stagnating completely. Make your tedious metronome work and rigorous drills feel like an interactive sequence of unexpected games.</p>
+                        <a href="/tools/music-practice" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+                    
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🤔</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Truth or Dare</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Take the timeless, classic party game to the absolute next level by randomly assigning hilarious questions, embarrassing dares, or specific players. It effortlessly maintains an unpredictable twist and ensures a continuously vibrant atmosphere for your wild late-night gathering. No individual can control the narrative when the digital wheel coldly dictates who must perform the next ridiculous stunt. Eliminate awkward silences and generate incredible memories accompanied by non-stop, roaring laughter.</p>
+                        <a href="/tools/truth-or-dare" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">✍️</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Writing Prompts</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Bravely face the terrifying blank page with tremendous confidence and a completely random starting trajectory. Generate unpredictable opening sentences, peculiar character flaws, or dramatic plot twists to aggressively ignite your literary creativity. It serves as an endlessly generating muse for talented screenwriters, dedicated authors, and struggling amateur poets alike. Overcome terrible writer’s block immediately by simply embracing the wild structural constraints imposed by the spin.</p>
+                        <a href="/tools/writing-prompts" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🍕</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Pizza Toppings</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Planning a magnificent build-your-own pizza night with hungry guests? Turn it into an unbelievably fun and totally unpredictable culinary experiment. Force everyone to consume weirdly specific ingredients by randomly selecting distinctly unconventional or incredibly spicy topping combinations. Discover bizarre flavor pairings you miraculously adore, completely transforming your standard, boring mozzarella routine forever. Experience dinner as an exciting gamble rather than a predictable, mundane delivery order.</p>
+                        <a href="/tools/pizza-toppings" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">👗</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Outfit Planner</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">If your massive wardrobe is completely full but you inexplicably still feel like you have absolutely nothing to wear, seek digital guidance. Let the wheel bizarrely assemble your unpredictable outfit for the day, removing morning anxiety entirely. You might discover an unbelievably stunning combination hidden within the dark depths of your forgotten closet. Start your hectic morning with a hilarious, low-pressure fashion experiment rather than annoying sartorial frustration.</p>
+                        <a href="/tools/outfit-planner" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎯</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Our fantastic, universally adaptable randomized wheel is absolutely perfect for any conceivable situation or mundane daily dilemma. Quickly input chaotic list items, multiple difficult choices, or difficult team names to secure a highly precise, unbiased decision. It efficiently resolves lingering playground disputes, complex boardroom impasses, or incredibly simple yes-and-no quandaries instantly. Enjoy the pure, effortless magic of delegating your massive cognitive load to a simple, colorful spinning circle.</p>
+                        <a href="/tools/picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">👥</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Team Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Divide your enthusiastic friends, rowdy classmates, or competitive coworkers into perfectly randomized, undeniably balanced teams almost instantly. Completely eliminate annoying complaints about unfair team stacking or obvious favoritism during intense weekend athletic events. It is incredibly vital for organizing successful PE classes, massive corporate offsites, or spontaneous multiplayer video game lobbies. Ensure absolute fairness and rapid organization so the exciting competition can finally commence without delay.</p>
+                        <a href="/tools/team-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">⚖️</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Yes No Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Can't make a remarkably tough binary decision weighing heavily on your anxious mind? Spin this specialized wheel for an instant, completely random verdict without needing to physically toss a metallic coin into the air. It acts as the ultimate deterministic judge for matters involving simple permissions, minor purchases, or weekend socializing. Delegate your stressful life path to chance and accept the glorious, colorful outcome without any further regrets.</p>
+                        <a href="/tools/yes-no-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🔢</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Number Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Need a totally unpredictable, mathematically random number for a lucrative raffle, complicated math game, or specific statistical selection? Spin the wheel to generate an absolute digit or a massive numerical range entirely isolated by pure chance. It flawlessly replaces cumbersome physical dice or annoying random number generator scripts for a much more visual, exciting reveal. Add suspense, drama, and spectacular visual flair to what is otherwise a tremendously boring mathematical process.</p>
+                        <a href="/tools/number-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🔠</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Letter Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Magnificently ideal for competitive word games, spontaneous brainstorming sessions, or generating obscure naming ideas starting with a randomly mandated letter. Let pure chance dictate your next complicated starting character during intense rounds of Scattergories or creative literary writing. Provide an arbitrary structural constraint that forcibly pushes individuals to think rapidly outside of their traditional, comfortable vocabulary boxes. Enhance your next educational spelling bee or frantic vocabulary challenge with this thrilling visual tool.</p>
+                        <a href="/tools/letter-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🌍</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Country Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Looking for an incredibly random global country for intense geography studying, ambitious travel inspiration, or obscure trivia preparation? Spin the wheel to virtually explore the magical globe and expand your intricate knowledge of distant, incredible foreign borders. It is absolutely splendid for dedicated social studies classrooms, incredibly curious geography nerds, or daring digital globetrotters. Select your next terrifyingly difficult cultural deep dive or amazing foreign culinary experiment purely by absolute chance.</p>
+                        <a href="/tools/country-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">📍</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">State Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Randomly select one of the 50 glorious United States for complicated academic quizzes, interesting cross-country travel games, and intricate educational purposes. Discover wildly fascinating historical facts or plan incredibly ambitious road trips based entirely on wherever the digital dial aggressively stops. Perfect for engaged middle school teachers looking to aggressively randomize their complicated geography curriculum or eager patriotic trivia hosts. It brings thrilling randomness to the vast, incredibly beautiful breadth of North America’s diverse geographic landscape.</p>
+                        <a href="/tools/state-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🎨</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Color Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Desperately need profound artistic inspiration for your next massive graphic design or chaotic messy painting project? Spin this incredibly colorful wheel to completely randomly select a challenging mandatory palette for your intricate artwork. It forces professional designers effectively out of their comfortable, monotonous monochromatic ruts and introduces wildly striking complementary contrasts. Spark immense visual creativity by completely restricting your brilliant creative choices to whatever random pigment destiny violently provides.</p>
+                        <a href="/tools/color-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🖼️</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Image Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Upload an enormous database of visual options or select a specific artistic theme, then spin to completely randomly pick a stunning image. Incredibly effective and wildly exciting for judging intense global photo contests, providing rapid visual design inspiration, or structuring chaotic digital scavenger hunts. It completely eliminates biased human curation and provides highly objective selections during massive crowdsourced competitions. Enhance your next creative portfolio review with a wonderfully chaotic, distinctly unpredictable visual evaluation process.</p>
+                        <a href="/tools/image-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">📅</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Date Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Randomly select a wonderfully obscure day of the week, a highly specific numerical date, or a fascinating month for your upcoming spontaneous events. It acts incredibly well for determining unpredictable future deadlines, planning totally surprising anniversary dates, or scheduling massively unorganized club meetings. Relieve the massive pressure of organizing complex logistical calendars by completely leaving the specific chronological timing entirely up to the spinner. Add an incredible element of absolute suspense to whenever your next massive secret gathering will unexpectedly occur.</p>
+                        <a href="/tools/date-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">📱</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Instagram Comment Picker</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Running a massive social media giveaway or highly competitive influencer contest with thousands of excited participants? Fairly and flawlessly randomly select an incredibly lucky winner directly from your massive pool of highly engaged, passionate commenters. It generates massive, unquestionable trust among your incredible followers by visually demonstrating a completely transparent, definitively unbiased selection process. Simplify your complicated marketing administration tasks and immediately transform your exciting promotional events into highly anticipated, spectacular visual moments.</p>
+                        <a href="/tools/instagram-comment-picker" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">⚾</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">MLB Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Cannot possibly decide which fantastic Major League Baseball franchise to passionately root for during the wildly grueling summer season? Spin for a completely random, incredibly historic baseball team to unconditionally support through inevitable massive triumphs and heartbreaking late-inning defeats. Eliminate tedious regional bias and unexpectedly embrace a totally new, fascinating diamond squad with rich, complicated histories. It is the absolute perfect tool for completely neutral baseball fans seeking a brand new, wildly exciting rooting interest.</p>
+                        <a href="/tools/mlb-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🏀</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">NBA Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Pick your immensely exciting next favorite professional basketball team to obsessively follow by spinning our incredibly randomized NBA franchise wheel. Dive deeply into complicated advanced analytics, massive superstar highlights, and chaotic team drama for a completely random, wonderfully unpredictable sports organization. Whether it lands on an incredible, established dominant dynasty or a struggling, rebuilding lottery team, you must remain incredibly loyal. Uncover totally new, fascinating athletic storylines and completely broaden your immense appreciation for the entire high-flying association.</p>
+                        <a href="/tools/nba-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🏈</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">NFL Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Meticulously gearing up for an incredibly long, wildly stressful football Sunday with absolutely no dedicated team affiliation? Let the wheel completely randomly and immediately select an intense, hard-hitting NFL franchise for you to loudly cheer on. Experience the chaotic thrill of massive touchdowns and devastating fumbles entirely through the completely random lens of unbelievable sporting fate. Perfect for fantasy football losers or casual fans who desperately need an unpredictable rooting interest for the upcoming intense divisional playoffs.</p>
+                        <a href="/tools/nfl-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+                     <div class="use-case-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition duration-300 flex flex-col">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-4xl">🇺🇳</span>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Flag Quiz Picker Wheel</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow leading-relaxed">Turn incredibly boring, standard geographical learning into a wildly exciting, high-stakes visual game! Spin to completely randomly select a bright, colorful national flag and rapidly test your deep, intricate geographic knowledge against the ticking clock. Excellent for ambitious global students, incredibly competitive pub trivia nights, or individuals aggressively determined to finally master global vexillology. Continuously challenge your intricate memory with this deeply engaging, remarkably unpredictable international educational tool.</p>
+                        <a href="/tools/flag-quiz-picker-wheel" class="text-indigo-600 font-bold hover:underline self-start">Try It Now →</a>
+                    </div>
+
+</div>
+            </div>
+        </section>
+
+        
+        <!-- ========================================================= -->
+        
+
+        
+<!-- ========================================================= -->
+
+<!-- ========================================================= -->
+</main>
+
+    
+            <footer class="w-full bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 mt-auto py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center px-4 gap-4">
+            <p>© 2026 wheelofnames-usa.com. All rights reserved.</p>
+            <div class="flex flex-wrap justify-center gap-4 mt-4 md:mt-0 font-medium">
+                <a href="/" class="hover:text-indigo-600 transition">Tools</a>
+                <a href="/" class="hover:text-indigo-600 transition">Home</a>
+                <a href="/about" class="hover:text-indigo-600 transition">About</a>
+                <a href="/src/pages/info/faq" class="hover:text-indigo-600 transition">FAQ</a>
+                <a href="/src/pages/info/contact" class="hover:text-indigo-600 transition">Contact</a>
+                <a href="/src/pages/info/privacy" class="hover:text-indigo-600 transition">Privacy</a>
+                <a href="/src/pages/info/terms" class="hover:text-indigo-600 transition">Terms</a>
+                <a href="/src/pages/info/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <div id="winner-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-animate bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 text-center max-w-md w-full relative">
+            <p class="text-xl text-gray-500 dark:text-gray-400 mb-2">The winner is...</p>
+            <h2 id="winner-name" class="text-4xl sm:text-5xl font-bold text-indigo-600 dark:text-indigo-400 break-words"></h2>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                <button id="remove-winner-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg hover:scale-105 transition">Remove</button>
+                <button id="close-modal-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 px-6 rounded-lg hover:scale-105 transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="history-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-animate bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative flex flex-col max-h-[80vh]">
+            <h2 class="text-2xl font-bold text-center mb-4 text-indigo-600 dark:text-indigo-400">Winner History</h2>
+            <div id="history-list-container" class="flex-grow overflow-y-auto pr-2"><ul id="history-list" class="space-y-2 text-left"></ul></div>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                 <button id="clear-history-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg">Clear History</button>
+                <button id="close-history-modal-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 px-6 rounded-lg">Close</button>
+            </div>
+        </div>
+    </div>
+
+    
+<script>
+    const els = {
+        nameInput: document.getElementById('name-input'),
+        entryCount: document.getElementById('entry-count'),
+        wheelCanvas: document.getElementById('wheel-canvas'),
+        spinButton: document.getElementById('spin-button'),
+        winnerModal: document.getElementById('winner-modal'),
+        winnerName: document.getElementById('winner-name'),
+        confettiCanvas: document.getElementById('confetti-canvas'),
+        historyList: document.getElementById('history-list')
+    };
+
+    if (els.wheelCanvas) {
+        const ctx = els.wheelCanvas.getContext('2d');
+        const confettiCtx = els.confettiCanvas.getContext('2d');
+        let names = [], winnerHistory = [], isSpinning = false, lastWinner = null;
+        let currentRotation = 0, lastSoundSegment = 0, lastSoundTime = 0;
+        const colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'];
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let synth;
+        try {
+            if (window.Tone) {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.2, release: 2.5 }
+                }).toDestination();
+                synth.volume.value = -3;
+            }
+        } catch(e) {}
+
+        const unlockAudio = async () => { 
+            if (audioCtx.state === 'suspended') await audioCtx.resume(); 
+            if (window.Tone && Tone.context.state !== 'running') await Tone.start(); 
+        };
+        ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, unlockAudio, { once: true }));
+
+        const playTick = () => {
+            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(900, audioCtx.currentTime); gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        };
+        
+        const playCelebration = () => {
+             if (!window.Tone || !synth) return;
+             // Sweet Majestic Triumphant Fanfare
+             const now = Tone.now();
+             const notes = ["C4", "E4", "G4", "B4", "C5", "E5"];
+             notes.forEach((note, i) => {
+                 synth.triggerAttackRelease(note, "8n", now + (i * 0.1));
+             });
+             synth.triggerAttackRelease(["C4", "E4", "G4", "C5", "E5"], "2n", now + (notes.length * 0.1));
+        };
+        const updateNames = () => {
+            names = els.nameInput.value.split('\n').filter(n => n.trim() !== '');
+            els.entryCount.textContent = names.length;
+            if(!isSpinning) els.spinButton.disabled = names.length < 2;
+            if(names.length > 0) { 
+                const anglePerSeg = (2 * Math.PI) / names.length; 
+                lastSoundSegment = Math.floor(currentRotation / anglePerSeg); 
+            }
+            drawWheel();
+        };
+
+        const drawWheel = () => {
+            const dpr = window.devicePixelRatio || 1; 
+            const radius = els.wheelCanvas.width / 2;
+            ctx.clearRect(0, 0, els.wheelCanvas.width, els.wheelCanvas.height);
+            if (names.length === 0) { 
+                ctx.textAlign = 'center'; ctx.fillStyle = '#9ca3af'; ctx.font = 'bold 16px Poppins'; ctx.fillText('Add names!', radius, radius); return; 
+            }
+            const anglePerSeg = (2 * Math.PI) / names.length;
+            ctx.save(); ctx.translate(radius, radius); ctx.rotate(currentRotation);
+            names.forEach((name, i) => {
+                const start = i * anglePerSeg;
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, radius, start, start + anglePerSeg);
+                ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+                ctx.save(); ctx.rotate(start + anglePerSeg / 2); ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
+                const fontSize = Math.max(12, radius * 0.08); ctx.font = `bold ${fontSize}px Poppins`;
+                ctx.fillText(name.length > 15 ? name.substring(0, 15) + '...' : name, radius * 0.9, fontSize * 0.35);
+                ctx.restore();
+            });
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(radius, radius, radius * 0.2, 0, 2*Math.PI); ctx.fillStyle = 'white'; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#e5e7eb'; ctx.stroke();
+            if(!isSpinning) { 
+                ctx.fillStyle = '#4f46e5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${radius * 0.1}px Poppins`; ctx.fillText('SPIN', radius, radius); 
+            }
+        };
+
+        const spin = async () => {
+            if (isSpinning || names.length < 2) return;
+            await unlockAudio(); isSpinning = true; els.spinButton.disabled = true;
+            const spinAmount = (5 * 2 * Math.PI) + (Math.random() * 2 * Math.PI);
+            const startRotation = currentRotation;
+            const finalTarget = startRotation + spinAmount;
+            const duration = 14000; const start = performance.now();
+            
+            const animate = (time) => {
+                const elapsed = time - start;
+                if (elapsed >= duration) { currentRotation = finalTarget; finishSpin(); return; }
+                const progress = 1 - Math.pow(1 - elapsed/duration, 4);
+                currentRotation = startRotation + (progress * spinAmount);
+                
+                const anglePerSeg = (2 * Math.PI) / names.length;
+                const currentSegIndex = Math.floor(currentRotation / anglePerSeg);
+                if (currentSegIndex > lastSoundSegment) {
+                    if (time > lastSoundTime + 50) { playTick(); lastSoundTime = time; }
+                    lastSoundSegment = currentSegIndex;
+                }
+                drawWheel(); requestAnimationFrame(animate);
+            };
+            requestAnimationFrame(animate);
+        };
+
+        const finishSpin = () => {
+            isSpinning = false; els.spinButton.disabled = false;
+            const normalizedRotation = currentRotation % (2 * Math.PI);
+            const effectiveAngle = (2 * Math.PI) - normalizedRotation + (3 * Math.PI / 2);
+            const winningIndex = Math.floor((effectiveAngle % (2 * Math.PI)) / ((2 * Math.PI) / names.length));
+            lastWinner = names[winningIndex]; winnerHistory.unshift(lastWinner);
+            els.winnerName.textContent = lastWinner; els.winnerModal.classList.remove('hidden');
+            playCelebration(); drawWheel();
+            startConfetti();
+        };
+
+        const startConfetti = () => {
+              if (typeof confetti === 'undefined') return;
+              var duration = 5 * 1000;
+              var animationEnd = Date.now() + duration;
+              var skew = 1;
+              function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+              (function frame() {
+                var timeLeft = animationEnd - Date.now();
+                var ticks = Math.max(200, 500 * (timeLeft / duration));
+                skew = Math.max(0.8, skew - 0.001);
+                confetti({
+                  particleCount: 2,
+                  startVelocity: 0,
+                  ticks: ticks,
+                  origin: { x: Math.random(), y: (Math.random() * skew) - 0.2 },
+                  colors: ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'],
+                  shapes: ['circle', 'square'],
+                  gravity: randomInRange(0.4, 0.6),
+                  scalar: randomInRange(0.4, 1),
+                  drift: randomInRange(-0.4, 0.4),
+                  zIndex: 2000
+                });
+                if (timeLeft > 0 && els.winnerModal && !els.winnerModal.classList.contains('hidden')) {
+                  requestAnimationFrame(frame);
+                }
+              }());
+          };
+
+        const resize = () => {
+            if(!els.wheelCanvas || !els.wheelCanvas.parentElement) return;
+            const dpr = window.devicePixelRatio || 1;
+            const container = els.wheelCanvas.parentElement; const rect = container.getBoundingClientRect();
+            els.wheelCanvas.width = rect.width * dpr; els.wheelCanvas.height = rect.height * dpr;
+            ctx.setTransform(1, 0, 0, 1, 0, 0); 
+            els.confettiCanvas.width = window.innerWidth * dpr; els.confettiCanvas.height = window.innerHeight * dpr; 
+            confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWheel();
+        };
+
+        els.wheelCanvas.addEventListener('click', (e) => {
+            if (isSpinning || names.length < 2) return;
+            const rect = els.wheelCanvas.getBoundingClientRect(); const cx = els.wheelCanvas.width/2; const cy = els.wheelCanvas.height/2;
+            const x = (e.clientX - rect.left) * (els.wheelCanvas.width/rect.width); const y = (e.clientY - rect.top) * (els.wheelCanvas.height/rect.height);
+            if (Math.sqrt((x-cx)**2 + (y-cy)**2) < cx * 0.2) spin();
+        });
+
+        els.nameInput.addEventListener('input', updateNames);
+        els.spinButton.addEventListener('click', spin);
+        document.getElementById('shuffle-button').addEventListener('click', () => { names.sort(() => Math.random() - 0.5); els.nameInput.value = names.join('\n'); updateNames(); });
+        document.getElementById('sort-button').addEventListener('click', () => { names.sort((a,b) => a.localeCompare(b)); els.nameInput.value = names.join('\n'); updateNames(); });
+        document.getElementById('close-modal-button').addEventListener('click', () => { els.winnerModal.classList.add('hidden'); updateNames(); });
+        document.getElementById('remove-winner-button').addEventListener('click', () => { names = names.filter(n => n !== lastWinner); els.nameInput.value = names.join('\n'); els.winnerModal.classList.add('hidden'); updateNames(); });
+        document.getElementById('history-button').addEventListener('click', () => { 
+            els.historyList.innerHTML = winnerHistory.map((w,i) => `<li class="border-b dark:border-gray-700 p-2">#${winnerHistory.length-i} ${w}</li>`).join('') || '<li class="p-2 text-center text-gray-500 dark:text-gray-500">No winners yet</li>'; 
+            document.getElementById('history-modal').classList.remove('hidden'); 
+        });
+        document.getElementById('close-history-modal-button').addEventListener('click', () => document.getElementById('history-modal').classList.add('hidden'));
+        document.getElementById('clear-history-button').addEventListener('click', () => { winnerHistory=[]; document.getElementById('history-modal').classList.add('hidden'); });
+
+        window.addEventListener('resize', resize);
+        
+        // DYNAMIC DEFAULTS
+        if(els.nameInput && !els.nameInput.value) { els.nameInput.value = 'Alice\nBob\nCharlie\nDave\nEve\nFrank\nGrace\nHeidi'; }
+
+        setTimeout(() => { updateNames(); resize(); }, 100);
+    }
+</script>
+
+
+    
+
+
+    <!-- Header UI Listeners -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuToggle && mobileMenu) {
+                // Direct bind, no node detachments
+                menuToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('flex');
+                });
+            }
+
+            const toggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
+            toggles.forEach(toggle => {
+                if(toggle) {
+                    toggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Toggle class on root
+                        document.documentElement.classList.toggle('dark');
+                        const isDark = document.documentElement.classList.contains('dark');
+                        // Save memory
+                        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                        // Sync Icons
+                        document.querySelectorAll('#theme-icon, #theme-icon-mobile').forEach(i => i.textContent = isDark ? '☀️' : '🌙');
+                    });
+                }
+            });
+
+            // Initial memory alignment check
+            const isDarkModeActived = document.documentElement.classList.contains('dark');
+            document.querySelectorAll('#theme-icon, #theme-icon-mobile').forEach(i => {
+                if(i) i.textContent = isDarkModeActived ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body></html>

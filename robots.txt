@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wheelofnames-usa.com/sitemap.xml

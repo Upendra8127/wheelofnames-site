@@ -1,0 +1,175 @@
+<script>
+    const els = {
+        nameInput: document.getElementById('name-input'),
+        entryCount: document.getElementById('entry-count'),
+        wheelCanvas: document.getElementById('wheel-canvas'),
+        spinButton: document.getElementById('spin-button'),
+        winnerModal: document.getElementById('winner-modal'),
+        winnerName: document.getElementById('winner-name'),
+        confettiCanvas: document.getElementById('confetti-canvas'),
+        historyList: document.getElementById('history-list')
+    };
+
+    if (els.wheelCanvas) {
+        const ctx = els.wheelCanvas.getContext('2d');
+        const confettiCtx = els.confettiCanvas.getContext('2d');
+        let names = [], winnerHistory = [], isSpinning = false, lastWinner = null;
+        let currentRotation = 0, lastSoundSegment = 0, lastSoundTime = 0;
+        const colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'];
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let synth, clapSound;
+        try {
+            if (window.Tone) {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                clapSound = new Tone.NoiseSynth({ envelope: { attack: 0.005, decay: 0.15, sustain: 0, release: 0.2 } }).toDestination();
+                clapSound.volume.value = -10;
+            }
+        } catch(e) {}
+
+        const unlockAudio = async () => { 
+            if (audioCtx.state === 'suspended') await audioCtx.resume(); 
+            if (window.Tone && Tone.context.state !== 'running') await Tone.start(); 
+        };
+        ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, unlockAudio, { once: true }));
+
+        const playTick = () => {
+            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(900, audioCtx.currentTime); gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        };
+        
+        const playCelebration = () => {
+             if (!window.Tone) return;
+             const now = Tone.now(); synth.triggerAttackRelease("C4", "8n", now); synth.triggerAttackRelease("E4", "8n", now + 0.2);
+             synth.triggerAttackRelease("G4", "8n", now + 0.4); synth.triggerAttackRelease("C5", "4n", now + 0.6);
+             for(let i=0; i<15; i++) setTimeout(() => clapSound.triggerAttackRelease("16n"), Math.random()*500);
+        };
+
+        const updateNames = () => {
+            names = els.nameInput.value.split('\n').filter(n => n.trim() !== '');
+            els.entryCount.textContent = names.length;
+            if(!isSpinning) els.spinButton.disabled = names.length < 2;
+            if(names.length > 0) { 
+                const anglePerSeg = (2 * Math.PI) / names.length; 
+                lastSoundSegment = Math.floor(currentRotation / anglePerSeg); 
+            }
+            drawWheel();
+        };
+
+        const drawWheel = () => {
+            const dpr = window.devicePixelRatio || 1; 
+            const radius = els.wheelCanvas.width / 2;
+            ctx.clearRect(0, 0, els.wheelCanvas.width, els.wheelCanvas.height);
+            if (names.length === 0) { 
+                ctx.textAlign = 'center'; ctx.fillStyle = '#9ca3af'; ctx.font = 'bold 16px Poppins'; ctx.fillText('Add names!', radius, radius); return; 
+            }
+            const anglePerSeg = (2 * Math.PI) / names.length;
+            ctx.save(); ctx.translate(radius, radius); ctx.rotate(currentRotation);
+            names.forEach((name, i) => {
+                const start = i * anglePerSeg;
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, radius, start, start + anglePerSeg);
+                ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+                ctx.save(); ctx.rotate(start + anglePerSeg / 2); ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
+                const fontSize = Math.max(12, radius * 0.08); ctx.font = `bold ${fontSize}px Poppins`;
+                ctx.fillText(name.length > 15 ? name.substring(0, 15) + '...' : name, radius * 0.9, fontSize * 0.35);
+                ctx.restore();
+            });
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(radius, radius, radius * 0.2, 0, 2*Math.PI); ctx.fillStyle = 'white'; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#e5e7eb'; ctx.stroke();
+            if(!isSpinning) { 
+                ctx.fillStyle = '#4f46e5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${radius * 0.1}px Poppins`; ctx.fillText('SPIN', radius, radius); 
+            }
+        };
+
+        const spin = async () => {
+            if (isSpinning || names.length < 2) return;
+            await unlockAudio(); isSpinning = true; els.spinButton.disabled = true;
+            const spinAmount = (5 * 2 * Math.PI) + (Math.random() * 2 * Math.PI);
+            const startRotation = currentRotation;
+            const finalTarget = startRotation + spinAmount;
+            const duration = 14000; const start = performance.now();
+            
+            const animate = (time) => {
+                const elapsed = time - start;
+                if (elapsed >= duration) { currentRotation = finalTarget; finishSpin(); return; }
+                const progress = 1 - Math.pow(1 - elapsed/duration, 4);
+                currentRotation = startRotation + (progress * spinAmount);
+                
+                const anglePerSeg = (2 * Math.PI) / names.length;
+                const currentSegIndex = Math.floor(currentRotation / anglePerSeg);
+                if (currentSegIndex > lastSoundSegment) {
+                    if (time > lastSoundTime + 50) { playTick(); lastSoundTime = time; }
+                    lastSoundSegment = currentSegIndex;
+                }
+                drawWheel(); requestAnimationFrame(animate);
+            };
+            requestAnimationFrame(animate);
+        };
+
+        const finishSpin = () => {
+            isSpinning = false; els.spinButton.disabled = false;
+            const normalizedRotation = currentRotation % (2 * Math.PI);
+            const effectiveAngle = (2 * Math.PI) - normalizedRotation + (3 * Math.PI / 2);
+            const winningIndex = Math.floor((effectiveAngle % (2 * Math.PI)) / ((2 * Math.PI) / names.length));
+            lastWinner = names[winningIndex]; winnerHistory.unshift(lastWinner);
+            els.winnerName.textContent = lastWinner; els.winnerModal.classList.remove('hidden');
+            playCelebration(); drawWheel();
+            startConfetti();
+        };
+
+        const startConfetti = () => {
+            let particles = Array.from({length:200}, () => ({x: Math.random()*window.innerWidth, y: -20, color: colors[Math.floor(Math.random()*colors.length)], speed: Math.random()*5+2, angle: Math.random()*6, spin: Math.random()*0.2-0.1}));
+            const animateConfetti = () => {
+                const dpr = window.devicePixelRatio || 1; confettiCtx.clearRect(0, 0, els.confettiCanvas.width/dpr, els.confettiCanvas.height/dpr);
+                particles.forEach((p, i) => { 
+                    p.y += p.speed; p.x += Math.sin(p.angle)*0.5; p.angle += p.spin; 
+                    if(p.y > window.innerHeight) particles.splice(i, 1); else { confettiCtx.fillStyle = p.color; confettiCtx.fillRect(p.x, p.y, 8, 8); }
+                });
+                if(particles.length && !els.winnerModal.classList.contains('hidden')) requestAnimationFrame(animateConfetti); 
+                else confettiCtx.clearRect(0,0,els.confettiCanvas.width/dpr, els.confettiCanvas.height/dpr);
+            };
+            animateConfetti();
+        };
+
+        const resize = () => {
+            if(!els.wheelCanvas || !els.wheelCanvas.parentElement) return;
+            const dpr = window.devicePixelRatio || 1;
+            const container = els.wheelCanvas.parentElement; const rect = container.getBoundingClientRect();
+            els.wheelCanvas.width = rect.width * dpr; els.wheelCanvas.height = rect.height * dpr;
+            ctx.setTransform(1, 0, 0, 1, 0, 0); 
+            els.confettiCanvas.width = window.innerWidth * dpr; els.confettiCanvas.height = window.innerHeight * dpr; 
+            confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWheel();
+        };
+
+        els.wheelCanvas.addEventListener('click', (e) => {
+            if (isSpinning || names.length < 2) return;
+            const rect = els.wheelCanvas.getBoundingClientRect(); const cx = els.wheelCanvas.width/2; const cy = els.wheelCanvas.height/2;
+            const x = (e.clientX - rect.left) * (els.wheelCanvas.width/rect.width); const y = (e.clientY - rect.top) * (els.wheelCanvas.height/rect.height);
+            if (Math.sqrt((x-cx)**2 + (y-cy)**2) < cx * 0.2) spin();
+        });
+
+        els.nameInput.addEventListener('input', updateNames);
+        els.spinButton.addEventListener('click', spin);
+        document.getElementById('shuffle-button').addEventListener('click', () => { names.sort(() => Math.random() - 0.5); els.nameInput.value = names.join('\n'); updateNames(); });
+        document.getElementById('sort-button').addEventListener('click', () => { names.sort((a,b) => a.localeCompare(b)); els.nameInput.value = names.join('\n'); updateNames(); });
+        document.getElementById('close-modal-button').addEventListener('click', () => { els.winnerModal.classList.add('hidden'); updateNames(); });
+        document.getElementById('remove-winner-button').addEventListener('click', () => { names = names.filter(n => n !== lastWinner); els.nameInput.value = names.join('\n'); els.winnerModal.classList.add('hidden'); updateNames(); });
+        document.getElementById('history-button').addEventListener('click', () => { 
+            els.historyList.innerHTML = winnerHistory.map((w,i) => `<li class="border-b dark:border-gray-700 p-2">#${winnerHistory.length-i} ${w}</li>`).join('') || '<li class="p-2 text-center text-gray-500">No winners yet</li>'; 
+            document.getElementById('history-modal').classList.remove('hidden'); 
+        });
+        document.getElementById('close-history-modal-button').addEventListener('click', () => document.getElementById('history-modal').classList.add('hidden'));
+        document.getElementById('clear-history-button').addEventListener('click', () => { winnerHistory=[]; document.getElementById('history-modal').classList.add('hidden'); });
+
+        window.addEventListener('resize', resize);
+        
+        // DYNAMIC DEFAULTS
+        %%DEFAULTS%%
+
+        setTimeout(() => { updateNames(); resize(); }, 100);
+    }
+</script>
