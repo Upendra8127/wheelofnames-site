@@ -17,6 +17,9 @@ http.createServer((req, res) => {
             let contentType = 'text/html';
             if (filePath.endsWith('.js')) contentType = 'text/javascript';
             if (filePath.endsWith('.css')) contentType = 'text/css';
+            if (filePath.endsWith('.svg')) contentType = 'image/svg+xml';
+            if (filePath.endsWith('.png')) contentType = 'image/png';
+            if (filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) contentType = 'image/jpeg';
             res.writeHead(200, { 'Content-Type': contentType }); 
             res.end(content, 'utf-8'); 
         }
