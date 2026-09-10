@@ -1,0 +1,18 @@
+{
+  "name": "Wheel of Names USA - Free Random Picker Wheel",
+  "short_name": "WheelOfNames",
+  "description": "Free random picker wheel to decide winners, raffle names, teams, and choices fairly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0628",
+  "theme_color": "#4F46E5",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Dark Mode Initialization Script -->
+    <!-- Pure Luxury Light Theme Alignment -->
     <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.remove('dark');
-        } else {
-            document.documentElement.classList.add('dark');
-        }
+        document.documentElement.classList.remove('dark');
+        try { localStorage.removeItem('theme'); } catch(e) {}
     </script>
+    
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -15,18 +13,19 @@
       gtag('js', new Date());
       gtag('config', 'G-2SVWNYX7NG');
     </script>
-    <link rel="canonical" href="https://wheelofnames-usa.com/">
+    <link rel="canonical" href="https://wheelofnames-usa.com/about-us">
     <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About the Developer & Engineer - Wheel of Names USA</title>
     <meta name="description" content="Learn more about the software engineer who built Wheel of Names USA and their expertise in web-based tools.">
     <meta name="theme-color" content="#1E90FF">
+    <link rel="manifest" href="/manifest.json">
     
     
     
-    <meta property="og:image" content="https://wheelofnames-usa.com/favicon.png">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/favicon.png">
+    
+    
     
     
     
@@ -67,11 +66,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#0B0628' }
+      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } }
           }
         }
       }
@@ -81,201 +76,446 @@
 
     <meta name="google-adsense-account" content="ca-pub-2762548960215918">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us - Wheel of Names USA">
+    <meta property="og:description" content="Learn about the mission, technology, and engineering team behind Wheel of Names USA, building fair randomization tools for millions.">
+    <meta property="og:url" content="https://wheelofnames-usa.com/about-us">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Us - Wheel of Names USA">
+    <meta name="twitter:description" content="Learn about the mission, technology, and engineering team behind Wheel of Names USA, building fair randomization tools for millions.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+
+    <!-- Schema.org BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wheelofnames-usa.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About Us",
+          "item": "https://wheelofnames-usa.com/about-us"
+        }
+      ]
+    }
+    </script>
+    <style id="custom-theme-overrides">
+        body { font-family: 'Poppins', sans-serif; }
+        select option { background-color: #ffffff !important; color: #0f172a !important; }
+        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
+        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
+        .prose li { margin-bottom: 0.75rem; }
+        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
+        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
+        .prose strong { color: #0f172a; font-weight: 600; }
+        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+    </style>
 </head>
-<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
 <div id="google_translate_element" style="display:none; height:0; width:0; overflow:hidden;"></div>
 
 
-            <header class="w-full bg-[#0B0628] shadow-lg sticky top-0 z-50">
+            <header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <!-- Top Micro Announcement Bar -->
+    <div class="bg-gradient-to-r from-rose-50/90 via-indigo-50/90 to-purple-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-900 font-bold">100% Fair Random PRNG</span>
+            <span class="text-slate-400">•</span>
+            <span class="hidden sm:inline text-slate-600">Zero Server Tracking &amp; Instant Spin Results</span>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <span class="text-rose-600 font-black">35 Free Decision Wheels</span>
+        </p>
+    </div>
+
     <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
         
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 hover:opacity-90 transition transform hover:scale-105">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1e0a6e] flex items-center justify-center relative shadow-inner overflow-hidden border-2 border-[#ff2040]/30">
-                <span class="text-[#ff2040] font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 2px 2px 0px #0B0628;">W</span>
+        <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names USA Home">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] group-hover:shadow-[0_6px_20px_rgba(255,32,64,0.5)] group-hover:scale-105 transition-all duration-300 border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 0 2px 4px rgba(0,0,0,0.25);">W</span>
             </div>
-            <div class="flex flex-col text-white font-sans justify-center">
-                <span class="text-[0.6rem] sm:text-[0.65rem] tracking-[0.2em] mb-0.5 font-medium text-gray-300 uppercase">wheel of names</span>
-                <span class="text-lg sm:text-2xl font-black tracking-widest leading-none">USA</span>
+            <div class="flex flex-col font-sans justify-center">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">wheel of names</span>
+                    <span class="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider rounded bg-indigo-50 text-indigo-700 border border-indigo-200">PRO</span>
+                </div>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">USA</span>
             </div>
         </a>
 
         <!-- Desktop Navigation & Actions -->
-        <div class="hidden lg:flex flex-1 justify-end items-center gap-8">
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
             <!-- Nav Links -->
-            <nav class="flex items-center gap-3 xl:gap-5 text-[10px] sm:text-xs xl:text-sm font-bold tracking-[0.15em] uppercase text-white">
-                <!-- Tools Dropdown -->
-                <div class="relative group cursor-pointer py-6">
-                    <div class="flex items-center gap-1 hover:text-[#ff2040] transition duration-200">
-                        Tools 
-                        <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
-                    </div>
-                    <div class="fixed left-1/2 -translate-x-1/2 top-[72px] mt-0 w-[95vw] max-w-6xl bg-white dark:bg-gray-800 border-t-4 border-[#ff2040] shadow-2xl rounded-b-xl p-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 pointer-events-none group-hover:pointer-events-auto">
-                        <div class="col-span-full mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
-                            <h3 class="text-gray-400 dark:text-gray-500 font-bold text-xs uppercase tracking-widest w-full text-center">Select a Tool</h3>
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <!-- Mega Tools Dropdown Trigger -->
+                <div class="relative group py-6" id="tools-dropdown-container">
+                    <button id="tools-dropdown-btn" type="button" class="flex items-center gap-2 hover:text-[#ff2040] transition duration-200 text-slate-800 font-black cursor-pointer" aria-expanded="false" aria-haspopup="true">
+                        <span>Tools</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-50 text-[#ff2040] border border-rose-200 shadow-sm">35</span>
+                        <svg class="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    
+                    <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
+                        
+                        <!-- Mega Menu Top Bar -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
+                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
+                                </span>
+                            </div>
+                            <a href="/#tools-showcase" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
+                                <span>Browse All Categories</span>
+                                <span>→</span>
+                            </a>
                         </div>
-        <a href="/tools/picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎡</span> <span>Picker Wheel</span></a>
-        <a href="/tools/yes-no-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">⚖️</span> <span>Yes No Picker Wheel</span></a>
-        <a href="/tools/number-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🔢</span> <span>Number Picker Wheel</span></a>
-        <a href="/tools/dinner-decider" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍔</span> <span>Dinner Decider</span></a>
-        <a href="/tools/secret-santa" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎅</span> <span>Secret Santa</span></a>
-        <a href="/tools/team-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">👥</span> <span>Team Picker Wheel</span></a>
-        <a href="/tools/instagram-comment-picker" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📸</span> <span>Instagram Comment Picker</span></a>
-        <a href="/tools/color-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎨</span> <span>Color Picker Wheel</span></a>
-        <a href="/tools/country-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🌍</span> <span>Country Picker Wheel</span></a>
-        <a href="/tools/date-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📅</span> <span>Date Picker Wheel</span></a>
-        <a href="/tools/travel-destination" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">✈️</span> <span>Travel Destination</span></a>
-        <a href="/tools/movie-night" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍿</span> <span>Movie Night</span></a>
-        <a href="/tools/classroom-picker" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏫</span> <span>Classroom Picker</span></a>
-        <a href="/tools/streamer-giveaways" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎁</span> <span>Streamer Giveaways</span></a>
-        <a href="/tools/truth-or-dare" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">😜</span> <span>Truth Or Dare</span></a>
-        <a href="/tools/chore-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🧹</span> <span>Chore Wheel</span></a>
-        <a href="/tools/workout-roulette" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏋️</span> <span>Workout Roulette</span></a>
-        <a href="/tools/outfit-planner" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">👗</span> <span>Outfit Planner</span></a>
-        <a href="/tools/book-club" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">📚</span> <span>Book Club</span></a>
-        <a href="/tools/music-practice" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎵</span> <span>Music Practice</span></a>
-        <a href="/tools/pizza-toppings" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🍕</span> <span>Pizza Toppings</span></a>
-        <a href="/tools/art-challenges" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🖌️</span> <span>Art Challenges</span></a>
-        <a href="/tools/writing-prompts" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">✍️</span> <span>Writing Prompts</span></a>
-        <a href="/tools/coding-topics" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">💻</span> <span>Coding Topics</span></a>
-        <a href="/tools/improv-prompts" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎭</span> <span>Improv Prompts</span></a>
-        <a href="/tools/team-standups" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🗣️</span> <span>Team Standups</span></a>
-        <a href="/tools/board-game-starter" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🎲</span> <span>Board Game Starter</span></a>
-        <a href="/tools/nba-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏀</span> <span>Nba Picker Wheel</span></a>
-        <a href="/tools/nfl-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏈</span> <span>Nfl Picker Wheel</span></a>
-        <a href="/tools/mlb-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">⚾</span> <span>Mlb Picker Wheel</span></a>
-        <a href="/tools/fantasy-draft" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🏆</span> <span>Fantasy Draft</span></a>
-        <a href="/tools/flag-quiz-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🚩</span> <span>Flag Quiz Picker Wheel</span></a>
-        <a href="/tools/letter-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🔠</span> <span>Letter Picker Wheel</span></a>
-        <a href="/tools/state-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🗺️</span> <span>State Picker Wheel</span></a>
-        <a href="/tools/image-picker-wheel" class="text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 p-2.5 rounded-md block whitespace-nowrap transition-colors flex items-center gap-2"><span class="text-lg">🖼️</span> <span>Image Picker Wheel</span></a>
+
+                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
+                        <div class="grid grid-cols-4 gap-6 text-left">
+                            
+                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
+                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
+                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
+                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
+                                    <span>Classroom &amp; Edu</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
+                                        <span>Classroom Picker</span>
+                                    </a>
+                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
+                                        <span>Team Picker Wheel</span>
+                                    </a>
+                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
+                                        <span>Yes No Picker</span>
+                                    </a>
+                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
+                                        <span>Number Picker</span>
+                                    </a>
+                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
+                                        <span>Letter Picker</span>
+                                    </a>
+                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
+                                        <span>Country Picker</span>
+                                    </a>
+                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
+                                        <span>US State Picker</span>
+                                    </a>
+                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
+                                        <span>Flag Quiz Picker</span>
+                                    </a>
+                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
+                                        <span>Writing Prompts</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Column 2: Teams & Workplace (9 Tools) -->
+                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
+                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
+                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
+                                    <span>Teams &amp; Office</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
+                                        <span>Team Standups</span>
+                                    </a>
+                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
+                                        <span>Classic Picker</span>
+                                    </a>
+                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
+                                        <span>Secret Santa</span>
+                                    </a>
+                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
+                                        <span>Coding Topics</span>
+                                    </a>
+                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
+                                        <span>Fantasy Draft</span>
+                                    </a>
+                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
+                                        <span>Board Game Starter</span>
+                                    </a>
+                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
+                                        <span>Date Decider</span>
+                                    </a>
+                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
+                                        <span>Improv Prompts</span>
+                                    </a>
+                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
+                                        <span>Image Picker</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Column 3: Gaming & Streams (9 Tools) -->
+                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
+                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
+                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
+                                    <span>Gaming &amp; Streams</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
+                                        <span>Streamer Giveaways</span>
+                                    </a>
+                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
+                                        <span>Instagram Picker</span>
+                                    </a>
+                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
+                                        <span>Truth or Dare</span>
+                                    </a>
+                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
+                                        <span>NBA Picker</span>
+                                    </a>
+                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
+                                        <span>NFL Picker</span>
+                                    </a>
+                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
+                                        <span>MLB Picker</span>
+                                    </a>
+                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
+                                        <span>Color Picker</span>
+                                    </a>
+                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
+                                        <span>Art Challenges</span>
+                                    </a>
+                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
+                                        <span>Travel Destination</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
+                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
+                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
+                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
+                                    <span>Everyday &amp; Food</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
+                                        <span>Dinner Decider</span>
+                                    </a>
+                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
+                                        <span>Movie Night</span>
+                                    </a>
+                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
+                                        <span>Pizza Toppings</span>
+                                    </a>
+                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
+                                        <span>Chore Wheel</span>
+                                    </a>
+                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
+                                        <span>Workout Roulette</span>
+                                    </a>
+                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
+                                        <span>Outfit Planner</span>
+                                    </a>
+                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
+                                        <span>Book Club</span>
+                                    </a>
+                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
+                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
+                                        <span>Music Practice</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mega Menu Footer Banner -->
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
+                            <div class="flex items-center gap-2 text-xs text-slate-700">
+                                <span class="text-amber-500 text-sm">⚡</span>
+                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
+                                <span class="text-emerald-600">✓ No Login Required</span>
+                                <span class="text-emerald-600">✓ 100% Free Forever</span>
+                            </div>
+                        </div>
 
                     </div>
                 </div>
-                <a href="/" class="hover:text-[#ff2040] transition duration-200">Home</a>
-                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200">About</a>
-                <a href="/faq" class="hover:text-[#ff2040] transition duration-200">FAQ</a>
-                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200">Contact</a>
-                <a href="/privacy-policy" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Privacy</a>
-                <a href="/terms-and-conditions" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Terms</a>
-                <a href="/disclaimer" class="hover:text-[#ff2040] transition duration-200 md:hidden xl:block">Disclaimer</a>
+
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
+                <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
+                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
             </nav>
 
-            <!-- Actions Container -->
-            <div class="flex items-center gap-5 ml-4 border-l border-white/20 pl-8">
-                <!-- Theme Toggle -->
-                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white transition duration-200" title="Toggle Dark Mode">
-                    <span id="theme-icon" class="text-lg leading-none">🌙</span>
+            <!-- Desktop Actions Suite -->
+            <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+                <!-- Share Button -->
+                <button id="share-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer active:scale-95" title="Copy shareable link with current wheel list">
+                    <span>🔗</span> <span class="hidden xl:inline">Share</span>
+                </button>
+
+                <!-- Fullscreen Button -->
+                <button id="fullscreen-btn" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 flex items-center justify-center text-slate-700 transition duration-200 cursor-pointer active:scale-95" title="Toggle Fullscreen Presenter Mode">
+                    <span class="text-base leading-none">⛶</span>
                 </button>
                 
-                <!-- CTA Button -->
-                <a href="/" class="bg-[#ff2040] hover:bg-[#e61c39] text-white font-bold tracking-widest uppercase text-sm py-3 px-8 rounded-full transition duration-300 shadow-[0_0_15px_rgba(255,32,64,0.4)] hover:shadow-[0_0_25px_rgba(255,32,64,0.6)] transform hover:-translate-y-0.5">
-                    Spin Now
+                <!-- CTA Spin Button -->
+                <a href="/#wheel-container" onclick="if(document.getElementById('wheel-container')){document.getElementById('wheel-container').scrollIntoView({behavior:'smooth'});return false;}" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] hover:shadow-[0_6px_20px_rgba(255,32,64,0.45)] transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer">
+                    <span>🎡</span> <span>Spin Now</span>
                 </a>
             </div>
         </div>
 
-        <!-- Mobile Layout Actions (Visible < lg) -->
-        <div class="flex lg:hidden items-center gap-4">
-            <button id="theme-toggle-mobile" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
-                <span id="theme-icon-mobile" class="text-lg leading-none">🌙</span>
-            </button>
-            <button id="menu-toggle" class="text-white hover:text-[#ff2040] focus:outline-none p-2 transition">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+        <!-- Mobile Layout Actions (< lg) -->
+        <div class="flex lg:hidden items-center gap-2.5">
+            <button id="menu-toggle" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
             </button>
         </div>
     </div>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="hidden flex-col bg-[#0B0628] border-t border-white/10 lg:hidden font-bold tracking-widest uppercase text-white absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[75vh] min-h-[50vh] overflow-y-auto">
-        <a href="/" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Home</a><a href="/about-us" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">About</a>
-        <a href="/faq" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">FAQ</a>
-        <a href="/contact-us" class="block p-4 border-b border-gray-800 hover:text-[#ff2040] transition">Contact Us</a>
-        <div class="px-4 py-3 bg-gray-900 border-b border-gray-800 text-gray-400 text-xs">All Tools Collection</div>
-<a href="/tools/picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎡 Picker Wheel</a>
-<a href="/tools/yes-no-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">⚖️ Yes No Picker Wheel</a>
-<a href="/tools/number-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🔢 Number Picker Wheel</a>
-<a href="/tools/dinner-decider" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍔 Dinner Decider</a>
-<a href="/tools/secret-santa" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎅 Secret Santa</a>
-<a href="/tools/team-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">👥 Team Picker Wheel</a>
-<a href="/tools/instagram-comment-picker" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📸 Instagram Comment Picker</a>
-<a href="/tools/color-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎨 Color Picker Wheel</a>
-<a href="/tools/country-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🌍 Country Picker Wheel</a>
-<a href="/tools/date-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📅 Date Picker Wheel</a>
-<a href="/tools/travel-destination" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">✈️ Travel Destination</a>
-<a href="/tools/movie-night" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍿 Movie Night</a>
-<a href="/tools/classroom-picker" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏫 Classroom Picker</a>
-<a href="/tools/streamer-giveaways" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎁 Streamer Giveaways</a>
-<a href="/tools/truth-or-dare" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">😜 Truth Or Dare</a>
-<a href="/tools/chore-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🧹 Chore Wheel</a>
-<a href="/tools/workout-roulette" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏋️ Workout Roulette</a>
-<a href="/tools/outfit-planner" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">👗 Outfit Planner</a>
-<a href="/tools/book-club" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">📚 Book Club</a>
-<a href="/tools/music-practice" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎵 Music Practice</a>
-<a href="/tools/pizza-toppings" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🍕 Pizza Toppings</a>
-<a href="/tools/art-challenges" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🖌️ Art Challenges</a>
-<a href="/tools/writing-prompts" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">✍️ Writing Prompts</a>
-<a href="/tools/coding-topics" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">💻 Coding Topics</a>
-<a href="/tools/improv-prompts" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎭 Improv Prompts</a>
-<a href="/tools/team-standups" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🗣️ Team Standups</a>
-<a href="/tools/board-game-starter" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🎲 Board Game Starter</a>
-<a href="/tools/nba-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏀 Nba Picker Wheel</a>
-<a href="/tools/nfl-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏈 Nfl Picker Wheel</a>
-<a href="/tools/mlb-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">⚾ Mlb Picker Wheel</a>
-<a href="/tools/fantasy-draft" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🏆 Fantasy Draft</a>
-<a href="/tools/flag-quiz-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🚩 Flag Quiz Picker Wheel</a>
-<a href="/tools/letter-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🔠 Letter Picker Wheel</a>
-<a href="/tools/state-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🗺️ State Picker Wheel</a>
-<a href="/tools/image-picker-wheel" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800 text-gray-200 transition" style="text-decoration: none;">🖼️ Image Picker Wheel</a>
+    <!-- Mobile Menu Drawer (Complete with all 35 Tools in High-Contrast Light Theme) -->
+    <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex flex-col gap-4">
+            <a href="/#wheel-container" onclick="const m=document.getElementById('mobile-menu');if(m)m.classList.add('hidden');if(document.getElementById('wheel-container')){document.getElementById('wheel-container').scrollIntoView({behavior:'smooth'});return false;}" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black tracking-widest uppercase text-sm py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <span>🎡</span> <span>Spin Main Wheel</span>
+            </a>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Home</a>
+                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">About Us</a>
+                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">FAQ</a>
+                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Contact</a>
+                <a href="/privacy-policy" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Privacy</a>
+                <a href="/terms-and-conditions" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Terms</a>
+            </div>
 
-        <div class="p-4 grid grid-cols-3 gap-2 border-t border-white/10 text-xs text-gray-400 text-center">
-            <a href="/privacy-policy" class="hover:text-[#ff2040]">Privacy</a>
-            <a href="/terms-and-conditions" class="hover:text-[#ff2040] border-l border-r border-gray-700">Terms</a>
-            <a href="/disclaimer" class="hover:text-[#ff2040]">Disclaimer</a>
+            <div class="pt-3 border-t border-slate-100">
+                <div class="text-xs font-black uppercase tracking-widest text-[#ff2040] mb-3 flex items-center justify-between">
+                    <span>Explore All 35 Tools</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
+                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
+                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
+                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
+                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
+                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
+                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
+                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
+                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
+                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
+                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
+                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
+                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
+                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
+                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
+                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
+                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
+                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
+                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
+                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
+                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
+                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
+                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
+                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
+                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
+                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
+                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
+                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
+                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
+                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
+                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
+                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
+                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
+                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
+                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
+                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
+                </div>
+            </div>
         </div>
     </div>
 </header>
 
     <main class="flex-grow flex flex-col items-center justify-start p-4 md:p-8 space-y-8 w-full overflow-hidden">
-        <div class="w-full max-w-5xl mx-auto bg-white dark:bg-gray-800 p-8 sm:p-12 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 mt-10 mb-20 text-left">
+        <div class="w-full max-w-5xl mx-auto bg-white  p-8 sm:p-12 rounded-2xl shadow-lg border border-slate-200  mt-10 mb-20 text-left">
             
-            <h1 class="text-4xl sm:text-5xl font-black text-indigo-600 dark:text-indigo-400 mb-10 tracking-tight text-center sm:text-left">About Us</h1>
+            <h1 class="text-4xl sm:text-5xl font-black text-indigo-600  mb-10 tracking-tight text-center sm:text-left">About Us</h1>
             
             <div class="flex flex-col sm:flex-row items-center sm:items-start gap-10 mb-12">
-                <div class="w-48 h-48 sm:w-56 sm:h-56 shrink-0 relative group flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded-2xl shadow-inner border-4 border-indigo-100 dark:border-gray-600">
+                <div class="w-48 h-48 sm:w-56 sm:h-56 shrink-0 relative group flex items-center justify-center bg-slate-50  rounded-2xl shadow-inner border-4 border-indigo-100 ">
                     <img src="/favicon.svg" alt="Wheel of Names USA Logo" class="w-3/4 h-3/4 object-contain transition transform duration-300 group-hover:scale-105" />
                 </div>
                 <div class="flex-grow text-center sm:text-left">
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Wheel of Names USA</h2>
-                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    <h2 class="text-2xl font-bold text-slate-900  mb-4">Wheel of Names USA</h2>
+                    <p class="text-lg text-slate-700  leading-relaxed">
                         <strong>Wheel of Names USA</strong> is a dynamic tech startup dedicated to building intuitive, fun, and highly customizable random selector tools for users across the globe. We believe that decision-making should be engaging, fair, and effortless. Whether it's for classrooms, corporate events, giveaways, or casual game nights, our platform provides a seamless experience for all your selection needs.
                     </p>
                 </div>
             </div>
 
-            <hr class="border-gray-200 dark:border-gray-700 my-10" />
+            <hr class="border-slate-200  my-10" />
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
                 <!-- Our Mission & Values -->
                 <section>
                     <div class="flex items-center gap-3 mb-6">
                         <span class="text-3xl">🚀</span>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Our Mission &amp; Values</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 ">Our Mission &amp; Values</h3>
                     </div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">At Wheel of Names USA, we are driven by innovation, reliability, and user-centric design:</p>
+                    <p class="text-slate-600  mb-6 leading-relaxed">At Wheel of Names USA, we are driven by innovation, reliability, and user-centric design:</p>
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3">
                             <span class="text-indigo-500 mt-1">✓</span>
-                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><strong>User-Centric Experience:</strong> We design tools that are simple to use yet powerful enough to handle complex randomization needs.</p>
+                            <p class="text-slate-700  leading-relaxed"><strong>User-Centric Experience:</strong> We design tools that are simple to use yet powerful enough to handle complex randomization needs.</p>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-indigo-500 mt-1">✓</span>
-                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><strong>Continuous Innovation:</strong> Our team is constantly pushing updates and new features based on community feedback to ensure we stay ahead of the curve.</p>
+                            <p class="text-slate-700  leading-relaxed"><strong>Continuous Innovation:</strong> Our team is constantly pushing updates and new features based on community feedback to ensure we stay ahead of the curve.</p>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-indigo-500 mt-1">✓</span>
-                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><strong>Uncompromising Quality:</strong> Built with robust infrastructure, our tools guarantee fairness and true randomness in every spin.</p>
+                            <p class="text-slate-700  leading-relaxed"><strong>Uncompromising Quality:</strong> Built with robust infrastructure, our tools guarantee fairness and true randomness in every spin.</p>
                         </li>
                     </ul>
                 </section>
@@ -284,35 +524,35 @@
                 <section>
                     <div class="flex items-center gap-3 mb-6">
                         <span class="text-3xl">⭐</span>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Why Choose Us?</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 ">Why Choose Us?</h3>
                     </div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">We provide top-tier utility tools that cater to millions of users looking for a reliable selection platform:</p>
+                    <p class="text-slate-600  mb-6 leading-relaxed">We provide top-tier utility tools that cater to millions of users looking for a reliable selection platform:</p>
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3">
                             <span class="text-indigo-500 mt-1">🎯</span>
-                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><strong>Customizable Tools:</strong> A vast array of specialized wheels for different occasions, from chore wheels to trivia selectors.</p>
+                            <p class="text-slate-700  leading-relaxed"><strong>Customizable Tools:</strong> A vast array of specialized wheels for different occasions, from chore wheels to trivia selectors.</p>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-indigo-500 mt-1">⚡</span>
-                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><strong>Lightning Fast:</strong> Optimized for speed and performance on both desktop and mobile devices.</p>
+                            <p class="text-slate-700  leading-relaxed"><strong>Lightning Fast:</strong> Optimized for speed and performance on both desktop and mobile devices.</p>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-indigo-500 mt-1">🔒</span>
-                            <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><strong>Privacy First:</strong> We respect your data. Our tools are designed to keep your inputs secure and private without unnecessary tracking.</p>
+                            <p class="text-slate-700  leading-relaxed"><strong>Privacy First:</strong> We respect your data. Our tools are designed to keep your inputs secure and private without unnecessary tracking.</p>
                         </li>
                     </ul>
                 </section>
             </div>
 
-            <hr class="border-gray-200 dark:border-gray-700 my-10" />
+            <hr class="border-slate-200  my-10" />
 
             <!-- Vision -->
             <section class="max-w-4xl mx-auto flex flex-col items-center text-center">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 mb-6 text-3xl shadow-sm">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100  text-indigo-600  mb-6 text-3xl shadow-sm">
                     👁️
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Our Vision</h3>
-                <blockquote class="text-lg md:text-xl italic text-gray-700 dark:text-gray-300 border-l-4 border-indigo-500 pl-6 text-justify sm:text-left max-w-3xl mx-auto bg-gray-50 dark:bg-gray-800/50 p-6 rounded-r-lg shadow-sm">
+                <h3 class="text-2xl font-bold text-slate-900  mb-6">Our Vision</h3>
+                <blockquote class="text-lg md:text-xl italic text-slate-700  border-l-4 border-indigo-500 pl-6 text-justify sm:text-left max-w-3xl mx-auto bg-slate-50 /50 p-6 rounded-r-lg shadow-sm">
                     "To become the world's most trusted and entertaining platform for randomized decision making, empowering teachers, streamers, professionals, and families to bring a spark of joy and fairness into every choice they make."
                 </blockquote>
             </section>
@@ -321,44 +561,149 @@
     </main>
 
     
-            <footer class="w-full bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 mt-auto py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center px-4 gap-4">
-            <p>© 2026 wheelofnames-usa.com. All rights reserved.</p>
-            <div class="flex flex-wrap justify-center gap-4 mt-4 md:mt-0 font-medium">
-                <a href="/" class="hover:text-indigo-600 transition">Tools</a>
-                <a href="/" class="hover:text-indigo-600 transition">Home</a>
-                <a href="/about-us" class="hover:text-indigo-600 transition">About</a>
-                <a href="/faq" class="hover:text-indigo-600 transition">FAQ</a>
-                <a href="/contact-us" class="hover:text-indigo-600 transition">Contact</a>
-                <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy</a>
-                <a href="/terms-and-conditions" class="hover:text-indigo-600 transition">Terms</a>
-                <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+            <footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-16 pb-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- 4 Structured Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-indigo-900/40 text-left">
+            
+            <!-- Column 1: Brand & Credibility -->
+            <div class="flex flex-col gap-4">
+                <a href="/" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2040] to-[#ff6b8b] flex items-center justify-center shadow-[0_0_20px_rgba(255,32,64,0.4)]">
+                        <span class="text-white font-black text-2xl italic">W</span>
+                    </div>
+                    <div class="flex flex-col text-white font-sans">
+                        <span class="text-[0.62rem] tracking-[0.2em] font-bold text-slate-400 uppercase">wheel of names</span>
+                        <span class="text-xl font-black tracking-widest leading-none text-white">USA</span>
+                    </div>
+                </a>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    The premier free, client-side decision-making platform in North America. High-entropy cryptographic random selection for teachers, remote teams, streamers, and organizers.
+                </p>
+                <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-amber-400">📱</span> <span>High-DPI Retina Touch Display Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 2: Popular Classroom & Team Wheels -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-emerald-400">🎓</span> <span>Education & Workplace</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/tools/classroom-picker" class="hover:text-[#ff4365] transition">Classroom Student Picker</a></li>
+                    <li><a href="/tools/team-standups" class="hover:text-[#ff4365] transition">Agile Team Standups</a></li>
+                    <li><a href="/tools/team-picker-wheel" class="hover:text-[#ff4365] transition">Random Team Generator</a></li>
+                    <li><a href="/tools/secret-santa" class="hover:text-[#ff4365] transition">Secret Santa Gift Exchange</a></li>
+                    <li><a href="/tools/streamer-giveaways" class="hover:text-[#ff4365] transition">Twitch & YouTube Giveaways</a></li>
+                    <li><a href="/tools/instagram-comment-picker" class="hover:text-[#ff4365] transition">Instagram Raffle Picker</a></li>
+                    <li><a href="/tools/fantasy-draft" class="hover:text-[#ff4365] transition">Fantasy Draft Order Decider</a></li>
+                    <li><a href="/tools/coding-topics" class="hover:text-[#ff4365] transition">Developer Learning Topics</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Fun, Lifestyle & Decisions -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-purple-400">✨</span> <span>Lifestyle & Games</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/tools/dinner-decider" class="hover:text-[#ff4365] transition">Dinner & Takeout Decider</a></li>
+                    <li><a href="/tools/yes-no-picker-wheel" class="hover:text-[#ff4365] transition">Yes or No Decision Wheel</a></li>
+                    <li><a href="/tools/movie-night" class="hover:text-[#ff4365] transition">Movie Night Film Decider</a></li>
+                    <li><a href="/tools/truth-or-dare" class="hover:text-[#ff4365] transition">Truth or Dare Generator</a></li>
+                    <li><a href="/tools/workout-roulette" class="hover:text-[#ff4365] transition">Fitness Workout Roulette</a></li>
+                    <li><a href="/tools/number-picker-wheel" class="hover:text-[#ff4365] transition">Random Number Generator (1-100)</a></li>
+                    <li><a href="/tools/pizza-toppings" class="hover:text-[#ff4365] transition">Pizza Topping Decider</a></li>
+                    <li><a href="/tools/travel-destination" class="hover:text-[#ff4365] transition">Vacation Travel Destination</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Transparency, Policies & Company -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-blue-400">🛡️</span> <span>Transparency & Trust</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Wheel of Names USA</a></li>
+                    <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
+                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Data Retention)</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
+                    <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
+                    <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Bottom Copyright & Security Row -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 Wheel of Names USA (<a href="/" class="hover:text-indigo-400 transition">wheelofnames-usa.com</a>). All rights reserved.</p>
+            <div class="flex items-center gap-4 text-[11px]">
+                <span class="inline-flex items-center gap-1 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> System Operational
+                </span>
+                <span class="hidden sm:inline text-slate-600">•</span>
+                <span>Cryptographic PRNG Enabled</span>
+                <span class="hidden sm:inline text-slate-600">•</span>
+                <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:text-indigo-300 transition font-bold">
+                    Back to Top ↑
+                </a>
             </div>
         </div>
-    </footer>
+
+    </div>
+</footer>
 
     <canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
 
-    <div id="winner-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-animate bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 text-center max-w-md w-full relative">
-            <p class="text-xl text-gray-500 dark:text-gray-400 mb-2">The winner is...</p>
-            <h2 id="winner-name" class="text-4xl sm:text-5xl font-bold text-indigo-600 dark:text-indigo-400 break-words"></h2>
-            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-                <button id="remove-winner-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg hover:scale-105 transition">Remove</button>
-                <button id="close-modal-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 px-6 rounded-lg hover:scale-105 transition">Close</button>
+    <div id="winner-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-animate bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center max-w-lg w-full relative border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-500 border border-amber-200 text-3xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+                🏆
+            </div>
+            <div id="winner-category" class="inline-block px-3.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-black uppercase tracking-wider mb-2 border border-rose-200">★ WINNER ★</div>
+            <h2 id="winner-name" class="text-3xl sm:text-5xl font-black text-slate-900 break-words my-3"></h2>
+            <p id="winner-description" class="text-xs sm:text-sm text-slate-600 mb-5 max-w-md mx-auto leading-relaxed">Selected fairly and cryptographically using client-side PRNG.</p>
+            
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+                <button id="copy-winner-button" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md cursor-pointer">
+                    <span>📋</span> <span>Copy</span>
+                </button>
+                <button id="download-cert-button" class="bg-amber-500 hover:bg-amber-600 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md hover:scale-105 cursor-pointer">
+                    <span>📜</span> <span>Certificate</span>
+                </button>
+                <button id="remove-winner-button" class="bg-rose-500 hover:bg-rose-600 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md cursor-pointer">
+                    <span>🗑️</span> <span>Remove</span>
+                </button>
+                <button id="close-modal-button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-3 rounded-xl transition border border-slate-200 cursor-pointer">
+                    Close
+                </button>
             </div>
         </div>
     </div>
+    </div>
 
-    <div id="history-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-animate bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative flex flex-col max-h-[80vh]">
-            <h2 class="text-2xl font-bold text-center mb-4 text-indigo-600 dark:text-indigo-400">Winner History</h2>
+    <div id="history-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-animate bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative flex flex-col max-h-[80vh] border border-slate-200">
+            <h2 class="text-2xl font-black text-center mb-4 text-slate-900">Winner History</h2>
             <div id="history-list-container" class="flex-grow overflow-y-auto pr-2"><ul id="history-list" class="space-y-2 text-left"></ul></div>
             <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-                 <button id="clear-history-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg">Clear History</button>
-                <button id="close-history-modal-button" class="bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 text-gray-800 dark:text-white font-semibold py-2 px-6 rounded-lg">Close</button>
+                 <button id="clear-history-button" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 px-6 rounded-xl transition shadow-sm cursor-pointer">Clear History</button>
+                <button id="close-history-modal-button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-xl transition border border-slate-200 cursor-pointer">Close</button>
             </div>
         </div>
+    </div>
     </div>
 
     
@@ -542,7 +887,7 @@
         document.getElementById('close-modal-button').addEventListener('click', () => { els.winnerModal.classList.add('hidden'); updateNames(); });
         document.getElementById('remove-winner-button').addEventListener('click', () => { names = names.filter(n => n !== lastWinner); els.nameInput.value = names.join('\n'); els.winnerModal.classList.add('hidden'); updateNames(); });
         document.getElementById('history-button').addEventListener('click', () => { 
-            els.historyList.innerHTML = winnerHistory.map((w,i) => `<li class="border-b dark:border-gray-700 p-2">#${winnerHistory.length-i} ${w}</li>`).join('') || '<li class="p-2 text-center text-gray-500 dark:text-gray-500">No winners yet</li>'; 
+            els.historyList.innerHTML = winnerHistory.map((w,i) => `<li class="border-b  p-2">#${winnerHistory.length-i} ${w}</li>`).join('') || '<li class="p-2 text-center text-slate-500 ">No winners yet</li>'; 
             document.getElementById('history-modal').classList.remove('hidden'); 
         });
         document.getElementById('close-history-modal-button').addEventListener('click', () => document.getElementById('history-modal').classList.add('hidden'));
@@ -567,7 +912,6 @@
             const menuToggle = document.getElementById('menu-toggle');
             const mobileMenu = document.getElementById('mobile-menu');
             if (menuToggle && mobileMenu) {
-                // Direct bind, no node detachments
                 menuToggle.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -576,28 +920,28 @@
                 });
             }
 
-            const toggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
-            toggles.forEach(toggle => {
-                if(toggle) {
-                    toggle.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        // Toggle class on root
-                        document.documentElement.classList.toggle('dark');
-                        const isDark = document.documentElement.classList.contains('dark');
-                        // Save memory
-                        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-                        // Sync Icons
-                        document.querySelectorAll('#theme-icon, #theme-icon-mobile').forEach(i => i.textContent = isDark ? '☀️' : '🌙');
-                    });
-                }
-            });
-
-            // Initial memory alignment check
-            const isDarkModeActived = document.documentElement.classList.contains('dark');
-            document.querySelectorAll('#theme-icon, #theme-icon-mobile').forEach(i => {
-                if(i) i.textContent = isDarkModeActived ? '☀️' : '🌙';
-            });
+            const toolsBtn = document.getElementById('tools-dropdown-btn');
+            const toolsMega = document.getElementById('tools-mega-menu');
+            if (toolsBtn && toolsMega) {
+                toolsBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isOpen = toolsMega.classList.contains('active');
+                    if (isOpen) {
+                        toolsMega.classList.remove('active');
+                        toolsBtn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        toolsMega.classList.add('active');
+                        toolsBtn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                document.addEventListener('click', (e) => {
+                    if (!toolsMega.contains(e.target) && !toolsBtn.contains(e.target)) {
+                        toolsMega.classList.remove('active');
+                        toolsBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
         });
     </script>
 

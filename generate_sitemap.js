@@ -10,7 +10,7 @@ function walkDir(dir) {
     for (const file of files) {
         const fullPath = path.join(dir, file);
         if (fs.statSync(fullPath).isDirectory()) {
-            if (file !== 'node_modules' && file !== '.git' && file !== 'assets') {
+            if (file !== 'node_modules' && file !== '.git' && file !== 'assets' && file !== 'src') {
                 walkDir(fullPath);
             }
         } else {
