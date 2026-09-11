@@ -4,9 +4,75 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*)$ $1.html [L,QSA]
 
+# ----------------------------------------------------------------------
+# 2. ANTI-LAG & COMPRESSION (mod_deflate)
+# Speeds up asset transfer and eliminates lag for scripts and HTML
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/opentype
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 3. PERMANENT CACHE BUSTERS & ANTI-LAG HEADERS (mod_headers)
+# ----------------------------------------------------------------------
 <IfModule mod_headers.c>
-    # Prevent aggressive browser caching on HTML and JS files
-    <FilesMatch "\.(html|htm|js)$">
-        Header set Cache-Control "no-cache, must-revalidate"
+    # Security & Anti-Lag Performance Headers
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Disable ETags to prevent stale 304 validation locks
+    Header unset ETag
+    FileETag None
+
+    # ACTIVE CACHE-BUSTING: HTML & Web Pages
+    # Never cache HTML so users always receive latest releases immediately
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0, post-check=0, pre-check=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # ACTIVE CACHE-BUSTING: JavaScript & CSS
+    # Force revalidation to ensure instant updates
+    <FilesMatch "\.(js|css)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # SERVICE WORKER & MANIFEST: ZERO CACHE LOCK
+    # Service Worker must NEVER be cached by browser HTTP cache
+    <FilesMatch "^(sw|service-worker)\.js$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        Header set Service-Worker-Allowed "/"
+    </FilesMatch>
+
+    <FilesMatch "manifest\.json$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # STATIC ASSETS (Images, Audio, Fonts)
+    # Cache static media to optimize spin performance and prevent UI lag
+    <FilesMatch "\.(ico|jpg|jpeg|png|gif|webp|svg|woff|woff2|ttf|eot|mp3|wav|ogg)$">
+        Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
     </FilesMatch>
 </IfModule>

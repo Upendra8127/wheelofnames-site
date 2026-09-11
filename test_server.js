@@ -14,13 +14,27 @@ http.createServer((req, res) => {
     fs.readFile(filePath, (error, content) => {
         if (error) { res.writeHead(404); res.end('Error'); } 
         else { 
-            let contentType = 'text/html';
-            if (filePath.endsWith('.js')) contentType = 'text/javascript';
-            if (filePath.endsWith('.css')) contentType = 'text/css';
+            let contentType = 'text/html; charset=utf-8';
+            if (filePath.endsWith('.js')) contentType = 'application/javascript; charset=utf-8';
+            if (filePath.endsWith('.css')) contentType = 'text/css; charset=utf-8';
+            if (filePath.endsWith('.json')) contentType = 'application/json; charset=utf-8';
             if (filePath.endsWith('.svg')) contentType = 'image/svg+xml';
             if (filePath.endsWith('.png')) contentType = 'image/png';
             if (filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) contentType = 'image/jpeg';
-            res.writeHead(200, { 'Content-Type': contentType }); 
+
+            const headers = {
+                'Content-Type': contentType,
+                'Cache-Control': 'no-cache, no-store, must-revalidate',
+                'Pragma': 'no-cache',
+                'Expires': '0',
+                'X-Content-Type-Options': 'nosniff'
+            };
+
+            if (filePath.endsWith('sw.js')) {
+                headers['Service-Worker-Allowed'] = '/';
+            }
+
+            res.writeHead(200, headers); 
             res.end(content, 'utf-8'); 
         }
     });
