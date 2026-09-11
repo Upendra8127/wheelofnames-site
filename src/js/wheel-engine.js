@@ -21,9 +21,12 @@ class WheelEngine {
         // Customization & Settings
         this.currentPalette = 'classic';
         this.customColors = []; // Dynamic custom palette
-        this.soundProfile = 'casino'; // casino, arcade, modern, silent
-        this.soundVolume = 0.5; // default 50%
-        this.spinDuration = 5; // seconds
+        this.soundProfile = localStorage.getItem('wheel_sound_theme') || 'casino'; // casino, arcade, bell, drumroll, wood, mute
+        this.soundVolume = localStorage.getItem('wheel_volume') !== null ? (parseFloat(localStorage.getItem('wheel_volume')) / 100) : 0.5; // default 50%
+        this.isMuted = localStorage.getItem('wheel_sound_muted') === 'true';
+        this.voiceAnnouncerEnabled = localStorage.getItem('wheel_voice_enabled') !== 'false';
+        this.voiceActor = localStorage.getItem('wheel_voice_actor') || '';
+        this.spinDuration = parseFloat(localStorage.getItem('wheel_spin_time') || 5); // seconds
         this.slowSpin = false;
         this.removeDuplicates = false;
         this.applauseEnabled = true;
@@ -34,6 +37,7 @@ class WheelEngine {
         this.useImageBackground = false;
         this.winnersCount = 1;
         this.currentSpinWinners = [];
+        this.winnerHistoryWithMeta = [];
         this.pointerAngle = 0; // For flapper spring animation
         this.flapperDeflection = 0;
 
@@ -42,7 +46,7 @@ class WheelEngine {
         this.resize();
         window.addEventListener('resize', () => this.resize());
 
-        // Audio Setup with Tone.js
+        // Web Audio API Setup
         this.initAudio();
 
         // Listen for canvas clicks on center hub
@@ -96,68 +100,229 @@ class WheelEngine {
     initAudio() {
         this.audioInitialized = false;
         this.audioCtx = null;
-        this.synth = null;
-        this.fanfareSynth = null;
 
         const startAudio = () => {
-            if (this.audioInitialized) return;
+            if (this.audioInitialized && this.audioCtx && this.audioCtx.state === 'running') return;
             try {
-                if (window.Tone) {
-                    Tone.start();
-                    this.synth = new Tone.PolySynth(Tone.Synth, {
-                        oscillator: { type: 'triangle' },
-                        envelope: { attack: 0.005, decay: 0.08, sustain: 0, release: 0.05 }
-                    }).toDestination();
-                    this.synth.volume.value = -6;
-
-                    this.fanfareSynth = new Tone.PolySynth(Tone.Synth, {
-                        oscillator: { type: 'sine' },
-                        envelope: { attack: 0.01, decay: 0.3, sustain: 0.2, release: 0.4 }
-                    }).toDestination();
-                    this.fanfareSynth.volume.value = -2;
-
-                    this.audioInitialized = true;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass && !this.audioCtx) {
+                    this.audioCtx = new AudioContextClass();
                 }
+                if (this.audioCtx && this.audioCtx.state === 'suspended') {
+                    this.audioCtx.resume();
+                }
+                this.audioInitialized = true;
             } catch (e) {
-                console.warn('Audio initialization deferred:', e);
+                console.warn('Web Audio initialization error:', e);
             }
         };
 
-        window.addEventListener('click', startAudio, { once: true });
-        window.addEventListener('keydown', startAudio, { once: true });
-        window.addEventListener('touchstart', startAudio, { once: true });
+        window.addEventListener('click', startAudio, { once: false });
+        window.addEventListener('keydown', startAudio, { once: false });
+        window.addEventListener('touchstart', startAudio, { once: false });
     }
 
     playTickSound() {
-        if (this.soundProfile === 'silent' || !this.audioInitialized || !this.synth) return;
+        if (this.isMuted || this.soundProfile === 'mute' || this.soundProfile === 'silent') return;
         try {
-            if (this.soundProfile === 'casino') {
-                const notes = ['C5', 'D5', 'E5', 'G5'];
-                const note = notes[Math.floor(Math.random() * notes.length)];
-                this.synth.triggerAttackRelease(note, '32n', undefined, 0.4 * this.soundVolume);
-            } else if (this.soundProfile === 'arcade') {
-                this.synth.triggerAttackRelease('A5', '64n', undefined, 0.5 * this.soundVolume);
-            } else if (this.soundProfile === 'modern') {
-                this.synth.triggerAttackRelease('F4', '32n', undefined, 0.25 * this.soundVolume);
+            if (!this.audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) this.audioCtx = new AudioContextClass();
+            }
+            if (this.audioCtx && this.audioCtx.state === 'suspended') {
+                this.audioCtx.resume();
+            }
+            if (!this.audioCtx) return;
+
+            const ctx = this.audioCtx;
+            const now = ctx.currentTime;
+            const vol = Math.max(0, Math.min(1, this.soundVolume));
+            if (vol <= 0) return;
+
+            const theme = this.soundProfile || 'casino';
+
+            if (theme === 'casino') {
+                // Realistic mechanical wheel tick
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(2200, now);
+                filter.Q.setValueAtTime(3.5, now);
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(1800, now);
+                osc.frequency.exponentialRampToValueAtTime(350, now + 0.015);
+
+                gain.gain.setValueAtTime(vol * 0.75, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.02);
+            } else if (theme === 'arcade') {
+                // 8-bit retro synth chirp
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(1100, now);
+                osc.frequency.exponentialRampToValueAtTime(280, now + 0.035);
+
+                gain.gain.setValueAtTime(vol * 0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.04);
+            } else if (theme === 'bell') {
+                // Game show resonant bell chime
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(880, now); // A5
+
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(1760, now); // A6 harmonic
+
+                gain.gain.setValueAtTime(vol * 0.4, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.26);
+                osc2.stop(now + 0.26);
+            } else if (theme === 'drumroll') {
+                // Suspense drumroll / low snare thud
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.04);
+
+                gain.gain.setValueAtTime(vol * 0.8, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } else if (theme === 'wood') {
+                // Organic wooden clacker tick
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(750, now);
+                filter.Q.setValueAtTime(6.0, now);
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(200, now + 0.015);
+
+                gain.gain.setValueAtTime(vol * 0.85, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.02);
             }
         } catch (e) {}
     }
 
     playFanfare() {
-        if (this.soundProfile === 'silent' || !this.audioInitialized || !this.fanfareSynth || !this.applauseEnabled) return;
+        if (this.isMuted || this.soundProfile === 'mute' || this.soundProfile === 'silent' || !this.applauseEnabled) return;
         try {
-            const now = Tone.now();
-            this.fanfareSynth.triggerAttackRelease('C5', '16n', now, 0.8 * this.soundVolume);
-            this.fanfareSynth.triggerAttackRelease('E5', '16n', now + 0.08, 0.8 * this.soundVolume);
-            this.fanfareSynth.triggerAttackRelease('G5', '16n', now + 0.16, 0.8 * this.soundVolume);
-            this.fanfareSynth.triggerAttackRelease('C6', '8n', now + 0.24, 1.0 * this.soundVolume);
-
-            if (this.synth) {
-                this.synth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '4n', now + 0.45, 0.7 * this.soundVolume);
-                this.synth.triggerAttackRelease(['F4', 'A4', 'C5', 'F5'], '4n', now + 0.85, 0.7 * this.soundVolume);
-                this.synth.triggerAttackRelease(['G4', 'B4', 'D5', 'G5'], '2n', now + 1.25, 0.8 * this.soundVolume);
+            if (!this.audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) this.audioCtx = new AudioContextClass();
             }
+            if (this.audioCtx && this.audioCtx.state === 'suspended') {
+                this.audioCtx.resume();
+            }
+            if (!this.audioCtx) return;
+
+            const ctx = this.audioCtx;
+            const now = ctx.currentTime;
+            const vol = Math.max(0, Math.min(1, this.soundVolume));
+            if (vol <= 0) return;
+
+            // Fanfare notes: C5 (523.25), E5 (659.25), G5 (783.99), C6 (1046.50)
+            const notes = [
+                { freq: 523.25, time: 0, dur: 0.12 },
+                { freq: 659.25, time: 0.12, dur: 0.12 },
+                { freq: 783.99, time: 0.24, dur: 0.16 },
+                { freq: 1046.50, time: 0.40, dur: 0.45 }
+            ];
+
+            notes.forEach(n => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(n.freq, now + n.time);
+                gain.gain.setValueAtTime(vol * 0.6, now + n.time);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + n.time);
+                osc.stop(now + n.time + n.dur);
+            });
+
+            // Grand victory chord after arpeggio: C4, E4, G4, C5
+            const chordTime = now + 0.85;
+            const chordNotes = [261.63, 329.63, 392.00, 523.25];
+            chordNotes.forEach(freq => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, chordTime);
+                gain.gain.setValueAtTime(vol * 0.35, chordTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, chordTime + 1.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(chordTime);
+                osc.stop(chordTime + 1.25);
+            });
         } catch (e) {}
+    }
+
+    speakWinner(winnerName) {
+        if (!this.voiceAnnouncerEnabled || !window.speechSynthesis || !winnerName) return;
+        try {
+            window.speechSynthesis.cancel();
+            const phrase = `And the official winner is... ${winnerName}! Congratulations!`;
+            const utterance = new SpeechSynthesisUtterance(phrase);
+            utterance.rate = 1.0;
+            utterance.pitch = 1.05;
+            utterance.volume = Math.min(1, Math.max(0, this.soundVolume));
+
+            if (this.voiceActor) {
+                const voices = window.speechSynthesis.getVoices();
+                const match = voices.find(v => v.name === this.voiceActor || v.voiceURI === this.voiceActor);
+                if (match) utterance.voice = match;
+            }
+            window.speechSynthesis.speak(utterance);
+        } catch (err) {
+            console.warn('Speech synthesis failed:', err);
+        }
     }
 
     resize() {
@@ -598,6 +763,7 @@ class WheelEngine {
         this.isSpinning = true;
         if (this.els.spinButton) {
             this.els.spinButton.disabled = true;
+            this.els.spinButton.classList.add('spinning');
             this.els.spinButton.classList.add('opacity-75', 'scale-95');
         }
 
@@ -655,6 +821,7 @@ class WheelEngine {
         this.isSpinning = false;
         if (this.els.spinButton) {
             this.els.spinButton.disabled = false;
+            this.els.spinButton.classList.remove('spinning');
             this.els.spinButton.classList.remove('opacity-75', 'scale-95');
         }
 
@@ -696,12 +863,19 @@ class WheelEngine {
         this.currentSpinWinners = pickedWinners;
         this.lastWinner = pickedWinners[0];
 
-        // Push to history
-        pickedWinners.forEach(w => this.winnerHistory.unshift(w));
+        // Push to history with live timestamp
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        pickedWinners.forEach(w => {
+            this.winnerHistory.unshift(w);
+            this.winnerHistoryWithMeta.unshift({ name: w, time: timeStr });
+        });
 
         // Trigger Audio Fanfare & Confetti
         this.playFanfare();
         this.triggerConfetti();
+
+        // Speak winner via Web Speech API
+        this.speakWinner(this.lastWinner);
 
         // Show Winner Modal
         if (this.els.winnerName) {
@@ -747,8 +921,13 @@ class WheelEngine {
         }
 
         const resultsTabCount = document.getElementById('results-tab-count');
-        if (resultsTabCount) {
-            resultsTabCount.textContent = this.winnerHistory.length;
+        const resultsTabBadge = document.getElementById('results-tab-badge');
+        if (resultsTabCount) resultsTabCount.textContent = this.winnerHistory.length;
+        if (resultsTabBadge) resultsTabBadge.textContent = this.winnerHistory.length;
+
+        // Re-render results history if tab is open
+        if (typeof window.renderResultsHistory === 'function') {
+            window.renderResultsHistory();
         }
 
         if (this.els.winnerModal) {
@@ -780,10 +959,30 @@ class WheelEngine {
 
     setSpinDuration(sec) {
         this.spinDuration = Math.max(1, Math.min(30, parseFloat(sec) || 5));
+        localStorage.setItem('wheel_spin_time', this.spinDuration);
     }
 
     setSlowSpin(enabled) {
         this.slowSpin = Boolean(enabled);
+    }
+
+    setSoundTheme(theme) {
+        this.soundProfile = theme;
+        localStorage.setItem('wheel_sound_theme', theme);
+    }
+
+    setSoundMuted(muted) {
+        this.isMuted = Boolean(muted);
+        localStorage.setItem('wheel_sound_muted', this.isMuted ? 'true' : 'false');
+    }
+
+    setVoiceAnnouncer(enabled, voice) {
+        this.voiceAnnouncerEnabled = Boolean(enabled);
+        localStorage.setItem('wheel_voice_enabled', this.voiceAnnouncerEnabled ? 'true' : 'false');
+        if (voice !== undefined) {
+            this.voiceActor = voice;
+            localStorage.setItem('wheel_voice_actor', voice);
+        }
     }
 
     setRemoveDuplicates(enabled) {

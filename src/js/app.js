@@ -267,159 +267,228 @@ function getCurrentToolMeta() {
 }
 window.getCurrentToolMeta = getCurrentToolMeta;
 
-function generateWinnerCertificate(winnerName, toolKey) {
-    try {
-        const meta = toolKey && TOOL_METADATA[toolKey] ? TOOL_METADATA[toolKey] : getCurrentToolMeta();
-        const canvas = document.createElement('canvas');
-        canvas.width = 1200;
-        canvas.height = 800;
-        const ctx = canvas.getContext('2d');
+function renderWinnerCertificate(canvas, winnerName, toolKey) {
+    if (!canvas) return;
+    canvas.width = 1200;
+    canvas.height = 800;
+    const ctx = canvas.getContext('2d');
+    const meta = (toolKey && TOOL_METADATA[toolKey]) ? TOOL_METADATA[toolKey] : (typeof getCurrentToolMeta === 'function' ? getCurrentToolMeta() : null) || {
+        name: 'Wheel of Names USA',
+        category: 'Universal Selection',
+        awardTitle: 'OFFICIAL CERTIFICATE OF VICTORY',
+        citation: 'was fairly and cryptographically selected as the certified winner by random wheel spin.'
+    };
 
-        // 1. Luxury Pearlescent Ivory Gradient Background
-        const bgGrad = ctx.createLinearGradient(0, 0, 1200, 800);
-        bgGrad.addColorStop(0, '#FFFDF9');
-        bgGrad.addColorStop(0.5, '#FAF6EE');
-        bgGrad.addColorStop(1, '#FFFDF9');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 1200, 800);
+    // 1. Luxury Pearlescent Ivory Gradient Background
+    const bgGrad = ctx.createLinearGradient(0, 0, 1200, 800);
+    bgGrad.addColorStop(0, '#FFFDF9');
+    bgGrad.addColorStop(0.5, '#FAF6EE');
+    bgGrad.addColorStop(1, '#FFFDF9');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1200, 800);
 
-        // 2. Ornate Metallic Gold Double Border
-        const goldGrad = ctx.createLinearGradient(0, 0, 1200, 800);
-        goldGrad.addColorStop(0, '#EAB308');
-        goldGrad.addColorStop(0.25, '#B45309');
-        goldGrad.addColorStop(0.5, '#FDE047');
-        goldGrad.addColorStop(0.75, '#92400E');
-        goldGrad.addColorStop(1, '#D97706');
+    // 2. Ornate Metallic Gold Double Border
+    const goldGrad = ctx.createLinearGradient(0, 0, 1200, 800);
+    goldGrad.addColorStop(0, '#EAB308');
+    goldGrad.addColorStop(0.25, '#B45309');
+    goldGrad.addColorStop(0.5, '#FDE047');
+    goldGrad.addColorStop(0.75, '#92400E');
+    goldGrad.addColorStop(1, '#D97706');
 
-        ctx.lineWidth = 14;
-        ctx.strokeStyle = goldGrad;
-        ctx.strokeRect(30, 30, 1140, 740);
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = goldGrad;
+    ctx.strokeRect(30, 30, 1140, 740);
 
-        ctx.lineWidth = 2;
-        ctx.strokeRect(48, 48, 1104, 704);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, 1104, 704);
 
-        // Decorative corner accents
-        const drawFlourish = (x, y) => {
-            ctx.beginPath();
-            ctx.arc(x, y, 14, 0, 2 * Math.PI);
-            ctx.fillStyle = goldGrad;
-            ctx.fill();
-        };
-        drawFlourish(48, 48);
-        drawFlourish(1152, 48);
-        drawFlourish(48, 752);
-        drawFlourish(1152, 752);
-
-        // 3. Trophy & Header Category Pill
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = '50px "Poppins", sans-serif';
-        ctx.fillText('🏆', 600, 115);
-
-        ctx.fillStyle = '#4F46E5';
-        ctx.font = 'bold 15px "Poppins", sans-serif';
-        ctx.fillText(`★ ${meta.category.toUpperCase()} ★`, 600, 165);
-
-        ctx.fillStyle = '#B45309';
-        ctx.font = '900 32px "Poppins", sans-serif';
-        ctx.fillText(meta.awardTitle, 600, 210);
-
-        // Divider with center diamond
+    // Decorative corner accents
+    const drawFlourish = (x, y) => {
         ctx.beginPath();
-        ctx.moveTo(340, 245);
-        ctx.lineTo(860, 245);
-        ctx.strokeStyle = goldGrad;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // 4. Subtitle
-        ctx.fillStyle = '#475569';
-        ctx.font = 'italic 20px "Poppins", sans-serif';
-        ctx.fillText('This official document solemnly certifies that', 600, 295);
-
-        // 5. Winner Name in Bold Royal Navy with subtle gold glow
-        ctx.save();
-        ctx.shadowColor = 'rgba(217, 119, 6, 0.35)';
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = '#0F172A';
-        ctx.font = '900 62px "Poppins", sans-serif';
-        ctx.fillText(winnerName, 600, 385);
-        ctx.restore();
-
-        // Underline
-        ctx.beginPath();
-        ctx.moveTo(300, 430);
-        ctx.lineTo(900, 430);
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // 6. Statement / Citation
-        ctx.fillStyle = '#334155';
-        ctx.font = '500 19px "Poppins", sans-serif';
-        ctx.fillText(meta.citation, 600, 485);
-
-        // 7. Gold Foil Verification Seal (Bottom Center)
-        const sealX = 600, sealY = 600, sealR = 52;
-        ctx.beginPath();
-        ctx.arc(sealX, sealY, sealR, 0, 2 * Math.PI);
+        ctx.arc(x, y, 14, 0, 2 * Math.PI);
         ctx.fillStyle = goldGrad;
         ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.stroke();
+    };
+    drawFlourish(48, 48);
+    drawFlourish(1152, 48);
+    drawFlourish(48, 752);
+    drawFlourish(1152, 752);
 
-        ctx.beginPath();
-        ctx.arc(sealX, sealY, sealR - 8, 0, 2 * Math.PI);
-        ctx.strokeStyle = '#92400E';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+    // 3. Trophy & Header Category Pill
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '50px "Poppins", sans-serif';
+    ctx.fillText('🏆', 600, 115);
 
-        ctx.fillStyle = '#78350F';
-        ctx.font = 'bold 9px "Poppins", sans-serif';
-        ctx.fillText('★ 100% PRNG VERIFIED ★', sealX, sealY - 14);
-        ctx.font = '900 13px "Poppins", sans-serif';
-        ctx.fillText('OFFICIAL SEAL', sealX, sealY);
-        ctx.font = 'bold 8px "Poppins", sans-serif';
-        ctx.fillText('WHEEL OF NAMES USA', sealX, sealY + 14);
+    ctx.fillStyle = '#4F46E5';
+    ctx.font = 'bold 15px "Poppins", sans-serif';
+    ctx.fillText(`★ ${(meta.category || 'UNIVERSAL SELECTION').toUpperCase()} ★`, 600, 165);
 
-        // 8. Security Serial & Metadata
-        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-        const hash = Math.abs(winnerName.split('').reduce((acc, char) => ((acc << 5) - acc) + char.charCodeAt(0), 0)) % 900000 + 100000;
-        const serialNo = `SERIAL: CERT-2026-${hash.toString(16).toUpperCase()}`;
+    ctx.fillStyle = '#B45309';
+    ctx.font = '900 32px "Poppins", sans-serif';
+    ctx.fillText(meta.awardTitle || 'OFFICIAL CERTIFICATE OF VICTORY', 600, 210);
 
-        ctx.textAlign = 'left';
-        ctx.font = '13px "Poppins", sans-serif';
-        ctx.fillStyle = '#64748B';
-        ctx.fillText('DATE ISSUED:', 80, 680);
-        ctx.fillStyle = '#0F172A';
-        ctx.font = 'bold 16px "Poppins", sans-serif';
-        ctx.fillText(today, 80, 705);
-        ctx.fillStyle = '#6366F1';
-        ctx.font = '12px "Poppins", sans-serif';
-        ctx.fillText(serialNo, 80, 730);
+    // Divider with center diamond
+    ctx.beginPath();
+    ctx.moveTo(340, 245);
+    ctx.lineTo(860, 245);
+    ctx.strokeStyle = goldGrad;
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
-        ctx.textAlign = 'right';
-        ctx.font = '13px "Poppins", sans-serif';
-        ctx.fillStyle = '#64748B';
-        ctx.fillText('ISSUING ENGINE:', 1120, 680);
-        ctx.fillStyle = '#059669';
-        ctx.font = 'bold 16px "Poppins", sans-serif';
-        ctx.fillText('✓ Client-Side Cryptographic PRNG', 1120, 705);
-        ctx.fillStyle = '#0F172A';
-        ctx.font = '13px "Poppins", sans-serif';
-        ctx.fillText('wheelofnames-usa.com', 1120, 730);
+    // 4. Subtitle
+    ctx.fillStyle = '#475569';
+    ctx.font = 'italic 20px "Poppins", sans-serif';
+    ctx.fillText('This official document solemnly certifies that', 600, 295);
 
-        // Trigger file download
+    // 5. Winner Name in Bold Royal Navy with subtle gold glow
+    ctx.save();
+    ctx.shadowColor = 'rgba(217, 119, 6, 0.35)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '900 62px "Poppins", sans-serif';
+    ctx.fillText(winnerName, 600, 385);
+    ctx.restore();
+
+    // Underline
+    ctx.beginPath();
+    ctx.moveTo(300, 430);
+    ctx.lineTo(900, 430);
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 6. Statement / Citation
+    ctx.fillStyle = '#334155';
+    ctx.font = '500 19px "Poppins", sans-serif';
+    ctx.fillText(meta.citation || 'was fairly and cryptographically selected as the certified winner.', 600, 485);
+
+    // 7. Gold Foil Verification Seal (Bottom Center)
+    const sealX = 600, sealY = 600, sealR = 52;
+    ctx.beginPath();
+    ctx.arc(sealX, sealY, sealR, 0, 2 * Math.PI);
+    ctx.fillStyle = goldGrad;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(sealX, sealY, sealR - 8, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#92400E';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#78350F';
+    ctx.font = 'bold 9px "Poppins", sans-serif';
+    ctx.fillText('★ 100% PRNG VERIFIED ★', sealX, sealY - 14);
+    ctx.font = '900 13px "Poppins", sans-serif';
+    ctx.fillText('OFFICIAL SEAL', sealX, sealY);
+    ctx.font = 'bold 8px "Poppins", sans-serif';
+    ctx.fillText('WHEEL OF NAMES USA', sealX, sealY + 14);
+
+    // 8. Security Serial & Metadata
+    const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const hash = Math.abs(winnerName.split('').reduce((acc, char) => ((acc << 5) - acc) + char.charCodeAt(0), 0)) % 900000 + 100000;
+    const serialNo = `CODE: PRNG-${hash.toString(16).toUpperCase()}-WIN`;
+
+    ctx.textAlign = 'left';
+    ctx.font = '13px "Poppins", sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('DATE ISSUED:', 80, 680);
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 16px "Poppins", sans-serif';
+    ctx.fillText(today, 80, 705);
+    ctx.fillStyle = '#6366F1';
+    ctx.font = '12px "Poppins", sans-serif';
+    ctx.fillText(serialNo, 80, 730);
+
+    ctx.textAlign = 'right';
+    ctx.font = '13px "Poppins", sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('ISSUING ENGINE:', 1120, 680);
+    ctx.fillStyle = '#059669';
+    ctx.font = 'bold 16px "Poppins", sans-serif';
+    ctx.fillText('✓ Client-Side Cryptographic PRNG', 1120, 705);
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '13px "Poppins", sans-serif';
+    ctx.fillText('wheelofnames-usa.com', 1120, 730);
+}
+window.renderWinnerCertificate = renderWinnerCertificate;
+
+function generateWinnerCertificate(winnerName, toolKey) {
+    try {
+        const canvas = document.createElement('canvas');
+        renderWinnerCertificate(canvas, winnerName, toolKey);
         const link = document.createElement('a');
         link.download = `Official-Certificate-${winnerName.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
+        if (typeof showToast === 'function') showToast('<span>📜</span> <span>Certificate downloaded!</span>');
     } catch (err) {
         console.error('Failed to generate winner certificate:', err);
     }
 }
 window.generateWinnerCertificate = generateWinnerCertificate;
+
+function openCertificateModal(winnerName, toolKey) {
+    const certModal = document.getElementById('certificate-modal');
+    const certCanvas = document.getElementById('cert-canvas');
+    if (!certModal) {
+        generateWinnerCertificate(winnerName, toolKey);
+        return;
+    }
+    const canvas = certCanvas || document.createElement('canvas');
+    renderWinnerCertificate(canvas, winnerName, toolKey);
+    certModal.classList.remove('hidden');
+
+    const downloadBtn = document.getElementById('cert-download-btn');
+    if (downloadBtn) {
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = `Official-Certificate-${winnerName.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            if (typeof showToast === 'function') showToast('<span>📜</span> <span>Certificate downloaded!</span>');
+        };
+    }
+
+    const printBtn = document.getElementById('cert-print-btn');
+    if (printBtn) {
+        printBtn.onclick = () => {
+            const imgData = canvas.toDataURL('image/png');
+            const printWin = window.open('', '_blank');
+            if (printWin) {
+                printWin.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Print Official Certificate - ${winnerName}</title>
+                        <style>
+                            body { margin: 0; padding: 20px; display: flex; align-items: center; justify-content: center; min-height: 90vh; background: #ffffff; }
+                            img { max-width: 100%; height: auto; }
+                            @media print {
+                                body { padding: 0; }
+                                img { width: 100%; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <img src="${imgData}" onload="setTimeout(function(){ window.print(); window.close(); }, 300);" />
+                    </body>
+                    </html>
+                `);
+                printWin.document.close();
+            }
+        };
+    }
+
+    const closeBtn = document.getElementById('close-cert-modal-btn');
+    if (closeBtn) {
+        closeBtn.onclick = () => certModal.classList.add('hidden');
+    }
+}
+window.openCertificateModal = openCertificateModal;
 
 function initApp() {
     // 1. Initialize Wheel Engine
@@ -511,12 +580,12 @@ function initApp() {
             });
         }
 
-        // Certificate Download
+        // Certificate Modal Trigger
         const downloadCertBtn = document.getElementById('download-cert-button');
         if (downloadCertBtn) {
             downloadCertBtn.addEventListener('click', () => {
-                const winnerToAward = engine.lastWinner || 'Champion';
-                generateWinnerCertificate(winnerToAward);
+                const winnerToAward = engine ? (engine.lastWinner || 'Champion') : 'Champion';
+                openCertificateModal(winnerToAward);
             });
         }
 
@@ -532,7 +601,7 @@ function initApp() {
         const soundSelect = document.getElementById('sound-select');
         if (soundSelect) {
             soundSelect.addEventListener('change', (e) => {
-                engine.setSoundProfile(e.target.value);
+                engine.setSoundTheme(e.target.value);
             });
         }
 
@@ -544,40 +613,43 @@ function initApp() {
             });
         }
 
-        // Fullscreen Presenter Mode
+        // Fullscreen Presenter / Zen Mode
+        const toggleFullscreenMode = () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                document.body.classList.add('zen-mode');
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                document.body.classList.remove('zen-mode');
+            }
+            if (engine) setTimeout(() => engine.resize(), 150);
+        };
+
         const fullscreenBtn = document.getElementById('fullscreen-btn');
-        if (fullscreenBtn) {
-            fullscreenBtn.addEventListener('click', () => {
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen().catch(() => {});
-                } else {
-                    if (document.exitFullscreen) document.exitFullscreen();
-                }
-            });
-        }
+        if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreenMode);
+
+        const quickFullscreenBtn = document.getElementById('quick-fullscreen-btn');
+        if (quickFullscreenBtn) quickFullscreenBtn.addEventListener('click', toggleFullscreenMode);
 
         // Shareable Link Encoder
-        const shareBtn = document.getElementById('share-btn');
-        if (shareBtn) {
-            shareBtn.addEventListener('click', () => {
-                if (!els.nameInput) return;
-                const encoded = encodeURIComponent(els.nameInput.value);
-                const url = new URL(window.location.href);
-                url.searchParams.delete('list');
-                url.hash = `names=${encoded}`;
-                navigator.clipboard.writeText(url.toString()).then(() => {
-                    const origHTML = shareBtn.innerHTML;
-                    shareBtn.innerHTML = '✓ Copied Link!';
-                    shareBtn.classList.add('bg-green-600', 'text-white');
-                    setTimeout(() => {
-                        shareBtn.innerHTML = origHTML;
-                        shareBtn.classList.remove('bg-green-600', 'text-white');
-                    }, 2000);
-                }).catch(() => {
-                    prompt('Copy this shareable link:', url.toString());
-                });
+        const handleShareWheel = () => {
+            if (!els.nameInput) return;
+            const encoded = encodeURIComponent(els.nameInput.value);
+            const url = new URL(window.location.href);
+            url.searchParams.delete('list');
+            url.hash = `names=${encoded}`;
+            navigator.clipboard.writeText(url.toString()).then(() => {
+                showToast('<span>🔗</span> <span>Shareable link copied to clipboard!</span>');
+            }).catch(() => {
+                prompt('Copy this shareable link:', url.toString());
             });
-        }
+        };
+
+        const shareBtn = document.getElementById('share-btn');
+        if (shareBtn) shareBtn.addEventListener('click', handleShareWheel);
+
+        const shareWheelBtn = document.getElementById('share-wheel-btn');
+        if (shareWheelBtn) shareWheelBtn.addEventListener('click', handleShareWheel);
 
         // Global Keyboard Shortcuts (Ctrl+Enter to spin, Esc to close modals)
         window.addEventListener('keydown', (e) => {
@@ -594,6 +666,10 @@ function initApp() {
                 const histModal = document.getElementById('history-modal');
                 if (histModal && !histModal.classList.contains('hidden')) {
                     histModal.classList.add('hidden');
+                }
+                const certModal = document.getElementById('certificate-modal');
+                if (certModal && !certModal.classList.contains('hidden')) {
+                    certModal.classList.add('hidden');
                 }
             }
         });
@@ -615,117 +691,192 @@ function initApp() {
         if (clearHistoryBtn) {
             clearHistoryBtn.addEventListener('click', () => { 
                 engine.winnerHistory = []; 
+                engine.winnerHistoryWithMeta = [];
                 document.getElementById('history-modal').classList.add('hidden'); 
+                updateTabCounts();
+                renderResultsHistory();
             });
         }
 
         // -------------------------------------------------------------
-        // NEXT-GEN SETTINGS SUITE & CONFIGURATION MODAL CONTROLS
+        // WHEEL QUICK-ACTION BAR CONTROLS
         // -------------------------------------------------------------
-        
-        // 1. Hide/Show Settings Panel Toggle
-        const toggleSettingsBtn = document.getElementById('toggle-settings-btn');
-        const settingsCard = document.getElementById('settings-card');
-        if (toggleSettingsBtn && settingsCard) {
-            const updateSettingsVisibility = (hide) => {
-                if (hide) {
-                    settingsCard.classList.add('hidden');
-                    toggleSettingsBtn.innerHTML = '<span>Show Settings</span> <span id="toggle-settings-icon">👁️</span>';
-                    localStorage.setItem('wheel_settings_hidden', 'true');
+        const quickShuffleBtn = document.getElementById('quick-shuffle-btn');
+        if (quickShuffleBtn && els.nameInput && engine) {
+            quickShuffleBtn.addEventListener('click', () => {
+                engine.names.sort(() => Math.random() - 0.5);
+                els.nameInput.value = engine.names.join('\n');
+                engine.updateNames();
+                updateTabCounts();
+                showToast('<span>🔀</span> <span>Entries shuffled!</span>');
+            });
+        }
+
+        const quickSoundBtn = document.getElementById('quick-sound-btn');
+        const quickSoundIcon = document.getElementById('quick-sound-icon');
+        const quickSoundLabel = document.getElementById('quick-sound-label');
+        const updateSoundBtnUI = () => {
+            if (!engine) return;
+            const isMuted = engine.isMuted || engine.soundProfile === 'mute';
+            if (quickSoundIcon) quickSoundIcon.textContent = isMuted ? '🔇' : '🔊';
+            if (quickSoundLabel) quickSoundLabel.textContent = isMuted ? 'Sound OFF' : 'Sound ON';
+            if (quickSoundBtn) {
+                if (isMuted) {
+                    quickSoundBtn.classList.add('bg-rose-50', 'text-rose-600', 'border-rose-200');
                 } else {
-                    settingsCard.classList.remove('hidden');
-                    toggleSettingsBtn.innerHTML = '<span>Hide Settings</span> <span id="toggle-settings-icon">👁️</span>';
-                    localStorage.setItem('wheel_settings_hidden', 'false');
+                    quickSoundBtn.classList.remove('bg-rose-50', 'text-rose-600', 'border-rose-200');
                 }
-            };
-
-            toggleSettingsBtn.addEventListener('click', () => {
-                const isHidden = settingsCard.classList.contains('hidden');
-                updateSettingsVisibility(!isHidden);
-            });
-
-            if (localStorage.getItem('wheel_settings_hidden') === 'true') {
-                updateSettingsVisibility(true);
             }
-        }
-
-        // 2. Entries vs Results Tab Switcher
-        const tabEntriesBtn = document.getElementById('tab-entries-btn');
-        const tabResultsBtn = document.getElementById('tab-results-btn');
-        const tabEntriesContent = document.getElementById('tab-entries-content');
-        const tabResultsContent = document.getElementById('tab-results-content');
-        const entriesTabCount = document.getElementById('entries-tab-count');
-        const resultsTabCount = document.getElementById('results-tab-count');
-        const resultsHistoryList = document.getElementById('results-history-list');
-        const clearResultsBtn = document.getElementById('clear-results-btn');
-        const entriesQuickActions = document.getElementById('entries-quick-actions');
-
-        const updateTabCounts = () => {
-            if (entriesTabCount && engine) {
-                entriesTabCount.textContent = engine.names.length;
-            }
-            if (resultsTabCount && engine) {
-                resultsTabCount.textContent = engine.winnerHistory.length;
+            const themeSelect = document.getElementById('sound-theme-select');
+            if (themeSelect) {
+                themeSelect.value = isMuted ? 'mute' : (engine.soundProfile || 'casino');
             }
         };
 
+        if (quickSoundBtn && engine) {
+            quickSoundBtn.addEventListener('click', () => {
+                const nextMute = !(engine.isMuted || engine.soundProfile === 'mute');
+                engine.setSoundMuted(nextMute);
+                if (nextMute) {
+                    engine.setSoundTheme('mute');
+                } else {
+                    const savedTheme = localStorage.getItem('wheel_sound_theme_backup') || 'casino';
+                    engine.setSoundTheme(savedTheme === 'mute' ? 'casino' : savedTheme);
+                }
+                updateSoundBtnUI();
+                showToast(nextMute ? '<span>🔇</span> <span>Sound muted</span>' : '<span>🔊</span> <span>Sound unmuted</span>');
+            });
+            updateSoundBtnUI();
+        }
+
+        const quickSettingsBtn = document.getElementById('quick-settings-btn');
+        if (quickSettingsBtn) {
+            quickSettingsBtn.addEventListener('click', () => {
+                switchStudioTab('settings');
+                const studioCard = document.querySelector('.controls.studio-card');
+                if (studioCard && window.innerWidth < 992) {
+                    studioCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+
+        // -------------------------------------------------------------
+        // UNIFIED 3-TAB STUDIO CARD & CONTROLS
+        // -------------------------------------------------------------
+        const updateTabCounts = () => {
+            const entriesCount = engine ? engine.names.length : 0;
+            const resultsCount = engine ? engine.winnerHistory.length : 0;
+
+            const entriesBadge = document.getElementById('entries-tab-badge');
+            const entriesCountEl = document.getElementById('entries-tab-count');
+            const resultsBadge = document.getElementById('results-tab-badge');
+            const resultsCountEl = document.getElementById('results-tab-count');
+
+            if (entriesBadge) entriesBadge.textContent = entriesCount;
+            if (entriesCountEl) entriesCountEl.textContent = entriesCount;
+            if (resultsBadge) resultsBadge.textContent = resultsCount;
+            if (resultsCountEl) resultsCountEl.textContent = resultsCount;
+        };
+        window.updateTabCounts = updateTabCounts;
+
         const renderResultsHistory = () => {
-            if (!resultsHistoryList || !engine) return;
-            if (engine.winnerHistory.length === 0) {
-                resultsHistoryList.innerHTML = '<li class="p-4 text-center text-slate-400 text-xs italic">No spin results yet. Spin the wheel!</li>';
+            const list = document.getElementById('results-history-list');
+            const emptyState = document.getElementById('results-empty-state');
+            if (!list || !engine) return;
+
+            if (!engine.winnerHistoryWithMeta || engine.winnerHistoryWithMeta.length === 0) {
+                if (engine.winnerHistory && engine.winnerHistory.length > 0) {
+                    engine.winnerHistoryWithMeta = engine.winnerHistory.map(w => ({
+                        name: w,
+                        time: 'Earlier'
+                    }));
+                } else {
+                    engine.winnerHistoryWithMeta = [];
+                }
+            }
+
+            if (engine.winnerHistoryWithMeta.length === 0) {
+                list.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
                 return;
             }
-            resultsHistoryList.innerHTML = engine.winnerHistory.map((winner, idx) => `
-                <li class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <div class="flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-black flex items-center justify-center">#${engine.winnerHistory.length - idx}</span>
-                        <span class="font-bold text-slate-800 text-xs">${winner}</span>
+
+            if (emptyState) emptyState.classList.add('hidden');
+            list.innerHTML = engine.winnerHistoryWithMeta.map((item, idx) => `
+                <li class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-slate-100/80 transition shadow-2xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-400 to-amber-500 text-white text-[11px] font-black flex items-center justify-center shadow-2xs flex-shrink-0">🏆</span>
+                        <span class="font-black text-slate-800 text-xs sm:text-sm truncate">${item.name}</span>
                     </div>
-                    <span class="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Winner</span>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <span class="text-[10px] text-slate-400 font-bold">${item.time || 'Just now'}</span>
+                        <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Winner</span>
+                    </div>
                 </li>
             `).join('');
         };
+        window.renderResultsHistory = renderResultsHistory;
 
-        if (tabEntriesBtn && tabResultsBtn && tabEntriesContent && tabResultsContent) {
-            tabEntriesBtn.addEventListener('click', () => {
-                tabEntriesContent.classList.remove('hidden');
-                tabResultsContent.classList.add('hidden');
-                if (entriesQuickActions) entriesQuickActions.classList.remove('hidden');
-                tabEntriesBtn.className = 'px-3.5 py-1.5 text-xs font-black rounded-lg bg-slate-100 text-slate-900 border border-slate-200 transition cursor-pointer';
-                tabResultsBtn.className = 'px-3.5 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer';
-            });
+        function switchStudioTab(tabKey) {
+            const tabs = ['entries', 'results', 'settings'];
+            if (!tabs.includes(tabKey)) tabKey = 'entries';
 
-            tabResultsBtn.addEventListener('click', () => {
-                tabEntriesContent.classList.add('hidden');
-                tabResultsContent.classList.remove('hidden');
-                if (entriesQuickActions) entriesQuickActions.classList.add('hidden');
-                tabResultsBtn.className = 'px-3.5 py-1.5 text-xs font-black rounded-lg bg-slate-100 text-slate-900 border border-slate-200 transition cursor-pointer';
-                tabEntriesBtn.className = 'px-3.5 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer';
-                renderResultsHistory();
-            });
-
-            if (clearResultsBtn) {
-                clearResultsBtn.addEventListener('click', () => {
-                    if (engine) {
-                        engine.winnerHistory = [];
-                        updateTabCounts();
-                        renderResultsHistory();
+            tabs.forEach(k => {
+                const btn = document.getElementById(`studio-tab-btn-${k}`);
+                const panel = document.getElementById(`studio-tab-panel-${k}`);
+                if (btn) {
+                    if (k === tabKey) {
+                        btn.className = 'studio-tab-btn active py-2 px-1 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-slate-900 shadow-xs font-black';
+                    } else {
+                        btn.className = 'studio-tab-btn py-2 px-1 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-500 hover:text-slate-800 font-bold';
                     }
-                });
+                }
+                if (panel) {
+                    if (k === tabKey) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                }
+            });
+
+            if (tabKey === 'results') {
+                renderResultsHistory();
             }
         }
+        window.switchStudioTab = switchStudioTab;
 
-        // 3. Clear Button
+        const tabBtnEntries = document.getElementById('studio-tab-btn-entries');
+        const tabBtnResults = document.getElementById('studio-tab-btn-results');
+        const tabBtnSettings = document.getElementById('studio-tab-btn-settings');
+        if (tabBtnEntries) tabBtnEntries.addEventListener('click', () => switchStudioTab('entries'));
+        if (tabBtnResults) tabBtnResults.addEventListener('click', () => switchStudioTab('results'));
+        if (tabBtnSettings) tabBtnSettings.addEventListener('click', () => switchStudioTab('settings'));
+
+        const clearResultsBtn = document.getElementById('clear-results-btn');
+        if (clearResultsBtn) {
+            clearResultsBtn.addEventListener('click', () => {
+                if (engine) {
+                    engine.winnerHistory = [];
+                    engine.winnerHistoryWithMeta = [];
+                    updateTabCounts();
+                    renderResultsHistory();
+                    showToast('<span>🗑️</span> <span>Results cleared</span>');
+                }
+            });
+        }
+
+        // Tab 1 Actions
         const clearBtn = document.getElementById('clear-button');
         if (clearBtn && els.nameInput) {
             clearBtn.addEventListener('click', () => {
                 els.nameInput.value = '';
                 if (engine) engine.updateNames();
                 updateTabCounts();
+                showToast('<span>🗑️</span> <span>Entries cleared</span>');
             });
         }
 
-        // 4. + Add Entry Button
         const addEntryBtn = document.getElementById('add-entry-btn');
         if (addEntryBtn && els.nameInput) {
             addEntryBtn.addEventListener('click', () => {
@@ -735,11 +886,11 @@ function initApp() {
                     els.nameInput.value = cur ? `${cur}\n${newChoice.trim()}` : newChoice.trim();
                     if (engine) engine.updateNames();
                     updateTabCounts();
+                    showToast(`<span>+</span> <span>Added "${newChoice.trim()}"</span>`);
                 }
             });
         }
 
-        // 5. 💡 Ideas Button
         const ideasBtn = document.getElementById('ideas-btn');
         if (ideasBtn && els.nameInput) {
             ideasBtn.addEventListener('click', () => {
@@ -753,10 +904,109 @@ function initApp() {
                 els.nameInput.value = cur ? `${cur}\n${pickedIdea}` : pickedIdea;
                 if (engine) engine.updateNames();
                 updateTabCounts();
+                showToast(`<span>💡</span> <span>Added idea: "${pickedIdea}"</span>`);
             });
         }
 
-        // 6. Quick Settings Toggles & Sliders
+        // Tab 3 Settings Controls
+        const soundThemeSelect = document.getElementById('sound-theme-select');
+        if (soundThemeSelect && engine) {
+            soundThemeSelect.value = engine.soundProfile || 'casino';
+            soundThemeSelect.addEventListener('change', (e) => {
+                const theme = e.target.value;
+                if (theme === 'mute') {
+                    engine.setSoundMuted(true);
+                    engine.setSoundTheme('mute');
+                } else {
+                    engine.setSoundMuted(false);
+                    engine.setSoundTheme(theme);
+                    localStorage.setItem('wheel_sound_theme_backup', theme);
+                    engine.playTickSound();
+                }
+                updateSoundBtnUI();
+            });
+        }
+
+        // Web Speech API Voice Announcer Setup
+        const voiceToggle = document.getElementById('voice-announcer-toggle');
+        const voiceActorSelect = document.getElementById('voice-actor-select');
+        const testVoiceBtn = document.getElementById('test-voice-btn');
+
+        const populateVoiceActors = () => {
+            if (!voiceActorSelect || !window.speechSynthesis) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length === 0) return;
+
+            const savedVoice = localStorage.getItem('wheel_voice_actor') || '';
+            voiceActorSelect.innerHTML = '';
+
+            const sorted = [...voices].sort((a, b) => {
+                const aEn = a.lang.startsWith('en');
+                const bEn = b.lang.startsWith('en');
+                if (aEn && !bEn) return -1;
+                if (!aEn && bEn) return 1;
+                return a.name.localeCompare(b.name);
+            });
+
+            sorted.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name;
+                opt.textContent = `${v.name} (${v.lang})`;
+                if (v.name === savedVoice || (!savedVoice && v.default)) {
+                    opt.selected = true;
+                }
+                voiceActorSelect.appendChild(opt);
+            });
+
+            if (engine) {
+                engine.voiceActor = voiceActorSelect.value;
+            }
+        };
+
+        if (window.speechSynthesis) {
+            populateVoiceActors();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = populateVoiceActors;
+            }
+        }
+
+        if (voiceToggle && engine) {
+            voiceToggle.checked = engine.voiceAnnouncerEnabled;
+            voiceToggle.addEventListener('change', () => {
+                engine.setVoiceAnnouncer(voiceToggle.checked, voiceActorSelect ? voiceActorSelect.value : '');
+                showToast(voiceToggle.checked ? '<span>🎙️</span> <span>Voice Announcer enabled</span>' : '<span>🔇</span> <span>Voice Announcer disabled</span>');
+            });
+        }
+
+        if (voiceActorSelect && engine) {
+            voiceActorSelect.addEventListener('change', () => {
+                engine.voiceActor = voiceActorSelect.value;
+                localStorage.setItem('wheel_voice_actor', voiceActorSelect.value);
+            });
+        }
+
+        if (testVoiceBtn && engine) {
+            testVoiceBtn.addEventListener('click', () => {
+                if (!window.speechSynthesis) {
+                    showToast('<span>⚠️</span> <span>Speech synthesis not supported on this browser</span>');
+                    return;
+                }
+                const phrase = "And the official winner is... Champion! Congratulations!";
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.05;
+                utterance.volume = Math.min(1, Math.max(0, engine.soundVolume));
+                if (voiceActorSelect && voiceActorSelect.value) {
+                    const voices = window.speechSynthesis.getVoices();
+                    const chosen = voices.find(v => v.name === voiceActorSelect.value);
+                    if (chosen) utterance.voice = chosen;
+                }
+                window.speechSynthesis.speak(utterance);
+                showToast('<span>🔊</span> <span>Playing sample voice announcement...</span>');
+            });
+        }
+
         const removeDupToggle = document.getElementById('remove-duplicates-toggle');
         if (removeDupToggle && engine) {
             removeDupToggle.addEventListener('change', () => {
@@ -793,7 +1043,6 @@ function initApp() {
                 const val = spinTimeSlider.value;
                 if (spinTimeVal) spinTimeVal.textContent = `${val} sec`;
                 engine.setSpinDuration(val);
-                localStorage.setItem('wheel_spin_time', val);
             });
             const savedSpin = localStorage.getItem('wheel_spin_time');
             if (savedSpin) {
@@ -820,7 +1069,7 @@ function initApp() {
             }
         }
 
-        // 7. More Settings -> Wheel Configuration Modal
+        // More Settings -> Wheel Configuration Modal
         const moreSettingsBtn = document.getElementById('more-settings-btn');
         const wheelConfigModal = document.getElementById('wheel-config-modal');
         const closeWheelConfigBtn = document.getElementById('close-wheel-config-btn');
