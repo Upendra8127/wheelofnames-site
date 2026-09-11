@@ -877,19 +877,111 @@ function initApp() {
             });
         }
 
-        const addEntryBtn = document.getElementById('add-entry-btn');
-        if (addEntryBtn && els.nameInput) {
+        // Tab 1 Inline Quick-Add Controller (Zero Dialogs / Seamless In-Place Entry)
+        const setupInlineAddEntry = () => {
+            const addEntryBtn = document.getElementById('add-entry-btn');
+            if (!addEntryBtn || !els.nameInput) return;
+
+            let container = document.getElementById('inline-add-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'inline-add-container';
+                container.className = 'hidden transition-all duration-200 mt-2';
+                container.innerHTML = `
+                    <div class="bg-indigo-50/90 border-2 border-indigo-200 rounded-2xl p-2 shadow-xs flex flex-col gap-1.5 inline-add-animate">
+                        <div class="flex items-center gap-1.5">
+                            <span class="pl-1 text-sm select-none">✍️</span>
+                            <input type="text" id="inline-entry-input" placeholder="Type choice & press Enter ↵" autocomplete="off" class="flex-1 bg-transparent text-slate-900 font-bold text-xs sm:text-sm outline-none placeholder:text-indigo-400/80">
+                            <button id="inline-add-submit-btn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black px-3 py-1.5 rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1">
+                                <span>+</span> <span>Add</span>
+                            </button>
+                            <button id="inline-add-close-btn" type="button" title="Close (Esc)" class="w-7 h-7 rounded-xl bg-white hover:bg-slate-100 text-slate-400 hover:text-slate-700 text-xs font-bold flex items-center justify-center transition cursor-pointer border border-indigo-100">
+                                ✕
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] text-indigo-500 font-medium px-1">
+                            <span>Press <kbd class="px-1 py-0.5 bg-white rounded border border-indigo-200 font-mono font-bold text-indigo-700">Enter ↵</kbd> to add rapidly</span>
+                            <span id="inline-add-status" class="font-bold text-emerald-600 transition-opacity"></span>
+                        </div>
+                    </div>
+                `;
+                els.nameInput.parentNode.insertBefore(container, els.nameInput.nextSibling);
+            }
+
+            const input = document.getElementById('inline-entry-input');
+            const submitBtn = document.getElementById('inline-add-submit-btn');
+            const closeBtn = document.getElementById('inline-add-close-btn');
+            const statusEl = document.getElementById('inline-add-status');
+
+            const openBar = () => {
+                container.classList.remove('hidden');
+                if (input) {
+                    input.focus();
+                    input.select();
+                }
+            };
+
+            const closeBar = () => {
+                container.classList.add('hidden');
+                if (statusEl) statusEl.textContent = '';
+            };
+
+            const handleAdd = () => {
+                if (!input) return;
+                const newChoice = input.value.trim();
+                if (!newChoice) {
+                    input.classList.add('border-b-2', 'border-rose-400');
+                    setTimeout(() => input.classList.remove('border-b-2', 'border-rose-400'), 1200);
+                    return;
+                }
+
+                const cur = els.nameInput.value.trim();
+                els.nameInput.value = cur ? `${cur}\n${newChoice}` : newChoice;
+                if (engine) engine.updateNames();
+                updateTabCounts();
+
+                // Subtle visual feedback on textarea
+                els.nameInput.classList.add('pulse-success');
+                setTimeout(() => els.nameInput.classList.remove('pulse-success'), 400);
+                els.nameInput.scrollTop = els.nameInput.scrollHeight;
+
+                if (statusEl) {
+                    statusEl.textContent = `✓ Added "${newChoice}"`;
+                    setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 1600);
+                }
+                if (typeof showToast === 'function') {
+                    showToast(`<span>+</span> <span>Added "${newChoice}"</span>`);
+                }
+
+                // Reset and keep focus for rapid multi-entry!
+                input.value = '';
+                input.focus();
+            };
+
             addEntryBtn.addEventListener('click', () => {
-                const newChoice = prompt('Enter a new choice / name:');
-                if (newChoice && newChoice.trim().length > 0) {
-                    const cur = els.nameInput.value.trim();
-                    els.nameInput.value = cur ? `${cur}\n${newChoice.trim()}` : newChoice.trim();
-                    if (engine) engine.updateNames();
-                    updateTabCounts();
-                    showToast(`<span>+</span> <span>Added "${newChoice.trim()}"</span>`);
+                if (container.classList.contains('hidden')) {
+                    openBar();
+                } else {
+                    if (input) input.focus();
                 }
             });
-        }
+
+            if (submitBtn) submitBtn.addEventListener('click', handleAdd);
+            if (closeBtn) closeBtn.addEventListener('click', closeBar);
+
+            if (input) {
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAdd();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeBar();
+                    }
+                });
+            }
+        };
+        setupInlineAddEntry();
 
         const ideasBtn = document.getElementById('ideas-btn');
         if (ideasBtn && els.nameInput) {
