@@ -1368,6 +1368,33 @@ function initApp() {
             });
         });
 
+        // Wire Use-Case Filter Tabs if present
+        const filterTabs = document.querySelectorAll('.use-case-tab');
+        const useCaseCards = document.querySelectorAll('.use-case-item');
+        if (filterTabs.length > 0) {
+            filterTabs.forEach(tab => {
+                if (tab._useCaseBound) return;
+                tab._useCaseBound = true;
+                tab.addEventListener('click', () => {
+                    filterTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'border-indigo-600');
+                        t.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                    });
+                    tab.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+                    tab.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'border-indigo-600');
+
+                    const filter = tab.getAttribute('data-filter');
+                    useCaseCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
         // Dynamic hash navigation listener (e.g. #list=classroom-picker or #names=...)
         const handleHashChange = () => {
             if (!window.location.hash || !els.nameInput) return;

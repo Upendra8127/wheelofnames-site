@@ -1260,7 +1260,7 @@
                     
                     <!-- Interactive Category Filter Tabs -->
                     <div class="mt-8 flex flex-wrap items-center justify-center gap-2" id="use-case-filters">
-                        <button type="button" data-filter="all" class="use-case-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-md transition cursor-pointer">
+                        <button type="button" data-filter="all" class="use-case-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-md border border-indigo-600 transition cursor-pointer">
                             All Use Cases
                         </button>
                         <button type="button" data-filter="education" class="use-case-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white  text-slate-700  hover:bg-slate-100  border border-slate-200  transition cursor-pointer flex items-center gap-1.5">
@@ -1820,47 +1820,58 @@ Tailwind Design Systems" data-tool="Coding Topics">
 
                 <!-- Interactive Tab Filtering & Quick-Spin Integration Script -->
                 <script>
-                    document.addEventListener('DOMContentLoaded', () => {
-                        const filterTabs = document.querySelectorAll('.use-case-tab');
-                        const cards = document.querySelectorAll('.use-case-item');
-                        
-                        filterTabs.forEach(tab => {
-                            tab.addEventListener('click', () => {
-                                filterTabs.forEach(t => {
-                                    t.classList.remove('active', 'bg-indigo-600', 'text-white');
-                                    t.classList.add('bg-white', '', 'text-slate-700', '');
+                    (function() {
+                        function initUseCaseFilters() {
+                            const filterTabs = document.querySelectorAll('.use-case-tab');
+                            const cards = document.querySelectorAll('.use-case-item');
+                            if (!filterTabs.length) return;
+
+                            filterTabs.forEach(tab => {
+                                if (tab._useCaseBound) return;
+                                tab._useCaseBound = true;
+                                tab.addEventListener('click', () => {
+                                    filterTabs.forEach(t => {
+                                        t.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'border-indigo-600');
+                                        t.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                                    });
+                                    tab.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+                                    tab.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'border-indigo-600');
+
+                                    const filter = tab.getAttribute('data-filter');
+                                    cards.forEach(card => {
+                                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                                            card.style.display = 'flex';
+                                        } else {
+                                            card.style.display = 'none';
+                                        }
+                                    });
                                 });
-                                tab.classList.add('active', 'bg-indigo-600', 'text-white');
-                                tab.classList.remove('bg-white', '', 'text-slate-700', '');
-                                
-                                const filter = tab.getAttribute('data-filter');
-                                cards.forEach(card => {
-                                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                                        card.style.display = 'flex';
-                                    } else {
-                                        card.style.display = 'none';
+                            });
+
+                            // Quick Load Preset directly into top wheel!
+                            const quickBtns = document.querySelectorAll('.quick-load-preset-btn');
+                            quickBtns.forEach(btn => {
+                                if (btn._quickSpinBound) return;
+                                btn._quickSpinBound = true;
+                                btn.addEventListener('click', (e) => {
+                                    e.preventDefault();
+                                    const preset = btn.getAttribute('data-preset');
+                                    const toolName = btn.getAttribute('data-tool');
+                                    const guideLink = btn.closest('.use-case-item')?.querySelector('a[href^="/tools/"]');
+                                    const toolSlug = guideLink ? guideLink.getAttribute('href').replace(/^\/tools\//, '').replace(/\.html$/, '') : (toolName ? toolName.toLowerCase().replace(/\s+/g, '-') : 'picker-wheel');
+                                    if (typeof window.loadPresetAndSpin === 'function') {
+                                        window.loadPresetAndSpin(preset, toolName, toolSlug);
                                     }
                                 });
                             });
-                        });
+                        }
 
-                        // Quick Load Preset directly into top wheel!
-                        const quickBtns = document.querySelectorAll('.quick-load-preset-btn');
-                        quickBtns.forEach(btn => {
-                            if (btn._quickSpinBound) return;
-                            btn._quickSpinBound = true;
-                            btn.addEventListener('click', (e) => {
-                                e.preventDefault();
-                                const preset = btn.getAttribute('data-preset');
-                                const toolName = btn.getAttribute('data-tool');
-                                const guideLink = btn.closest('.use-case-item')?.querySelector('a[href^="/tools/"]');
-                                const toolSlug = guideLink ? guideLink.getAttribute('href').replace(/^\/tools\//, '').replace(/\.html$/, '') : (toolName ? toolName.toLowerCase().replace(/\s+/g, '-') : 'picker-wheel');
-                                if (typeof window.loadPresetAndSpin === 'function') {
-                                    window.loadPresetAndSpin(preset, toolName, toolSlug);
-                                }
-                            });
-                        });
-                    });
+                        if (document.readyState === 'loading') {
+                            document.addEventListener('DOMContentLoaded', initUseCaseFilters);
+                        } else {
+                            initUseCaseFilters();
+                        }
+                    })();
                 </script>
             </div>
         </section>
