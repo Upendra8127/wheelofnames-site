@@ -26,6 +26,7 @@ class WheelEngine {
         this.isMuted = localStorage.getItem('wheel_sound_muted') === 'true';
         this.voiceAnnouncerEnabled = localStorage.getItem('wheel_voice_enabled') !== 'false';
         this.voiceActor = localStorage.getItem('wheel_voice_actor') || '';
+        this.voiceVolume = localStorage.getItem('wheel_voice_volume') !== null ? (parseFloat(localStorage.getItem('wheel_voice_volume')) / 100) : 1.0; // default 100%
         this.spinDuration = parseFloat(localStorage.getItem('wheel_spin_time') || 5); // seconds
         this.slowSpin = false;
         this.removeDuplicates = false;
@@ -312,7 +313,7 @@ class WheelEngine {
             const utterance = new SpeechSynthesisUtterance(phrase);
             utterance.rate = 1.0;
             utterance.pitch = 1.05;
-            utterance.volume = Math.min(1, Math.max(0, this.soundVolume));
+            utterance.volume = Math.min(1, Math.max(0, typeof this.voiceVolume === 'number' ? this.voiceVolume : 1.0));
 
             if (this.voiceActor) {
                 const voices = window.speechSynthesis.getVoices();
@@ -983,6 +984,12 @@ class WheelEngine {
             this.voiceActor = voice;
             localStorage.setItem('wheel_voice_actor', voice);
         }
+    }
+
+    setVoiceVolume(val) {
+        const num = parseFloat(val);
+        this.voiceVolume = isNaN(num) ? 1.0 : Math.max(0, Math.min(1, num));
+        localStorage.setItem('wheel_voice_volume', Math.round(this.voiceVolume * 100));
     }
 
     setRemoveDuplicates(enabled) {

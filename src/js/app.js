@@ -985,6 +985,26 @@ function initApp() {
             });
         }
 
+        const voiceVolumeSlider = document.getElementById('voice-volume-slider');
+        const voiceVolumeVal = document.getElementById('voice-volume-val');
+        if (voiceVolumeSlider && engine) {
+            voiceVolumeSlider.addEventListener('input', () => {
+                const val = voiceVolumeSlider.value;
+                if (voiceVolumeVal) voiceVolumeVal.textContent = `${val}%`;
+                engine.setVoiceVolume(val / 100);
+            });
+            const savedVoiceVol = localStorage.getItem('wheel_voice_volume');
+            if (savedVoiceVol !== null) {
+                voiceVolumeSlider.value = savedVoiceVol;
+                if (voiceVolumeVal) voiceVolumeVal.textContent = `${savedVoiceVol}%`;
+                engine.setVoiceVolume(parseFloat(savedVoiceVol) / 100);
+            } else {
+                voiceVolumeSlider.value = 100;
+                if (voiceVolumeVal) voiceVolumeVal.textContent = '100%';
+                engine.setVoiceVolume(1.0);
+            }
+        }
+
         if (testVoiceBtn && engine) {
             testVoiceBtn.addEventListener('click', () => {
                 if (!window.speechSynthesis) {
@@ -996,7 +1016,7 @@ function initApp() {
                 const utterance = new SpeechSynthesisUtterance(phrase);
                 utterance.rate = 1.0;
                 utterance.pitch = 1.05;
-                utterance.volume = Math.min(1, Math.max(0, engine.soundVolume));
+                utterance.volume = Math.min(1, Math.max(0, typeof engine.voiceVolume === 'number' ? engine.voiceVolume : 1.0));
                 if (voiceActorSelect && voiceActorSelect.value) {
                     const voices = window.speechSynthesis.getVoices();
                     const chosen = voices.find(v => v.name === voiceActorSelect.value);

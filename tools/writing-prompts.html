@@ -849,6 +849,14 @@ The Day Time Paused</textarea>
                                         </select>
                                     </div>
 
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-xs font-bold text-slate-700">Voice Volume</span>
+                                            <span id="voice-volume-val" class="text-xs font-black text-slate-900 bg-white px-2 py-0.5 rounded-md border border-slate-200">100%</span>
+                                        </div>
+                                        <input type="range" id="voice-volume-slider" min="0" max="100" value="100" step="5" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                                    </div>
+
                                     <button id="test-voice-btn" type="button" class="w-full py-1.5 px-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200 transition cursor-pointer flex items-center justify-center gap-1">
                                         <span>🎙️</span> <span>Test Voice Announcement</span>
                                     </button>
@@ -857,7 +865,7 @@ The Day Time Paused</textarea>
                                 <!-- Volume Slider -->
                                 <div class="pt-2 border-t border-slate-200/60">
                                     <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-bold text-slate-700">Volume</span>
+                                        <span class="text-xs font-bold text-slate-700">Sound Effects Volume</span>
                                         <span id="volume-val" class="text-xs font-black text-slate-900 bg-white px-2 py-0.5 rounded-md border border-slate-200">50%</span>
                                     </div>
                                     <input type="range" id="volume-slider" min="0" max="100" value="50" step="5" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
