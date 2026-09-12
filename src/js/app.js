@@ -651,6 +651,65 @@ function initApp() {
         const shareWheelBtn = document.getElementById('share-wheel-btn');
         if (shareWheelBtn) shareWheelBtn.addEventListener('click', handleShareWheel);
 
+        // Embed Code Generator & Modal Handlers
+        const handleEmbedWheel = () => {
+            const embedModal = document.getElementById('embed-modal');
+            const embedTextarea = document.getElementById('embed-code-textarea');
+            const copyStatus = document.getElementById('embed-copy-status');
+            if (copyStatus) copyStatus.textContent = '';
+            
+            let embedUrl = 'https://wheelofnames-usa.com/embed';
+            if (els.nameInput && els.nameInput.value.trim()) {
+                const encoded = encodeURIComponent(els.nameInput.value.trim());
+                embedUrl += `#names=${encoded}`;
+            }
+            const snippet = `<iframe src="${embedUrl}" width="100%" height="540" frameborder="0" scrolling="no" style="border-radius: 16px; border: 1px solid #e2e8f0; max-width: 600px; margin: 0 auto; display: block;" allow="autoplay"></iframe>\n<p style="font-size: 11px; text-align: center; color: #64748b; margin-top: 6px; font-family: sans-serif;">Powered by <a href="https://wheelofnames-usa.com" target="_blank" rel="noopener" style="color: #ff2040; font-weight: bold; text-decoration: none;">Wheel of Names</a></p>`;
+            
+            if (embedTextarea) embedTextarea.value = snippet;
+            if (embedModal) embedModal.classList.remove('hidden');
+        };
+
+        const navEmbedBtn = document.getElementById('nav-embed-btn');
+        if (navEmbedBtn) navEmbedBtn.addEventListener('click', handleEmbedWheel);
+
+        const embedWheelBtn = document.getElementById('embed-wheel-btn');
+        if (embedWheelBtn) embedWheelBtn.addEventListener('click', handleEmbedWheel);
+
+        const closeEmbedModalBtn = document.getElementById('close-embed-modal-btn');
+        if (closeEmbedModalBtn) {
+            closeEmbedModalBtn.addEventListener('click', () => {
+                const m = document.getElementById('embed-modal');
+                if (m) m.classList.add('hidden');
+            });
+        }
+
+        const closeEmbedBottomBtn = document.getElementById('close-embed-bottom-btn');
+        if (closeEmbedBottomBtn) {
+            closeEmbedBottomBtn.addEventListener('click', () => {
+                const m = document.getElementById('embed-modal');
+                if (m) m.classList.add('hidden');
+            });
+        }
+
+        const copyEmbedCodeBtn = document.getElementById('copy-embed-code-btn');
+        if (copyEmbedCodeBtn) {
+            copyEmbedCodeBtn.addEventListener('click', () => {
+                const embedTextarea = document.getElementById('embed-code-textarea');
+                const copyStatus = document.getElementById('embed-copy-status');
+                if (embedTextarea) {
+                    navigator.clipboard.writeText(embedTextarea.value).then(() => {
+                        if (copyStatus) copyStatus.textContent = '✓ Copied to clipboard!';
+                        showToast('<span>&lt;/&gt;</span> <span>Embed code copied to clipboard!</span>');
+                        setTimeout(() => { if (copyStatus) copyStatus.textContent = ''; }, 3000);
+                    }).catch(() => {
+                        embedTextarea.select();
+                        document.execCommand('copy');
+                        if (copyStatus) copyStatus.textContent = '✓ Copied!';
+                    });
+                }
+            });
+        }
+
         // Global Keyboard Shortcuts (Ctrl+Enter to spin, Esc to close modals)
         window.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -670,6 +729,14 @@ function initApp() {
                 const certModal = document.getElementById('certificate-modal');
                 if (certModal && !certModal.classList.contains('hidden')) {
                     certModal.classList.add('hidden');
+                }
+                const embedModal = document.getElementById('embed-modal');
+                if (embedModal && !embedModal.classList.contains('hidden')) {
+                    embedModal.classList.add('hidden');
+                }
+                const cfgModal = document.getElementById('wheel-config-modal');
+                if (cfgModal && !cfgModal.classList.contains('hidden')) {
+                    cfgModal.classList.add('hidden');
                 }
             }
         });

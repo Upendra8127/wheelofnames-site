@@ -32,27 +32,25 @@ RewriteRule ^(.*)$ $1.html [L,QSA]
 <IfModule mod_headers.c>
     # Security & Anti-Lag Performance Headers
     Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
+    # Allow iframe embeds across external websites (Schools, Canvas, Notion, Streamers, Blogs)
+    Header unset X-Frame-Options
+    Header set Content-Security-Policy "frame-ancestors *"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
 
     # Disable ETags to prevent stale 304 validation locks
     Header unset ETag
     FileETag None
 
-    # ACTIVE CACHE-BUSTING: HTML & Web Pages
-    # Never cache HTML so users always receive latest releases immediately
+    # ACTIVE CACHE MANAGEMENT: HTML & Web Pages
+    # Revalidate HTML so users quickly receive latest releases
     <FilesMatch "\.(html|htm|php)$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0, post-check=0, pre-check=0"
-        Header set Pragma "no-cache"
-        Header set Expires "0"
+        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
     </FilesMatch>
 
-    # ACTIVE CACHE-BUSTING: JavaScript & CSS
-    # Force revalidation to ensure instant updates
+    # PERFORMANCE CACHING: JavaScript & CSS
+    # Browser caching with stale-while-revalidate for fast Core Web Vitals
     <FilesMatch "\.(js|css)$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
-        Header set Pragma "no-cache"
-        Header set Expires "0"
+        Header set Cache-Control "public, max-age=86400, stale-while-revalidate=3600"
     </FilesMatch>
 
     # SERVICE WORKER & MANIFEST: ZERO CACHE LOCK
