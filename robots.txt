@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /*?list=*
+
 Sitemap: https://wheelofnames-usa.com/sitemap.xml
+

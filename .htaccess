@@ -1,8 +1,73 @@
+# ======================================================================
+# WHEEL OF NAMES USA - ADVANCED APACHE CONFIGURATION & 301 REDIRECT ENGINE
+# ======================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
 RewriteEngine On
+RewriteBase /
+
+# ----------------------------------------------------------------------
+# 1. SECURITY: Block direct HTTP access to dev/build files
+# ----------------------------------------------------------------------
+<FilesMatch "^(package\.json|package-lock\.json|\.gitignore|\.git|.*\.md|.*\.sh|.*\.bat)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ----------------------------------------------------------------------
+# 2. 301 REDIRECTS: Legacy /pages/use-cases/ URLs to /tools/<slug>
+# ----------------------------------------------------------------------
+RewriteRule ^pages/use-cases/(.+?)(\.html)?$ /tools/$1 [R=301,L,NC]
+RewriteRule ^pages/use-cases/?$ /tools/ [R=301,L,NC]
+
+# ----------------------------------------------------------------------
+# 3. 301 REDIRECTS: Legacy /pages/info/ & /src/pages/info/ to clean URLs
+# ----------------------------------------------------------------------
+RewriteRule ^pages/info/contact(\.html)?$ /contact-us [R=301,L,NC]
+RewriteRule ^pages/info/terms(\.html)?$ /terms-and-conditions [R=301,L,NC]
+RewriteRule ^pages/info/privacy(\.html)?$ /privacy-policy [R=301,L,NC]
+RewriteRule ^pages/info/about(\.html)?$ /about-us [R=301,L,NC]
+RewriteRule ^pages/info/faq(\.html)?$ /faq [R=301,L,NC]
+RewriteRule ^pages/info/disclaimer(\.html)?$ /disclaimer [R=301,L,NC]
+RewriteRule ^pages/info/feedback(\.html)?$ /contact-us [R=301,L,NC]
+RewriteRule ^src/pages/info/(.*)$ /contact-us [R=301,L,NC]
+
+# ----------------------------------------------------------------------
+# 4. 301 REDIRECTS: Legacy Root Tool URLs to /tools/<tool>
+# ----------------------------------------------------------------------
+RewriteRule ^(art-challenges|board-game-starter|book-club|chore-wheel|classroom-picker|coding-topics|color-picker-wheel|country-picker-wheel|date-picker-wheel|dinner-decider|fantasy-draft|flag-quiz-picker-wheel|image-picker-wheel|improv-prompts|instagram-comment-picker|letter-picker-wheel|mlb-picker-wheel|movie-night|music-practice|nba-picker-wheel|nfl-picker-wheel|number-picker-wheel|outfit-planner|picker-wheel|pizza-toppings|secret-santa|state-picker-wheel|streamer-giveaways|team-picker-wheel|team-standups|travel-destination|truth-or-dare|workout-roulette|writing-prompts|yes-no-picker-wheel)(\.html)?$ /tools/$1 [R=301,L,NC]
+
+# ----------------------------------------------------------------------
+# 5. CANONICALIZATION: Redirect incoming direct .html requests to extensionless
+# ----------------------------------------------------------------------
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/tools/([^/]+)\.html [NC]
+RewriteCond %1 !^index$ [NC]
+RewriteRule ^ tools/%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/([^/]+)\.html [NC]
+RewriteCond %1 !^index$ [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# ----------------------------------------------------------------------
+# 6. INTERNAL REWRITE: Serve tools directory index
+# ----------------------------------------------------------------------
+RewriteRule ^tools/?$ tools/index.html [L,QSA]
+
+# ----------------------------------------------------------------------
+# 7. INTERNAL REWRITE: Extensionless URLs to .html files
+# ----------------------------------------------------------------------
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*)$ $1.html [L,QSA]
+
 
 # ----------------------------------------------------------------------
 # 2. ANTI-LAG & COMPRESSION (mod_deflate)

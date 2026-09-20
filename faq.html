@@ -42,10 +42,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } }
-          }
-        }
-      }
+      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
     </script>
 
     
@@ -84,6 +81,73 @@
       ]
     }
     </script>
+
+    <!-- Schema.org FAQPage Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does the wheel not spin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the wheel does not spin when clicked, the most common reason is that JavaScript is disabled or restricted in your browser. Ensure JavaScript is enabled in your browser settings, refresh the page, clear cache, or temporarily disable conflicting ad/script blocker extensions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add more than 50 names to the wheel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can add more than 50 names or entries to the wheel. The tool handles hundreds of inputs with dynamic label scaling. For optimal visual clarity on mobile devices, we recommend keeping entries under 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the wheel result truly random?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The wheel uses a high-entropy pseudo-random number generation (PRNG) algorithm where each spin is independent, unbiased, and fair. Past outcomes have zero influence on future spins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the wheel offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An internet connection is required to initially load the website and its assets. Once fully loaded, the spinning logic runs locally within your browser via HTML5 Canvas and client-side JavaScript."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data saved or shared?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All names, entries, and wheel configurations exist only within your local browser session. We do not store, transmit, or log your lists on our servers, ensuring 100% privacy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did I get the same result more than once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Getting the same result multiple times is a normal property of true mathematical randomness. Each spin is an independent event, and repeating a result is a sign of fairness rather than a system flaw."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I contact support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can reach out through our Contact Us page at https://wheelofnames-usa.com/contact-us. Our support team aims to respond within 2–3 business days."
+          }
+        }
+      ]
+    }
+    </script>
+
     <style id="custom-theme-overrides">
         body { font-family: 'Poppins', sans-serif; }
         select option { background-color: #ffffff !important; color: #0f172a !important; }
@@ -153,8 +217,8 @@
                                     35 Free Specialized Decision Wheels • 100% Client-Side Random
                                 </span>
                             </div>
-                            <a href="/#tools-showcase" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Browse All Categories</span>
+                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
+                                <span>Explore All 35 Tools Directory</span>
                                 <span>→</span>
                             </a>
                         </div>
