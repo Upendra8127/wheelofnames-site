@@ -1,4 +1,39 @@
 {
+  "name": "wheelofnames-site",
+  "version": "2.2.1",
+  "description": "Fast, fair, and interactive Random Name Picker & Decision Wheel with HTML5 Canvas physics, dynamic Tone.js audio synthesis, tournament bracket mode, and PWA offline support.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "test": "node scripts/test_server.js",
+    "lint": "node -c src/js/*.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Upendra8127/wheelofnames-site.git"
+  },
+  "keywords": [
+    "wheel-of-names",
+    "random-name-picker",
+    "decision-maker",
+    "random-picker",
+    "spin-the-wheel",
+    "picker-wheel",
+    "html5-canvas",
+    "tonejs",
+    "pwa",
+    "javascript",
+    "gamification",
+    "giveaway-picker",
+    "classroom-tools",
+    "tournament-bracket"
+  ],
+  "author": "Upendra Yadav <upendrayadav8127@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Upendra8127/wheelofnames-site/issues"
+  },
+  "homepage": "https://wheelofnames-usa.com/",
   "dependencies": {
     "jsdom": "^29.0.1"
   }
