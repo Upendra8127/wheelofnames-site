@@ -15,22 +15,34 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze (JavaScript)
+    name: CodeQL Security Analysis
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: true
 
     steps:
+      - name: Check Repository Visibility
+        id: check_vis
+        run: |
+          if [ "${{ github.event.repository.private }}" = "true" ]; then
+            echo "is_private=true" >> $GITHUB_OUTPUT
+            echo "::notice title=Private Repository Detected::GitHub CodeQL on private repositories requires GitHub Advanced Security (GHAS). When this repository is made Public, full CodeQL analysis will run automatically."
+          else
+            echo "is_private=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Checkout repository
+        if: steps.check_vis.outputs.is_private != 'true'
         uses: actions/checkout@v4
 
       - name: Initialize CodeQL
+        if: steps.check_vis.outputs.is_private != 'true'
         uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
           queries: security-extended,security-and-quality
 
       - name: Perform CodeQL Analysis
+        if: steps.check_vis.outputs.is_private != 'true'
         uses: github/codeql-action/analyze@v3
         with:
           category: "/language:javascript"
