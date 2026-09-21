@@ -5,7 +5,6 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch:
 
 jobs:
   lighthouse:
@@ -17,15 +16,21 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run Local HTTP Server
+        run: |
+          python3 -m http.server 8080 &
+          sleep 3
+
       - name: Audit URLs using Lighthouse CI Action
         uses: treosh/lighthouse-ci-action@v12
-        continue-on-error: true
         with:
           urls: |
             http://localhost:8080/
             http://localhost:8080/embed.html
             http://localhost:8080/faq.html
-          startServerCommand: npx --yes http-server . -p 8080 -c-1
-          startServerReadyPattern: "Available on"
           uploadArtifacts: true
-          temporaryPublicStorage: true
