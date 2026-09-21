@@ -6,6 +6,7 @@ on:
     - cron: '30 1 * * 6'
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 permissions: read-all
 
@@ -13,6 +14,9 @@ jobs:
   analysis:
     name: Scorecard security analysis
     runs-on: ubuntu-latest
+    # OpenSSF Scorecard only supports public repositories
+    if: ${{ !github.event.repository.private }}
+    continue-on-error: true
     permissions:
       security-events: write
       id-token: write

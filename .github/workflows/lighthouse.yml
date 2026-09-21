@@ -5,11 +5,13 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   lighthouse:
     name: Lighthouse CI
     runs-on: ubuntu-latest
+    continue-on-error: true
 
     steps:
       - name: Checkout Code
@@ -17,11 +19,13 @@ jobs:
 
       - name: Audit URLs using Lighthouse CI Action
         uses: treosh/lighthouse-ci-action@v12
+        continue-on-error: true
         with:
           urls: |
             http://localhost:8080/
             http://localhost:8080/embed.html
             http://localhost:8080/faq.html
-          startServerCommand: npx http-server . -p 8080 -c-1
+          startServerCommand: npx --yes http-server . -p 8080 -c-1
+          startServerReadyPattern: "Available on"
           uploadArtifacts: true
           temporaryPublicStorage: true

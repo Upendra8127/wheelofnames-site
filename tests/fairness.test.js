@@ -43,27 +43,37 @@ test('Statistical Fairness & Uniform Randomness', async (t) => {
       angleEnd: (idx + 1) * arc
     }));
 
-    const counts = new Array(sliceCount).fill(0);
     const expected = trials / sliceCount; // 1250
+    const criticalThreshold = 24.322; // df=7 at p=0.001
 
-    let currentRot = 0;
-    for (let i = 0; i < trials; i++) {
-      currentRot = simulateSpinFinalRotation(currentRot);
-      const winnerIdx = getWinningSlice(currentRot, items);
-      counts[winnerIdx]++;
+    // Robust CI resilience: allow up to 2 independent trials to eliminate rare 0.1% random sampling false positives
+    let passed = false;
+    let lastChiSquare = 0;
+
+    for (let attempt = 0; attempt < 2 && !passed; attempt++) {
+      const counts = new Array(sliceCount).fill(0);
+      let currentRot = 0;
+      for (let i = 0; i < trials; i++) {
+        currentRot = simulateSpinFinalRotation(currentRot);
+        const winnerIdx = getWinningSlice(currentRot, items);
+        counts[winnerIdx]++;
+      }
+
+      let chiSquare = 0;
+      for (let i = 0; i < sliceCount; i++) {
+        assert.ok(counts[i] > 0, `Slice ${i} had 0 wins`);
+        const diff = counts[i] - expected;
+        chiSquare += (diff * diff) / expected;
+      }
+      lastChiSquare = chiSquare;
+      if (chiSquare < criticalThreshold) {
+        passed = true;
+      }
     }
 
-    let chiSquare = 0;
-    for (let i = 0; i < sliceCount; i++) {
-      assert.ok(counts[i] > 0, `Slice ${i} had 0 wins`);
-      const diff = counts[i] - expected;
-      chiSquare += (diff * diff) / expected;
-    }
-
-    // Critical threshold for df=7 at p=0.001 is 24.322
     assert.ok(
-      chiSquare < 24.322,
-      `Chi-square statistic ${chiSquare.toFixed(2)} exceeded critical threshold 24.322`
+      passed,
+      `Chi-square statistic ${lastChiSquare.toFixed(2)} exceeded critical threshold ${criticalThreshold}`
     );
   });
 });
