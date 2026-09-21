@@ -1,4 +1,4 @@
-name: CI & Code Integrity
+name: CI
 
 on:
   push:
@@ -6,34 +6,57 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
-    name: Lint & Syntax Verification
+    name: Syntax & Sanity Check
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install Dependencies
+      - name: Validate Core Scripts Syntax
         run: |
-          npm ci || npm install
-
-      - name: JavaScript Syntax & Compilation Check
-        run: |
-          node -c src/js/*.js
+          node -c src/js/wheel-engine.js
+          node -c src/js/app.js
+          node -c src/js/tournament.js
+          node -c src/js/lists.js
           node -c sw.js
 
-      - name: Integrity & Asset Checks
+  test-matrix:
+    name: Unit Tests (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.x, 20.x, 22.x, 24.x]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run Automated Test Suite (Native Test Runner)
+        run: node --test tests/*.test.js
+
+  html-validation:
+    name: HTML & Asset Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Verify Key HTML Files Exist
         run: |
           test -f index.html
           test -f embed.html
+          test -f faq.html
           test -f manifest.json
           test -f sitemap.xml
           test -f robots.txt
-          echo "All critical application assets and integrity checks passed successfully."

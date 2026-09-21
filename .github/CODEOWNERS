@@ -1,0 +1,7 @@
+# GitHub CODEOWNERS for wheelofnames-site
+* @Upendra8127
+
+/src/js/ @Upendra8127
+/sw.js @Upendra8127
+/SECURITY.md @Upendra8127
+/.github/workflows/ @Upendra8127

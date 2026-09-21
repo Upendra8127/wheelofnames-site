@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Community Discussions & Q&A
+    url: https://github.com/Upendra8127/wheelofnames-site/discussions
+    about: Ask questions, share custom templates, suggest tools, or connect with users.
+  - name: 🔒 Report a Security Vulnerability
+    url: https://github.com/Upendra8127/wheelofnames-site/security/advisories/new
+    about: Privately report critical vulnerabilities under our coordinated disclosure policy.
+  - name: 📖 FAQ & Documentation
+    url: https://wheelofnames-usa.com/faq.html
+    about: Read our comprehensive FAQ covering tournament brackets, embed widgets, and sound options.

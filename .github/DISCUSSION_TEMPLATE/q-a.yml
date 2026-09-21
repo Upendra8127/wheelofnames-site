@@ -1,0 +1,14 @@
+title: "Q: "
+labels: ["question", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question about tournament brackets, embed widgets, or offline PWA mode? Ask here!
+  - type: textarea
+    id: question
+    attributes:
+      label: What is your question?
+      placeholder: How do I embed a custom wheel into my LMS or blog?
+    validations:
+      required: true

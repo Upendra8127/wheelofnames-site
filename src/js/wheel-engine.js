@@ -1,5 +1,23 @@
 // wheel-engine.js - Next-Gen Canvas Physics, Audio Synthesis & Rendering Engine
 
+/**
+ * Cryptographically secure pseudo-random float generator in [0, 1).
+ * Uses window.crypto.getRandomValues for provably fair, high-entropy randomness,
+ * falling back smoothly to Math.random() in non-secure or restricted environments.
+ */
+function getCryptoRandom() {
+    if (typeof window !== 'undefined' && window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        try {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            return buf[0] / 4294967296; // 2^32
+        } catch (e) {
+            // Fallback on restricted security context
+        }
+    }
+    return Math.random();
+}
+
 class WheelEngine {
     constructor(canvas, confettiCanvas, nameInput, entryCount, spinButton, winnerModal, winnerName, historyList) {
         this.els = { canvas, confettiCanvas, nameInput, entryCount, spinButton, winnerModal, winnerName, historyList };
@@ -768,9 +786,9 @@ class WheelEngine {
             this.els.spinButton.classList.add('opacity-75', 'scale-95');
         }
 
-        // Calculate Random Spin Target (between 5 and 10 full rotations + random angle)
-        const totalRotations = (5 + Math.random() * 5) * 2 * Math.PI;
-        const randomTarget = Math.random() * 2 * Math.PI;
+        // Calculate Random Spin Target (between 5 and 10 full rotations + random angle driven by CSPRNG)
+        const totalRotations = (5 + getCryptoRandom() * 5) * 2 * Math.PI;
+        const randomTarget = getCryptoRandom() * 2 * Math.PI;
         const totalSpinAngle = totalRotations + randomTarget;
         
         const startRotation = this.currentRotation;
@@ -849,7 +867,7 @@ class WheelEngine {
             const remaining = this.items.filter(item => item.label !== winnerItem.label);
             while (pickedWinners.length < neededCount && remaining.length > 0) {
                 const totalRemWeight = remaining.reduce((sum, it) => sum + it.weight, 0);
-                let rand = Math.random() * totalRemWeight;
+                let rand = getCryptoRandom() * totalRemWeight;
                 for (let i = 0; i < remaining.length; i++) {
                     rand -= remaining[i].weight;
                     if (rand <= 0 || i === remaining.length - 1) {

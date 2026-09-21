@@ -1,141 +1,96 @@
 # Contributing to Wheel of Names
 
-First off, thank you for considering contributing to **Wheel of Names**! Projects like this thrive because of open-source contributors like you.
-
-Please take a moment to review this document to understand the development process, code standards, and submission guidelines.
+Thank you for contributing to **Wheel of Names** (`wheelofnames-site`)! 🎉  
+We follow open-source engineering standards established by **Google Open Source**, **Microsoft Open Source**, and the **Linux Foundation**.
 
 ---
 
-## Table of Contents
+## 📜 Table of Contents
 
 - [Code of Conduct](#code-of-conduct)
-- [How Can I Contribute?](#how-can-i-contribute)
-  - [Reporting Bugs](#reporting-bugs)
-  - [Suggesting Enhancements](#suggesting-enhancements)
-  - [Pull Requests](#pull-requests)
-- [Development Setup](#development-setup)
-- [Branching Strategy](#branching-strategy)
-- [Commit Message Guidelines](#commit-message-guidelines)
-- [Code Style & Standards](#code-style--standards)
+- [Developer Certificate of Origin (DCO 1.1)](#developer-certificate-of-origin-dco-11)
+- [Development Workflow](#development-workflow)
+- [Conventional Commits Specification](#conventional-commits-specification)
+- [Coding Standards & Style Guide](#coding-standards--style-guide)
+- [Automated Testing](#automated-testing)
+- [Submitting a Pull Request](#submitting-a-pull-request)
 
 ---
 
 ## Code of Conduct
 
-This project and everyone participating in it is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this standard.
+All contributors are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md) (Contributor Covenant v2.1).
 
 ---
 
-## How Can I Contribute?
+## Developer Certificate of Origin (DCO 1.1)
 
-### Reporting Bugs
+To ensure clear intellectual property provenance conforming to Linux Foundation standards, all commits must include a **Signed-off-by** trailer certifying that you wrote or have the right to submit the code under the project's [MIT License](LICENSE):
 
-Before creating a bug report, please check existing [Issues](https://github.com/Upendra8127/wheelofnames-site/issues) to make sure the problem hasn't already been reported.
-
-When opening a bug report, provide:
-- A clear, descriptive title.
-- Steps to reproduce the problem.
-- Expected behavior vs. actual behavior.
-- Screenshots or screen recordings (if applicable).
-- Device, OS, and browser versions tested.
-
-### Suggesting Enhancements
-
-Feature requests and improvements are always welcome!
-- Use the [Feature Request template](.github/ISSUE_TEMPLATE/feature_request.md).
-- Clearly explain the problem the feature solves or the user experience it improves.
-- Consider edge cases, performance impact, and accessibility.
-
-### Pull Requests
-
-1. **Fork the Repository** and clone your fork locally.
-2. **Create a Topic Branch** from `main`:
-   ```bash
-   git checkout -b feat/my-awesome-feature
-   ```
-3. **Make your changes** following our code style.
-4. **Test locally** across multiple browsers and screen sizes.
-5. **Commit your changes** following the [Conventional Commits](#commit-message-guidelines) specification.
-6. **Push to your fork** and submit a Pull Request against the `main` branch.
+```bash
+git commit -s -m "feat(tournament): add double-elimination bracket preview"
+```
 
 ---
 
-## Development Setup
+## Development Workflow
 
-The project is built with lightweight, zero-build vanilla web technologies.
+### Quickstart Local Development
+No complex build steps are required:
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Upendra8127/wheelofnames-site.git
-   cd wheelofnames-site
-   ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/Upendra8127/wheelofnames-site.git
+cd wheelofnames-site
 
-2. **Serve locally**:
-   Using Node.js:
-   ```bash
-   npx serve .
-   ```
-   Or using Python:
-   ```bash
-   python -m http.server 3000
-   ```
-   Or using VS Code Live Server extension.
-
-3. **Verify JavaScript Syntax**:
-   ```bash
-   npm run lint
-   ```
+# 2. Run local server
+npx serve -s . -l 3000
+# or
+python -m http.server 8000
+```
+Open `http://localhost:3000` in your web browser.
 
 ---
 
-## Branching Strategy
+## Conventional Commits Specification
 
-We follow Git Flow / GitHub Flow:
-- `main`: Production-ready code.
-- `feat/<feature-name>`: New features.
-- `fix/<bug-name>`: Bug fixes and patches.
-- `docs/<doc-name>`: Documentation improvements.
-- `refactor/<cleanup-name>`: Code restructuring without functional change.
-
----
-
-## Commit Message Guidelines
-
-We enforce the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+We adhere to the [Conventional Commits 1.0.0](https://www.conventionalcommits.org/) format:
 
 ```text
-<type>(<scope>): <short summary>
+<type>(<scope>): <description>
 
 [optional body]
 
-[optional footer(s)]
+Signed-off-by: Name <email>
 ```
 
-### Allowed Types:
-- `feat`: A new user-facing feature.
-- `fix`: A bug fix.
-- `docs`: Documentation only changes.
-- `style`: Changes that do not affect the meaning of the code (white-space, formatting, etc).
-- `refactor`: A code change that neither fixes a bug nor adds a feature.
-- `perf`: A code change that improves performance.
-- `test`: Adding missing tests or correcting existing tests.
-- `chore`: Changes to the build process, scripts, or auxiliary tools.
+### Common Types:
+- `feat`: New wheel feature, tool preset, or customization option
+- `fix`: Bug fix in physics, audio, or bracket logic
+- `perf`: Performance optimization (framerate, memory, latency)
+- `docs`: Documentation updates
+- `test`: Automated unit or statistical tests
+- `chore`: CI workflow or dev tooling maintenance
 
-### Example:
+---
+
+## Coding Standards & Style Guide
+
+- **Pure Web Standards**: HTML5 Canvas, Web Audio API / Tone.js, and ES6+ JavaScript.
+- **Safe DOM Manipulation**: Avoid unchecked `.innerHTML` insertion for user-supplied entries. Use `.textContent` or safe sanitization.
+- **60 FPS Animation Rule**: Avoid memory allocations or object creation within `requestAnimationFrame` loops.
+- **Accessibility (WCAG 2.1 AA)**: Maintain keyboard accessibility (`Space`, `Enter`, `Tab`) and screen reader compatibility.
+
+---
+
+## Automated Testing
+
+Before submitting your PR, ensure all local checks pass:
+
 ```bash
-git commit -m "feat(audio): add ambient celebration chime with Tone.js"
-git commit -m "fix(canvas): resolve high-DPI scaling issue on Retina displays"
+# Run unit and statistical tests
+npm test
+
+# Validate syntax across all modules
+npm run validate
 ```
-
----
-
-## Code Style & Standards
-
-- **Vanilla JavaScript**: Keep dependencies minimal. Prioritize standard Web APIs, modern ES6+, and performance.
-- **Accessibility (a11y)**: Ensure keyboard navigability (Spacebar to spin, Tab to navigate) and high contrast ratios.
-- **Responsiveness**: Mobile-first design. Always verify touch interactions and viewport scaling.
-- **Fairness & Cryptography**: The wheel must maintain mathematical fairness using cryptographic PRNG (`crypto.getRandomValues`) or validated uniform random distribution.
-
----
-
-Thank you for helping make **Wheel of Names** the best decision maker on the web!

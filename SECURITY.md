@@ -1,30 +1,50 @@
 # Security Policy
 
-## Supported Versions
+The **Wheel of Names** (`wheelofnames-site`) team takes application security and data integrity seriously. We adhere to the **Open Source Security Foundation (OpenSSF)** Coordinated Vulnerability Disclosure standards.
 
-Security updates are applied to the `main` branch. We recommend running or deploying from the latest stable commit on `main`.
+---
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 2.x     | :white_check_mark: |
-| 1.x     | :x:                |
+## 🛡️ Supported Versions
 
-## Reporting a Vulnerability
+| Version | Supported | End of Support | Maintenance Tier |
+| :--- | :---: | :--- | :--- |
+| **2.3.x (Current)** | ✅ | Active | High-priority security patches & features |
+| **2.2.x** | ✅ | December 2026 | Critical security patches only |
+| **< 2.2.0** | ❌ | End-of-Life | Unsupported — please upgrade to latest release |
 
-The Wheel of Names project team takes security vulnerabilities seriously.
+---
 
-If you discover a security vulnerability, please do **NOT** open a public issue on GitHub. Doing so puts all users at risk.
+## 🚨 Reporting a Vulnerability
 
-Instead, please send an email to:
-**[upendrayadav8127@gmail.com](mailto:upendrayadav8127@gmail.com)**
+If you identify a security issue or vulnerability, please follow our **Coordinated Vulnerability Disclosure (CVD)** process:
 
-Please include:
-- A description of the vulnerability.
-- Steps to reproduce the issue (proof of concept script or steps).
-- The potential impact of the vulnerability.
-- Any suggested remediations or patches.
+### Preferred Channel: GitHub Private Security Advisories
+1. Go to the repository's [Security Advisories page](https://github.com/Upendra8127/wheelofnames-site/security/advisories/new).
+2. Click **"Report a vulnerability"** to submit a confidential report.
 
-### Response Timeline
-- **Initial Response**: Within 48 hours acknowledging receipt.
-- **Triage & Assessment**: Within 7 business days.
-- **Fix & Disclosure**: Coordinated disclosure after the patch has been published.
+### Alternative Channel: Maintainer Email
+- **Email**: [upendrayadav8127@gmail.com](mailto:upendrayadav8127@gmail.com)
+- **Subject**: `[SECURITY] Wheel of Names Vulnerability Report`
+
+> [!CAUTION]
+> **Please do not open public GitHub issues for security vulnerabilities.**
+
+---
+
+## ⏱️ Response SLA
+
+| Stage | SLA Timeline | Description |
+| :--- | :--- | :--- |
+| **Initial Acknowledgment** | **< 24 Hours** | We will confirm receipt and assign a tracking ID. |
+| **Triage & Validation** | **< 48 Hours** | Maintainers validate the reproduction steps and CVSS severity. |
+| **Patch & Remediation** | **< 7 Days** | A targeted security fix is prepared and verified. |
+| **Coordinated Disclosure** | **90 Days** | Full public disclosure timeline unless agreed earlier. |
+
+---
+
+## 🔒 Security Architecture Guarantees
+
+1. **Client-Side Execution**: All wheel physics, tournament calculations, and sound generation run locally in the browser runtime.
+2. **Zero Telemetry / Zero Tracking**: No names, custom lists, or winner results are transmitted to external servers.
+3. **CSPRNG Entropy**: Incorporates `window.crypto.getRandomValues()` for cryptographically strong randomness.
+4. **XSS Prevention**: User inputs are escaped and sanitized before rendering into DOM elements.

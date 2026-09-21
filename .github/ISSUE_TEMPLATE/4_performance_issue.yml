@@ -1,0 +1,45 @@
+name: ⚡ Performance Regression
+description: Report a framerate drop, Canvas rendering lag, audio latency, or memory leak
+title: "[PERF]: "
+labels: ["performance", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We strive for silky-smooth 60 FPS performance and zero memory leaks across all devices.
+
+  - type: textarea
+    id: performance-summary
+    attributes:
+      label: Performance Anomaly Summary
+      description: Describe the performance issue observed (e.g. FPS drops below 30 with 200+ items, audio click delay, memory growth over multiple spins).
+      placeholder: Rotational animation stutters when spinning a wheel with 150 entries...
+    validations:
+      required: true
+
+  - type: input
+    id: entry-count
+    attributes:
+      label: Number of Wheel Entries
+      placeholder: e.g. 50, 100, 500
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device-type
+    attributes:
+      label: Hardware / Device Class
+      options:
+        - High-end Desktop (Dedicated GPU)
+        - Laptop / Integrated GPU
+        - Mobile Device (High-end)
+        - Mobile Device (Budget / Low-power)
+        - Tablet
+    validations:
+      required: true
+
+  - type: textarea
+    id: profiling-data
+    attributes:
+      label: DevTools Profiling / Performance Trace (Optional)
+      render: shell

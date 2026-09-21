@@ -1,0 +1,14 @@
+title: "Idea: "
+labels: ["idea", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your creative ideas for new decision wheel themes, tournament options, classroom mini-games, or widget embeds!
+  - type: textarea
+    id: idea-description
+    attributes:
+      label: What is your idea?
+      placeholder: I think it would be great if...
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: Welcome First-Time Contributors
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            👋 Welcome to the **Wheel of Names** community! Thank you for opening an issue.
+            Our maintainers will review your submission shortly. Please check our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
+          pr-message: |
+            🎉 Thank you for submitting your first Pull Request to **Wheel of Names**!
+            Please ensure you have checked all items in our [Pull Request Template](.github/pull_request_template.md) including the Developer Certificate of Origin (DCO) sign-off.

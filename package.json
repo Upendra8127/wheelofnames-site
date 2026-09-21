@@ -1,12 +1,15 @@
 {
   "name": "wheelofnames-site",
-  "version": "2.2.1",
-  "description": "Fast, fair, and interactive Random Name Picker & Decision Wheel with HTML5 Canvas physics, dynamic Tone.js audio synthesis, tournament bracket mode, and PWA offline support.",
+  "version": "2.3.0",
+  "description": "Fast, fair, and interactive Random Name Picker & Decision Wheel with HTML5 Canvas physics, dynamic Tone.js audio synthesis, tournament bracket mode, CSPRNG entropy, and PWA offline support.",
   "main": "index.html",
   "scripts": {
     "start": "npx serve -s . -l 3000",
-    "test": "node scripts/test_server.js",
-    "lint": "node -c src/js/*.js"
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,json,css,html,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,json,css,html,md,yml,yaml}\"",
+    "validate": "node -c src/js/*.js && node --test tests/*.test.js"
   },
   "repository": {
     "type": "git",
@@ -21,6 +24,7 @@
     "picker-wheel",
     "html5-canvas",
     "tonejs",
+    "csprng",
     "pwa",
     "javascript",
     "gamification",
@@ -34,7 +38,12 @@
     "url": "https://github.com/Upendra8127/wheelofnames-site/issues"
   },
   "homepage": "https://wheelofnames-usa.com/",
-  "dependencies": {
-    "jsdom": "^29.0.1"
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

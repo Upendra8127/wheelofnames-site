@@ -1,0 +1,39 @@
+name: ✨ Feature Request
+description: Propose a new wheel capability, sound profile, tournament option, or specialized tool
+title: "[FEAT]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting an idea! Please ensure your suggestion aligns with the project's zero-dependency philosophy.
+
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: Problem Statement / Motivation
+      description: Is your feature request related to a problem? Why is this feature needed?
+      placeholder: I am always frustrated when trying to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed Solution & User Experience
+      description: Describe the feature, how it should work, and where controls should be located.
+      placeholder: Add a toggle or button in the settings tab that allows...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives-considered
+    attributes:
+      label: Alternatives Considered
+      placeholder: Any alternative designs or workarounds considered.
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups or Visual References
+      description: Attach UI sketches, screenshots, or code snippets if applicable.
