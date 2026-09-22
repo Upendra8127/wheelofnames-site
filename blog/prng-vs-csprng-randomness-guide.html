@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools & Mathematical Fairness – Wheel of Names</title>
+    <meta name="description" content="An engineering deep-dive into pseudo-random generation, hardware entropy pools (Web Crypto API), Chi-Square distribution proofs, and lottery integrity.">
+    <link rel="canonical" href="https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="theme-color" content="#1E90FF">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide">
+    <meta property="og:site_name" content="Wheel of Names">
+    <meta property="og:title" content="Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools & Mathematical Fairness – Wheel of Names">
+    <meta property="og:description" content="An engineering deep-dive into pseudo-random generation, hardware entropy pools (Web Crypto API), Chi-Square distribution proofs, and lottery integrity.">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools & Mathematical Fairness – Wheel of Names">
+    <meta name="twitter:description" content="An engineering deep-dive into pseudo-random generation, hardware entropy pools (Web Crypto API), Chi-Square distribution proofs, and lottery integrity.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+
+    <!-- Google AdSense Verification -->
+    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2SVWNYX7NG');
+    </script>
+
+    <!-- Fonts & Tailwind -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
+        .prose p { margin-bottom: 1.5rem; line-height: 1.85; color: #334155; font-size: 1.05rem; }
+        .prose h2 { font-size: 1.85rem; font-weight: 800; color: #0f172a; margin-top: 2.75rem; margin-bottom: 1.25rem; line-height: 1.3; }
+        .prose h3 { font-size: 1.4rem; font-weight: 700; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.4; }
+        .prose ul, .prose ol { padding-left: 1.75rem; margin-bottom: 1.75rem; color: #475569; }
+        .prose li { margin-bottom: 0.75rem; line-height: 1.75; }
+        .prose strong { color: #0f172a; font-weight: 700; }
+        .prose blockquote { border-left: 4px solid #ff2040; padding-left: 1.25rem; font-style: italic; color: #475569; margin: 1.75rem 0; background: #fff1f2; padding: 1rem 1.25rem; border-radius: 0 0.75rem 0.75rem 0; }
+        .prose code { background: #f1f5f9; color: #0f172a; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-size: 0.9em; font-family: monospace; }
+        .prose pre { background: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 1rem; overflow-x: auto; margin: 1.5rem 0; font-size: 0.88rem; }
+        .prose pre code { background: transparent; color: inherit; padding: 0; }
+        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
+
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <!-- Top Micro Announcement Bar -->
+    <div class="bg-gradient-to-r from-rose-50/90 via-indigo-50/90 to-purple-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-900 font-bold">100% Fair Random PRNG</span>
+            <span class="text-slate-400">•</span>
+            <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <span class="text-rose-600 font-black">Zero Server Tracking</span>
+        </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] group-hover:shadow-[0_6px_20px_rgba(255,32,64,0.5)] group-hover:scale-105 transition-all duration-300 border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 0 2px 4px rgba(0,0,0,0.25);">W</span>
+            </div>
+            <div class="flex flex-col font-sans justify-center">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">wheel of names</span>
+                    <span class="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider rounded bg-indigo-50 text-indigo-700 border border-indigo-200">PRO</span>
+                </div>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">ONLINE</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <a href="/tools" class="hover:text-[#ff2040] transition duration-200 text-slate-800 font-bold">Tools Directory</a>
+                <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-[#ff2040] font-black">Guides & Hub</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About Us</a>
+                <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
+                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+                <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] hover:shadow-[0_6px_20px_rgba(255,32,64,0.45)] transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer">
+                    <span>🎡</span> <span>Spin Wheel</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex lg:hidden items-center gap-2.5">
+            <button id="menu-toggle" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex flex-col gap-4">
+            <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black tracking-widest uppercase text-sm py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2">
+                <span>🎡</span> <span>Spin Main Wheel</span>
+            </a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Home</a>
+                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Tools</a>
+                <a href="/blog" class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-black text-center text-[#ff2040]">Guides Hub</a>
+                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">About Us</a>
+                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">FAQ</a>
+                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Contact</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Schema.org Article & BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide#article",
+      "headline": "Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools, and Mathematical Fairness Explained",
+      "description": "An algorithmic breakdown of why Math.random() fails high-stakes audits, how Web Crypto API hardware entropy works, and the statistical proofs required for uniform distribution.",
+      "image": "https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png",
+      "author": {
+        "@type": "Person",
+        "name": "Upendra Yadav",
+        "jobTitle": "Lead Algorithm Engineer & Educational Software Architect",
+        "url": "https://wheelofnames-usa.com/about-us"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Wheel of Names",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://wheelofnames-usa.com/favicon.svg"
+        }
+      },
+      "datePublished": "2026-09-17",
+      "dateModified": "2026-09-22",
+      "mainEntityOfPage": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wheelofnames-usa.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides Hub", "item": "https://wheelofnames-usa.com/blog" },
+        { "@type": "ListItem", "position": 3, "name": "PRNG vs CSPRNG Randomness Guide", "item": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide" }
+      ]
+    }
+  ]
+}
+</script>
+
+<main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full">
+    <!-- Breadcrumbs -->
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-rose-600 transition font-bold">Home</a>
+        <span>/</span>
+        <a href="/blog" class="hover:text-rose-600 transition font-bold">Guides</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold truncate">PRNG vs CSPRNG Randomness</span>
+    </nav>
+
+    <!-- Header Meta -->
+    <header class="mb-10 text-left border-b border-slate-200 pb-8">
+        <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-black uppercase tracking-wider">Computer Science & Algorithms</span>
+            <span class="text-xs text-slate-400 font-semibold">12 Min Read</span>
+            <span class="text-xs text-slate-400">• Updated September 2026</span>
+        </div>
+        <h1 class="text-3xl sm:text-4.5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+            Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools, and Mathematical Fairness Explained
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            Computers are deterministic execution machines. How can software generate genuine unpredictability, and why does standard JavaScript <code>Math.random()</code> present risks for competitive giveaways?
+        </p>
+        <div class="mt-6 flex items-center gap-4 pt-4 border-t border-slate-100">
+            <div class="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-sm">UY</div>
+            <div>
+                <p class="text-sm font-bold text-slate-900"><a href="/about-us" class="hover:underline">Upendra Yadav</a></p>
+                <p class="text-xs text-slate-500">Lead Algorithm Engineer & Educational Software Architect</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Body -->
+    <article class="prose max-w-none text-left">
+        <h2>The Core Problem: Deterministic Hardware</h2>
+        <p>
+            To understand digital randomness, one must confront a fundamental physical paradox: <strong>classical microprocessors are deterministic state machines</strong>. Given an identical internal register state and an identical sequence of clock cycles, a computer CPU will execute the identical instructions and yield the identical output with 100% mathematical certainty.
+        </p>
+        <p>
+            True physical randomness (such as atmospheric thermal noise or radioactive decay) does not exist inside standard silicon logic gates. Consequently, computer scientists have devised two distinct paradigms for simulating unpredictability:
+        </p>
+        <ol>
+            <li><strong>Pseudo-Random Number Generators (PRNG)</strong>: Algorithmic mathematical recurrence formulas designed for rapid calculations, animations, and game rendering.</li>
+            <li><strong>Cryptographically Secure Pseudo-Random Number Generators (CSPRNG)</strong>: High-entropy cryptographic primitives seeded by physical operating system environmental noise, designed for encryption keys, banking tokens, and fair verifiable lotteries.</li>
+        </ol>
+
+        <h2>Why Standard <code>Math.random()</code> Is Inadequate for High-Stakes Draws</h2>
+        <p>
+            Nearly all novice developers build decision wheels and sweepstakes pickers using JavaScript's native <code>Math.random()</code>. While suitable for simple visual oscillations, <code>Math.random()</code> is structurally unsafe for competitive draws, lotteries, or high-value giveaways:
+        </p>
+        <ul>
+            <li><strong>Predictable Internal State:</strong> In Google Chrome's V8 engine, <code>Math.random()</code> is powered by an algorithm named <strong>Xoroshiro128+</strong>. While exceptionally fast, its internal state consists of only two 64-bit integers. An observer who records merely a few consecutive outputs can reconstruct the state matrix and predict every subsequent number with 100% mathematical precision.</li>
+            <li><strong>Non-Cryptographic Seeding:</strong> Most browser engines seed their PRNG upon process initialization using simple timestamp derivatives. If two clients execute near-identical thread schedules, subtle bias patterns emerge.</li>
+            <li><strong>Vulnerability to Exploit Scripts:</strong> In competitive community lotteries or esports giveaways, malicious participants can manipulate seed inputs or anticipate output clusters to secure unfair advantages.</li>
+        </ul>
+
+        <h2>How Cryptographic Randomness Works (The CSPRNG Standard)</h2>
+        <p>
+            To achieve true uncompromised fairness, modern web applications leverage the W3C <strong>Web Cryptography API</strong> (<code>window.crypto.getRandomValues</code>).
+        </p>
+        <p>
+            Unlike <code>Math.random()</code>, a CSPRNG collects unpredictability from the operating system's <strong>entropy pool</strong>. This entropy pool gathers micro-variations from physical hardware:
+        </p>
+        <ul>
+            <li>Minute microsecond timing jitters between keystrokes and pointer coordinates.</li>
+            <li>Thermal fluctuations in CPU voltage regulators.</li>
+            <li>Interrupt timing from hardware network interface cards (NICs) and spinning disk drive controllers.</li>
+        </ul>
+        <p>
+            This physical chaos is continually hashed through NIST-approved cryptographic primitives (such as SHA-256 or ChaCha20) to produce cryptographically uniform 32-bit unsigned integers:
+        </p>
+        <pre><code>function getCryptoRandom() {
+    if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+        const buffer = new Uint32Array(1);
+        window.crypto.getRandomValues(buffer);
+        // Divide by 2^32 to map precisely into [0, 1) interval
+        return buffer[0] / 4294967296;
+    }
+    // Safe graceful fallback for non-browser runtime environments
+    return Math.random();
+}</code></pre>
+
+        <h2>Validating Statistical Fairness: The Pearson Chi-Square Test</h2>
+        <p>
+            How does an engineer prove that a decision wheel is mathematically unbiased? The gold standard in statistical validation is the <strong>Pearson Chi-Square (( chi^2 )) Goodness-of-Fit Test</strong>.
+        </p>
+        <p>
+            In a perfectly fair wheel with ( k ) slices, each slice has an expected probability:
+        </p>
+        <blockquote>
+            ( E_i = rac{N}{k} ) (where ( N ) is the total number of experimental trials).
+        </blockquote>
+        <p>
+            The test statistic is formulated as:
+        </p>
+        <blockquote>
+            ( chi^2 = sum_{i=1}^{k} rac{(O_i - E_i)^2}{E_i} )
+        </blockquote>
+        <p>
+            Where ( O_i ) represents the observed count of wins for slice ( i ). If the resulting ( chi^2 ) value falls below the critical threshold for ( k - 1 ) degrees of freedom at a significance level of ( alpha = 0.001 ), the null hypothesis of uniform distribution cannot be rejected.
+        </p>
+        <p>
+            At Wheel of Names, our automated continuous integration test suite executes a <strong>10,000-spin Pearson Chi-Square test</strong> on every build to guarantee zero deviation from true mathematical uniformity before any code reaches production.
+        </p>
+
+        <h2>Angular Physics & Pointer Mapping</h2>
+        <p>
+            Generating an unbiased float in ( [0, 1) ) is only half the engineering challenge; mapping that number onto a 2D HTML5 canvas wheel with kinetic deceleration requires rigorous geometry.
+        </p>
+        <p>
+            On our canvas, the wheel rotates clockwise under a top pointer positioned at angle ( 	heta_{pointer} = rac{3pi}{2} ) radians (270 degrees). If the wheel terminates at net rotational angle ( Theta ), the winning slice index ( S ) is determined by calculating the normalized modular arc:
+        </p>
+        <pre><code>// Arc width allocated per slice
+const sliceAngle = (2 * Math.PI) / totalSlices;
+
+// Normalize wheel angle to [0, 2*PI)
+const normalizedAngle = ((currentAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+
+// Calculate relative angle directly beneath the top pointer
+const relativePointerAngle = ((1.5 * Math.PI - normalizedAngle) + (2 * Math.PI)) % (2 * Math.PI);
+
+// Precise index mapping
+const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
+
+        <h2>Summary: The Three Pillars of Trustworthy Randomness</h2>
+        <p>
+            Whenever evaluating an online selection utility or decision tool, inspect three technical dimensions:
+        </p>
+        <ol>
+            <li><strong>Entropy Source:</strong> Does the platform invoke <code>crypto.getRandomValues()</code> rather than basic <code>Math.random()</code>?</li>
+            <li><strong>Zero-Server Architecture:</strong> Are numbers computed entirely within your local browser runtime, or sent to a remote server where results could be pre-selected or manipulated?</li>
+            <li><strong>Statistical Openness:</strong> Does the codebase feature public unit and statistical regression tests?</li>
+        </ol>
+        <p>
+            By adhering strictly to client-side CSPRNG entropy and verified geometric angular mapping, Wheel of Names delivers a transparent, verifiable, and zero-compromise foundation for educators, developers, and organizers worldwide.
+        </p>
+    </article>
+
+    <!-- Post Article CTA -->
+    <div class="mt-12 p-8 bg-blue-50 border border-blue-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+            <h3 class="text-lg font-black text-slate-900">Experience Cryptographic Random Selection</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Spin the main wheel backed by high-entropy Web Crypto client-side PRNG.</p>
+        </div>
+        <a href="/#wheel-container" class="px-6 py-3 bg-[#ff2040] hover:bg-[#e61c39] text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex-shrink-0">
+            Spin Main Wheel 🎡
+        </a>
+    </div>
+</main>
+
+<footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-16 pb-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-indigo-900/40 text-left">
+            <!-- Brand Column -->
+            <div class="flex flex-col gap-4">
+                <a href="/" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2040] to-[#ff6b8b] flex items-center justify-center shadow-[0_0_20px_rgba(255,32,64,0.4)]">
+                        <span class="text-white font-black text-2xl italic">W</span>
+                    </div>
+                    <div class="flex flex-col text-white font-sans">
+                        <span class="text-[0.62rem] tracking-[0.2em] font-bold text-slate-400 uppercase">wheel of names</span>
+                        <span class="text-xl font-black tracking-widest leading-none text-white">ONLINE</span>
+                    </div>
+                </a>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    The premier free, client-side decision-making platform. High-entropy cryptographic random selection for educators, remote engineering teams, streamers, and organizers.
+                </p>
+                <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guides Column -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-rose-400">📚</span> <span>Guides & Resources</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/blog/classroom-random-selection-guide" class="hover:text-[#ff4365] transition">Classroom Participation Guide</a></li>
+                    <li><a href="/blog/prng-vs-csprng-randomness-guide" class="hover:text-[#ff4365] transition">PRNG vs CSPRNG Randomness</a></li>
+                    <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-[#ff4365] transition">Social Media Giveaway Rules</a></li>
+                    <li><a href="/blog/gamification-agile-team-standups" class="hover:text-[#ff4365] transition">Agile Scrum Standup Gamification</a></li>
+                    <li><a href="/blog/psychology-of-decision-fatigue" class="hover:text-[#ff4365] transition">Cognitive Decision Fatigue</a></li>
+                    <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">Explore All Guides →</a></li>
+                </ul>
+            </div>
+
+            <!-- Popular Wheels -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-emerald-400">🎡</span> <span>Popular Wheels</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/tools/classroom-picker" class="hover:text-[#ff4365] transition">Classroom Student Picker</a></li>
+                    <li><a href="/tools/team-picker-wheel" class="hover:text-[#ff4365] transition">Random Team Generator</a></li>
+                    <li><a href="/tools/yes-no-picker-wheel" class="hover:text-[#ff4365] transition">Yes or No Decision Wheel</a></li>
+                    <li><a href="/tools/number-picker-wheel" class="hover:text-[#ff4365] transition">Random Number Generator</a></li>
+                    <li><a href="/tools/dinner-decider" class="hover:text-[#ff4365] transition">Dinner & Takeout Decider</a></li>
+                    <li><a href="/tools/picker-wheel" class="hover:text-[#ff4365] transition">Universal Picker Wheel</a></li>
+                    <li><a href="/tools" class="hover:text-[#ff4365] transition text-indigo-300 font-bold">Browse All 35 Wheels →</a></li>
+                </ul>
+            </div>
+
+            <!-- Transparency & Company -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-blue-400">🛡️</span> <span>Company & Trust</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
+                    <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
+                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Logs)</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
+                    <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
+                    <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 Wheel of Names (<a href="/" class="hover:text-indigo-400 transition">wheelofnames-usa.com</a>). All rights reserved.</p>
+            <div class="flex items-center gap-4 text-[11px]">
+                <span class="inline-flex items-center gap-1 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> System Operational
+                </span>
+                <span class="hidden sm:inline text-slate-600">•</span>
+                <span>Cryptographic PRNG Enabled</span>
+                <span class="hidden sm:inline text-slate-600">•</span>
+                <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:text-indigo-300 transition font-bold">Back to Top ↑</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+</script>
+</body>
+</html>

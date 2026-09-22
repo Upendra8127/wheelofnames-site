@@ -51,14 +51,19 @@ RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/tools/([^/]+)\.html [NC]
 RewriteCond %1 !^index$ [NC]
 RewriteRule ^ tools/%1 [R=301,L]
 
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/blog/([^/]+)\.html [NC]
+RewriteCond %1 !^index$ [NC]
+RewriteRule ^ blog/%1 [R=301,L]
+
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/([^/]+)\.html [NC]
 RewriteCond %1 !^index$ [NC]
 RewriteRule ^ %1 [R=301,L]
 
 # ----------------------------------------------------------------------
-# 6. INTERNAL REWRITE: Serve tools directory index
+# 6. INTERNAL REWRITE: Serve tools and blog directory index
 # ----------------------------------------------------------------------
 RewriteRule ^tools/?$ tools/index.html [L,QSA]
+RewriteRule ^blog/?$ blog/index.html [L,QSA]
 
 # ----------------------------------------------------------------------
 # 7. INTERNAL REWRITE: Extensionless URLs to .html files
