@@ -112,9 +112,14 @@ RewriteRule ^(.*)$ $1.html [L,QSA]
     FileETag None
 
     # ACTIVE CACHE MANAGEMENT: HTML & Web Pages
-    # Revalidate HTML so users quickly receive latest releases
+    # Clean standard revalidation for high Core Web Vitals and seamless search indexing
     <FilesMatch "\.(html|htm|php)$">
-        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+
+    # SITEMAP & FEEDS: Allow Googlebot to crawl URLs from sitemaps without indexing raw XML as a search result
+    <FilesMatch "\.xml$">
+        Header set X-Robots-Tag "noindex, follow"
     </FilesMatch>
 
     # PERFORMANCE CACHING: JavaScript & CSS
