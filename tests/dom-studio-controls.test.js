@@ -272,21 +272,53 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.equal(window.multiWheelManager.wheels.length, 3, 'Should add strictly 1 wheel (total 3)');
         assert.equal(window.multiWheelManager.wheels[2].names.join(','), 'Pizza,Sushi,Tacos,Burgers', 'Wheel 3 should replicate entries');
 
-        // Verify Voice Announcer is disabled for sub-wheels
+        // Verify Voice Announcer is enabled for individual runs matching single wheel
         window.multiWheelManager.wheels.forEach(w => {
             if (w.engine) {
-                assert.equal(w.engine.voiceAnnouncerEnabled, false, 'Voice announcer must be disabled for sub-wheels');
+                assert.equal(w.engine.voiceAnnouncerEnabled, true, 'Voice announcer should be active for individual runs');
             }
         });
 
-        // Verify Individual Wheel Winner Modal without Voice Announcement
-        const firstEngine = window.multiWheelManager.wheels[0].engine;
-        assert.ok(firstEngine, 'First sub-wheel engine must exist');
-        window.multiWheelManager.showSingleWinnerModal(window.multiWheelManager.wheels[0].title, 'Pizza');
+        // Verify Individual Wheel Winner Modal with full Single Wheel Parity (Copy, Certificate, Remove, Close)
+        const firstWheel = window.multiWheelManager.wheels[0];
+        window.multiWheelManager.showSingleWinnerModal(firstWheel, 'Pizza');
         const singleModal = window.document.getElementById('multi-single-winner-modal');
         assert.ok(singleModal && !singleModal.classList.contains('hidden'), 'multi-single-winner-modal must be displayed on screen');
         assert.ok(singleModal.textContent.includes('Pizza'), 'Modal must show the winner');
-        assert.ok(singleModal.textContent.includes(window.multiWheelManager.wheels[0].title), 'Modal must show the wheel title');
+        assert.ok(singleModal.textContent.includes(firstWheel.title.toUpperCase()), 'Modal must show the wheel title');
+
+        const singleCertBtn = singleModal.querySelector('#multi-single-cert-btn');
+        assert.ok(singleCertBtn, 'Certificate button must exist');
+        const singleRemoveBtn = singleModal.querySelector('#multi-single-remove-btn');
+        assert.ok(singleRemoveBtn, 'Remove button must exist');
+
+        // Test removing winner from individual wheel
+        singleRemoveBtn.click();
+        assert.equal(firstWheel.names.includes('Pizza'), false, 'Pizza should be removed from Wheel 1');
+        assert.ok(singleModal.classList.contains('hidden'), 'Modal should close after remove');
+
+        // Test Multi-Wheel Winner Modal with Row Remove and Remove All Winners buttons
+        const multiResults = [
+            { title: 'Wheel 2', winner: 'Sushi', wheelIndex: 1 },
+            { title: 'Wheel 3', winner: 'Tacos', wheelIndex: 2 }
+        ];
+        window.multiWheelManager.showMultiWinnerModal(multiResults);
+        const multiModal = window.document.getElementById('multi-winner-modal');
+        assert.ok(multiModal && !multiModal.classList.contains('hidden'), 'multi-winner-modal must be displayed');
+
+        const rowRemoveBtns = multiModal.querySelectorAll('.multi-row-remove-btn');
+        assert.equal(rowRemoveBtns.length, 2, 'Should have 2 individual remove buttons');
+
+        // Click row remove on first result (Sushi from Wheel 2)
+        rowRemoveBtns[0].click();
+        assert.equal(window.multiWheelManager.wheels[1].names.includes('Sushi'), false, 'Sushi should be removed from Wheel 2');
+        assert.ok(rowRemoveBtns[0].textContent.includes('Removed'), 'Button text should update to Removed');
+
+        // Click Remove All Winners
+        const removeAllBtn = multiModal.querySelector('#multi-remove-all-winners-btn');
+        assert.ok(removeAllBtn, 'Remove All Winners button must exist');
+        removeAllBtn.click();
+        assert.equal(window.multiWheelManager.wheels[2].names.includes('Tacos'), false, 'Tacos should be removed from Wheel 3');
     });
 });
 

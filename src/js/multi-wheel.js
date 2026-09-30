@@ -262,7 +262,9 @@ class MultiWheelManager {
             engine.names = [...w.names];
             engine.currentPalette = w.palette || (idx % 2 === 0 ? 'classic' : 'sunset');
             engine.suppressWinnerModal = true;
-            engine.voiceAnnouncerEnabled = false; // Never speak via Web Speech API in multi-wheel!
+            // Enable voice announcer and confetti for individual runs matching single wheel
+            engine.voiceAnnouncerEnabled = safeStorage.getItem('wheel_voice_enabled') !== 'false';
+            engine.suppressConfetti = false;
             engine.updateNames(w.names);
             engine.resize();
             
@@ -274,9 +276,12 @@ class MultiWheelManager {
                     winnerEl.innerHTML = `🏆 <span class="text-emerald-600">${escapeHtml(winner)}</span>`;
                 }
 
-                // When spinning an individual wheel, show the winner modal displaying wheel name and winner without voice
+                // When spinning an individual wheel, provide full single-wheel parity (voice announcement & rich modal)
                 if (!this.isSpinningAll) {
-                    this.showSingleWinnerModal(w.title, winner);
+                    if (engine.voiceAnnouncerEnabled && typeof engine.speakWinner === 'function') {
+                        engine.speakWinner(winner);
+                    }
+                    this.showSingleWinnerModal(w, winner);
                 }
             };
 
@@ -488,23 +493,39 @@ class MultiWheelManager {
             spinAllBtn.classList.add('opacity-75', 'cursor-not-allowed');
         }
 
+        // Suppress individual sub-wheel confetti & voice announcements during spin-all
+        this.wheels.forEach(w => {
+            if (w.engine) {
+                w.engine.suppressConfetti = true;
+                w.engine.voiceAnnouncerEnabled = false;
+            }
+        });
+
         let completedCount = 0;
         const total = this.wheels.length;
         const results = [];
 
         this.wheels.forEach((w, idx) => {
-            // Stagger durations: 4.8s, 5.2s, 5.6s, 6.0s for dramatic casino cascade
+            // Stagger durations: 4.8s, 5.2s, 5.6s, 6.0s for dramatic cascade
             const duration = 4.8 + (idx * 0.45);
             
             // Hook completion
             const origOnSpinComplete = w.engine.onSpinComplete;
             w.engine.onSpinComplete = (winner) => {
                 if (origOnSpinComplete) origOnSpinComplete(winner);
-                results[idx] = { title: w.title, winner };
+                results[idx] = { title: w.title, winner, wheelIndex: idx };
                 completedCount++;
 
                 if (completedCount === total) {
                     this.isSpinningAll = false;
+                    // Restore sub-wheels properties for subsequent individual spins
+                    this.wheels.forEach(subW => {
+                        if (subW.engine) {
+                            subW.engine.suppressConfetti = false;
+                            subW.engine.voiceAnnouncerEnabled = safeStorage.getItem('wheel_voice_enabled') !== 'false';
+                        }
+                    });
+
                     if (spinAllBtn) {
                         spinAllBtn.disabled = false;
                         spinAllBtn.classList.remove('opacity-75', 'cursor-not-allowed');
@@ -517,7 +538,7 @@ class MultiWheelManager {
         });
     }
 
-    showSingleWinnerModal(wheelTitle, winner) {
+    showSingleWinnerModal(wheelObj, winner) {
         let modal = document.getElementById('multi-single-winner-modal');
         if (!modal) {
             modal = document.createElement('div');
@@ -526,23 +547,41 @@ class MultiWheelManager {
             document.body.appendChild(modal);
         }
 
+        const wheelTitle = typeof wheelObj === 'string' ? wheelObj : (wheelObj ? wheelObj.title : 'Wheel');
+        let wheelIdx = -1;
+        if (typeof wheelObj === 'object' && wheelObj) {
+            wheelIdx = this.wheels.indexOf(wheelObj);
+        } else if (typeof wheelObj === 'string') {
+            wheelIdx = this.wheels.findIndex(w => w.title === wheelObj);
+        }
+
         modal.innerHTML = `
-            <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center flex flex-col items-center gap-4 relative animate-in fade-in zoom-in-95 duration-200 shadow-2xl border border-slate-200">
-                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg">
+            <div class="modal-animate bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center max-w-lg w-full relative border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-500 border border-amber-200 text-3xl flex items-center justify-center mx-auto mb-3 shadow-sm">
                     🏆
                 </div>
-                <div class="w-full">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">${escapeHtml(wheelTitle)}</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 break-words">
-                        ${escapeHtml(winner)}
-                    </h2>
+                <div class="inline-block px-3.5 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-black uppercase tracking-wider mb-2 border border-slate-700">
+                    ★ ${escapeHtml(wheelTitle.toUpperCase())} WINNER ★
                 </div>
-                <div class="w-full pt-1 flex gap-2">
-                    <button id="multi-single-copy-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1 active:scale-95">
+                <h2 class="text-3xl sm:text-5xl font-black text-slate-900 break-words my-3">
+                    ${escapeHtml(winner)}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mb-5 max-w-md mx-auto leading-relaxed">
+                    Selected fairly and cryptographically using client-side PRNG.
+                </p>
+                
+                <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+                    <button id="multi-single-copy-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md cursor-pointer active:scale-95">
                         <span>📋</span> <span>Copy</span>
                     </button>
-                    <button id="multi-single-close-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm tracking-wider uppercase transition shadow-md cursor-pointer active:scale-95">
-                        Continue
+                    <button id="multi-single-cert-btn" class="bg-amber-500 hover:bg-amber-600 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md hover:scale-105 cursor-pointer active:scale-95">
+                        <span>📜</span> <span>Certificate</span>
+                    </button>
+                    <button id="multi-single-remove-btn" class="bg-rose-500 hover:bg-rose-600 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md cursor-pointer active:scale-95">
+                        <span>🗑️</span> <span>Remove</span>
+                    </button>
+                    <button id="multi-single-close-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-3 rounded-xl transition border border-slate-200 cursor-pointer active:scale-95">
+                        Close
                     </button>
                 </div>
             </div>
@@ -550,20 +589,63 @@ class MultiWheelManager {
 
         modal.classList.remove('hidden');
 
+        // Confetti burst
         if (typeof confetti === 'function') {
-            try { confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }); } catch(e) {}
+            try { confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } }); } catch(e) {}
         }
 
+        // Copy button
         const copyBtn = modal.querySelector('#multi-single-copy-btn');
         if (copyBtn) {
             copyBtn.onclick = () => {
                 navigator.clipboard.writeText(`${wheelTitle}: ${winner}`).then(() => {
                     copyBtn.textContent = '✓ Copied!';
                     setTimeout(() => { copyBtn.innerHTML = '<span>📋</span> <span>Copy</span>'; }, 2000);
+                    if (typeof showToast === 'function') showToast(`<span>📋</span> <span>Copied "${winner}" to clipboard!</span>`);
                 }).catch(() => {});
             };
         }
 
+        // Certificate button
+        const certBtn = modal.querySelector('#multi-single-cert-btn');
+        if (certBtn) {
+            certBtn.onclick = () => {
+                modal.classList.add('hidden');
+                if (typeof window.openCertificateModal === 'function') {
+                    window.openCertificateModal(winner, wheelTitle);
+                } else if (typeof window.generateWinnerCertificate === 'function') {
+                    window.generateWinnerCertificate(winner, wheelTitle);
+                }
+            };
+        }
+
+        // Remove button
+        const removeBtn = modal.querySelector('#multi-single-remove-btn');
+        if (removeBtn) {
+            removeBtn.onclick = () => {
+                let target = null;
+                if (wheelIdx >= 0) target = this.wheels[wheelIdx];
+                else if (typeof wheelObj === 'object') target = wheelObj;
+
+                if (target) {
+                    target.names = target.names.filter(n => n !== winner);
+                    if (target.engine) {
+                        target.engine.names = [...target.names];
+                        target.engine.updateNames(target.names);
+                    }
+                    const badge = this.container.querySelector(`#multi-badge-${wheelIdx >= 0 ? wheelIdx : 0}`);
+                    if (badge) badge.textContent = `${target.names.length} items`;
+                    this.saveState();
+                    this.syncToStudio();
+                }
+                modal.classList.add('hidden');
+                if (typeof showToast === 'function') {
+                    showToast(`<span>🗑️</span> <span>Removed "${winner}" from ${wheelTitle}</span>`);
+                }
+            };
+        }
+
+        // Close button
         const closeBtn = modal.querySelector('#multi-single-close-btn');
         if (closeBtn) {
             closeBtn.onclick = () => modal.classList.add('hidden');
@@ -598,10 +680,10 @@ class MultiWheelManager {
                     <p class="text-xs text-slate-500 mt-1">Provably fair cryptographic outcome across all ${results.length} wheels</p>
                 </div>
 
-                <!-- Individual Winner Cards -->
+                <!-- Individual Winner Cards with individual Remove button -->
                 <div class="w-full flex flex-col gap-2.5">
                     ${results.map((r, i) => `
-                        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:bg-slate-100/70 transition">
+                        <div class="flex items-center justify-between p-3 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:bg-slate-100/70 transition gap-2" id="multi-result-row-${i}">
                             <div class="flex items-center gap-2.5 min-w-0 text-left">
                                 <span class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-black flex items-center justify-center flex-shrink-0">
                                     ${i + 1}
@@ -611,35 +693,36 @@ class MultiWheelManager {
                                     <div class="text-base sm:text-lg font-black text-slate-900 truncate">${escapeHtml(r.winner)}</div>
                                 </div>
                             </div>
-                            <span class="text-xs font-black text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 flex-shrink-0">
-                                Winner
-                            </span>
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                <button type="button" class="multi-row-remove-btn py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition flex items-center gap-1 cursor-pointer active:scale-95" data-wheel-idx="${r.wheelIndex !== undefined ? r.wheelIndex : i}" data-winner="${escapeHtml(r.winner)}" title="Remove ${escapeHtml(r.winner)} from ${escapeHtml(r.title)}">
+                                    <span>🗑️</span> <span>Remove</span>
+                                </button>
+                            </div>
                         </div>
                     `).join('')}
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="w-full grid grid-cols-2 gap-2.5 pt-2">
-                    <button id="multi-copy-results-btn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
-                        <span>📋</span> <span>Copy Result</span>
+                <!-- Action Buttons: Copy All, Remove All Winners, Spin Again -->
+                <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                    <button id="multi-copy-results-btn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
+                        <span>📋</span> <span>Copy All</span>
                     </button>
-                    <button id="multi-remove-winners-btn" type="button" class="py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#ff2040] border border-rose-200 font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
-                        <span>🗑️</span> <span>Remove Winners</span>
+                    <button id="multi-remove-all-winners-btn" type="button" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
+                        <span>🗑️</span> <span>Remove All</span>
+                    </button>
+                    <button id="multi-modal-close-btn" type="button" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
+                        <span>🎡</span> <span>Spin Again</span>
                     </button>
                 </div>
-
-                <button id="multi-modal-close-btn" type="button" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm tracking-wider uppercase transition shadow-md cursor-pointer">
-                    Spin Again
-                </button>
             </div>
         `;
 
         modal.classList.remove('hidden');
 
-        // Confetti burst
+        // Confetti burst ONCE at the end of spin-all
         if (typeof confetti === 'function') {
             try {
-                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                confetti({ particleCount: 160, spread: 75, origin: { y: 0.6 } });
             } catch(e) {}
         }
 
@@ -650,29 +733,72 @@ class MultiWheelManager {
                 const text = results.map(r => `${r.title}: ${r.winner}`).join(' | ');
                 navigator.clipboard.writeText(text).then(() => {
                     copyBtn.textContent = '✓ Copied!';
-                    setTimeout(() => { copyBtn.innerHTML = '<span>📋</span> <span>Copy Result</span>'; }, 2000);
+                    setTimeout(() => { copyBtn.innerHTML = '<span>📋</span> <span>Copy All</span>'; }, 2000);
+                    if (typeof showToast === 'function') showToast('<span>📋</span> <span>Copied all results!</span>');
                 }).catch(() => {});
             };
         }
 
-        // Remove Winners button
-        const removeBtn = modal.querySelector('#multi-remove-winners-btn');
-        if (removeBtn) {
-            removeBtn.onclick = () => {
-                results.forEach((r, idx) => {
-                    this.wheels[idx].names = this.wheels[idx].names.filter(n => n !== r.winner);
-                    if (this.wheels[idx].engine) {
-                        this.wheels[idx].engine.names = [...this.wheels[idx].names];
-                        this.wheels[idx].engine.updateNames();
+        // Individual Row Remove buttons
+        modal.querySelectorAll('.multi-row-remove-btn').forEach(btn => {
+            btn.onclick = () => {
+                const wIdx = parseInt(btn.getAttribute('data-wheel-idx'), 10);
+                const wName = btn.getAttribute('data-winner');
+                const targetW = this.wheels[wIdx];
+                if (targetW) {
+                    targetW.names = targetW.names.filter(n => n !== wName);
+                    if (targetW.engine) {
+                        targetW.engine.names = [...targetW.names];
+                        targetW.engine.updateNames(targetW.names);
                     }
-                    const badge = this.container.querySelector(`#multi-badge-${idx}`);
-                    if (badge) badge.textContent = `${this.wheels[idx].names.length} items`;
+                    const badge = this.container.querySelector(`#multi-badge-${wIdx}`);
+                    if (badge) badge.textContent = `${targetW.names.length} items`;
+                    this.saveState();
+                    this.syncToStudio();
+
+                    btn.disabled = true;
+                    btn.className = 'py-1.5 px-3 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold cursor-not-allowed';
+                    btn.innerHTML = '<span>✓</span> <span>Removed</span>';
+
+                    if (typeof showToast === 'function') {
+                        showToast(`<span>🗑️</span> <span>Removed "${wName}" from ${targetW.title}</span>`);
+                    }
+                }
+            };
+        });
+
+        // Remove All Winners button
+        const removeAllBtn = modal.querySelector('#multi-remove-all-winners-btn');
+        if (removeAllBtn) {
+            removeAllBtn.onclick = () => {
+                results.forEach(r => {
+                    const wIdx = r.wheelIndex !== undefined ? r.wheelIndex : results.indexOf(r);
+                    const targetW = this.wheels[wIdx];
+                    if (targetW) {
+                        targetW.names = targetW.names.filter(n => n !== r.winner);
+                        if (targetW.engine) {
+                            targetW.engine.names = [...targetW.names];
+                            targetW.engine.updateNames(targetW.names);
+                        }
+                        const badge = this.container.querySelector(`#multi-badge-${wIdx}`);
+                        if (badge) badge.textContent = `${targetW.names.length} items`;
+                    }
                 });
                 this.saveState();
                 this.syncToStudio();
-                modal.classList.add('hidden');
+
+                modal.querySelectorAll('.multi-row-remove-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.className = 'py-1.5 px-3 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold cursor-not-allowed';
+                    btn.innerHTML = '<span>✓</span> <span>Removed</span>';
+                });
+
+                removeAllBtn.disabled = true;
+                removeAllBtn.className = 'py-2.5 px-3 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-black text-xs cursor-not-allowed';
+                removeAllBtn.innerHTML = '<span>✓</span> <span>All Winners Removed</span>';
+
                 if (typeof showToast === 'function') {
-                    showToast('<span>🗑️</span> <span>Winning entries removed from wheels</span>');
+                    showToast('<span>🗑️</span> <span>All winners removed from wheels</span>');
                 }
             };
         }
@@ -682,6 +808,9 @@ class MultiWheelManager {
         if (closeBtn) {
             closeBtn.onclick = () => modal.classList.add('hidden');
         }
+        modal.onclick = (e) => {
+            if (e.target === modal) modal.classList.add('hidden');
+        };
     }
 
     // -------------------------------------------------------------

@@ -482,6 +482,7 @@ function generateWinnerCertificate(winnerName, toolKey) {
 window.generateWinnerCertificate = generateWinnerCertificate;
 
 function openCertificateModal(winnerName, toolKey) {
+    window.openCertificateModal = openCertificateModal;
     const certModal = document.getElementById('certificate-modal');
     const certCanvas = document.getElementById('cert-canvas');
     if (!certModal) {

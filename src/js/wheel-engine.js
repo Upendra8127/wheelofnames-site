@@ -97,6 +97,7 @@ class WheelEngine {
         this.removeDuplicates = false;
         this.applauseEnabled = true;
         this.confettiEnabled = true;
+        this.suppressConfetti = false;
         this.popupWinMessage = 'The Winner Is';
         this.customWinMessageActive = false;
         this.backgroundImage = null;
@@ -981,7 +982,9 @@ class WheelEngine {
 
         // Trigger Audio Fanfare & Confetti
         this.playFanfare();
-        this.triggerConfetti();
+        if (!this.suppressConfetti) {
+            this.triggerConfetti();
+        }
 
         // Speak winner via Web Speech API (only if modal is not suppressed and voice announcer is enabled)
         if (!this.suppressWinnerModal && this.voiceAnnouncerEnabled) {
