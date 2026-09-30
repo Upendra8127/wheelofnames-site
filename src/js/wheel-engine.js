@@ -402,12 +402,15 @@ class WheelEngine {
 
     resize() {
         if (!this.els.canvas || !this.els.canvas.parentElement) return;
-        this.dpr = window.devicePixelRatio || 1;
+        this.dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 1;
         const container = this.els.canvas.parentElement;
         const rect = container.getBoundingClientRect();
-        const size = Math.min(rect.width, rect.height || rect.width);
+        let size = Math.min(rect.width, rect.height || rect.width);
 
-        if (size <= 0) return;
+        if (size <= 0) {
+            size = container.clientWidth || container.offsetWidth || 300;
+        }
+        if (size <= 0) size = 300;
 
         this.width = size * this.dpr;
         this.height = size * this.dpr;
@@ -460,9 +463,24 @@ class WheelEngine {
         return parsed;
     }
 
-    updateNames() {
-        if (!this.els.nameInput) return;
-        let entries = this.parseEntries(this.els.nameInput.value);
+    updateNames(explicitNames) {
+        let rawText = '';
+        if (explicitNames && Array.isArray(explicitNames)) {
+            rawText = explicitNames.join('\n');
+        } else if (typeof explicitNames === 'string') {
+            rawText = explicitNames;
+        } else if (this.els.nameInput) {
+            rawText = this.els.nameInput.value;
+        } else if (this.names && this.names.length > 0) {
+            rawText = this.names.join('\n');
+        } else {
+            this.names = [];
+            this.items = [];
+            this.drawWheel();
+            return;
+        }
+
+        let entries = this.parseEntries(rawText);
 
         // Deduplication if removeDuplicates is enabled
         if (this.removeDuplicates) {

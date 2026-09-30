@@ -97,7 +97,7 @@ class MultiWheelManager {
                             <span>➕</span> <span>Add Wheel</span>
                         </button>
                         <button id="multi-shuffle-all-btn" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs border border-slate-200 shadow-2xs transition flex items-center gap-1.5 cursor-pointer active:scale-95" title="Shuffle all active wheels">
-                            <span>🔀</span> <span class="hidden xs:inline">Shuffle All</span>
+                            <span>🔀</span> <span>Shuffle All</span>
                         </button>
                         <button id="multi-spin-all-btn" type="button" class="py-2 px-5 rounded-xl bg-gradient-to-r from-[#ff2040] via-rose-500 to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer" title="Spin all wheels simultaneously!">
                             <span class="text-base animate-spin" style="animation-duration: 4s;">🎡</span> <span>Spin All Wheels</span>
@@ -266,9 +266,10 @@ class MultiWheelManager {
             // Instantiate WheelEngine with dedicated canvas
             const engine = new WheelEngine(canvas, null, null, null, spinBtn, null, null, null);
             engine.names = [...w.names];
-            engine.currentPalette = w.palette || 'classic';
+            engine.currentPalette = w.palette || (idx % 2 === 0 ? 'classic' : 'sunset');
             engine.suppressWinnerModal = true;
-            engine.updateNames();
+            engine.updateNames(w.names);
+            engine.resize();
             
             // On spin complete
             engine.onSpinComplete = (winner) => {
@@ -289,6 +290,10 @@ class MultiWheelManager {
 
             w.engine = engine;
         });
+
+        // Staggered resize to guarantee crisp canvas dimensions
+        setTimeout(() => this.resize(), 50);
+        setTimeout(() => this.resize(), 200);
     }
 
     selectWheel(index) {
@@ -562,17 +567,17 @@ class MultiWheelManager {
         if (!selectorBar) return;
 
         selectorBar.innerHTML = `
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between pb-1">
                 <span class="text-[11px] font-black uppercase tracking-wider text-indigo-700 flex items-center gap-1">
-                    <span>🎡🎡</span> <span>Active Wheel In Studio:</span>
+                    <span>🎡🎡</span> <span>Active Wheel in Studio:</span>
                 </span>
-                <span class="text-[10px] text-slate-400 font-bold">Select wheel to edit</span>
+                <span class="text-[10px] text-slate-400 font-bold">Click to edit</span>
             </div>
-            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <div class="grid grid-cols-2 gap-1.5 pt-0.5">
                 ${this.wheels.map((w, idx) => `
-                    <button type="button" class="studio-wheel-tab-btn px-2.5 py-1 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1 flex-shrink-0 ${idx === this.activeWheelIndex ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}" data-index="${idx}">
-                        <span>Wheel ${idx + 1}:</span>
-                        <span class="truncate max-w-[80px]">${escapeHtml(w.title)}</span>
+                    <button type="button" class="studio-wheel-tab-btn py-1.5 px-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-between gap-1 border ${idx === this.activeWheelIndex ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}" data-index="${idx}" title="Edit ${escapeHtml(w.title)}">
+                        <span class="truncate text-[11px]">🎡 ${escapeHtml(w.title)}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded-full font-bold flex-shrink-0 ${idx === this.activeWheelIndex ? 'bg-indigo-700 text-white' : 'bg-slate-200 text-slate-700'}">${w.names.length}</span>
                     </button>
                 `).join('')}
             </div>
