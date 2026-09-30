@@ -433,5 +433,5 @@ class TournamentBracket {
     }
 }
 
-// Export class globally
-window.TournamentBracket = TournamentBracket;
+if (typeof window !== 'undefined') window.TournamentBracket = TournamentBracket;
+if (typeof module !== 'undefined' && module.exports) module.exports = TournamentBracket;

@@ -1,3 +1,30 @@
+
+const safeStorage = {
+    getItem(key, fallback = null) {
+        try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+                const val = window.safeStorage.getItem(key);
+                return val !== null ? val : fallback;
+            }
+        } catch (e) {}
+        return fallback;
+    },
+    setItem(key, value) {
+        try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+                window.safeStorage.setItem(key, value);
+            }
+        } catch (e) {}
+    },
+    removeItem(key) {
+        try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+                window.safeStorage.removeItem(key);
+            }
+        } catch (e) {}
+    }
+};
+
 // wheel-engine.js - Next-Gen Canvas Physics, Audio Synthesis & Rendering Engine
 
 /**
@@ -53,13 +80,13 @@ class WheelEngine {
         // Customization & Settings
         this.currentPalette = 'classic';
         this.customColors = []; // Dynamic custom palette
-        this.soundProfile = localStorage.getItem('wheel_sound_theme') || 'casino'; // casino, arcade, bell, drumroll, wood, mute
-        this.soundVolume = localStorage.getItem('wheel_volume') !== null ? (parseFloat(localStorage.getItem('wheel_volume')) / 100) : 0.5; // default 50%
-        this.isMuted = localStorage.getItem('wheel_sound_muted') === 'true';
-        this.voiceAnnouncerEnabled = localStorage.getItem('wheel_voice_enabled') !== 'false';
-        this.voiceActor = localStorage.getItem('wheel_voice_actor') || '';
-        this.voiceVolume = localStorage.getItem('wheel_voice_volume') !== null ? (parseFloat(localStorage.getItem('wheel_voice_volume')) / 100) : 1.0; // default 100%
-        this.spinDuration = parseFloat(localStorage.getItem('wheel_spin_time') || 5); // seconds
+        this.soundProfile = safeStorage.getItem('wheel_sound_theme') || 'casino'; // casino, arcade, bell, drumroll, wood, mute
+        this.soundVolume = safeStorage.getItem('wheel_volume') !== null ? (parseFloat(safeStorage.getItem('wheel_volume')) / 100) : 0.5; // default 50%
+        this.isMuted = safeStorage.getItem('wheel_sound_muted') === 'true';
+        this.voiceAnnouncerEnabled = safeStorage.getItem('wheel_voice_enabled') !== 'false';
+        this.voiceActor = safeStorage.getItem('wheel_voice_actor') || '';
+        this.voiceVolume = safeStorage.getItem('wheel_voice_volume') !== null ? (parseFloat(safeStorage.getItem('wheel_voice_volume')) / 100) : 1.0; // default 100%
+        this.spinDuration = parseFloat(safeStorage.getItem('wheel_spin_time') || 5); // seconds
         this.slowSpin = false;
         this.removeDuplicates = false;
         this.applauseEnabled = true;
@@ -75,10 +102,10 @@ class WheelEngine {
         this.flapperDeflection = 0;
 
         // Next-Gen Interactive Modes (Parity with Top SERP Competitors)
-        this.mysteryMode = localStorage.getItem('wheel_mystery_mode') === 'true';
-        this.accumulationMode = localStorage.getItem('wheel_accumulation_mode') === 'true';
+        this.mysteryMode = safeStorage.getItem('wheel_mystery_mode') === 'true';
+        this.accumulationMode = safeStorage.getItem('wheel_accumulation_mode') === 'true';
         try {
-            this.scores = JSON.parse(localStorage.getItem('wheel_scores') || '{}');
+            this.scores = JSON.parse(safeStorage.getItem('wheel_scores') || '{}');
         } catch(e) {
             this.scores = {};
         }
@@ -912,7 +939,7 @@ class WheelEngine {
                 this.scores[w] = (this.scores[w] || 0) + 1;
             });
             try {
-                localStorage.setItem('wheel_scores', JSON.stringify(this.scores));
+                safeStorage.setItem('wheel_scores', JSON.stringify(this.scores));
             } catch(e) {}
             this.renderLeaderboard();
         }
@@ -961,13 +988,12 @@ class WheelEngine {
 
         // Contextual category badge & description
         const catEl = document.getElementById('winner-category');
-        if (this.mysteryMode && catEl) {
-            catEl.textContent = '✨ MYSTERY REVEALED! ✨';
-        } else
         const descEl = document.getElementById('winner-description');
         const toolMeta = (typeof window.getCurrentToolMeta === 'function') ? window.getCurrentToolMeta() : null;
         if (catEl) {
-            if (this.customWinMessageActive && this.popupWinMessage && this.popupWinMessage.trim().length > 0) {
+            if (this.mysteryMode) {
+                catEl.textContent = '✨ MYSTERY REVEALED! ✨';
+            } else if (this.customWinMessageActive && this.popupWinMessage && this.popupWinMessage.trim().length > 0) {
                 catEl.textContent = `★ ${this.popupWinMessage.trim().toUpperCase()} ★`;
             } else if (toolMeta && toolMeta.category) {
                 catEl.textContent = `★ ${toolMeta.category.toUpperCase()} ★`;
@@ -1026,7 +1052,7 @@ class WheelEngine {
 
     setSpinDuration(sec) {
         this.spinDuration = Math.max(1, Math.min(30, parseFloat(sec) || 5));
-        localStorage.setItem('wheel_spin_time', this.spinDuration);
+        safeStorage.setItem('wheel_spin_time', this.spinDuration);
     }
 
     setSlowSpin(enabled) {
@@ -1035,27 +1061,27 @@ class WheelEngine {
 
     setSoundTheme(theme) {
         this.soundProfile = theme;
-        localStorage.setItem('wheel_sound_theme', theme);
+        safeStorage.setItem('wheel_sound_theme', theme);
     }
 
     setSoundMuted(muted) {
         this.isMuted = Boolean(muted);
-        localStorage.setItem('wheel_sound_muted', this.isMuted ? 'true' : 'false');
+        safeStorage.setItem('wheel_sound_muted', this.isMuted ? 'true' : 'false');
     }
 
     setVoiceAnnouncer(enabled, voice) {
         this.voiceAnnouncerEnabled = Boolean(enabled);
-        localStorage.setItem('wheel_voice_enabled', this.voiceAnnouncerEnabled ? 'true' : 'false');
+        safeStorage.setItem('wheel_voice_enabled', this.voiceAnnouncerEnabled ? 'true' : 'false');
         if (voice !== undefined) {
             this.voiceActor = voice;
-            localStorage.setItem('wheel_voice_actor', voice);
+            safeStorage.setItem('wheel_voice_actor', voice);
         }
     }
 
     setVoiceVolume(val) {
         const num = parseFloat(val);
         this.voiceVolume = isNaN(num) ? 1.0 : Math.max(0, Math.min(1, num));
-        localStorage.setItem('wheel_voice_volume', Math.round(this.voiceVolume * 100));
+        safeStorage.setItem('wheel_voice_volume', Math.round(this.voiceVolume * 100));
     }
 
     setRemoveDuplicates(enabled) {
@@ -1139,7 +1165,7 @@ class WheelEngine {
     setMysteryMode(enabled) {
         this.mysteryMode = Boolean(enabled);
         try {
-            localStorage.setItem('wheel_mystery_mode', this.mysteryMode ? 'true' : 'false');
+            safeStorage.setItem('wheel_mystery_mode', this.mysteryMode ? 'true' : 'false');
         } catch(e) {}
         this.drawWheel();
     }
@@ -1147,7 +1173,7 @@ class WheelEngine {
     setAccumulationMode(enabled) {
         this.accumulationMode = Boolean(enabled);
         try {
-            localStorage.setItem('wheel_accumulation_mode', this.accumulationMode ? 'true' : 'false');
+            safeStorage.setItem('wheel_accumulation_mode', this.accumulationMode ? 'true' : 'false');
         } catch(e) {}
         this.renderLeaderboard();
     }
@@ -1155,7 +1181,7 @@ class WheelEngine {
     resetScores() {
         this.scores = {};
         try {
-            localStorage.removeItem('wheel_scores');
+            safeStorage.removeItem('wheel_scores');
         } catch(e) {}
         this.renderLeaderboard();
     }

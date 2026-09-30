@@ -1,0 +1,149 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execSync } = require('node:child_process');
+
+const rootDir = path.resolve(__dirname, '..');
+const srcJsDir = path.join(rootDir, 'src', 'js');
+
+test('Client Runtime & Syntax Integrity', async (t) => {
+    await t.test('All JavaScript files in src/js pass strict syntax validation (node -c)', () => {
+        const jsFiles = fs.readdirSync(srcJsDir).filter(f => f.endsWith('.js'));
+        assert.ok(jsFiles.length >= 5, 'Must have at least 5 core JS files');
+
+        jsFiles.forEach(file => {
+            const filePath = path.join(srcJsDir, file);
+            assert.doesNotThrow(() => {
+                execSync(`node -c "${filePath}"`);
+            }, `Syntax error found in ${file}`);
+        });
+    });
+
+    await t.test('sw.js passes strict syntax validation and uses v3.0.0 cache', () => {
+        const swPath = path.join(rootDir, 'sw.js');
+        assert.doesNotThrow(() => {
+            execSync(`node -c "${swPath}"`);
+        }, 'Syntax error found in sw.js');
+
+        const swContent = fs.readFileSync(swPath, 'utf8');
+        assert.ok(swContent.includes("wheelofnames-cache-v3.0.0"), 'sw.js must use v3.0.0 cache name');
+        assert.ok(swContent.includes("skipWaiting()"), 'sw.js must support instant skipWaiting');
+        assert.ok(swContent.includes("caches.delete"), 'sw.js must purge old caches');
+    });
+
+    await t.test('sw-register.js has v3.0.0 and proactive cache busting', () => {
+        const regPath = path.join(srcJsDir, 'sw-register.js');
+        const regContent = fs.readFileSync(regPath, 'utf8');
+        assert.ok(regContent.includes("CURRENT_APP_VERSION = '3.0.0'"), 'sw-register must target v3.0.0');
+        assert.ok(regContent.includes("caches.delete"), 'sw-register must support cache purge');
+    });
+
+    await t.test('WheelEngine instantiates and executes core methods without errors', () => {
+        // Mock minimal DOM Canvas & Context
+        const mockContext = {
+            clearRect: () => {},
+            save: () => {},
+            restore: () => {},
+            translate: () => {},
+            rotate: () => {},
+            beginPath: () => {},
+            moveTo: () => {},
+            lineTo: () => {},
+            arc: () => {},
+            fill: () => {},
+            stroke: () => {},
+            fillText: () => {},
+            roundRect: () => {},
+            closePath: () => {},
+            clip: () => {},
+            drawImage: () => {},
+            measureText: (txt) => ({ width: (txt || '').length * 8 }),
+            createLinearGradient: () => ({ addColorStop: () => {} }),
+            createRadialGradient: () => ({ addColorStop: () => {} })
+        };
+
+        const mockCanvas = {
+            getContext: () => mockContext,
+            width: 600,
+            height: 600,
+            style: {},
+            parentElement: {
+                getBoundingClientRect: () => ({ width: 500, height: 500 })
+            },
+            addEventListener: () => {},
+            removeEventListener: () => {}
+        };
+
+        const mockInput = {
+            value: 'Alice\nBob\nCharlie\nDiana\nEvan\nFiona\nGeorge\nHannah',
+            addEventListener: () => {}
+        };
+
+        const mockEntryCount = { textContent: '8' };
+        const mockSpinBtn = { disabled: false, addEventListener: () => {}, classList: { add: () => {}, remove: () => {} } };
+        const mockWinnerModal = { classList: { add: () => {}, remove: () => {} } };
+        const mockWinnerName = { textContent: '', innerHTML: '' };
+        const mockHistoryList = { innerHTML: '', appendChild: () => {} };
+
+        // Set global mock window/document if needed
+        global.window = global.window || {};
+        global.window.devicePixelRatio = 2;
+        global.window.AudioContext = class {
+            constructor() { this.state = 'running'; this.currentTime = 0; }
+            createGain() { return { gain: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} }, connect: () => {} }; }
+            createOscillator() { return { frequency: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} }, connect: () => {}, start: () => {}, stop: () => {} }; }
+            createBiquadFilter() { return { frequency: { setValueAtTime: () => {} }, Q: { setValueAtTime: () => {} }, connect: () => {} }; }
+            resume() { return Promise.resolve(); }
+        };
+        global.window.addEventListener = () => {};
+        global.document = global.document || {
+            getElementById: () => null,
+            createElement: () => ({ appendChild: () => {}, style: {} }),
+            addEventListener: () => {}
+        };
+
+        const WheelEngine = require(path.join(srcJsDir, 'wheel-engine.js'));
+        assert.ok(typeof WheelEngine === 'function', 'WheelEngine must be a class constructor');
+
+        let engine;
+        assert.doesNotThrow(() => {
+            engine = new WheelEngine(mockCanvas, null, mockInput, mockEntryCount, mockSpinBtn, mockWinnerModal, mockWinnerName, mockHistoryList);
+        }, 'WheelEngine construction should not throw');
+
+        assert.ok(engine, 'Engine instance should exist');
+
+        // Verify core feature methods
+        assert.doesNotThrow(() => engine.updateNames(), 'updateNames should succeed');
+        assert.doesNotThrow(() => engine.drawWheel(), 'drawWheel should succeed');
+        assert.doesNotThrow(() => engine.setMysteryMode(true), 'setMysteryMode(true) should succeed');
+        assert.doesNotThrow(() => engine.setMysteryMode(false), 'setMysteryMode(false) should succeed');
+        assert.doesNotThrow(() => engine.setAccumulationMode(true), 'setAccumulationMode(true) should succeed');
+        assert.doesNotThrow(() => engine.resetScores(), 'resetScores should succeed');
+    });
+});
+
+test('Cache-Busting & Anti-Lag Standards', async (t) => {
+    await t.test('.htaccess enforces must-revalidate on JS and CSS', () => {
+        const htaccess = fs.readFileSync(path.join(rootDir, '.htaccess'), 'utf8');
+        assert.ok(htaccess.includes('max-age=0, must-revalidate'), '.htaccess must mandate max-age=0, must-revalidate for JS/CSS');
+    });
+
+    await t.test('index.html, es, pt, and tools all load scripts with ?v=3.0.0', () => {
+        ['index.html', 'es/index.html', 'pt/index.html'].forEach(f => {
+            const content = fs.readFileSync(path.join(rootDir, f), 'utf8');
+            assert.ok(content.includes('/src/js/wheel-engine.js?v=3.0.0'), `${f} must load wheel-engine.js?v=3.0.0`);
+            assert.ok(content.includes('/src/js/app.js?v=3.0.0'), `${f} must load app.js?v=3.0.0`);
+            assert.ok(content.includes('/src/js/sw-register.js?v=3.0.0'), `${f} must load sw-register.js?v=3.0.0`);
+        });
+
+        const toolsDir = path.join(rootDir, 'tools');
+        const toolFiles = fs.readdirSync(toolsDir).filter(f => f.endsWith('.html'));
+        toolFiles.forEach(f => {
+            const content = fs.readFileSync(path.join(toolsDir, f), 'utf8');
+            if (content.includes('/src/js/wheel-engine.js')) {
+                assert.ok(content.includes('/src/js/wheel-engine.js?v=3.0.0'), `tools/${f} must load wheel-engine.js?v=3.0.0`);
+            }
+        });
+    });
+});

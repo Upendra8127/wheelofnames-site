@@ -1,33 +1,61 @@
-﻿// ============================================================================
-// WHEEL OF NAMES USA - INSTANT SERVICE WORKER AUTO-UPDATE REGISTRATION
+// ============================================================================
+// WHEEL OF NAMES USA - INSTANT SERVICE WORKER & CLIENT CACHE AUTO-UPDATE
+// Version: 3.0.0
 // ============================================================================
 (function () {
-    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
+    'use strict';
+
+    if (typeof window === 'undefined') return;
+
+    const CURRENT_APP_VERSION = '3.0.0';
+
+    // 1. Proactive Client-Side Version Check & Stale Cache Purge
+    try {
+        const storedVersion = window.localStorage ? window.localStorage.getItem('wheel_app_version') : null;
+        if (storedVersion && storedVersion !== CURRENT_APP_VERSION) {
+            console.log(`[CacheBuster] App updated: ${storedVersion} -> ${CURRENT_APP_VERSION}. Purging old cache...`);
+            if (window.localStorage) {
+                window.localStorage.setItem('wheel_app_version', CURRENT_APP_VERSION);
+            }
+            if ('caches' in window) {
+                caches.keys().then((names) => {
+                    return Promise.all(names.map((n) => caches.delete(n)));
+                }).then(() => {
+                    console.log('[CacheBuster] Caches cleared.');
+                });
+            }
+        } else if (window.localStorage) {
+            window.localStorage.setItem('wheel_app_version', CURRENT_APP_VERSION);
+        }
+    } catch (e) {
+        // Restricted storage context (private mode), proceed safely
+    }
+
+    // 2. Service Worker Registration with Zero-Cache Policy
+    if (!('serviceWorker' in navigator)) {
         return;
     }
 
-    // Register Service Worker with zero HTTP cache lock
     window.addEventListener('load', function () {
         navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
             .then(function (registration) {
-                // Immediately check for SW updates on load
+                // Immediately check for updates on load
                 registration.update();
 
-                // Periodic check every 15 minutes
+                // Periodic update check every 10 minutes
                 setInterval(function () {
                     registration.update();
-                }, 15 * 60 * 1000);
+                }, 10 * 60 * 1000);
 
-                // Listen for update found
+                // When an updated worker is found
                 registration.onupdatefound = function () {
-                    var installingWorker = registration.installing;
+                    const installingWorker = registration.installing;
                     if (!installingWorker) return;
 
                     installingWorker.onstatechange = function () {
                         if (installingWorker.state === 'installed') {
                             if (navigator.serviceWorker.controller) {
-                                // New update available! Trigger immediate activation
-                                console.log('[SW] New version available! Activating instantly...');
+                                console.log('[SW] New version ready. Activating immediately...');
                                 if (registration.waiting) {
                                     registration.waiting.postMessage({ action: 'skipWaiting' });
                                 }
@@ -37,11 +65,11 @@
                 };
             })
             .catch(function (err) {
-                console.warn('[SW] Registration failed:', err);
+                console.warn('[SW] Registration notice:', err);
             });
     });
 
-    // Check for updates whenever user returns to the tab
+    // 3. Auto-update on Tab Visibility Return
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible' && navigator.serviceWorker.controller) {
             navigator.serviceWorker.ready.then(function (registration) {
@@ -50,12 +78,12 @@
         }
     });
 
-    // Auto-reload seamlessly when a new service worker claims the page
-    var refreshing = false;
+    // 4. Auto-Reload when New Service Worker Takes Control
+    let isRefreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (!refreshing) {
-            refreshing = true;
-            console.log('[SW] Controller changed. Refreshing page to load latest version...');
+        if (!isRefreshing) {
+            isRefreshing = true;
+            console.log('[SW] New Service Worker active. Reloading with fresh assets...');
             window.location.reload();
         }
     });

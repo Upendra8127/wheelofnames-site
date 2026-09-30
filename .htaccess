@@ -123,9 +123,9 @@ RewriteRule ^(.*)$ $1.html [L,QSA]
     </FilesMatch>
 
     # PERFORMANCE CACHING: JavaScript & CSS
-    # Browser caching with stale-while-revalidate for fast Core Web Vitals
+    # Instant cache revalidation so new code releases reflect immediately without stale locks
     <FilesMatch "\.(js|css)$">
-        Header set Cache-Control "public, max-age=86400, stale-while-revalidate=3600"
+        Header set Cache-Control "public, max-age=0, must-revalidate"
     </FilesMatch>
 
     # SERVICE WORKER & MANIFEST: ZERO CACHE LOCK

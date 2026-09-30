@@ -1,3 +1,30 @@
+
+const safeStorage = {
+    getItem(key, fallback = null) {
+        try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+                const val = window.safeStorage.getItem(key);
+                return val !== null ? val : fallback;
+            }
+        } catch (e) {}
+        return fallback;
+    },
+    setItem(key, value) {
+        try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+                window.safeStorage.setItem(key, value);
+            }
+        } catch (e) {}
+    },
+    removeItem(key) {
+        try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+                window.safeStorage.removeItem(key);
+            }
+        } catch (e) {}
+    }
+};
+
 // ============================================================================
 // WHEEL OF NAMES USA - ADVANCED CERTIFICATE & CONTEXTUAL WINNER ENGINE
 // ============================================================================
@@ -807,7 +834,7 @@ function initApp() {
                 if (nextMute) {
                     engine.setSoundTheme('mute');
                 } else {
-                    const savedTheme = localStorage.getItem('wheel_sound_theme_backup') || 'casino';
+                    const savedTheme = safeStorage.getItem('wheel_sound_theme_backup') || 'casino';
                     engine.setSoundTheme(savedTheme === 'mute' ? 'casino' : savedTheme);
                 }
                 updateSoundBtnUI();
@@ -1082,7 +1109,7 @@ function initApp() {
                 } else {
                     engine.setSoundMuted(false);
                     engine.setSoundTheme(theme);
-                    localStorage.setItem('wheel_sound_theme_backup', theme);
+                    safeStorage.setItem('wheel_sound_theme_backup', theme);
                     engine.playTickSound();
                 }
                 updateSoundBtnUI();
@@ -1099,7 +1126,7 @@ function initApp() {
             const voices = window.speechSynthesis.getVoices();
             if (voices.length === 0) return;
 
-            const savedVoice = localStorage.getItem('wheel_voice_actor') || '';
+            const savedVoice = safeStorage.getItem('wheel_voice_actor') || '';
             voiceActorSelect.innerHTML = '';
 
             const sorted = [...voices].sort((a, b) => {
@@ -1143,7 +1170,7 @@ function initApp() {
         if (voiceActorSelect && engine) {
             voiceActorSelect.addEventListener('change', () => {
                 engine.voiceActor = voiceActorSelect.value;
-                localStorage.setItem('wheel_voice_actor', voiceActorSelect.value);
+                safeStorage.setItem('wheel_voice_actor', voiceActorSelect.value);
             });
         }
 
@@ -1155,7 +1182,7 @@ function initApp() {
                 if (voiceVolumeVal) voiceVolumeVal.textContent = `${val}%`;
                 engine.setVoiceVolume(val / 100);
             });
-            const savedVoiceVol = localStorage.getItem('wheel_voice_volume');
+            const savedVoiceVol = safeStorage.getItem('wheel_voice_volume');
             if (savedVoiceVol !== null) {
                 voiceVolumeSlider.value = savedVoiceVol;
                 if (voiceVolumeVal) voiceVolumeVal.textContent = `${savedVoiceVol}%`;
@@ -1226,7 +1253,7 @@ function initApp() {
                 if (spinTimeVal) spinTimeVal.textContent = `${val} sec`;
                 engine.setSpinDuration(val);
             });
-            const savedSpin = localStorage.getItem('wheel_spin_time');
+            const savedSpin = safeStorage.getItem('wheel_spin_time');
             if (savedSpin) {
                 spinTimeSlider.value = savedSpin;
                 if (spinTimeVal) spinTimeVal.textContent = `${savedSpin} sec`;
@@ -1241,9 +1268,9 @@ function initApp() {
                 const val = volumeSlider.value;
                 if (volumeVal) volumeVal.textContent = `${val}%`;
                 engine.setSoundVolume(val / 100);
-                localStorage.setItem('wheel_volume', val);
+                safeStorage.setItem('wheel_volume', val);
             });
-            const savedVol = localStorage.getItem('wheel_volume');
+            const savedVol = safeStorage.getItem('wheel_volume');
             if (savedVol) {
                 volumeSlider.value = savedVol;
                 if (volumeVal) volumeVal.textContent = `${savedVol}%`;
@@ -1289,9 +1316,9 @@ function initApp() {
         if (popupWinMsgInput && engine) {
             popupWinMsgInput.addEventListener('input', () => {
                 engine.setPopupWinMessage(popupWinMsgInput.value);
-                localStorage.setItem('wheel_popup_win_msg', popupWinMsgInput.value);
+                safeStorage.setItem('wheel_popup_win_msg', popupWinMsgInput.value);
             });
-            const savedWinMsg = localStorage.getItem('wheel_popup_win_msg');
+            const savedWinMsg = safeStorage.getItem('wheel_popup_win_msg');
             if (savedWinMsg) {
                 popupWinMsgInput.value = savedWinMsg;
                 engine.setPopupWinMessage(savedWinMsg);

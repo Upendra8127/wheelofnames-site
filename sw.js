@@ -1,12 +1,12 @@
-﻿// ============================================================================
+// ============================================================================
 // WHEEL OF NAMES USA - SERVICE WORKER WITH INSTANT AUTO-UPDATE
-// Version: 2.2.1
-// Strategy: Network-First with Instant Claim & Auto-Purge of Old Caches
+// Version: 3.0.0 (Major Release: Provably Fair CSPRNG, Auto Cache-Bust, i18n)
+// Strategy: Network-First with Instant Claim & Automatic Old Cache Purge
 // ============================================================================
 
-const CACHE_NAME = 'wheelofnames-cache-v2.2.1';
+const CACHE_NAME = 'wheelofnames-cache-v3.0.0';
 
-// Static essential shell files (if network is unavailable)
+// Minimal critical offline fallback assets
 const PRECACHE_ASSETS = [
     '/',
     '/favicon.svg',
@@ -44,7 +44,7 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// Fetch: Network-First strategy to ensure fresh content is ALWAYS loaded first
+// Fetch: Strict Network-First strategy to ensure fresh content is ALWAYS loaded first
 self.addEventListener('fetch', (event) => {
     // Only handle GET requests
     if (event.request.method !== 'GET') return;
@@ -56,7 +56,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Never cache service worker or manifest
+    // Never cache service worker, manifest, or audit API
     if (url.pathname.endsWith('sw.js') || url.pathname.endsWith('manifest.json')) {
         event.respondWith(fetch(event.request, { cache: 'no-store' }));
         return;
@@ -64,7 +64,7 @@ self.addEventListener('fetch', (event) => {
 
     // Network-First with cache fallback
     event.respondWith(
-        fetch(event.request)
+        fetch(event.request, { cache: 'no-cache' })
             .then((networkResponse) => {
                 // If valid response, update cache in background
                 if (networkResponse && networkResponse.status === 200) {
@@ -81,7 +81,7 @@ self.addEventListener('fetch', (event) => {
                     if (cachedResponse) {
                         return cachedResponse;
                     }
-                    // If navigation request and no cache, return root offline if present
+                    // If navigation request and offline, fallback to root
                     if (event.request.mode === 'navigate') {
                         return caches.match('/');
                     }
