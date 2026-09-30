@@ -1,13 +1,13 @@
 // ============================================================================
 // WHEEL OF NAMES USA - INSTANT SERVICE WORKER & CLIENT CACHE AUTO-UPDATE
-// Version: 3.0.0
+// Version: 3.0.1
 // ============================================================================
 (function () {
     'use strict';
 
     if (typeof window === 'undefined') return;
 
-    const CURRENT_APP_VERSION = '3.0.0';
+    const CURRENT_APP_VERSION = '3.0.1';
 
     // 1. Proactive Client-Side Version Check & Stale Cache Purge
     try {

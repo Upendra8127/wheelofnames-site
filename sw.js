@@ -1,10 +1,10 @@
 // ============================================================================
 // WHEEL OF NAMES USA - SERVICE WORKER WITH INSTANT AUTO-UPDATE
-// Version: 3.0.0 (Major Release: Provably Fair CSPRNG, Auto Cache-Bust, i18n)
+// Version: 3.0.1 (UI & Studio Controls Bulletproofing, Hoisted Event Lifecycle)
 // Strategy: Network-First with Instant Claim & Automatic Old Cache Purge
 // ============================================================================
 
-const CACHE_NAME = 'wheelofnames-cache-v3.0.0';
+const CACHE_NAME = 'wheelofnames-cache-v3.0.1';
 
 // Minimal critical offline fallback assets
 const PRECACHE_ASSETS = [

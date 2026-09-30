@@ -20,22 +20,22 @@ test('Client Runtime & Syntax Integrity', async (t) => {
         });
     });
 
-    await t.test('sw.js passes strict syntax validation and uses v3.0.0 cache', () => {
+    await t.test('sw.js passes strict syntax validation and uses v3.0.1 cache', () => {
         const swPath = path.join(rootDir, 'sw.js');
         assert.doesNotThrow(() => {
             execSync(`node -c "${swPath}"`);
         }, 'Syntax error found in sw.js');
 
         const swContent = fs.readFileSync(swPath, 'utf8');
-        assert.ok(swContent.includes("wheelofnames-cache-v3.0.0"), 'sw.js must use v3.0.0 cache name');
+        assert.ok(swContent.includes("wheelofnames-cache-v3.0.1"), 'sw.js must use v3.0.1 cache name');
         assert.ok(swContent.includes("skipWaiting()"), 'sw.js must support instant skipWaiting');
         assert.ok(swContent.includes("caches.delete"), 'sw.js must purge old caches');
     });
 
-    await t.test('sw-register.js has v3.0.0 and proactive cache busting', () => {
+    await t.test('sw-register.js has v3.0.1 and proactive cache busting', () => {
         const regPath = path.join(srcJsDir, 'sw-register.js');
         const regContent = fs.readFileSync(regPath, 'utf8');
-        assert.ok(regContent.includes("CURRENT_APP_VERSION = '3.0.0'"), 'sw-register must target v3.0.0');
+        assert.ok(regContent.includes("CURRENT_APP_VERSION = '3.0.1'"), 'sw-register must target v3.0.1');
         assert.ok(regContent.includes("caches.delete"), 'sw-register must support cache purge');
     });
 
@@ -129,12 +129,12 @@ test('Cache-Busting & Anti-Lag Standards', async (t) => {
         assert.ok(htaccess.includes('max-age=0, must-revalidate'), '.htaccess must mandate max-age=0, must-revalidate for JS/CSS');
     });
 
-    await t.test('index.html, es, pt, and tools all load scripts with ?v=3.0.0', () => {
+    await t.test('index.html, es, pt, and tools all load scripts with ?v=3.0.1', () => {
         ['index.html', 'es/index.html', 'pt/index.html'].forEach(f => {
             const content = fs.readFileSync(path.join(rootDir, f), 'utf8');
-            assert.ok(content.includes('/src/js/wheel-engine.js?v=3.0.0'), `${f} must load wheel-engine.js?v=3.0.0`);
-            assert.ok(content.includes('/src/js/app.js?v=3.0.0'), `${f} must load app.js?v=3.0.0`);
-            assert.ok(content.includes('/src/js/sw-register.js?v=3.0.0'), `${f} must load sw-register.js?v=3.0.0`);
+            assert.ok(content.includes('/src/js/wheel-engine.js?v=3.0.1'), `${f} must load wheel-engine.js?v=3.0.1`);
+            assert.ok(content.includes('/src/js/app.js?v=3.0.1'), `${f} must load app.js?v=3.0.1`);
+            assert.ok(content.includes('/src/js/sw-register.js?v=3.0.1'), `${f} must load sw-register.js?v=3.0.1`);
         });
 
         const toolsDir = path.join(rootDir, 'tools');
@@ -142,7 +142,7 @@ test('Cache-Busting & Anti-Lag Standards', async (t) => {
         toolFiles.forEach(f => {
             const content = fs.readFileSync(path.join(toolsDir, f), 'utf8');
             if (content.includes('/src/js/wheel-engine.js')) {
-                assert.ok(content.includes('/src/js/wheel-engine.js?v=3.0.0'), `tools/${f} must load wheel-engine.js?v=3.0.0`);
+                assert.ok(content.includes('/src/js/wheel-engine.js?v=3.0.1'), `tools/${f} must load wheel-engine.js?v=3.0.1`);
             }
         });
     });

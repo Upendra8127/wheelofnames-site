@@ -1,9 +1,8 @@
-
-const safeStorage = {
+var safeStorage = (typeof window !== 'undefined' && window.safeStorage) ? window.safeStorage : {
     getItem(key, fallback = null) {
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                const val = window.safeStorage.getItem(key);
+                const val = window.localStorage.getItem(key);
                 return val !== null ? val : fallback;
             }
         } catch (e) {}
@@ -12,18 +11,42 @@ const safeStorage = {
     setItem(key, value) {
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                window.safeStorage.setItem(key, value);
+                window.localStorage.setItem(key, value);
             }
         } catch (e) {}
     },
     removeItem(key) {
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                window.safeStorage.removeItem(key);
+                window.localStorage.removeItem(key);
             }
         } catch (e) {}
     }
 };
+
+function showToast(msg) {
+    if (typeof document === 'undefined') return;
+    let toast = document.getElementById('toast-notification');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-notification';
+        toast.className = 'fixed bottom-6 right-6 z-50 bg-slate-900/95 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl border border-indigo-500/40 shadow-2xl transition-all duration-300 pointer-events-none flex items-center gap-2.5';
+        document.body.appendChild(toast);
+    }
+    toast.innerHTML = msg;
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    if (typeof window !== 'undefined') {
+        if (window._toastTimeout) clearTimeout(window._toastTimeout);
+        window._toastTimeout = setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(10px)';
+        }, 3500);
+    }
+}
+if (typeof window !== 'undefined') {
+    window.showToast = showToast;
+}
 
 // ============================================================================
 // WHEEL OF NAMES USA - ADVANCED CERTIFICATE & CONTEXTUAL WINNER ENGINE
@@ -523,7 +546,7 @@ function initApp() {
         canvas: document.getElementById('wheel-canvas'),
         confettiCanvas: document.getElementById('confetti-canvas'),
         nameInput: document.getElementById('name-input'),
-        entryCount: document.getElementById('entry-count'),
+        entryCount: document.getElementById('entry-count') || document.getElementById('entries-tab-badge') || document.getElementById('entries-tab-count'),
         spinButton: document.getElementById('spin-button'),
         winnerModal: document.getElementById('winner-modal'),
         winnerName: document.getElementById('winner-name'),
@@ -543,6 +566,12 @@ function initApp() {
             els.historyList
         );
         window.wheelEngine = engine;
+
+        // Immediately sync entries & render initial slices
+        if (els.nameInput && els.nameInput.value.trim()) {
+            engine.updateNames();
+        }
+        updateTabCounts();
 
         // Bind UI Controls
         if (els.nameInput) els.nameInput.addEventListener('input', () => engine.updateNames());
@@ -857,7 +886,7 @@ function initApp() {
         // -------------------------------------------------------------
         // UNIFIED 3-TAB STUDIO CARD & CONTROLS
         // -------------------------------------------------------------
-        const updateTabCounts = () => {
+        function updateTabCounts() {
             const entriesCount = engine ? engine.names.length : 0;
             const resultsCount = engine ? engine.winnerHistory.length : 0;
 
@@ -870,10 +899,10 @@ function initApp() {
             if (entriesCountEl) entriesCountEl.textContent = entriesCount;
             if (resultsBadge) resultsBadge.textContent = resultsCount;
             if (resultsCountEl) resultsCountEl.textContent = resultsCount;
-        };
+        }
         window.updateTabCounts = updateTabCounts;
 
-        const renderResultsHistory = () => {
+        function renderResultsHistory() {
             const list = document.getElementById('results-history-list');
             const emptyState = document.getElementById('results-empty-state');
             if (!list || !engine) return;
@@ -908,7 +937,7 @@ function initApp() {
                     </div>
                 </li>
             `).join('');
-        };
+        }
         window.renderResultsHistory = renderResultsHistory;
 
         function switchStudioTab(tabKey) {
@@ -1676,29 +1705,13 @@ function initApp() {
         if (engine) {
             engine.updateNames();
             engine.resize();
-            setTimeout(() => { engine.updateNames(); engine.resize(); }, 100);
+            updateTabCounts();
+            setTimeout(() => { engine.updateNames(); engine.resize(); updateTabCounts(); }, 100);
         }
 
         // -------------------------------------------------------------
         // GLOBAL QUICK-PRESET LOADER & TOAST ENGINE
         // -------------------------------------------------------------
-        const showToast = (msg) => {
-            let toast = document.getElementById('toast-notification');
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'toast-notification';
-                toast.className = 'fixed bottom-6 right-6 z-50 bg-slate-900/95 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl border border-indigo-500/40 shadow-2xl transition-all duration-300 pointer-events-none flex items-center gap-2.5';
-                document.body.appendChild(toast);
-            }
-            toast.innerHTML = msg;
-            toast.style.opacity = '1';
-            toast.style.transform = 'translateY(0)';
-            if (window._toastTimeout) clearTimeout(window._toastTimeout);
-            window._toastTimeout = setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(10px)';
-            }, 3500);
-        };
         window.showToast = showToast;
 
         window.loadPresetAndSpin = function(presetText, toolName, toolSlug) {

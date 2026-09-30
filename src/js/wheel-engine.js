@@ -1,9 +1,8 @@
-
-const safeStorage = {
+var safeStorage = (typeof window !== 'undefined' && window.safeStorage) ? window.safeStorage : {
     getItem(key, fallback = null) {
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                const val = window.safeStorage.getItem(key);
+                const val = window.localStorage.getItem(key);
                 return val !== null ? val : fallback;
             }
         } catch (e) {}
@@ -12,18 +11,25 @@ const safeStorage = {
     setItem(key, value) {
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                window.safeStorage.setItem(key, value);
+                window.localStorage.setItem(key, value);
             }
         } catch (e) {}
     },
     removeItem(key) {
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                window.safeStorage.removeItem(key);
+                window.localStorage.removeItem(key);
             }
         } catch (e) {}
     }
 };
+
+if (typeof window !== 'undefined') {
+    window.safeStorage = safeStorage;
+}
+if (typeof global !== 'undefined') {
+    global.safeStorage = safeStorage;
+}
 
 // wheel-engine.js - Next-Gen Canvas Physics, Audio Synthesis & Rendering Engine
 
@@ -505,6 +511,10 @@ class WheelEngine {
 
         if (this.els.entryCount) {
             this.els.entryCount.textContent = this.names.length;
+        }
+
+        if (typeof window !== 'undefined' && typeof window.updateTabCounts === 'function') {
+            window.updateTabCounts();
         }
 
         if (!this.isSpinning && this.els.spinButton) {
