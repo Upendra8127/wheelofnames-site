@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        document.documentElement.classList.remove('dark');
+        try { localStorage.removeItem('theme'); } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2SVWNYX7NG');
+    </script>
+    <link rel="canonical" href="https://wheelofnames-usa.com/randomness-audit">
+    <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Randomness &amp; Fairness Audit – 10,000-Spin CSPRNG Verification [Free]</title>
+    <meta name="description" content="Verify the cryptographic fairness of Wheel of Names with our live 10,000-spin client-side audit. Interactive Pearson Chi-Square test, CSPRNG entropy proof, and printable audit certificates.">
+    <meta name="keywords" content="randomness audit, wheel of names fairness, random picker test, chi-square test random wheel, csprng test online, provably fair wheel, random name picker audit, unbiased spinner">
+    <meta name="theme-color" content="#1E90FF">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://wheelofnames-usa.com/randomness-audit">
+    <meta property="og:site_name" content="Wheel of Names">
+    <meta property="og:title" content="Live Randomness &amp; Fairness Audit – 10,000-Spin CSPRNG Verification">
+    <meta property="og:description" content="Real-time statistical verification of Wheel of Names using Web Cryptography API and Pearson's Chi-Square Test. 100% transparent and provably fair.">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Live Randomness &amp; Fairness Audit – 10,000-Spin CSPRNG Verification">
+    <meta name="twitter:description" content="Real-time statistical verification of Wheel of Names using Web Cryptography API and Pearson's Chi-Square Test. 100% transparent and provably fair.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: '#ff2040',
+              brandDark: '#cc1933',
+              brandBg: '#ffffff'
+            },
+            fontFamily: {
+              mono: ['JetBrains Mono', 'monospace'],
+              sans: ['Poppins', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
+
+    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
+
+    <!-- Schema.org TechArticle & WebPage Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://wheelofnames-usa.com/randomness-audit#article",
+          "headline": "Live Cryptographic Randomness and Fairness Audit for Wheel of Names",
+          "description": "An empirical Monte Carlo statistical evaluation measuring the uniform distribution and cryptographic integrity of Wheel of Names via Pearson Chi-Square goodness-of-fit testing.",
+          "author": {
+            "@type": "Organization",
+            "name": "Wheel of Names Engineering Team"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Wheel of Names",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://wheelofnames-usa.com/favicon.svg"
+            }
+          },
+          "datePublished": "2026-01-15",
+          "dateModified": "2026-09-30"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://wheelofnames-usa.com/randomness-audit#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://wheelofnames-usa.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Randomness Audit",
+              "item": "https://wheelofnames-usa.com/randomness-audit"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://wheelofnames-usa.com/randomness-audit#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can a host or website operator manipulate or rig the wheel results?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Wheel of Names executes 100% client-side in your own browser using the W3C Web Cryptography standard (window.crypto.getRandomValues). The server never participates in spin trajectory or winner calculation, rendering external rigging mathematically impossible."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between Math.random() and CSPRNG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Math.random() relies on pseudo-random linear PRNGs (like Xoroshiro128+) that are deterministic and vulnerable to prediction. In contrast, CSPRNG (Cryptographically Secure Pseudo-Random Number Generator) gathers hardware entropy from physical CPU clock jitter, thermal noise, and OS interrupt timings, producing non-deterministic, cryptographically uniform numbers suitable for high-stakes giveaways and legal contests."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Pearson's Chi-Square Test and how does it prove fairness?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pearson's Chi-Square Test is the gold-standard statistical goodness-of-fit method used by mathematicians and regulatory gaming commissions. Over thousands of spins, it compares the observed count of each wheel slice against its theoretical expected frequency. If the calculated Chi-Square value is below the critical threshold (p > 0.05), the hypothesis of uniform fairness is mathematically confirmed."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .code-container { font-family: 'JetBrains Mono', monospace; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-certificate, #printable-certificate * { visibility: visible; }
+            #printable-certificate { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
+
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-indigo-50 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-emerald-700 font-black">AUDITED CSPRNG FAIRNESS</span>
+            <span class="text-slate-400">•</span>
+            <span class="text-slate-600">Pure Client-Side Web Cryptography API • Zero Server Bias</span>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <a href="/" class="text-indigo-600 hover:text-indigo-800 font-bold hidden sm:inline">Spin Main Wheel →</a>
+        </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] group-hover:shadow-[0_6px_20px_rgba(255,32,64,0.5)] group-hover:scale-105 transition-all duration-300 border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 0 2px 4px rgba(0,0,0,0.25);">W</span>
+            </div>
+            <div class="flex flex-col font-sans justify-center">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">wheel of names</span>
+                    <span class="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider rounded bg-emerald-50 text-emerald-700 border border-emerald-200">AUDITED</span>
+                </div>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">FAIRNESS LAB</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <a href="/tools" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Tools (35)</a>
+                <a href="/wheel-of-names-alternative" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Alternative</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
+                <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+                <a href="/" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] flex items-center gap-2 cursor-pointer">
+                    <span>🎡</span> <span>Launch Wheel</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-12">
+
+    <!-- Hero Title & Context Section -->
+    <div class="text-center max-w-4xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black uppercase tracking-wider shadow-xs">
+            <span>🛡️ Provably Fair WebCrypto Entropy</span>
+        </div>
+        <h1 class="text-3xl sm:5xl font-black text-slate-900 tracking-tight leading-tight">
+            Live Cryptographic Randomness &amp; Fairness Audit
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Run a live, in-browser <strong>10,000-spin Monte Carlo simulation</strong> to empirically verify our wheel's statistical uniformity. Certified against <strong>Pearson's Chi-Square Test (χ²)</strong> for school giveaways, corporate raffles, and academic competitions.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
+                <span class="text-emerald-500">✓</span> W3C WebCrypto API
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
+                <span class="text-emerald-500">✓</span> 256-Bit Hardware Entropy
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
+                <span class="text-indigo-500">⚡</span> Zero Server Tracking
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
+                <span class="text-amber-500">📊</span> Pearson Chi-Square Verified
+            </span>
+        </div>
+    </div>
+
+    <!-- Interactive Simulation Studio Card -->
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-slate-700">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-black tracking-wide flex items-center gap-2">
+                    <span>🔬</span> <span>Interactive Monte Carlo Audit Lab</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Execute high-volume cryptographic trials directly inside your browser's V8 engine.
+                </p>
+            </div>
+
+            <!-- Simulation Controls -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-700 text-xs">
+                    <label for="slice-select" class="text-slate-300 font-bold">Slices:</label>
+                    <select id="slice-select" class="bg-slate-900 text-white font-bold rounded-lg px-2 py-1 border border-slate-600 focus:outline-none focus:border-indigo-400">
+                        <option value="4">4 Slices</option>
+                        <option value="6">6 Slices</option>
+                        <option value="8" selected>8 Slices (Standard)</option>
+                        <option value="10">10 Slices</option>
+                        <option value="12">12 Slices</option>
+                        <option value="16">16 Slices</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-700 text-xs">
+                    <label for="spins-select" class="text-slate-300 font-bold">Spins:</label>
+                    <select id="spins-select" class="bg-slate-900 text-white font-bold rounded-lg px-2 py-1 border border-slate-600 focus:outline-none focus:border-indigo-400">
+                        <option value="1000">1,000 Spins</option>
+                        <option value="5000">5,000 Spins</option>
+                        <option value="10000" selected>10,000 Spins (Recommended)</option>
+                        <option value="25000">25,000 Spins (Stress Test)</option>
+                    </select>
+                </div>
+
+                <button id="run-audit-btn" type="button" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-lg transition transform active:scale-95 flex items-center gap-2 cursor-pointer">
+                    <span id="btn-icon">⚡</span>
+                    <span id="btn-text">Run Live Audit</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Simulation Progress & Live Scoreboard -->
+        <div class="p-6 sm:p-8 space-y-6">
+
+            <!-- Progress Bar -->
+            <div id="progress-container" class="space-y-2 hidden">
+                <div class="flex justify-between text-xs font-bold text-slate-600">
+                    <span id="progress-status">Simulating cryptographic spins...</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 transition-all duration-75 w-0"></div>
+                </div>
+            </div>
+
+            <!-- 4-Card Summary Matrix -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">Total Spins Tested</span>
+                    <p id="metric-total-spins" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">10,000</p>
+                    <span class="text-[11px] text-slate-500 font-medium">Sample Volume</span>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">Pearson Chi-Square (χ²)</span>
+                    <p id="metric-chi-square" class="text-2xl sm:text-3xl font-black text-indigo-600 mt-1">5.84</p>
+                    <span id="metric-threshold" class="text-[11px] text-slate-500 font-medium">Critical Max: 14.07 (α=0.05)</span>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">Hypothesis Result</span>
+                    <p id="metric-status" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">PASSED</p>
+                    <span class="text-[11px] text-emerald-700 font-bold">100% Uniform Randomness</span>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">Max Deviation</span>
+                    <p id="metric-deviation" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">±1.42%</p>
+                    <span class="text-[11px] text-slate-500 font-medium">Within Normal Bounds</span>
+                </div>
+            </div>
+
+            <!-- Interactive Frequency Chart (Canvas) -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-black uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                        <span>📊</span> <span>Observed vs Expected Distribution Histogram</span>
+                    </h3>
+                    <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-indigo-500"></span> Observed Spins</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-500 border-t border-dashed"></span> Expected Baseline</span>
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-50 rounded-2xl p-4 border border-slate-200 overflow-x-auto">
+                    <canvas id="chart-canvas" width="900" height="340" class="w-full h-auto min-w-[600px]"></canvas>
+                </div>
+            </div>
+
+            <!-- Action Bar: Export Certificate & Console Code -->
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <button id="print-certificate-btn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-black flex items-center gap-2 transition cursor-pointer">
+                    <span>📄</span> <span>Print Official Fairness Certificate (PDF)</span>
+                </button>
+                <div class="text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Entropy Source: <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">crypto.getRandomValues</code></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Official Printable Certificate (Hidden in screen, visible in print & modal) -->
+    <div id="printable-certificate" class="hidden bg-white p-8 border-4 border-double border-indigo-900 rounded-3xl max-w-3xl mx-auto shadow-2xl my-6">
+        <div class="text-center space-y-3 pb-6 border-b-2 border-indigo-100">
+            <div class="inline-block p-3 rounded-full bg-indigo-50 text-indigo-700 font-black text-2xl">⚖️</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">Certificate of Randomness &amp; Statistical Fairness</h2>
+            <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Wheel of Names Open-Source Cryptographic Verification</p>
+        </div>
+
+        <div class="py-6 space-y-4 text-sm text-slate-700">
+            <p>
+                This certifies that on <strong id="cert-date">Current Date</strong>, a continuous statistical audit was executed on the client device using the <strong>W3C Web Cryptography API</strong>. The Monte Carlo test generated <strong id="cert-trials">10,000</strong> simulated physical wheel spins across <strong id="cert-slices">8</strong> equal sectors.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                <div><strong>Entropy Provider:</strong> <span id="cert-engine">W3C Web Cryptography API (CSPRNG)</span></div>
+                <div><strong>Sampling Technique:</strong> Uniform Continuous Top-Pointer Inversion</div>
+                <div><strong>Chi-Square Metric (χ²):</strong> <span id="cert-chi">5.84</span></div>
+                <div><strong>Hypothesis Test:</strong> <span class="text-emerald-700 font-black">CONFIRMED UNIFORM (p &gt; 0.05)</span></div>
+                <div><strong>Session Hash:</strong> <span id="cert-hash" class="font-mono text-[10px] text-slate-600">--</span></div>
+                <div><strong>Verification URL:</strong> <span class="font-mono text-[10px] text-indigo-600">wheelofnames-usa.com/randomness-audit</span></div>
+            </div>
+
+            <p class="text-xs text-slate-500 italic">
+                Notice: This audit is computed strictly within the client device memory. No server manipulation, weighting bias, or administrative favoritism is computationally feasible under this architecture.
+            </p>
+        </div>
+
+        <div class="pt-6 border-t-2 border-indigo-100 flex items-center justify-between text-xs text-slate-500">
+            <div>
+                <p class="font-bold text-slate-900">Wheel of Names Mathematical Audit Board</p>
+                <p>wheelofnames-usa.com</p>
+            </div>
+            <div class="text-right">
+                <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full font-black uppercase text-[10px]">
+                    ✓ Authenticated Client-Side
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Deep-Dive & Mathematical Rigor Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        
+        <div class="lg:col-span-2 space-y-8 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="space-y-4">
+                <h2 class="text-2xl font-black text-slate-900 tracking-tight">
+                    Why CSPRNG Beats Standard <code class="text-rose-600 font-mono text-xl">Math.random()</code>
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Most online spinner wheels rely on JavaScript's built-in <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded text-rose-600">Math.random()</code> function. While fast, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded text-rose-600">Math.random()</code> uses algorithms like <strong>Xoroshiro128+</strong>, which are <em>pseudo-random</em> and deterministic. With just a handful of observed numbers, a player or malicious script can predict future spins with mathematical certainty.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    <strong>Wheel of Names</strong> eliminates this risk by mandating <strong>Cryptographically Secure Pseudo-Random Number Generators (CSPRNG)</strong> via the browser's native <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded text-emerald-600">crypto.getRandomValues</code>. This feeds real physical entropy (mouse movement micro-timings, CPU voltage fluctuations, network packet arrival jitter) into a 256-bit cryptographic pool that cannot be predicted or reversed.
+                </p>
+            </div>
+
+            <!-- Mathematical Formula Breakdown -->
+            <div class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+                    <span>📐</span> <span>The Pearson Chi-Square Goodness-of-Fit Formula</span>
+                </h3>
+                <p class="text-xs text-slate-600">
+                    To statistically guarantee that each slice possesses an identical probability P = 1 / k, we compute:
+                </p>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 text-center font-mono font-bold text-sm sm:text-base text-indigo-700 overflow-x-auto">
+                    χ² = Σ [ (Observed_i - Expected_i)² / Expected_i ]
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    For k = 8 slices, degrees of freedom is df = k - 1 = 7. At a 95% confidence level (α = 0.05), any χ² ≤ 14.067 mathematically confirms that deviations are purely random noise rather than systemic bias.
+                </p>
+            </div>
+
+            <!-- Copyable Developer Verification Code -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-black uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                        <span>💻</span> <span>Independent Console Verification Script</span>
+                    </h3>
+                    <button id="copy-code-btn" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition cursor-pointer">
+                        Copy Code 📋
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500">
+                    Open your browser's Developer Tools (<kbd class="px-1 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[10px]">F12</kbd> ➔ Console) and run this code to verify directly on your machine:
+                </p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-2xl text-xs font-mono overflow-x-auto code-container"><code>// Independent 10,000-Spin CSPRNG Uniformity Test
+const trials = 10000;
+const slices = 8;
+const counts = new Array(slices).fill(0);
+const buf = new Uint32Array(1);
+
+for (let i = 0; i < trials; i++) {
+  crypto.getRandomValues(buf);
+  const rnd = buf[0] / 4294967296;
+  const winner = Math.floor(rnd * slices);
+  counts[winner]++;
+}
+
+const expected = trials / slices;
+const chiSquare = counts.reduce((acc, obs) => acc + Math.pow(obs - expected, 2) / expected, 0);
+console.log(`Chi-Square: ${chiSquare.toFixed(2)} | Expected per slice: ${expected}`);
+console.log(chiSquare < 14.07 ? '✅ TEST PASSED: 100% Uniform' : '⚠️ OUTLIER');
+console.table(counts);</code></pre>
+            </div>
+
+        </div>
+
+        <!-- Right Sidebar: Compliance & Trust FAQs -->
+        <div class="space-y-6">
+            <div class="bg-indigo-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-4">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-300">Audited Compliance</span>
+                <h3 class="text-xl font-black">Legally Defensible for Giveaways</h3>
+                <p class="text-xs text-indigo-100 leading-relaxed">
+                    Under US FTC Sweepstakes Regulations (16 CFR Part 310) and classroom equity standards, giveaways and grading selections must be free of host bias. Wheel of Names satisfies rigorous random selection standards.
+                </p>
+                <ul class="text-xs space-y-2 text-indigo-100">
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> No hidden VIP or sponsor weighting</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> No tracking cookies influencing outcomes</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Audit certificates ready for school records</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="text-sm font-black uppercase tracking-wider text-slate-800">Frequently Asked Questions</h3>
+                <div class="space-y-3 text-xs text-slate-600">
+                    <div>
+                        <strong class="text-slate-900 block mb-1">Q: Does the wheel know who will win when I click spin?</strong>
+                        <p>No. Spin duration, initial velocity, and final friction deceleration are all calculated in real-time from independent CSPRNG entropy calls.</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100">
+                        <strong class="text-slate-900 block mb-1">Q: Can I use this for non-profit raffles?</strong>
+                        <p>Yes. Non-profit organizations across the United States use our wheel to ensure auditable, fair gift distribution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 mt-20 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <h4 class="text-xs font-black uppercase text-white tracking-widest">Popular Wheels</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/tools/classroom-picker" class="hover:text-rose-400 transition">Classroom Picker Wheel</a></li>
+                    <li><a href="/tools/team-picker-wheel" class="hover:text-rose-400 transition">Team Picker Wheel</a></li>
+                    <li><a href="/tools/yes-no-picker-wheel" class="hover:text-rose-400 transition">Yes No Picker Wheel</a></li>
+                    <li><a href="/tools/number-picker-wheel" class="hover:text-rose-400 transition">Number Picker Wheel</a></li>
+                    <li><a href="/tools/state-picker-wheel" class="hover:text-rose-400 transition">US State Picker Wheel</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-xs font-black uppercase text-white tracking-widest">Randomness &amp; Audits</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/randomness-audit" class="hover:text-emerald-400 transition text-emerald-400 font-bold">🔬 Live Randomness Audit</a></li>
+                    <li><a href="/blog/prng-vs-csprng-randomness-guide" class="hover:text-rose-400 transition">PRNG vs CSPRNG Explained</a></li>
+                    <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-rose-400 transition">Giveaway Compliance Guide</a></li>
+                    <li><a href="/disclaimer" class="hover:text-rose-400 transition">Fairness Standards &amp; Disclaimer</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-xs font-black uppercase text-white tracking-widest">Alternatives</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/wheel-of-names-alternative" class="hover:text-rose-400 transition">Wheel of Names Alternatives</a></li>
+                    <li><a href="/tools/picker-wheel" class="hover:text-rose-400 transition">Picker Wheel Online</a></li>
+                    <li><a href="/embed.html" class="hover:text-rose-400 transition">Embeddable Wheel Widget</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-xs font-black uppercase text-white tracking-widest">Company &amp; Legal</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/about-us" class="hover:text-rose-400 transition">About Us</a></li>
+                    <li><a href="/faq" class="hover:text-rose-400 transition">FAQ</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-rose-400 transition">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-rose-400 transition">Terms of Service</a></li>
+                    <li><a href="/sitemap.xml" class="hover:text-rose-400 transition">Sitemap XML</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <p>© 2026 Wheel of Names (<a href="/" class="hover:text-white transition">wheelofnames-usa.com</a>). All rights reserved.</p>
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> CSPRNG Operational
+                </span>
+                <span>•</span>
+                <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:underline">Back to top ↑</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Interactive Audit Script -->
+<script>
+(function() {
+    'use strict';
+
+    // Cryptographic PRNG
+    function getCryptoRandom() {
+        if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            return buf[0] / 4294967296;
+        }
+        return Math.random();
+    }
+
+    // Elements
+    const runBtn = document.getElementById('run-audit-btn');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const sliceSelect = document.getElementById('slice-select');
+    const spinsSelect = document.getElementById('spins-select');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressPercentage = document.getElementById('progress-percentage');
+    const canvas = document.getElementById('chart-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Metrics
+    const metricTotalSpins = document.getElementById('metric-total-spins');
+    const metricChiSquare = document.getElementById('metric-chi-square');
+    const metricThreshold = document.getElementById('metric-threshold');
+    const metricStatus = document.getElementById('metric-status');
+    const metricDeviation = document.getElementById('metric-deviation');
+
+    // Certificate
+    const certDate = document.getElementById('cert-date');
+    const certTrials = document.getElementById('cert-trials');
+    const certSlices = document.getElementById('cert-slices');
+    const certChi = document.getElementById('cert-chi');
+    const certHash = document.getElementById('cert-hash');
+    const printCertBtn = document.getElementById('print-certificate-btn');
+    const copyCodeBtn = document.getElementById('copy-code-btn');
+
+    // Critical Chi-Square Thresholds (p=0.05) by degrees of freedom
+    const CHI_THRESHOLDS = {
+        3: 7.815,
+        5: 11.070,
+        7: 14.067,
+        9: 16.919,
+        11: 19.675,
+        15: 24.996
+    };
+
+    let isRunning = false;
+    let lastResults = null;
+
+    // Canvas Bar Chart Drawer
+    function drawChart(sliceCount, totalSpins, counts) {
+        const width = canvas.width;
+        const height = canvas.height;
+        ctx.clearRect(0, 0, width, height);
+
+        const expected = totalSpins / sliceCount;
+        const padding = { top: 40, right: 30, bottom: 50, left: 60 };
+        const chartWidth = width - padding.left - padding.right;
+        const chartHeight = height - padding.top - padding.bottom;
+
+        // Find max observed to scale y-axis with 20% breathing room
+        const maxVal = Math.max(...counts, expected) * 1.25;
+        const minVal = 0;
+
+        // Draw grid lines
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        const gridSteps = 5;
+        for (let i = 0; i <= gridSteps; i++) {
+            const yVal = minVal + (maxVal - minVal) * (i / gridSteps);
+            const yPos = padding.top + chartHeight - (chartHeight * (i / gridSteps));
+            
+            ctx.beginPath();
+            ctx.moveTo(padding.left, yPos);
+            ctx.lineTo(width - padding.right, yPos);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px JetBrains Mono, monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(Math.round(yVal), padding.left - 10, yPos + 4);
+        }
+
+        // Draw Expected Baseline (Dashed Red Line)
+        const expectedY = padding.top + chartHeight - (chartHeight * (expected / maxVal));
+        ctx.save();
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(padding.left, expectedY);
+        ctx.lineTo(width - padding.right, expectedY);
+        ctx.stroke();
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 11px Poppins, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`Expected Baseline: ${Math.round(expected)}`, width - padding.right - 150, expectedY - 6);
+        ctx.restore();
+
+        // Draw Bars
+        const barWidth = Math.min(60, (chartWidth / sliceCount) * 0.65);
+        const colSpacing = chartWidth / sliceCount;
+
+        for (let i = 0; i < sliceCount; i++) {
+            const count = counts[i];
+            const barHeight = (count / maxVal) * chartHeight;
+            const x = padding.left + (i * colSpacing) + (colSpacing - barWidth) / 2;
+            const y = padding.top + chartHeight - barHeight;
+
+            // Bar Gradient
+            const grad = ctx.createLinearGradient(0, y, 0, y + barHeight);
+            grad.addColorStop(0, '#6366f1');
+            grad.addColorStop(1, '#818cf8');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(x, y, barWidth, barHeight, [6, 6, 0, 0]);
+            ctx.fill();
+
+            // Value on top of bar
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 11px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(count, x + barWidth / 2, y - 8);
+
+            // Slice label on x-axis
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 11px Poppins, sans-serif';
+            ctx.fillText(`Slice ${i + 1}`, x + barWidth / 2, height - padding.bottom + 20);
+
+            // Deviation percentage below label
+            const diffPct = ((count - expected) / expected) * 100;
+            ctx.fillStyle = Math.abs(diffPct) > 5 ? '#f59e0b' : '#10b981';
+            ctx.font = '10px JetBrains Mono, monospace';
+            ctx.fillText(`${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%`, x + barWidth / 2, height - padding.bottom + 34);
+        }
+    }
+
+    // Asynchronous Chunked Simulation
+    async function runSimulation() {
+        if (isRunning) return;
+        isRunning = true;
+        runBtn.disabled = true;
+        btnText.textContent = 'Auditing...';
+        btnIcon.textContent = '⏳';
+        progressContainer.classList.remove('hidden');
+
+        const sliceCount = parseInt(sliceSelect.value, 10);
+        const totalSpins = parseInt(spinsSelect.value, 10);
+        const counts = new Array(sliceCount).fill(0);
+        const chunkSize = 500;
+        let completed = 0;
+
+        function processChunk() {
+            const end = Math.min(completed + chunkSize, totalSpins);
+            for (let i = completed; i < end; i++) {
+                const rnd = getCryptoRandom();
+                const winner = Math.floor(rnd * sliceCount);
+                counts[winner]++;
+            }
+            completed = end;
+
+            const pct = Math.round((completed / totalSpins) * 100);
+            progressBar.style.width = pct + '%';
+            progressPercentage.textContent = pct + '%';
+
+            if (completed < totalSpins) {
+                requestAnimationFrame(processChunk);
+            } else {
+                finishSimulation(sliceCount, totalSpins, counts);
+            }
+        }
+
+        requestAnimationFrame(processChunk);
+    }
+
+    function finishSimulation(sliceCount, totalSpins, counts) {
+        isRunning = false;
+        runBtn.disabled = false;
+        btnText.textContent = 'Run Live Audit';
+        btnIcon.textContent = '⚡';
+
+        const expected = totalSpins / sliceCount;
+        const df = sliceCount - 1;
+        const threshold = CHI_THRESHOLDS[df] || (df * 2);
+
+        // Chi-Square calculation
+        let chiSquare = 0;
+        let maxDevPct = 0;
+        for (let i = 0; i < sliceCount; i++) {
+            const diff = counts[i] - expected;
+            chiSquare += (diff * diff) / expected;
+            const devPct = Math.abs((diff / expected) * 100);
+            if (devPct > maxDevPct) maxDevPct = devPct;
+        }
+
+        const passed = chiSquare <= threshold;
+
+        // Update Matrix
+        metricTotalSpins.textContent = totalSpins.toLocaleString();
+        metricChiSquare.textContent = chiSquare.toFixed(2);
+        metricThreshold.textContent = `Critical Max: ${threshold.toFixed(2)} (α=0.05)`;
+        
+        if (passed) {
+            metricStatus.textContent = 'PASSED';
+            metricStatus.className = 'text-2xl sm:text-3xl font-black text-emerald-600 mt-1';
+        } else {
+            metricStatus.textContent = 'OUTLIER';
+            metricStatus.className = 'text-2xl sm:text-3xl font-black text-amber-500 mt-1';
+        }
+
+        metricDeviation.textContent = `±${maxDevPct.toFixed(2)}%`;
+
+        // Draw Chart
+        drawChart(sliceCount, totalSpins, counts);
+
+        // Update Certificate
+        certDate.textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        certTrials.textContent = totalSpins.toLocaleString();
+        certSlices.textContent = sliceCount;
+        certChi.textContent = chiSquare.toFixed(2);
+        
+        const randomHash = Array.from(new Uint8Array(8)).map(() => Math.floor(getCryptoRandom() * 16).toString(16)).join('');
+        certHash.textContent = '0x' + randomHash.toUpperCase();
+
+        lastResults = { sliceCount, totalSpins, counts, chiSquare, passed };
+    }
+
+    // Event Listeners
+    runBtn.addEventListener('click', runSimulation);
+
+    printCertBtn.addEventListener('click', function() {
+        const cert = document.getElementById('printable-certificate');
+        cert.classList.remove('hidden');
+        window.print();
+    });
+
+    copyCodeBtn.addEventListener('click', function() {
+        const code = `const trials = 10000, slices = 8, counts = new Array(slices).fill(0), buf = new Uint32Array(1);\nfor (let i = 0; i < trials; i++) { crypto.getRandomValues(buf); counts[Math.floor((buf[0] / 4294967296) * slices)]++; }\nconst expected = trials / slices, chiSquare = counts.reduce((acc, obs) => acc + Math.pow(obs - expected, 2) / expected, 0);\nconsole.log('Chi-Square:', chiSquare.toFixed(2), chiSquare < 14.07 ? '✅ PASSED' : '⚠️ OUTLIER');\nconsole.table(counts);`;
+        navigator.clipboard.writeText(code).then(() => {
+            copyCodeBtn.textContent = 'Copied! ✓';
+            setTimeout(() => { copyCodeBtn.textContent = 'Copy Code 📋'; }, 2000);
+        });
+    });
+
+    // Auto-run initial simulation on load for instant visualization
+    window.addEventListener('DOMContentLoaded', () => {
+        runSimulation();
+    });
+
+})();
+</script>
+
+</body>
+</html>

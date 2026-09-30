@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+        document.documentElement.classList.remove('dark');
+        try { localStorage.removeItem('theme'); } catch(e) {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2SVWNYX7NG');
+    </script>
+    <link rel="canonical" href="https://wheelofnames-usa.com/es">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/">
+    <link rel="alternate" hreflang="es" href="https://wheelofnames-usa.com/es">
+    <link rel="alternate" hreflang="pt" href="https://wheelofnames-usa.com/pt">
+
+    <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rueda de Nombres – Ruleta Aleatoria y Sorteador Gratis [Online]</title>
+    <meta name="description" content="¡Gira la mejor Rueda de Nombres online gratis! Ruleta aleatoria para sorteos, clases y decisiones con efectos de sonido, confeti y modo torneo. 100% justo sin registro. ¡Gira ya!">
+    <meta name="keywords" content="rueda de nombres, ruleta aleatoria, girar la ruleta, sorteador de nombres, ruleta de la suerte, ruleta para sortear, generador de nombres aleatorios, ruleta de decisiones">
+    <meta name="theme-color" content="#1E90FF">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wheelofnames-usa.com/es">
+    <meta property="og:site_name" content="Wheel of Names">
+    <meta property="og:title" content="Rueda de Nombres – Ruleta Aleatoria y Sorteador Gratis [Online]">
+    <meta property="og:description" content="¡Gira la mejor Rueda de Nombres online gratis! Ruleta aleatoria para sorteos, clases y decisiones con efectos de sonido, confeti y modo torneo. ¡Gira ya!">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rueda de Nombres – Ruleta Aleatoria y Sorteador Gratis [Online]">
+    <meta name="twitter:description" content="¡Gira la mejor Rueda de Nombres online gratis! Ruleta aleatoria para sorteos, clases y decisiones con efectos de sonido, confeti y modo torneo. ¡Gira ya!">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+
+    <!-- Fonts & Tailwind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Schema.org JSON-LD Spanish -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://wheelofnames-usa.com/es#webapp",
+          "name": "Rueda de Nombres - Ruleta Aleatoria Gratis",
+          "url": "https://wheelofnames-usa.com/es",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requiere JavaScript y HTML5 Canvas.",
+          "description": "Herramienta online gratuita para elegir nombres al azar, rifas y sorteos con ruleta interactiva, confeti y modo torneo.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://wheelofnames-usa.com/es#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://wheelofnames-usa.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Español",
+              "item": "https://wheelofnames-usa.com/es"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://wheelofnames-usa.com/es#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cómo funciona la Rueda de Nombres?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Escribe o pega tus nombres en la lista de entradas y haz clic en el botón GIRAR en el centro de la ruleta. El algoritmo criptográfico Web Crypto seleccionará un ganador de forma 100% imparcial."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Es gratis y sin registro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí, Rueda de Nombres es 100% gratuita para siempre y no requiere registro, inicio de sesión ni descargas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué es el Modo Torneo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El Modo Torneo organiza automáticamente los nombres en un cuadro de eliminatorias cara a cara (1 contra 1) hasta coronar a un único campeón."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-wheel-layout {
+            display: grid;
+            grid-template-columns: 1fr 410px;
+            align-items: center;
+            max-width: 1360px;
+            margin-left: auto;
+            margin-right: auto;
+            gap: 2.5rem;
+            width: 100%;
+        }
+        @media (max-width: 991px) {
+            .hero-wheel-layout { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        .wheel-stage-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: min(600px, 78vh);
+            aspect-ratio: 1 / 1;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .studio-card { width: 100%; max-width: 410px; }
+        @media (max-width: 991px) { .studio-card { max-width: 100%; } }
+        @keyframes spinPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 4px 14px rgba(0, 0, 0, 0.25); }
+            50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0), 0 6px 20px rgba(0, 0, 0, 0.35); }
+        }
+        .spin-button-pulse:not(.spinning) { animation: spinPulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
+
+<!-- Header -->
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <div class="bg-gradient-to-r from-rose-50 via-indigo-50 to-purple-50 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-900 font-bold">100% Aleatorio y Justo (CSPRNG)</span>
+            <span class="text-slate-400">•</span>
+            <span class="hidden sm:inline text-slate-600">Sin Registro • Ruleta Gratuita Online</span>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <span class="text-rose-600 font-black">35 Ruletas Especiales</span>
+        </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <a href="/es" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Rueda de Nombres Inicio">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] group-hover:scale-105 transition-all duration-300 border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter">W</span>
+            </div>
+            <div class="flex flex-col font-sans justify-center">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">rueda de nombres</span>
+                    <span class="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider rounded bg-rose-50 text-rose-700 border border-rose-200">ES</span>
+                </div>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">ONLINE</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav & Language Switcher -->
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <a href="/tools" class="hover:text-[#ff2040] transition">Ruletas (35)</a>
+                <a href="/randomness-audit" class="hover:text-[#ff2040] transition">Auditoría Justa</a>
+                <a href="/faq" class="hover:text-[#ff2040] transition">Preguntas</a>
+            </nav>
+
+            <!-- Language Dropdown -->
+            <div class="flex items-center gap-2 border-l border-slate-200 pl-6 text-xs font-bold">
+                <a href="/" class="px-2 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">EN</a>
+                <span class="text-slate-300">|</span>
+                <a href="/es" class="px-2 py-1 rounded-md bg-rose-100 text-rose-700 font-black">ES</a>
+                <span class="text-slate-300">|</span>
+                <a href="/pt" class="px-2 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">PT</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow flex flex-col items-center justify-start p-4 md:p-8 space-y-8 w-full overflow-hidden">
+    
+    <!-- Hero Title -->
+    <div class="text-center max-w-3xl mx-auto space-y-2 pt-2">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Rueda de Nombres Aleatorios
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600">
+            Gira la ruleta para elegir un nombre al azar, organizar sorteos escolares, rifas de Instagram y tomar decisiones justas.
+        </p>
+    </div>
+
+    <!-- Live Interactive Wheel Stage -->
+    <div class="w-full max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 my-4">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-4 sm:p-6 lg:p-7">
+            <div class="hero-wheel-layout">
+                
+                <!-- LEFT COLUMN: WHEEL STAGE -->
+                <div class="flex-1 flex flex-col items-center justify-center min-w-0 w-full">
+                    <!-- Mode Switcher -->
+                    <div class="inline-flex p-1.5 bg-slate-200/80 rounded-full mb-4 border border-slate-300 shadow-inner">
+                        <button id="mode-wheel" type="button" class="px-4 py-1.5 rounded-full font-black text-xs bg-white text-indigo-600 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <span>🎡</span> <span>Ruleta</span>
+                        </button>
+                        <button id="mode-bracket" type="button" class="px-4 py-1.5 rounded-full font-bold text-xs text-slate-600 hover:text-indigo-600 transition flex items-center gap-1.5 cursor-pointer">
+                            <span>🏆</span> <span>Torneo</span>
+                        </button>
+                    </div>
+
+                    <!-- Wheel Container -->
+                    <div id="wheel-container" class="w-full flex flex-col items-center justify-center">
+                        <div class="wheel-stage-wrapper">
+                            <canvas id="wheel-canvas"></canvas>
+                            <button id="spin-button" type="button" class="spin-button-pulse absolute z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-rose-600 via-rose-500 to-rose-400 text-white font-black text-xl sm:text-2xl shadow-2xl border-4 border-white flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 select-none" aria-label="Girar la ruleta">
+                                <span class="tracking-wider uppercase drop-shadow-md">GIRAR</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Bar -->
+                        <div class="mt-4 w-full max-w-lg flex items-center justify-center gap-2 px-2">
+                            <button id="quick-shuffle-btn" type="button" class="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-black border border-slate-200 shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                                <span>🔀</span> <span>Mezclar</span>
+                            </button>
+                            <button id="quick-fullscreen-btn" type="button" class="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-black border border-slate-200 shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                                <span>⛶</span> <span>Pantalla</span>
+                            </button>
+                            <button id="quick-sound-btn" type="button" class="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-black border border-slate-200 shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                                <span id="quick-sound-icon">🔊</span> <span id="quick-sound-label">Sonido</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-slate-500 font-medium">
+                            <a href="/randomness-audit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold transition">
+                                <span class="text-emerald-600 font-bold">✓</span> 100% Criptográficamente Justo (Auditado)
+                            </a>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200">
+                                <span class="text-indigo-500 font-bold">🔒</span> Sin Registro
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Tournament Bracket View -->
+                    <div id="bracket-container" class="w-full hidden bg-white p-6 rounded-3xl shadow-lg border border-slate-200 overflow-x-auto min-h-[450px]"></div>
+                </div>
+
+                <!-- RIGHT COLUMN: STUDIO CARD -->
+                <div class="controls studio-card bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col justify-between flex-shrink-0">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3.5">
+                        <h2 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                            <span>🎡</span> <span>Estudio de la Ruleta</span>
+                        </h2>
+                        <span id="entry-count-badge" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">8 Opciones</span>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-2xl mb-4 text-xs font-bold border border-slate-200/60">
+                        <button id="studio-tab-btn-entries" type="button" class="studio-tab-btn active py-2 px-1 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-slate-900 shadow-xs font-black">
+                            <span>📝 Entradas</span>
+                        </button>
+                        <button id="studio-tab-btn-results" type="button" class="studio-tab-btn py-2 px-1 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-500 hover:text-slate-800 font-bold">
+                            <span>🏆 Ganadores</span>
+                            <span id="results-tab-badge" class="px-1.5 py-0.2 bg-amber-100 text-amber-700 rounded-full text-[10px] font-black">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab 1 Content -->
+                    <div id="studio-tab-panel-entries" class="studio-tab-panel flex flex-col flex-1">
+                        <textarea id="name-input" class="w-full p-3 font-medium text-xs sm:text-sm bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-indigo-500 focus:bg-white outline-none transition resize-none leading-relaxed" rows="8" placeholder="Escribe un nombre por línea...">Carlos
+Sofía
+Mateo
+Valentina
+Alejandro
+Isabella
+Lucas
+Camila</textarea>
+                    </div>
+
+                    <!-- Tab 2 Content -->
+                    <div id="studio-tab-panel-results" class="studio-tab-panel hidden flex flex-col flex-1">
+                        <div id="history-list" class="max-h-56 overflow-y-auto space-y-2 p-2">
+                            <p class="text-xs text-slate-400 text-center py-8">¡Aún no hay ganadores! Gira la ruleta.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational & SEO Guide in Spanish -->
+    <section class="w-full max-w-4xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-8 my-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+                ¿Qué es la Rueda de Nombres Aleatorios?
+            </h2>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                La <strong>Rueda de Nombres</strong> es una herramienta digital gratuita diseñada para tomar decisiones al azar de forma divertida, transparente e imparcial. Utilizada por miles de profesores en aulas de clase, organizadores de sorteos en Instagram y TikTok, y equipos de trabajo en dinámicas grupales.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="text-2xl mb-2 block">🏫</span>
+                <h3 class="font-bold text-sm text-slate-900 mb-1">Para Profesores</h3>
+                <p class="text-xs text-slate-600">Elige alumnos al azar para responder preguntas o formar equipos de forma equitativa.</p>
+            </div>
+            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="text-2xl mb-2 block">🎁</span>
+                <h3 class="font-bold text-sm text-slate-900 mb-1">Sorteos y Rifas</h3>
+                <p class="text-xs text-slate-600">Elige ganadores transparentes en directo para Instagram, YouTube y eventos en vivo.</p>
+            </div>
+            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                <span class="text-2xl mb-2 block">⚖️</span>
+                <h3 class="font-bold text-sm text-slate-900 mb-1">Decisiones Diarias</h3>
+                <p class="text-xs text-slate-600">¿Qué cenar? ¿Quién empieza el juego de mesa? Deja que el azar decida al instante.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Winner Modal -->
+<canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
+<div id="winner-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white rounded-3xl shadow-2xl p-6 text-center max-w-sm w-full border border-slate-200">
+        <div class="w-14 h-14 rounded-full bg-amber-50 text-amber-500 text-3xl flex items-center justify-center mx-auto mb-3">
+            🏆
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-black uppercase tracking-wider mb-2">¡TENEMOS UN GANADOR!</span>
+        <h2 id="winner-name" class="text-2xl sm:text-3xl font-black text-slate-900 break-words my-2"></h2>
+        <div class="mt-5 flex items-center justify-center gap-3">
+            <button id="modal-remove-winner-btn" type="button" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs py-2.5 px-5 rounded-xl transition cursor-pointer">
+                Eliminar Nombre
+            </button>
+            <button id="modal-close-btn" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 px-5 rounded-xl transition cursor-pointer">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 mt-20 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-800 pt-8">
+            <p>© 2026 Wheel of Names (<a href="/" class="hover:text-white transition">wheelofnames-usa.com</a>). Todos los derechos reservados.</p>
+            <div class="flex items-center gap-3">
+                <a href="/" class="hover:text-white transition">English</a>
+                <span>•</span>
+                <a href="/es" class="text-white font-bold">Español</a>
+                <span>•</span>
+                <a href="/pt" class="hover:text-white transition">Português</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="/src/js/palettes.js?v=2.2.1"></script>
+<script src="/src/js/lists.js?v=2.2.1"></script>
+<script src="/src/js/wheel-engine.js?v=2.2.1"></script>
+<script src="/src/js/tournament.js?v=2.2.1"></script>
+<script src="/src/js/app.js?v=2.2.1"></script>
+</body>
+</html>

@@ -76,4 +76,47 @@ test('Statistical Fairness & Uniform Randomness', async (t) => {
       `Chi-square statistic ${lastChiSquare.toFixed(2)} exceeded critical threshold ${criticalThreshold}`
     );
   });
+
+  await t.test('randomness-audit.html exists, has valid canonical link and structured schema', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const auditFile = path.resolve(__dirname, '..', 'randomness-audit.html');
+    assert.ok(fs.existsSync(auditFile), 'randomness-audit.html must exist');
+    const html = fs.readFileSync(auditFile, 'utf8');
+    assert.ok(html.includes('canonical" href="https://wheelofnames-usa.com/randomness-audit"'), 'Must have correct canonical URL');
+    assert.ok(html.includes('crypto.getRandomValues'), 'Must use Web Cryptography API');
+    assert.ok(html.includes('TechArticle'), 'Must include TechArticle schema');
+  });
+
+  await t.test('Multi-language i18n & hreflang integrity across /es and /pt', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+
+    const esFile = path.resolve(__dirname, '..', 'es', 'index.html');
+    const ptFile = path.resolve(__dirname, '..', 'pt', 'index.html');
+    const rootFile = path.resolve(__dirname, '..', 'index.html');
+
+    assert.ok(fs.existsSync(esFile), 'es/index.html must exist');
+    assert.ok(fs.existsSync(ptFile), 'pt/index.html must exist');
+
+    const esHtml = fs.readFileSync(esFile, 'utf8');
+    const ptHtml = fs.readFileSync(ptFile, 'utf8');
+    const rootHtml = fs.readFileSync(rootFile, 'utf8');
+
+    // Check hreflang in root
+    assert.ok(rootHtml.includes('hreflang="es"'), 'root must link to es');
+    assert.ok(rootHtml.includes('hreflang="pt"'), 'root must link to pt');
+
+    // Check canonical and hreflangs in es
+    assert.ok(esHtml.includes('lang="es"'), 'es must have lang=es');
+    assert.ok(esHtml.includes('canonical" href="https://wheelofnames-usa.com/es"'), 'es canonical');
+    assert.ok(esHtml.includes('hreflang="es" href="https://wheelofnames-usa.com/es"'), 'es self hreflang');
+    assert.ok(esHtml.includes('hreflang="en" href="https://wheelofnames-usa.com/"'), 'es link to en');
+
+    // Check canonical and hreflangs in pt
+    assert.ok(ptHtml.includes('lang="pt"'), 'pt must have lang=pt');
+    assert.ok(ptHtml.includes('canonical" href="https://wheelofnames-usa.com/pt"'), 'pt canonical');
+    assert.ok(ptHtml.includes('hreflang="pt" href="https://wheelofnames-usa.com/pt"'), 'pt self hreflang');
+    assert.ok(ptHtml.includes('hreflang="en" href="https://wheelofnames-usa.com/"'), 'pt link to en');
+  });
 });

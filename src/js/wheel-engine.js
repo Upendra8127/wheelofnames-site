@@ -18,6 +18,20 @@ function getCryptoRandom() {
     return Math.random();
 }
 
+
+/**
+ * Safe HTML string escaping to prevent XSS in dynamic modals and DOM nodes.
+ */
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 class WheelEngine {
     constructor(canvas, confettiCanvas, nameInput, entryCount, spinButton, winnerModal, winnerName, historyList) {
         this.els = { canvas, confettiCanvas, nameInput, entryCount, spinButton, winnerModal, winnerName, historyList };
@@ -59,6 +73,15 @@ class WheelEngine {
         this.winnerHistoryWithMeta = [];
         this.pointerAngle = 0; // For flapper spring animation
         this.flapperDeflection = 0;
+
+        // Next-Gen Interactive Modes (Parity with Top SERP Competitors)
+        this.mysteryMode = localStorage.getItem('wheel_mystery_mode') === 'true';
+        this.accumulationMode = localStorage.getItem('wheel_accumulation_mode') === 'true';
+        try {
+            this.scores = JSON.parse(localStorage.getItem('wheel_scores') || '{}');
+        } catch(e) {
+            this.scores = {};
+        }
 
         // High-DPI Canvas Setup
         this.dpr = window.devicePixelRatio || 1;
@@ -534,8 +557,8 @@ class WheelEngine {
             let currentFontSize = baseFontSize;
             ctx.font = `bold ${currentFontSize}px 'Poppins', sans-serif`;
 
-            let text = item.label;
-            if (item.weight > 1) {
+            let text = this.mysteryMode ? `? ${index + 1}` : item.label;
+            if (!this.mysteryMode && item.weight > 1) {
                 text += ` (${item.weight}x)`;
             }
 
@@ -882,6 +905,18 @@ class WheelEngine {
         this.currentSpinWinners = pickedWinners;
         this.lastWinner = pickedWinners[0];
 
+        // Accumulation Mode Score Tracking
+        if (this.accumulationMode) {
+            this.scores = this.scores || {};
+            pickedWinners.forEach(w => {
+                this.scores[w] = (this.scores[w] || 0) + 1;
+            });
+            try {
+                localStorage.setItem('wheel_scores', JSON.stringify(this.scores));
+            } catch(e) {}
+            this.renderLeaderboard();
+        }
+
         // Push to history with live timestamp
         const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         pickedWinners.forEach(w => {
@@ -910,12 +945,25 @@ class WheelEngine {
                     </div>
                 `;
             } else {
-                this.els.winnerName.textContent = this.lastWinner;
+                if (this.accumulationMode && this.scores && this.scores[this.lastWinner]) {
+                    const winCount = this.scores[this.lastWinner];
+                    this.els.winnerName.innerHTML = `
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900">${escapeHtml(this.lastWinner)}</div>
+                        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold shadow-2xs">
+                            <span>🏆</span> <span>Leaderboard: ${winCount} ${winCount === 1 ? 'win' : 'wins'}</span>
+                        </div>
+                    `;
+                } else {
+                    this.els.winnerName.textContent = this.lastWinner;
+                }
             }
         }
 
         // Contextual category badge & description
         const catEl = document.getElementById('winner-category');
+        if (this.mysteryMode && catEl) {
+            catEl.textContent = '✨ MYSTERY REVEALED! ✨';
+        } else
         const descEl = document.getElementById('winner-description');
         const toolMeta = (typeof window.getCurrentToolMeta === 'function') ? window.getCurrentToolMeta() : null;
         if (catEl) {
@@ -1086,6 +1134,61 @@ class WheelEngine {
     setUseImageBackground(enabled) {
         this.useImageBackground = Boolean(enabled);
         this.drawWheel();
+    }
+
+    setMysteryMode(enabled) {
+        this.mysteryMode = Boolean(enabled);
+        try {
+            localStorage.setItem('wheel_mystery_mode', this.mysteryMode ? 'true' : 'false');
+        } catch(e) {}
+        this.drawWheel();
+    }
+
+    setAccumulationMode(enabled) {
+        this.accumulationMode = Boolean(enabled);
+        try {
+            localStorage.setItem('wheel_accumulation_mode', this.accumulationMode ? 'true' : 'false');
+        } catch(e) {}
+        this.renderLeaderboard();
+    }
+
+    resetScores() {
+        this.scores = {};
+        try {
+            localStorage.removeItem('wheel_scores');
+        } catch(e) {}
+        this.renderLeaderboard();
+    }
+
+    renderLeaderboard() {
+        const container = document.getElementById('accumulation-leaderboard');
+        if (!container) return;
+        if (!this.accumulationMode) {
+            container.classList.add('hidden');
+            return;
+        }
+        container.classList.remove('hidden');
+        const listEl = document.getElementById('accumulation-leaderboard-list');
+        if (!listEl) return;
+        
+        const entries = Object.entries(this.scores || {}).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+            listEl.innerHTML = '<div class="py-2 text-center text-xs text-slate-400">No scores yet. Spin the wheel to tally wins!</div>';
+            return;
+        }
+
+        listEl.innerHTML = entries.map(([name, count], idx) => {
+            const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+            return `
+                <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <div class="flex items-center gap-2 overflow-hidden">
+                        <span class="w-6 text-center font-black ${idx < 3 ? 'text-sm' : 'text-slate-500 font-bold'}">${medal}</span>
+                        <span class="font-bold text-slate-800 truncate">${escapeHtml(name)}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[11px] shadow-2xs">${count} ${count === 1 ? 'win' : 'wins'}</span>
+                </div>
+            `;
+        }).join('');
     }
 }
 if (typeof window !== 'undefined') window.WheelEngine = WheelEngine;

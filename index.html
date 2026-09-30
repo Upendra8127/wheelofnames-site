@@ -14,6 +14,10 @@
       gtag('config', 'G-2SVWNYX7NG');
     </script>
     <link rel="canonical" href="https://wheelofnames-usa.com/">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/">
+    <link rel="alternate" hreflang="es" href="https://wheelofnames-usa.com/es">
+    <link rel="alternate" hreflang="pt" href="https://wheelofnames-usa.com/pt">
     <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -176,57 +180,6 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "ratingCount": "1840",
-            "bestRating": "5",
-            "worstRating": "1"
-          },
-          "review": [
-            {
-              "@type": "Review",
-              "author": {
-                "@type": "Person",
-                "name": "Sarah Jenkins"
-              },
-              "datePublished": "2024-03-15",
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5"
-              },
-              "reviewBody": "The best random wheel for classroom activities! Students love the sound effects and confetti celebration. Truly 100% unbiased and saves time."
-            },
-            {
-              "@type": "Review",
-              "author": {
-                "@type": "Person",
-                "name": "Marcus Vance"
-              },
-              "datePublished": "2024-04-02",
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5"
-              },
-              "reviewBody": "We use this for Twitch giveaway livestreams. The high-entropy PRNG and full transparency gives our chat viewers total confidence."
-            },
-            {
-              "@type": "Review",
-              "author": {
-                "@type": "Person",
-                "name": "David K."
-              },
-              "datePublished": "2024-04-18",
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5"
-              },
-              "reviewBody": "The Tournament Bracket mode is genius! Made our remote team sprint retro super engaging. Clean interface and zero lag."
-            }
-          ],
           "featureList": [
             "100% Client-Side Random Number Generation",
             "Tournament Elimination Bracket Mode",
@@ -632,6 +585,7 @@
                 </div>
 
                 <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Guides</a>
+                <a href="/randomness-audit" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold flex items-center gap-1"><span class="text-emerald-500">🛡️</span> Audit</a>
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
                 <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
                 <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
@@ -797,9 +751,9 @@
                         <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 border border-slate-200 shadow-2xs">
                             <kbd class="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-slate-100 rounded border border-slate-300 text-indigo-600">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-slate-100 rounded border border-slate-300 text-indigo-600">Enter</kbd> to Spin
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-slate-200 shadow-2xs">
-                            <span class="text-emerald-500 font-bold">✓</span> 100% Fair Random PRNG
-                        </span>
+                        <a href="/randomness-audit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 shadow-2xs text-emerald-800 font-bold transition" title="View live 10,000-spin cryptographic fairness audit">
+                            <span class="text-emerald-600 font-bold">✓</span> Audited Fair CSPRNG ↗
+                        </a>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-slate-200 shadow-2xs">
                             <span class="text-indigo-500 font-bold">🔒</span> Zero Server Tracking
                         </span>
@@ -897,7 +851,20 @@
                 <div id="studio-tab-panel-results" class="hidden flex flex-col justify-between min-h-[340px]">
                     <div>
                         <div class="flex items-center justify-between pb-2 border-b border-slate-100 mb-2">
-                            <span class="text-xs font-bold text-slate-600">Winners Log (<span id="results-tab-count" class="font-black text-slate-900">0</span>)</span>
+                            <!-- Live Accumulation Leaderboard -->
+                        <div id="accumulation-leaderboard" class="hidden mb-3 p-3 bg-indigo-50/70 border border-indigo-100 rounded-2xl">
+                            <div class="flex items-center justify-between pb-2 border-b border-indigo-200/60 mb-2">
+                                <span class="text-xs font-black text-indigo-900 flex items-center gap-1.5">
+                                    <span>🏆</span> <span>Accumulation Leaderboard</span>
+                                </span>
+                                <button id="reset-scores-btn" type="button" class="text-[10px] font-bold text-indigo-600 hover:text-indigo-800 underline transition cursor-pointer">
+                                    Reset Scores
+                                </button>
+                            </div>
+                            <div id="accumulation-leaderboard-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-slate-600">Winners Log (<span id="results-tab-count" class="font-black text-slate-900">0</span>)</span>
                             <button id="clear-results-btn" type="button" class="text-xs font-bold text-rose-600 hover:text-rose-700 transition cursor-pointer">
                                 Clear Results
                             </button>
@@ -2427,6 +2394,7 @@ Tailwind Design Systems" data-tool="Coding Topics">
                     <span class="text-blue-400">🛡️</span> <span>Transparency & Trust</span>
                 </h4>
                 <ul class="space-y-2 text-xs">
+                    <li><a href="/randomness-audit" class="hover:text-[#ff4365] transition text-emerald-400 font-bold">🔬 Cryptographic Fairness Audit (Live)</a></li>
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Wheel of Names</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
@@ -2631,6 +2599,78 @@ Tailwind Design Systems" data-tool="Coding Topics">
         </div>
         <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex justify-end">
             <button id="close-embed-bottom-btn" type="button" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl transition cursor-pointer">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- GOOGLE SHEETS & CSV IMPORT MODAL -->
+<div id="import-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 modal-animate">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-4 flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-black tracking-wide flex items-center gap-2">
+                <span>📊</span> <span>Import Entries (Google Sheets & CSV)</span>
+            </h3>
+            <button id="close-import-modal-btn" type="button" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer" aria-label="Close import modal">
+                ✕
+            </button>
+        </div>
+
+        <div class="p-6 space-y-4 text-left">
+            <!-- Modal Tabs: Google Sheets vs File Upload -->
+            <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-2xl text-xs font-bold border border-slate-200">
+                <button id="import-tab-sheets-btn" type="button" class="py-2 rounded-xl bg-white text-slate-900 shadow-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>📈</span> <span>Google Sheets</span>
+                </button>
+                <button id="import-tab-file-btn" type="button" class="py-2 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>📁</span> <span>CSV / Text File</span>
+                </button>
+            </div>
+
+            <!-- Tab 1: Google Sheets URL -->
+            <div id="import-panel-sheets" class="space-y-3">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Paste a link to your Google Sheet or online CSV file. Roster names will be loaded directly into your wheel!
+                </p>
+                <div>
+                    <label for="google-sheet-url-input" class="block text-xs font-bold text-slate-800 mb-1">
+                        Google Sheet Link:
+                    </label>
+                    <input type="url" id="google-sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="w-full p-3 text-xs bg-slate-50 border-2 border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 text-[11px] text-emerald-900 space-y-1">
+                    <p class="font-bold flex items-center gap-1"><span>💡</span> How to share your Google Sheet:</p>
+                    <p>1. In Google Sheets, click <strong>File → Share → Publish to web</strong> (select CSV) or set link sharing to <em>"Anyone with the link can view"</em>.</p>
+                    <p>2. Paste the URL above and click <strong>Fetch & Load Roster</strong>.</p>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                    <span id="import-sheets-status" class="text-xs font-bold"></span>
+                    <button id="fetch-sheet-btn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black px-4 py-2.5 rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
+                        <span>⬇️</span> <span>Fetch & Load Roster</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab 2: File Upload (CSV, TXT, TSV) -->
+            <div id="import-panel-file" class="hidden space-y-3">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Upload a <strong>.csv</strong>, <strong>.txt</strong>, or <strong>.tsv</strong> file from your device. Names will be imported 100% locally with zero server upload.
+                </p>
+                <div id="dropzone-area" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center bg-slate-50 hover:bg-emerald-50/30 transition cursor-pointer">
+                    <div class="text-3xl mb-1.5">📄</div>
+                    <p class="text-xs font-bold text-slate-700">Click to browse or drop your CSV/TXT file here</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Accepts CSV, TSV, or plain text rosters</p>
+                    <input type="file" id="roster-file-input" accept=".csv,.tsv,.txt" class="hidden">
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                    <span id="import-file-status" class="text-xs font-bold"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex justify-end">
+            <button id="close-import-bottom-btn" type="button" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl transition cursor-pointer">
                 Close
             </button>
         </div>
