@@ -669,17 +669,196 @@ function initApp() {
             });
         }
 
-        // Fullscreen Presenter / Zen Mode
-        const toggleFullscreenMode = () => {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
-                document.body.classList.add('zen-mode');
-            } else {
-                if (document.exitFullscreen) document.exitFullscreen();
-                document.body.classList.remove('zen-mode');
-            }
-            if (engine) setTimeout(() => engine.resize(), 150);
+        // -------------------------------------------------------------
+        // FULLSCREEN PRESENTER & ZEN MODE CONTROLLER
+        // -------------------------------------------------------------
+        const injectZenModeStyles = () => {
+            if (typeof document === 'undefined' || document.getElementById('zen-mode-dynamic-styles')) return;
+            const style = document.createElement('style');
+            style.id = 'zen-mode-dynamic-styles';
+            style.textContent = `
+                body.zen-mode {
+                    overflow: hidden !important;
+                }
+                body.zen-mode #wheel-container {
+                    position: fixed !important;
+                    top: 0 !important;
+                    left: 0 !important;
+                    right: 0 !important;
+                    bottom: 0 !important;
+                    width: 100vw !important;
+                    height: 100vh !important;
+                    z-index: 99990 !important;
+                    background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%) !important;
+                    display: flex !important;
+                    flex-direction: column !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    padding: 1.5rem 1rem !important;
+                    box-sizing: border-box !important;
+                    margin: 0 !important;
+                }
+                body.zen-mode .wheel-stage-wrapper {
+                    width: 100% !important;
+                    max-width: min(88vw, 78vh) !important;
+                    height: auto !important;
+                    aspect-ratio: 1 / 1 !important;
+                    margin: auto 0 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                }
+                body.zen-mode #wheel-canvas {
+                    width: 100% !important;
+                    height: 100% !important;
+                }
+                body.zen-mode #quick-fullscreen-btn {
+                    background-color: #0f172a !important;
+                    color: #ffffff !important;
+                    border-color: #0f172a !important;
+                }
+                #zen-floating-exit-btn {
+                    position: fixed;
+                    top: 1rem;
+                    right: 1rem;
+                    z-index: 99999;
+                    background: rgba(15, 23, 42, 0.92);
+                    color: #ffffff;
+                    font-weight: 800;
+                    font-size: 13px;
+                    padding: 8px 16px;
+                    border-radius: 9999px;
+                    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(255, 255, 255, 0.25);
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: all 0.2s ease;
+                }
+                #zen-floating-exit-btn:hover {
+                    background: #0f172a;
+                    transform: scale(1.04);
+                }
+            `;
+            document.head.appendChild(style);
         };
+        injectZenModeStyles();
+
+        const isNativeFullscreenActive = () => {
+            return Boolean(
+                document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.mozFullScreenElement ||
+                document.msFullscreenElement
+            );
+        };
+
+        const enterZenPresenter = () => {
+            injectZenModeStyles();
+            document.body.classList.add('zen-mode');
+            const wheelContainer = document.getElementById('wheel-container');
+            if (wheelContainer) wheelContainer.classList.add('zen-active');
+
+            let exitBtn = document.getElementById('zen-floating-exit-btn');
+            if (!exitBtn) {
+                exitBtn = document.createElement('button');
+                exitBtn.id = 'zen-floating-exit-btn';
+                exitBtn.type = 'button';
+                exitBtn.innerHTML = '<span>✕</span> <span>Exit Fullscreen</span> <kbd style="font-family: monospace; font-size: 10px; background: rgba(255,255,255,0.2); padding: 2px 5px; border-radius: 4px; margin-left: 4px;">Esc</kbd>';
+                exitBtn.addEventListener('click', () => exitZenPresenter());
+                document.body.appendChild(exitBtn);
+            }
+            exitBtn.style.display = 'flex';
+
+            const quickFsBtn = document.getElementById('quick-fullscreen-btn');
+            if (quickFsBtn) {
+                quickFsBtn.innerHTML = '<span>✕</span> <span class="hidden xs:inline">Exit Fullscreen</span>';
+            }
+
+            // Native fullscreen request with cross-browser prefixes
+            if (!isNativeFullscreenActive()) {
+                const docEl = document.documentElement;
+                const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
+                if (typeof req === 'function') {
+                    try {
+                        const p = req.call(docEl);
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    } catch (e) {}
+                }
+            }
+
+            if (engine) {
+                engine.resize();
+                setTimeout(() => engine.resize(), 100);
+                setTimeout(() => engine.resize(), 300);
+            }
+            showToast('<span>⛶</span> <span>Entered Fullscreen Mode</span>');
+        };
+
+        const exitZenPresenter = () => {
+            document.body.classList.remove('zen-mode');
+            const wheelContainer = document.getElementById('wheel-container');
+            if (wheelContainer) wheelContainer.classList.remove('zen-active');
+
+            const exitBtn = document.getElementById('zen-floating-exit-btn');
+            if (exitBtn) {
+                exitBtn.style.display = 'none';
+            }
+
+            const quickFsBtn = document.getElementById('quick-fullscreen-btn');
+            if (quickFsBtn) {
+                quickFsBtn.innerHTML = '<span>⛶</span> <span class="hidden xs:inline">Fullscreen</span>';
+            }
+
+            if (isNativeFullscreenActive()) {
+                const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+                if (typeof exit === 'function') {
+                    try {
+                        const p = exit.call(document);
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    } catch (e) {}
+                }
+            }
+
+            if (engine) {
+                engine.resize();
+                setTimeout(() => engine.resize(), 100);
+                setTimeout(() => engine.resize(), 250);
+            }
+            showToast('<span>⛶</span> <span>Exited Fullscreen Mode</span>');
+        };
+
+        const toggleFullscreenMode = () => {
+            if (document.body.classList.contains('zen-mode') || isNativeFullscreenActive()) {
+                exitZenPresenter();
+            } else {
+                enterZenPresenter();
+            }
+        };
+
+        window.enterZenPresenter = enterZenPresenter;
+        window.exitZenPresenter = exitZenPresenter;
+        window.toggleFullscreenMode = toggleFullscreenMode;
+
+        // Listen for native Fullscreen state change (e.g. user hits Esc or browser exit)
+        const handleFullscreenChange = () => {
+            if (!isNativeFullscreenActive() && document.body.classList.contains('zen-mode')) {
+                exitZenPresenter();
+            }
+        };
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+        document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+        document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+
+        // Escape key fallback listener for Zen Presenter Mode
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('zen-mode')) {
+                exitZenPresenter();
+            }
+        });
 
         const fullscreenBtn = document.getElementById('fullscreen-btn');
         if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreenMode);

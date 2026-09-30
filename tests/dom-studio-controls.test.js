@@ -173,4 +173,32 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.ok(window.wheelEngine);
         assert.ok(window.wheelEngine.names.length >= 2);
     });
+
+    await t.test('Fullscreen & Zen Presenter: Quick Fullscreen button toggles Zen mode and creates floating exit button', () => {
+        const { window } = setupDOMEnvironment('index.html');
+        const quickFsBtn = window.document.getElementById('quick-fullscreen-btn');
+        assert.ok(quickFsBtn, 'Quick fullscreen button must exist');
+
+        assert.equal(window.document.body.classList.contains('zen-mode'), false);
+
+        // Click to enter fullscreen / zen mode
+        quickFsBtn.click();
+        assert.equal(window.document.body.classList.contains('zen-mode'), true, 'Body must have zen-mode class');
+
+        const exitBtn = window.document.getElementById('zen-floating-exit-btn');
+        assert.ok(exitBtn, 'Floating exit button must be injected into DOM');
+        assert.equal(exitBtn.style.display, 'flex');
+
+        // Click floating exit button
+        exitBtn.click();
+        assert.equal(window.document.body.classList.contains('zen-mode'), false, 'Body must remove zen-mode class on exit');
+        assert.equal(exitBtn.style.display, 'none');
+
+        // Test Escape key exit
+        quickFsBtn.click();
+        assert.equal(window.document.body.classList.contains('zen-mode'), true);
+        window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
+        assert.equal(window.document.body.classList.contains('zen-mode'), false, 'Escape key must exit zen-mode');
+    });
 });
+
