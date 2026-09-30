@@ -251,6 +251,42 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.ok(multiWheelContainer.classList.contains('hidden'), 'multi-wheel-container must be hidden when switching back');
         assert.ok(!wheelContainer.classList.contains('hidden'), 'single wheel-container must be visible again');
         assert.ok(selectorBar.classList.contains('hidden'), 'multi-wheel-selector-bar must be hidden in single wheel mode');
+
+        // Test Studio Multi-Wheel Button (+1 Wheel replicate controller)
+        const studioMultiWheelBtn = window.document.getElementById('studio-multi-wheel-btn');
+        assert.ok(studioMultiWheelBtn, 'studio-multi-wheel-btn must exist in Studio controls');
+        
+        // Put specific custom names in textarea
+        nameInput.value = 'Pizza\nSushi\nTacos\nBurgers';
+        nameInput.dispatchEvent(new window.Event('input'));
+
+        // Click studio-multi-wheel-btn to transition into Multi-Wheel
+        studioMultiWheelBtn.click();
+        assert.ok(!multiWheelContainer.classList.contains('hidden'), 'multi-wheel-container should be visible after studio button click');
+        assert.equal(window.multiWheelManager.wheels.length, 2, 'Should have 2 wheels initialized');
+        assert.equal(window.multiWheelManager.wheels[0].names.join(','), 'Pizza,Sushi,Tacos,Burgers', 'Wheel 1 should contain current entries');
+        assert.equal(window.multiWheelManager.wheels[1].names.join(','), 'Pizza,Sushi,Tacos,Burgers', 'Wheel 2 should replicate entries');
+
+        // Click studioMultiWheelBtn again to add Wheel 3 (replicating entries)
+        studioMultiWheelBtn.click();
+        assert.equal(window.multiWheelManager.wheels.length, 3, 'Should add strictly 1 wheel (total 3)');
+        assert.equal(window.multiWheelManager.wheels[2].names.join(','), 'Pizza,Sushi,Tacos,Burgers', 'Wheel 3 should replicate entries');
+
+        // Verify Voice Announcer is disabled for sub-wheels
+        window.multiWheelManager.wheels.forEach(w => {
+            if (w.engine) {
+                assert.equal(w.engine.voiceAnnouncerEnabled, false, 'Voice announcer must be disabled for sub-wheels');
+            }
+        });
+
+        // Verify Individual Wheel Winner Modal without Voice Announcement
+        const firstEngine = window.multiWheelManager.wheels[0].engine;
+        assert.ok(firstEngine, 'First sub-wheel engine must exist');
+        window.multiWheelManager.showSingleWinnerModal(window.multiWheelManager.wheels[0].title, 'Pizza');
+        const singleModal = window.document.getElementById('multi-single-winner-modal');
+        assert.ok(singleModal && !singleModal.classList.contains('hidden'), 'multi-single-winner-modal must be displayed on screen');
+        assert.ok(singleModal.textContent.includes('Pizza'), 'Modal must show the winner');
+        assert.ok(singleModal.textContent.includes(window.multiWheelManager.wheels[0].title), 'Modal must show the wheel title');
     });
 });
 

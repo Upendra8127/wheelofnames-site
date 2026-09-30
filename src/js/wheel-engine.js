@@ -983,8 +983,10 @@ class WheelEngine {
         this.playFanfare();
         this.triggerConfetti();
 
-        // Speak winner via Web Speech API
-        this.speakWinner(this.lastWinner);
+        // Speak winner via Web Speech API (only if modal is not suppressed and voice announcer is enabled)
+        if (!this.suppressWinnerModal && this.voiceAnnouncerEnabled) {
+            this.speakWinner(this.lastWinner);
+        }
 
         // Show Winner Modal
         if (this.els.winnerName) {

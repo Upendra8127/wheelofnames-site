@@ -1881,6 +1881,7 @@ function initApp() {
                     multiWheel.resize();
                     setTimeout(() => multiWheel.resize(), 100);
                 }
+                multiWheel.updateStudioBtn();
             }
 
             if (activeMode === 'bracket' && tournament) {
@@ -1893,8 +1894,36 @@ function initApp() {
         };
 
         if (modeWheelBtn) modeWheelBtn.addEventListener('click', () => setModeActive('wheel'));
-        if (modeMultiWheelBtn) modeMultiWheelBtn.addEventListener('click', () => setModeActive('multiwheel'));
+        if (modeMultiWheelBtn) {
+            modeMultiWheelBtn.addEventListener('click', () => {
+                if (multiWheel && els.nameInput && els.nameInput.value.trim()) {
+                    multiWheel.syncFromSingleWheel(els.nameInput.value);
+                }
+                setModeActive('multiwheel');
+            });
+        }
         if (modeBracketBtn) modeBracketBtn.addEventListener('click', () => setModeActive('bracket'));
+
+        // Studio Card Multi-Wheel Button (+1 Wheel replicate controller)
+        const studioMultiWheelBtn = document.getElementById('studio-multi-wheel-btn');
+        if (studioMultiWheelBtn) {
+            studioMultiWheelBtn.addEventListener('click', () => {
+                const isMultiActive = multiWheelContainer && !multiWheelContainer.classList.contains('hidden');
+                if (!isMultiActive) {
+                    if (multiWheel) {
+                        multiWheel.syncFromSingleWheel(els.nameInput ? els.nameInput.value : '');
+                    }
+                    setModeActive('multiwheel');
+                    if (typeof showToast === 'function') {
+                        showToast('<span>🎡</span> <span>Added Wheel 2 with replicated entries!</span>');
+                    }
+                } else {
+                    if (multiWheel) {
+                        multiWheel.addWheel();
+                    }
+                }
+            });
+        }
 
         // URL Parameters and Hash Handling
         let initialLoaded = false;
