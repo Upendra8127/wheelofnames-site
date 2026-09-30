@@ -574,24 +574,61 @@ function initApp() {
         updateTabCounts();
 
         // Bind UI Controls
-        if (els.nameInput) els.nameInput.addEventListener('input', () => engine.updateNames());
+        if (els.nameInput) {
+            els.nameInput.addEventListener('input', () => {
+                if (window.multiWheelManager && document.getElementById('multi-wheel-container') && !document.getElementById('multi-wheel-container').classList.contains('hidden')) {
+                    window.multiWheelManager.handleStudioInputChange();
+                } else if (engine) {
+                    engine.updateNames();
+                }
+                updateTabCounts();
+            });
+        }
         if (els.spinButton) els.spinButton.addEventListener('click', () => engine.spin());
         
         const shuffleBtn = document.getElementById('shuffle-button');
         if (shuffleBtn) {
             shuffleBtn.addEventListener('click', () => {
-                engine.names.sort(() => Math.random() - 0.5); 
-                els.nameInput.value = engine.names.join('\n'); 
-                engine.updateNames();
+                if (window.multiWheelManager && document.getElementById('multi-wheel-container') && !document.getElementById('multi-wheel-container').classList.contains('hidden')) {
+                    const mw = window.multiWheelManager;
+                    const curW = mw.wheels[mw.activeWheelIndex];
+                    if (curW) {
+                        curW.names.sort(() => Math.random() - 0.5);
+                        if (curW.engine) {
+                            curW.engine.names = [...curW.names];
+                            curW.engine.updateNames();
+                        }
+                        mw.syncToStudio();
+                        mw.saveState();
+                    }
+                } else if (engine) {
+                    engine.names.sort(() => Math.random() - 0.5); 
+                    els.nameInput.value = engine.names.join('\n'); 
+                    engine.updateNames();
+                }
             });
         }
         
         const sortBtn = document.getElementById('sort-button');
         if (sortBtn) {
             sortBtn.addEventListener('click', () => {
-                engine.names.sort((a,b) => a.localeCompare(b)); 
-                els.nameInput.value = engine.names.join('\n'); 
-                engine.updateNames();
+                if (window.multiWheelManager && document.getElementById('multi-wheel-container') && !document.getElementById('multi-wheel-container').classList.contains('hidden')) {
+                    const mw = window.multiWheelManager;
+                    const curW = mw.wheels[mw.activeWheelIndex];
+                    if (curW) {
+                        curW.names.sort((a,b) => a.localeCompare(b));
+                        if (curW.engine) {
+                            curW.engine.names = [...curW.names];
+                            curW.engine.updateNames();
+                        }
+                        mw.syncToStudio();
+                        mw.saveState();
+                    }
+                } else if (engine) {
+                    engine.names.sort((a,b) => a.localeCompare(b)); 
+                    els.nameInput.value = engine.names.join('\n'); 
+                    engine.updateNames();
+                }
             });
         }
 
@@ -1176,7 +1213,11 @@ function initApp() {
         if (clearBtn && els.nameInput) {
             clearBtn.addEventListener('click', () => {
                 els.nameInput.value = '';
-                if (engine) engine.updateNames();
+                if (window.multiWheelManager && document.getElementById('multi-wheel-container') && !document.getElementById('multi-wheel-container').classList.contains('hidden')) {
+                    window.multiWheelManager.handleStudioInputChange();
+                } else if (engine) {
+                    engine.updateNames();
+                }
                 updateTabCounts();
                 showToast('<span>🗑️</span> <span>Entries cleared</span>');
             });
@@ -1242,7 +1283,11 @@ function initApp() {
 
                 const cur = els.nameInput.value.trim();
                 els.nameInput.value = cur ? `${cur}\n${newChoice}` : newChoice;
-                if (engine) engine.updateNames();
+                if (window.multiWheelManager && document.getElementById('multi-wheel-container') && !document.getElementById('multi-wheel-container').classList.contains('hidden')) {
+                    window.multiWheelManager.handleStudioInputChange();
+                } else if (engine) {
+                    engine.updateNames();
+                }
                 updateTabCounts();
 
                 // Subtle visual feedback on textarea
@@ -1784,42 +1829,72 @@ function initApp() {
         }
         setTimeout(() => updateTabCounts(), 150);
 
-        // Tournament Mode Logic
+        // Mode Switcher: Wheel vs Multi-Wheel vs Tournament Bracket
         const wheelContainer = document.getElementById('wheel-container');
         const bracketContainer = document.getElementById('bracket-container');
+        const multiWheelContainer = document.getElementById('multi-wheel-container');
         const modeWheelBtn = document.getElementById('mode-wheel');
+        const modeMultiWheelBtn = document.getElementById('mode-multiwheel');
         const modeBracketBtn = document.getElementById('mode-bracket');
         
         let tournament = null;
-        
-        if (modeWheelBtn && modeBracketBtn && bracketContainer) {
-            tournament = new TournamentBracket(els.nameInput, bracketContainer, engine);
-            
-            modeWheelBtn.addEventListener('click', () => {
-                wheelContainer.classList.remove('hidden');
-                bracketContainer.classList.add('hidden');
-                modeWheelBtn.classList.replace('bg-gray-100', 'bg-white');
-                modeWheelBtn.classList.replace('text-gray-500', 'text-indigo-600');
-                modeWheelBtn.classList.replace('dark:bg-gray-700', 'dark:bg-gray-600');
-                modeBracketBtn.classList.replace('bg-white', 'bg-transparent');
-                modeBracketBtn.classList.replace('text-indigo-600', 'text-gray-500');
-                if (tournament) {
-                    tournament.restoreFullList();
-                }
-            });
-            
-            modeBracketBtn.addEventListener('click', () => {
-                wheelContainer.classList.add('hidden');
-                bracketContainer.classList.remove('hidden');
-                modeBracketBtn.classList.add('bg-white', 'dark:bg-gray-600', 'text-indigo-600', 'shadow-sm');
-                modeBracketBtn.classList.remove('text-gray-500');
-                modeWheelBtn.classList.remove('bg-white', 'dark:bg-gray-600', 'text-indigo-600', 'shadow-sm');
-                modeWheelBtn.classList.add('text-gray-500');
-                if (tournament) {
-                    tournament.initBracket();
-                }
-            });
+        let multiWheel = null;
+
+        if (multiWheelContainer && typeof MultiWheelManager === 'function') {
+            multiWheel = new MultiWheelManager(multiWheelContainer, els);
+            window.multiWheelManager = multiWheel;
         }
+
+        if (bracketContainer && typeof TournamentBracket === 'function') {
+            tournament = new TournamentBracket(els.nameInput, bracketContainer, engine);
+            window.tournamentBracket = tournament;
+        }
+
+        const setModeActive = (activeMode) => {
+            const modes = [
+                { id: 'wheel', btn: modeWheelBtn, container: wheelContainer },
+                { id: 'multiwheel', btn: modeMultiWheelBtn, container: multiWheelContainer },
+                { id: 'bracket', btn: modeBracketBtn, container: bracketContainer }
+            ];
+
+            modes.forEach(m => {
+                if (!m.btn) return;
+                if (m.id === activeMode) {
+                    if (m.container) {
+                        m.container.classList.remove('hidden');
+                        if (m.id === 'multiwheel') m.container.classList.add('flex');
+                    }
+                    m.btn.className = 'px-4 sm:px-5 py-2 rounded-full font-black text-xs sm:text-sm bg-white text-indigo-600 shadow-sm transition flex items-center gap-2 cursor-pointer';
+                } else {
+                    if (m.container) {
+                        m.container.classList.add('hidden');
+                        if (m.id === 'multiwheel') m.container.classList.remove('flex');
+                    }
+                    m.btn.className = 'px-4 sm:px-5 py-2 rounded-full font-bold text-xs sm:text-sm text-slate-600 hover:text-indigo-600 transition flex items-center gap-2 cursor-pointer';
+                }
+            });
+
+            if (multiWheel) {
+                multiWheel.showStudioBar(activeMode === 'multiwheel');
+                if (activeMode === 'multiwheel') {
+                    multiWheel.syncToStudio();
+                    multiWheel.resize();
+                    setTimeout(() => multiWheel.resize(), 100);
+                }
+            }
+
+            if (activeMode === 'bracket' && tournament) {
+                tournament.initBracket();
+            } else if (activeMode === 'wheel') {
+                if (tournament) tournament.restoreFullList();
+                if (engine && els.nameInput) engine.updateNames();
+                updateTabCounts();
+            }
+        };
+
+        if (modeWheelBtn) modeWheelBtn.addEventListener('click', () => setModeActive('wheel'));
+        if (modeMultiWheelBtn) modeMultiWheelBtn.addEventListener('click', () => setModeActive('multiwheel'));
+        if (modeBracketBtn) modeBracketBtn.addEventListener('click', () => setModeActive('bracket'));
 
         // URL Parameters and Hash Handling
         let initialLoaded = false;

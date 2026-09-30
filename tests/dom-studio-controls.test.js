@@ -51,6 +51,7 @@ function setupDOMEnvironment(htmlPath) {
     const listsCode = fs.readFileSync(path.resolve(__dirname, '../src/js/lists.js'), 'utf8');
     const wheelEngineCode = fs.readFileSync(path.resolve(__dirname, '../src/js/wheel-engine.js'), 'utf8');
     const tournamentCode = fs.readFileSync(path.resolve(__dirname, '../src/js/tournament.js'), 'utf8');
+    const multiWheelCode = fs.readFileSync(path.resolve(__dirname, '../src/js/multi-wheel.js'), 'utf8');
     const appCode = fs.readFileSync(path.resolve(__dirname, '../src/js/app.js'), 'utf8');
 
     const uncaughtErrors = [];
@@ -63,6 +64,7 @@ function setupDOMEnvironment(htmlPath) {
     window.eval(listsCode);
     window.eval(wheelEngineCode);
     window.eval(tournamentCode);
+    window.eval(multiWheelCode);
     window.eval(appCode);
 
     // Fire DOMContentLoaded
@@ -199,6 +201,56 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.equal(window.document.body.classList.contains('zen-mode'), true);
         window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
         assert.equal(window.document.body.classList.contains('zen-mode'), false, 'Escape key must exit zen-mode');
+    });
+
+    await t.test('Multi-Wheel Mode: Mode switcher activates multi-wheel stage and synchronizes studio controls', () => {
+        const { window, uncaughtErrors } = setupDOMEnvironment('index.html');
+        assert.equal(uncaughtErrors.length, 0, `Errors during setup: ${uncaughtErrors.join(', ')}`);
+
+        const modeMultiWheelBtn = window.document.getElementById('mode-multiwheel');
+        const modeWheelBtn = window.document.getElementById('mode-wheel');
+        const multiWheelContainer = window.document.getElementById('multi-wheel-container');
+        const wheelContainer = window.document.getElementById('wheel-container');
+
+        assert.ok(modeMultiWheelBtn, 'mode-multiwheel button must exist');
+        assert.ok(multiWheelContainer, 'multi-wheel-container must exist');
+
+        // Switch to Multi-Wheel Mode
+        modeMultiWheelBtn.click();
+        assert.ok(!multiWheelContainer.classList.contains('hidden'), 'multi-wheel-container must be visible');
+        assert.ok(wheelContainer.classList.contains('hidden'), 'single wheel container must be hidden');
+        assert.ok(window.multiWheelManager, 'window.multiWheelManager must be initialized');
+        assert.ok(window.multiWheelManager.wheels.length >= 2, 'Must have at least 2 wheels initialized');
+
+        // Verify Studio Selector Bar is visible
+        const selectorBar = window.document.getElementById('multi-wheel-selector-bar');
+        assert.ok(selectorBar && !selectorBar.classList.contains('hidden'), 'multi-wheel-selector-bar must be visible in Studio');
+
+        // Verify Add Wheel button functionality
+        const initialCount = window.multiWheelManager.wheels.length;
+        const addWheelBtn = window.document.getElementById('multi-add-wheel-btn');
+        assert.ok(addWheelBtn, 'multi-add-wheel-btn must exist');
+        addWheelBtn.click();
+        assert.equal(window.multiWheelManager.wheels.length, initialCount + 1, 'Should increment wheels count');
+
+        // Verify Studio Card synchronization on input
+        const nameInput = window.document.getElementById('name-input');
+        assert.ok(nameInput, 'name-input must exist');
+        nameInput.value = 'Item 1\nItem 2\nItem 3\nItem 4';
+        nameInput.dispatchEvent(new window.Event('input'));
+        assert.equal(window.multiWheelManager.wheels[window.multiWheelManager.activeWheelIndex].names.length, 4);
+
+        // Verify Shuffle All
+        const shuffleAllBtn = window.document.getElementById('multi-shuffle-all-btn');
+        assert.ok(shuffleAllBtn, 'multi-shuffle-all-btn must exist');
+        shuffleAllBtn.click();
+        assert.equal(window.multiWheelManager.wheels[window.multiWheelManager.activeWheelIndex].names.length, 4);
+
+        // Switch back to single wheel
+        modeWheelBtn.click();
+        assert.ok(multiWheelContainer.classList.contains('hidden'), 'multi-wheel-container must be hidden when switching back');
+        assert.ok(!wheelContainer.classList.contains('hidden'), 'single wheel-container must be visible again');
+        assert.ok(selectorBar.classList.contains('hidden'), 'multi-wheel-selector-bar must be hidden in single wheel mode');
     });
 });
 

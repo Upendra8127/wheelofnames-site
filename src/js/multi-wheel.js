@@ -1,0 +1,653 @@
+// multi-wheel.js - Next-Gen Multi-Wheel Manager (2 to 4 Synchronized Decision Wheels)
+// Provably fair cryptographic randomness, synchronized animations, full Studio Card integration
+// Pure Vanilla JavaScript (ES6+), HTML5 Canvas, Web Audio API
+
+const MULTI_WHEEL_PRESETS = {
+    classroom: [
+        { id: 'w1', title: 'Student Names', names: ['Emma', 'Liam', 'Olivia', 'Noah', 'Ava', 'Ethan', 'Sophia', 'Lucas'], palette: 'classic' },
+        { id: 'w2', title: 'Classroom Roles', names: ['Line Leader', 'Board Cleaner', 'Paper Pass', 'Door Holder', 'Tech Helper', 'Librarian'], palette: 'emerald' }
+    ],
+    giveaway: [
+        { id: 'w1', title: 'Contestants', names: ['Alex_99', 'Sara_B', 'GameMaster', 'LuckyStar', 'NeonRider', 'PixelQueen'], palette: 'sunset' },
+        { id: 'w2', title: 'Prizes', names: ['$100 Gift Card', 'Free Merch', 'VIP Badge', '500 Points', 'Mystery Box', '$25 Voucher'], palette: 'neon' }
+    ],
+    party: [
+        { id: 'w1', title: 'Players', names: ['David', 'Chloe', 'Marcus', 'Elena', 'Ryan', 'Maya'], palette: 'vibrant' },
+        { id: 'w2', title: 'Truth or Dare', names: ['Tell Secret Truth', 'Sing a Song', 'Do 10 Pushups', 'Show Last Photo', 'Dance 30s', 'Imitate Celebrity'], palette: 'candy' },
+        { id: 'w3', title: 'Bonus Points', names: ['10 Points', '20 Points', 'Double Score!', 'Zero Points', '50 JackPot!'], palette: 'ocean' }
+    ],
+    decision: [
+        { id: 'w1', title: 'What to Eat', names: ['Pizza', 'Sushi', 'Burgers', 'Tacos', 'Pasta', 'Salad', 'BBQ', 'Thai Curry'], palette: 'pastel' },
+        { id: 'w2', title: 'Where / How', names: ['Order Delivery', 'Dine In Restaurant', 'Cook at Home', 'Takeout', 'Food Truck'], palette: 'forest' }
+    ]
+};
+
+class MultiWheelManager {
+    constructor(container, studioEls) {
+        this.container = container;
+        this.studioEls = studioEls || {};
+        this.wheels = [];
+        this.activeWheelIndex = 0;
+        this.isSpinningAll = false;
+        this.latestResults = [];
+
+        this.loadState();
+        this.initDOM();
+    }
+
+    loadState() {
+        const saved = safeStorage.getItem('wheel_multi_state');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length >= 2) {
+                    this.wheels = parsed;
+                    return;
+                }
+            } catch (e) {}
+        }
+        // Default to Classroom preset
+        this.wheels = JSON.parse(JSON.stringify(MULTI_WHEEL_PRESETS.classroom));
+    }
+
+    saveState() {
+        const cleanState = this.wheels.map(w => ({
+            id: w.id,
+            title: w.title,
+            names: w.names || [],
+            palette: w.palette || 'classic'
+        }));
+        safeStorage.setItem('wheel_multi_state', JSON.stringify(cleanState));
+    }
+
+    initDOM() {
+        if (!this.container) return;
+
+        this.container.innerHTML = `
+            <div id="multi-wheel-wrapper" class="w-full flex flex-col items-center gap-5">
+                <!-- Multi-Wheel Master Action & Option Header -->
+                <div class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                    
+                    <!-- Left: Title, Wheel Count & Presets -->
+                    <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl">🎡🎡</span>
+                            <span class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">Multi-Wheel Stage</span>
+                            <span id="multi-wheel-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                ${this.wheels.length} Wheels
+                            </span>
+                        </div>
+
+                        <!-- Presets Selector -->
+                        <div class="flex items-center gap-1 text-xs">
+                            <label for="multi-preset-select" class="text-slate-500 font-bold hidden md:inline">Preset:</label>
+                            <select id="multi-preset-select" class="bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold py-1.5 px-2.5 rounded-xl border border-slate-200 outline-none cursor-pointer">
+                                <option value="">⚡ Quick Presets</option>
+                                <option value="classroom">🏫 Classroom: Names + Roles</option>
+                                <option value="giveaway">🎁 Giveaway: Players + Prizes</option>
+                                <option value="party">🎉 Party: Players + Dare + Pts</option>
+                                <option value="decision">🍽️ Decision: Food + Where</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Right: Master Actions -->
+                    <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-end w-full sm:w-auto">
+                        <button id="multi-add-wheel-btn" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs border border-slate-200 shadow-2xs transition flex items-center gap-1.5 cursor-pointer active:scale-95" title="Add another wheel (up to 4)">
+                            <span>➕</span> <span>Add Wheel</span>
+                        </button>
+                        <button id="multi-shuffle-all-btn" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs border border-slate-200 shadow-2xs transition flex items-center gap-1.5 cursor-pointer active:scale-95" title="Shuffle all active wheels">
+                            <span>🔀</span> <span class="hidden xs:inline">Shuffle All</span>
+                        </button>
+                        <button id="multi-spin-all-btn" type="button" class="py-2 px-5 rounded-xl bg-gradient-to-r from-[#ff2040] via-rose-500 to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer" title="Spin all wheels simultaneously!">
+                            <span class="text-base animate-spin" style="animation-duration: 4s;">🎡</span> <span>Spin All Wheels</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Multi-Wheel Grid Stage -->
+                <div id="multi-wheel-grid" class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                </div>
+            </div>
+        `;
+
+        this.bindHeaderEvents();
+        this.renderGrid();
+        this.initStudioIntegration();
+    }
+
+    bindHeaderEvents() {
+        const spinAllBtn = this.container.querySelector('#multi-spin-all-btn');
+        if (spinAllBtn) {
+            spinAllBtn.addEventListener('click', () => this.spinAll());
+        }
+
+        const addWheelBtn = this.container.querySelector('#multi-add-wheel-btn');
+        if (addWheelBtn) {
+            addWheelBtn.addEventListener('click', () => {
+                if (this.wheels.length >= 4) {
+                    if (typeof showToast === 'function') {
+                        showToast('<span>⚠️</span> <span>Maximum of 4 wheels supported</span>');
+                    }
+                    return;
+                }
+                const newIdx = this.wheels.length + 1;
+                this.wheels.push({
+                    id: `w${Date.now()}`,
+                    title: `Wheel ${newIdx}: Custom`,
+                    names: ['Option A', 'Option B', 'Option C', 'Option D'],
+                    palette: newIdx === 3 ? 'candy' : 'ocean'
+                });
+                this.saveState();
+                this.renderGrid();
+                this.updateCountBadge();
+                this.initStudioIntegration();
+                if (typeof showToast === 'function') {
+                    showToast(`<span>🎡</span> <span>Added Wheel ${newIdx}!</span>`);
+                }
+            });
+        }
+
+        const shuffleAllBtn = this.container.querySelector('#multi-shuffle-all-btn');
+        if (shuffleAllBtn) {
+            shuffleAllBtn.addEventListener('click', () => this.shuffleAll());
+        }
+
+        const presetSelect = this.container.querySelector('#multi-preset-select');
+        if (presetSelect) {
+            presetSelect.addEventListener('change', (e) => {
+                const key = e.target.value;
+                if (key && MULTI_WHEEL_PRESETS[key]) {
+                    this.loadPreset(key);
+                    presetSelect.value = '';
+                }
+            });
+        }
+    }
+
+    updateCountBadge() {
+        const badge = this.container.querySelector('#multi-wheel-count-badge');
+        if (badge) badge.textContent = `${this.wheels.length} Wheels`;
+    }
+
+    renderGrid() {
+        const grid = this.container.querySelector('#multi-wheel-grid');
+        if (!grid) return;
+
+        // Dynamic grid classes: 2 wheels -> 2 cols; 3 or 4 wheels -> 2 cols
+        grid.className = `w-full max-w-5xl grid grid-cols-1 ${this.wheels.length >= 2 ? 'md:grid-cols-2' : ''} gap-5 sm:gap-6`;
+
+        grid.innerHTML = this.wheels.map((w, idx) => `
+            <div id="multi-wheel-card-${idx}" class="multi-wheel-card bg-white rounded-3xl p-4 sm:p-5 border-2 ${idx === this.activeWheelIndex ? 'border-indigo-500 shadow-md ring-2 ring-indigo-200' : 'border-slate-200 shadow-sm'} transition-all flex flex-col items-center justify-between gap-3 relative">
+                
+                <!-- Card Header -->
+                <div class="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-6 h-6 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black flex items-center justify-center border border-indigo-200 flex-shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <input type="text" id="multi-title-input-${idx}" value="${escapeHtml(w.title)}" class="font-black text-slate-800 text-xs sm:text-sm bg-transparent border-b border-dashed border-slate-300 hover:border-indigo-500 focus:border-indigo-600 outline-none truncate max-w-[140px] sm:max-w-[180px]" title="Click to rename this wheel">
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold border border-slate-200 flex-shrink-0" id="multi-badge-${idx}">
+                            ${w.names.length} items
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button type="button" class="multi-select-wheel-btn text-[11px] font-bold px-2.5 py-1 rounded-lg ${idx === this.activeWheelIndex ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'} border border-slate-200 transition cursor-pointer" data-index="${idx}" title="Edit entries for this wheel in the Studio Card">
+                            ${idx === this.activeWheelIndex ? 'Editing' : 'Edit'}
+                        </button>
+                        ${this.wheels.length > 2 ? `
+                            <button type="button" class="multi-remove-wheel-btn text-[11px] font-bold p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition cursor-pointer" data-index="${idx}" title="Remove this wheel">
+                                ✕
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <!-- Wheel Canvas Stage -->
+                <div class="wheel-stage-wrapper relative flex items-center justify-center w-full aspect-square max-w-[280px] sm:max-w-[320px] my-1">
+                    <canvas id="multi-canvas-${idx}" class="w-full h-full block rounded-full"></canvas>
+                    <button id="multi-spin-btn-${idx}" type="button" class="spin-button absolute z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-rose-600 via-rose-500 to-rose-400 text-white font-black text-xs sm:text-sm shadow-xl border-2 sm:border-4 border-white flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 select-none" aria-label="Spin this wheel">
+                        <span class="tracking-wider uppercase drop-shadow-md">SPIN</span>
+                    </button>
+                </div>
+
+                <!-- Winner Callout Footer -->
+                <div class="w-full pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-slate-400 font-bold text-[11px]">Last Result:</span>
+                    <span id="multi-last-winner-${idx}" class="font-black text-indigo-700 truncate max-w-[200px]">
+                        ${w.lastWinner ? `🏆 ${escapeHtml(w.lastWinner)}` : 'Ready to spin'}
+                    </span>
+                </div>
+            </div>
+        `).join('');
+
+        this.bindGridEvents();
+        this.initWheelEngines();
+    }
+
+    bindGridEvents() {
+        // Rename wheel handlers
+        this.wheels.forEach((w, idx) => {
+            const input = this.container.querySelector(`#multi-title-input-${idx}`);
+            if (input) {
+                input.addEventListener('change', () => {
+                    const newTitle = input.value.trim() || `Wheel ${idx + 1}`;
+                    this.wheels[idx].title = newTitle;
+                    this.saveState();
+                    this.updateStudioSelector();
+                });
+            }
+        });
+
+        // Select for editing handlers
+        this.container.querySelectorAll('.multi-select-wheel-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.getAttribute('data-index'), 10);
+                this.selectWheel(idx);
+            });
+        });
+
+        // Remove wheel handlers
+        this.container.querySelectorAll('.multi-remove-wheel-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-index'), 10);
+                this.removeWheel(idx);
+            });
+        });
+    }
+
+    initWheelEngines() {
+        this.wheels.forEach((w, idx) => {
+            const canvas = this.container.querySelector(`#multi-canvas-${idx}`);
+            const spinBtn = this.container.querySelector(`#multi-spin-btn-${idx}`);
+            if (!canvas) return;
+
+            // Instantiate WheelEngine with dedicated canvas
+            const engine = new WheelEngine(canvas, null, null, null, spinBtn, null, null, null);
+            engine.names = [...w.names];
+            engine.currentPalette = w.palette || 'classic';
+            engine.suppressWinnerModal = true;
+            engine.updateNames();
+            
+            // On spin complete
+            engine.onSpinComplete = (winner) => {
+                this.wheels[idx].lastWinner = winner;
+                const winnerEl = this.container.querySelector(`#multi-last-winner-${idx}`);
+                if (winnerEl) {
+                    winnerEl.innerHTML = `🏆 <span class="text-emerald-600">${escapeHtml(winner)}</span>`;
+                }
+            };
+
+            if (spinBtn) {
+                spinBtn.onclick = () => {
+                    if (!engine.isSpinning) {
+                        engine.spin();
+                    }
+                };
+            }
+
+            w.engine = engine;
+        });
+    }
+
+    selectWheel(index) {
+        if (index < 0 || index >= this.wheels.length) return;
+        this.activeWheelIndex = index;
+
+        // Highlight active card
+        this.wheels.forEach((_, idx) => {
+            const card = this.container.querySelector(`#multi-wheel-card-${idx}`);
+            const btn = card ? card.querySelector('.multi-select-wheel-btn') : null;
+            if (card) {
+                if (idx === index) {
+                    card.classList.add('border-indigo-500', 'shadow-md', 'ring-2', 'ring-indigo-200');
+                    card.classList.remove('border-slate-200');
+                } else {
+                    card.classList.remove('border-indigo-500', 'shadow-md', 'ring-2', 'ring-indigo-200');
+                    card.classList.add('border-slate-200');
+                }
+            }
+            if (btn) {
+                if (idx === index) {
+                    btn.className = 'multi-select-wheel-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-600 text-white border border-slate-200 transition cursor-pointer';
+                    btn.textContent = 'Editing';
+                } else {
+                    btn.className = 'multi-select-wheel-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer';
+                    btn.textContent = 'Edit';
+                }
+            }
+        });
+
+        // Synchronize with Studio Card inputs
+        this.syncToStudio();
+    }
+
+    removeWheel(index) {
+        if (this.wheels.length <= 2) {
+            if (typeof showToast === 'function') {
+                showToast('<span>⚠️</span> <span>Minimum of 2 wheels required</span>');
+            }
+            return;
+        }
+        const removedTitle = this.wheels[index].title;
+        this.wheels.splice(index, 1);
+        if (this.activeWheelIndex >= this.wheels.length) {
+            this.activeWheelIndex = this.wheels.length - 1;
+        }
+        this.saveState();
+        this.renderGrid();
+        this.updateCountBadge();
+        this.initStudioIntegration();
+        if (typeof showToast === 'function') {
+            showToast(`<span>🗑️</span> <span>Removed ${removedTitle}</span>`);
+        }
+    }
+
+    shuffleAll() {
+        this.wheels.forEach((w, idx) => {
+            w.names.sort(() => Math.random() - 0.5);
+            if (w.engine) {
+                w.engine.names = [...w.names];
+                w.engine.updateNames();
+            }
+            const badge = this.container.querySelector(`#multi-badge-${idx}`);
+            if (badge) badge.textContent = `${w.names.length} items`;
+        });
+        this.saveState();
+        this.syncToStudio();
+        if (typeof showToast === 'function') {
+            showToast('<span>🔀</span> <span>All wheels shuffled!</span>');
+        }
+    }
+
+    loadPreset(presetKey) {
+        if (!MULTI_WHEEL_PRESETS[presetKey]) return;
+        this.wheels = JSON.parse(JSON.stringify(MULTI_WHEEL_PRESETS[presetKey]));
+        this.activeWheelIndex = 0;
+        this.saveState();
+        this.renderGrid();
+        this.updateCountBadge();
+        this.initStudioIntegration();
+        if (typeof showToast === 'function') {
+            showToast(`<span>⚡</span> <span>Loaded ${presetKey.toUpperCase()} preset!</span>`);
+        }
+    }
+
+    spinAll() {
+        if (this.isSpinningAll) return;
+        
+        // Validate each wheel has at least 2 entries
+        const invalid = this.wheels.find(w => !w.names || w.names.length < 2);
+        if (invalid) {
+            if (typeof showToast === 'function') {
+                showToast(`<span>⚠️</span> <span>${invalid.title} needs at least 2 entries</span>`);
+            }
+            return;
+        }
+
+        this.isSpinningAll = true;
+        const spinAllBtn = this.container.querySelector('#multi-spin-all-btn');
+        if (spinAllBtn) {
+            spinAllBtn.disabled = true;
+            spinAllBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        }
+
+        let completedCount = 0;
+        const total = this.wheels.length;
+        const results = [];
+
+        this.wheels.forEach((w, idx) => {
+            // Stagger durations: 4.8s, 5.2s, 5.6s, 6.0s for dramatic casino cascade
+            const duration = 4.8 + (idx * 0.45);
+            
+            // Hook completion
+            const origOnSpinComplete = w.engine.onSpinComplete;
+            w.engine.onSpinComplete = (winner) => {
+                if (origOnSpinComplete) origOnSpinComplete(winner);
+                results[idx] = { title: w.title, winner };
+                completedCount++;
+
+                if (completedCount === total) {
+                    this.isSpinningAll = false;
+                    if (spinAllBtn) {
+                        spinAllBtn.disabled = false;
+                        spinAllBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    }
+                    this.showMultiWinnerModal(results);
+                }
+            };
+
+            w.engine.spin(duration);
+        });
+    }
+
+    showMultiWinnerModal(results) {
+        let modal = document.getElementById('multi-winner-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'multi-winner-modal';
+            modal.className = 'fixed inset-0 z-[100000] flex items-center justify-center bg-slate-900/80 backdrop-blur-md p-4 transition-all duration-300';
+            document.body.appendChild(modal);
+        }
+
+        const summarySentence = results.map(r => `<strong>${escapeHtml(r.winner)}</strong> (${escapeHtml(r.title)})`).join(' + ');
+
+        modal.innerHTML = `
+            <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center flex flex-col items-center gap-5 relative animate-in fade-in zoom-in-95 duration-200">
+                
+                <!-- Confetti & Celebration Header -->
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-lg">
+                    🏆
+                </div>
+
+                <div>
+                    <span class="text-xs font-black uppercase tracking-widest text-[#ff2040]">Synchronized Result</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+                        Multi-Wheel Winners!
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">Provably fair cryptographic outcome across all ${results.length} wheels</p>
+                </div>
+
+                <!-- Individual Winner Cards -->
+                <div class="w-full flex flex-col gap-2.5">
+                    ${results.map((r, i) => `
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:bg-slate-100/70 transition">
+                            <div class="flex items-center gap-2.5 min-w-0 text-left">
+                                <span class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-black flex items-center justify-center flex-shrink-0">
+                                    ${i + 1}
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-bold text-slate-400 truncate">${escapeHtml(r.title)}</div>
+                                    <div class="text-base sm:text-lg font-black text-slate-900 truncate">${escapeHtml(r.winner)}</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-black text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 flex-shrink-0">
+                                Winner
+                            </span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="text-xs text-slate-600 bg-indigo-50/60 p-3 rounded-xl border border-indigo-100 w-full text-left">
+                    <span class="font-bold text-indigo-900">Summary:</span> ${summarySentence}
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="w-full grid grid-cols-2 gap-2.5 pt-2">
+                    <button id="multi-copy-results-btn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
+                        <span>📋</span> <span>Copy Result</span>
+                    </button>
+                    <button id="multi-remove-winners-btn" type="button" class="py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#ff2040] border border-rose-200 font-black text-xs transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5">
+                        <span>🗑️</span> <span>Remove Winners</span>
+                    </button>
+                </div>
+
+                <button id="multi-modal-close-btn" type="button" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm tracking-wider uppercase transition shadow-md cursor-pointer">
+                    Spin Again
+                </button>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+
+        // Confetti burst
+        if (typeof confetti === 'function') {
+            try {
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            } catch(e) {}
+        }
+
+        // Copy button
+        const copyBtn = modal.querySelector('#multi-copy-results-btn');
+        if (copyBtn) {
+            copyBtn.onclick = () => {
+                const text = results.map(r => `${r.title}: ${r.winner}`).join(' | ');
+                navigator.clipboard.writeText(text).then(() => {
+                    copyBtn.textContent = '✓ Copied!';
+                    setTimeout(() => { copyBtn.innerHTML = '<span>📋</span> <span>Copy Result</span>'; }, 2000);
+                }).catch(() => {});
+            };
+        }
+
+        // Remove Winners button
+        const removeBtn = modal.querySelector('#multi-remove-winners-btn');
+        if (removeBtn) {
+            removeBtn.onclick = () => {
+                results.forEach((r, idx) => {
+                    this.wheels[idx].names = this.wheels[idx].names.filter(n => n !== r.winner);
+                    if (this.wheels[idx].engine) {
+                        this.wheels[idx].engine.names = [...this.wheels[idx].names];
+                        this.wheels[idx].engine.updateNames();
+                    }
+                    const badge = this.container.querySelector(`#multi-badge-${idx}`);
+                    if (badge) badge.textContent = `${this.wheels[idx].names.length} items`;
+                });
+                this.saveState();
+                this.syncToStudio();
+                modal.classList.add('hidden');
+                if (typeof showToast === 'function') {
+                    showToast('<span>🗑️</span> <span>Winning entries removed from wheels</span>');
+                }
+            };
+        }
+
+        // Close button
+        const closeBtn = modal.querySelector('#multi-modal-close-btn');
+        if (closeBtn) {
+            closeBtn.onclick = () => modal.classList.add('hidden');
+        }
+    }
+
+    // -------------------------------------------------------------
+    // STUDIO CARD INTEGRATION
+    // -------------------------------------------------------------
+    initStudioIntegration() {
+        const entriesPanel = document.getElementById('studio-tab-panel-entries');
+        if (!entriesPanel) return;
+
+        let selectorBar = document.getElementById('multi-wheel-selector-bar');
+        if (!selectorBar) {
+            selectorBar = document.createElement('div');
+            selectorBar.id = 'multi-wheel-selector-bar';
+            selectorBar.className = 'w-full hidden flex-col gap-1.5 pb-2 border-b border-slate-100';
+            entriesPanel.insertBefore(selectorBar, entriesPanel.firstChild);
+        }
+
+        this.updateStudioSelector();
+    }
+
+    updateStudioSelector() {
+        const selectorBar = document.getElementById('multi-wheel-selector-bar');
+        if (!selectorBar) return;
+
+        selectorBar.innerHTML = `
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black uppercase tracking-wider text-indigo-700 flex items-center gap-1">
+                    <span>🎡🎡</span> <span>Active Wheel In Studio:</span>
+                </span>
+                <span class="text-[10px] text-slate-400 font-bold">Select wheel to edit</span>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                ${this.wheels.map((w, idx) => `
+                    <button type="button" class="studio-wheel-tab-btn px-2.5 py-1 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1 flex-shrink-0 ${idx === this.activeWheelIndex ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}" data-index="${idx}">
+                        <span>Wheel ${idx + 1}:</span>
+                        <span class="truncate max-w-[80px]">${escapeHtml(w.title)}</span>
+                    </button>
+                `).join('')}
+            </div>
+        `;
+
+        selectorBar.querySelectorAll('.studio-wheel-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-index'), 10);
+                this.selectWheel(idx);
+            });
+        });
+    }
+
+    showStudioBar(visible) {
+        const selectorBar = document.getElementById('multi-wheel-selector-bar');
+        if (selectorBar) {
+            if (visible) {
+                selectorBar.classList.remove('hidden');
+                selectorBar.classList.add('flex');
+            } else {
+                selectorBar.classList.add('hidden');
+                selectorBar.classList.remove('flex');
+            }
+        }
+    }
+
+    syncToStudio() {
+        const nameInput = document.getElementById('name-input');
+        const entriesCount = document.getElementById('entries-tab-count');
+        const entriesBadge = document.getElementById('entries-tab-badge');
+        
+        if (nameInput && this.wheels[this.activeWheelIndex]) {
+            const currentWheel = this.wheels[this.activeWheelIndex];
+            nameInput.value = currentWheel.names.join('\n');
+            if (entriesCount) entriesCount.textContent = currentWheel.names.length;
+            if (entriesBadge) entriesBadge.textContent = currentWheel.names.length;
+        }
+        this.updateStudioSelector();
+    }
+
+    handleStudioInputChange() {
+        const nameInput = document.getElementById('name-input');
+        if (!nameInput || !this.wheels[this.activeWheelIndex]) return;
+
+        const lines = nameInput.value
+            .split('\n')
+            .map(l => l.trim())
+            .filter(l => l.length > 0);
+
+        this.wheels[this.activeWheelIndex].names = lines;
+        
+        if (this.wheels[this.activeWheelIndex].engine) {
+            this.wheels[this.activeWheelIndex].engine.names = [...lines];
+            this.wheels[this.activeWheelIndex].engine.updateNames();
+        }
+
+        const badge = this.container.querySelector(`#multi-badge-${this.activeWheelIndex}`);
+        if (badge) badge.textContent = `${lines.length} items`;
+
+        this.saveState();
+    }
+
+    resize() {
+        this.wheels.forEach(w => {
+            if (w.engine) {
+                w.engine.resize();
+            }
+        });
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.MultiWheelManager = MultiWheelManager;
+    window.MULTI_WHEEL_PRESETS = MULTI_WHEEL_PRESETS;
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { MultiWheelManager, MULTI_WHEEL_PRESETS };
+}

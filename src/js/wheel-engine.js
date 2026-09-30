@@ -836,7 +836,7 @@ class WheelEngine {
         ctx.restore();
     }
 
-    spin() {
+    spin(customDuration) {
         if (this.isSpinning || this.items.length < 2) return;
 
         this.isSpinning = true;
@@ -854,7 +854,7 @@ class WheelEngine {
         const startRotation = this.currentRotation;
         const targetRotation = startRotation + totalSpinAngle;
         
-        const baseDuration = (this.spinDuration || 5) * 1000;
+        const baseDuration = (customDuration || this.spinDuration || 5) * 1000;
         const duration = this.slowSpin ? baseDuration * 1.8 : baseDuration;
         const easePower = this.slowSpin ? 2.8 : 4;
         const startTime = performance.now();
@@ -1033,7 +1033,11 @@ class WheelEngine {
             window.renderResultsHistory();
         }
 
-        if (this.els.winnerModal) {
+        if (typeof this.onSpinComplete === 'function') {
+            this.onSpinComplete(this.lastWinner, this.currentSpinWinners);
+        }
+
+        if (!this.suppressWinnerModal && this.els.winnerModal) {
             this.els.winnerModal.classList.remove('hidden');
         }
     }

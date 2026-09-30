@@ -234,6 +234,7 @@
                         <button id="mode-wheel" type="button" class="px-4 py-1.5 rounded-full font-black text-xs bg-white text-indigo-600 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                             <span>🎡</span> <span>Ruleta</span>
                         </button>
+                        <button id="mode-multiwheel" type="button" class="px-4 py-1.5 rounded-full font-bold text-xs text-slate-600 hover:text-indigo-600 transition flex items-center gap-1.5 cursor-pointer"><span>🎡🎡</span> <span>Multi</span></button>
                         <button id="mode-bracket" type="button" class="px-4 py-1.5 rounded-full font-bold text-xs text-slate-600 hover:text-indigo-600 transition flex items-center gap-1.5 cursor-pointer">
                             <span>🏆</span> <span>Torneo</span>
                         </button>
@@ -274,6 +275,7 @@
 
                     <!-- Tournament Bracket View -->
                     <div id="bracket-container" class="w-full hidden bg-white p-6 rounded-3xl shadow-lg border border-slate-200 overflow-x-auto min-h-[450px]"></div>
+                    <div id="multi-wheel-container" class="w-full hidden flex-col items-center justify-center"></div>
                 </div>
 
                 <!-- RIGHT COLUMN: STUDIO CARD -->
@@ -392,6 +394,7 @@ Camila</textarea>
 <script src="/src/js/lists.js?v=3.0.1"></script>
 <script src="/src/js/wheel-engine.js?v=3.0.1"></script>
 <script src="/src/js/tournament.js?v=3.0.1"></script>
+<script src="/src/js/multi-wheel.js?v=3.0.1"></script>
 <script src="/src/js/app.js?v=3.0.1"></script>
 <script src="/src/js/sw-register.js?v=3.0.1"></script>
 </body>
