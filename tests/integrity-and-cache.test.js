@@ -37,6 +37,7 @@ test('Client Runtime & Syntax Integrity', async (t) => {
         const regContent = fs.readFileSync(regPath, 'utf8');
         assert.ok(regContent.includes("CURRENT_APP_VERSION = '3.0.1'"), 'sw-register must target v3.0.1');
         assert.ok(regContent.includes("caches.delete"), 'sw-register must support cache purge');
+        assert.ok(!regContent.includes("window.location.reload()"), 'sw-register must never execute window.location.reload() on controllerchange');
     });
 
     await t.test('WheelEngine instantiates and executes core methods without errors', () => {
@@ -120,6 +121,14 @@ test('Client Runtime & Syntax Integrity', async (t) => {
         assert.doesNotThrow(() => engine.setMysteryMode(false), 'setMysteryMode(false) should succeed');
         assert.doesNotThrow(() => engine.setAccumulationMode(true), 'setAccumulationMode(true) should succeed');
         assert.doesNotThrow(() => engine.resetScores(), 'resetScores should succeed');
+
+        // Verify resize guards against buffer clears and active spin interruption
+        let drawWheelCalled = false;
+        engine.drawWheel = () => { drawWheelCalled = true; };
+        engine.isSpinning = true;
+        engine.resize();
+        assert.equal(drawWheelCalled, false, 'resize() must not call drawWheel while isSpinning is true');
+        engine.isSpinning = false;
     });
 });
 

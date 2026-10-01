@@ -75,14 +75,11 @@
             }
         });
 
-        // 4. Auto-Reload when New Service Worker Takes Control
-        let isRefreshing = false;
+        // 4. Smooth Background Service Worker Transition (Zero-Reload Policy)
+        // Never reload automatically on first-time installation or during active wheel spins/sessions.
+        // Updated cache will naturally take effect on future visits or manual user navigations.
         navigator.serviceWorker.addEventListener('controllerchange', function () {
-            if (!isRefreshing) {
-                isRefreshing = true;
-                console.log('[SW] New Service Worker active. Reloading with fresh assets...');
-                window.location.reload();
-            }
+            console.log('[SW] Service Worker controller updated in background.');
         });
     }
 

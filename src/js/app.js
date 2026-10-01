@@ -1990,7 +1990,12 @@ function initApp() {
             engine.updateNames();
             engine.resize();
             updateTabCounts();
-            setTimeout(() => { engine.updateNames(); engine.resize(); updateTabCounts(); }, 100);
+            setTimeout(() => {
+                if (!engine.isSpinning) {
+                    engine.resize();
+                    updateTabCounts();
+                }
+            }, 100);
         }
 
         // -------------------------------------------------------------

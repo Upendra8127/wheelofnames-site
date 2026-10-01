@@ -119,9 +119,28 @@ class WheelEngine {
         }
 
         // High-DPI Canvas Setup
-        this.dpr = window.devicePixelRatio || 1;
+        this.dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 1;
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+
+        // Debounced Window Resize with requestAnimationFrame to eliminate layout-shift flashing
+        let resizeRaf = null;
+        if (typeof window !== 'undefined') {
+            window.addEventListener('resize', () => {
+                if (resizeRaf) cancelAnimationFrame(resizeRaf);
+                resizeRaf = requestAnimationFrame(() => {
+                    this.resize();
+                });
+            });
+        }
+
+        // Gracefully redraw sharp Poppins when web font finishes loading without interrupting active spin
+        if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                if (!this.isSpinning) {
+                    this.drawWheel();
+                }
+            }).catch(() => {});
+        }
 
         // Web Audio API Setup
         this.initAudio();
@@ -414,20 +433,33 @@ class WheelEngine {
         }
         if (size <= 0) size = 300;
 
-        this.width = size * this.dpr;
-        this.height = size * this.dpr;
+        const targetWidth = Math.round(size * this.dpr);
+        const targetHeight = Math.round(size * this.dpr);
 
-        this.els.canvas.width = this.width;
-        this.els.canvas.height = this.height;
-        this.els.canvas.style.width = `${size}px`;
-        this.els.canvas.style.height = `${size}px`;
+        // Only modify canvas buffer dimensions if size has actually changed by > 1px
+        // Mutating canvas.width unconditionally wipes the GPU texture, causing a blank blink.
+        const widthChanged = Math.abs((this.width || 0) - targetWidth) > 1;
+        const heightChanged = Math.abs((this.height || 0) - targetHeight) > 1;
 
-        if (this.els.confettiCanvas) {
-            this.els.confettiCanvas.width = window.innerWidth * this.dpr;
-            this.els.confettiCanvas.height = window.innerHeight * this.dpr;
+        if (widthChanged || heightChanged || !this.els.canvas.width) {
+            this.width = targetWidth;
+            this.height = targetHeight;
+
+            this.els.canvas.width = targetWidth;
+            this.els.canvas.height = targetHeight;
+            this.els.canvas.style.width = `${size}px`;
+            this.els.canvas.style.height = `${size}px`;
+
+            if (this.els.confettiCanvas) {
+                this.els.confettiCanvas.width = window.innerWidth * this.dpr;
+                this.els.confettiCanvas.height = window.innerHeight * this.dpr;
+            }
         }
 
-        this.drawWheel();
+        // Never interrupt or double-render during an active spin (requestAnimationFrame handles spin frames)
+        if (!this.isSpinning) {
+            this.drawWheel();
+        }
     }
 
     setPalette(paletteKey) {
