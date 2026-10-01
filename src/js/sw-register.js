@@ -109,19 +109,47 @@
         }
     };
 
-    const hidePwaBanner = function () {
+    const PWA_AUTO_DISMISS_MS = 10000; // 10s default timing to disappear
+    let pwaAutoDismissTimer = null;
+    let pwaSpinCount = 0;
+
+    const hidePwaBanner = function (immediate = false) {
+        if (pwaAutoDismissTimer) {
+            clearTimeout(pwaAutoDismissTimer);
+            pwaAutoDismissTimer = null;
+        }
         const banner = document.getElementById('pwa-install-banner');
         if (banner) {
-            banner.classList.add('opacity-0', 'translate-y-4');
-            setTimeout(function () {
-                if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
-            }, 300);
+            if (immediate) {
+                if (banner.parentNode) banner.parentNode.removeChild(banner);
+            } else {
+                banner.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(function () {
+                    if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+                }, 300);
+            }
         }
     };
+    window.hidePwaBanner = hidePwaBanner;
 
     const showPwaBanner = function (force = false) {
-        if (isAppStandalone() || (!force && isPromptDismissedRecently()) || document.getElementById('pwa-install-banner')) {
+        if (isAppStandalone() || document.getElementById('pwa-install-banner')) {
             return;
+        }
+
+        // Zero-Overlap & Prioritization Rules:
+        // When not explicitly requested by user click, review prompt takes priority #1
+        if (!force) {
+            if (isPromptDismissedRecently()) return;
+            if (document.getElementById('review-prompt-banner')) return;
+            const reviewModal = document.getElementById('review-modal');
+            if (reviewModal && !reviewModal.classList.contains('hidden')) return;
+            if (typeof window.isReviewPromptActive === 'function' && window.isReviewPromptActive()) return;
+        } else {
+            // If user clicked an install button, dismiss review banner smoothly to prevent overlap
+            if (typeof window.dismissReviewPrompt === 'function') {
+                window.dismissReviewPrompt(false);
+            }
         }
 
         const banner = document.createElement('div');
@@ -159,6 +187,31 @@
         `;
 
         document.body.appendChild(banner);
+
+        // Auto-disappear timer (10s default) with hover-pause
+        const startPwaAutoDismiss = function (delay) {
+            if (pwaAutoDismissTimer) clearTimeout(pwaAutoDismissTimer);
+            pwaAutoDismissTimer = setTimeout(function () {
+                hidePwaBanner();
+            }, delay || PWA_AUTO_DISMISS_MS);
+        };
+        startPwaAutoDismiss(PWA_AUTO_DISMISS_MS);
+
+        banner.addEventListener('mouseenter', function () {
+            if (pwaAutoDismissTimer) {
+                clearTimeout(pwaAutoDismissTimer);
+                pwaAutoDismissTimer = null;
+            }
+        });
+        banner.addEventListener('mouseleave', function () {
+            startPwaAutoDismiss(4000); // Resume 4s countdown after mouse leaves
+        });
+        banner.addEventListener('touchstart', function () {
+            if (pwaAutoDismissTimer) {
+                clearTimeout(pwaAutoDismissTimer);
+                pwaAutoDismissTimer = null;
+            }
+        }, { passive: true });
 
         // Close button & Later button
         const dismissHandler = function () {
@@ -203,28 +256,30 @@
             };
         }
     };
+    window.showPwaBanner = showPwaBanner;
 
-    // Capture beforeinstallprompt
+    // Capture beforeinstallprompt (stores prompt event for explicit installs)
     window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPwaPrompt = e;
         window.deferredPwaPrompt = e;
-
-        // Show banner after 5 seconds if not standalone and not recently dismissed
-        setTimeout(function () {
-            if (!isAppStandalone()) {
-                showPwaBanner();
-            }
-        }, 5000);
     });
 
-    // Also on iOS or devices where beforeinstallprompt doesn't fire, show after 6 seconds if not dismissed
-    window.addEventListener('load', function () {
-        setTimeout(function () {
-            if (!isAppStandalone() && !isPromptDismissedRecently() && !document.getElementById('pwa-install-banner')) {
-                showPwaBanner();
-            }
-        }, 6000);
+    // Progressive Spin Sequencing (Rule: Priority 1 is Review Prompt, Priority 2 is PWA Prompt on spin 4+)
+    window.addEventListener('wheel:spin-end', function () {
+        pwaSpinCount++;
+        if (pwaSpinCount >= 4) {
+            setTimeout(function () {
+                if (!isAppStandalone() && !isPromptDismissedRecently() && !document.getElementById('pwa-install-banner')) {
+                    const reviewBanner = document.getElementById('review-prompt-banner');
+                    const reviewModal = document.getElementById('review-modal');
+                    const isReviewActive = reviewBanner || (reviewModal && !reviewModal.classList.contains('hidden'));
+                    if (!isReviewActive) {
+                        showPwaBanner(false);
+                    }
+                }
+            }, 4000);
+        }
     });
 
     // Listen for successful install

@@ -280,5 +280,36 @@ test('Interactive Reviews & Silent Email Dispatch System', async (t) => {
         assert.ok(bannerPt, 'PT prompt banner should exist');
         assert.ok(bannerPt.textContent.includes('Gostando da roleta?'), 'PT banner must have Portuguese translation');
     });
+
+    await t.test('Zero-overlap and auto-disappear coordination between Review and PWA prompts', () => {
+        const { window } = setupDOMForReviews('index.html');
+
+        // Load sw-register.js in the same window
+        const swRegCode = fs.readFileSync(path.resolve(__dirname, '../src/js/sw-register.js'), 'utf8');
+        window.eval(swRegCode);
+
+        // 1. Show Review Prompt first (Priority 1)
+        window.showReviewPromptBanner();
+        assert.ok(window.document.getElementById('review-prompt-banner'), 'Review banner must be present');
+        assert.equal(window.isReviewPromptActive(), true, 'isReviewPromptActive must be true');
+
+        // 2. Attempt automatic PWA banner: MUST BE BLOCKED (Zero-Overlap)
+        window.showPwaBanner(false);
+        assert.equal(window.document.getElementById('pwa-install-banner'), null, 'PWA banner must NOT appear while review banner is open');
+
+        // 3. Auto-disappear / Dismiss Review Banner
+        window.dismissReviewPrompt(false);
+        // Advance clock/timeouts
+        const banner = window.document.getElementById('review-prompt-banner');
+        if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+
+        // 4. Now PWA banner can be shown without collision
+        window.showPwaBanner(false);
+        assert.ok(window.document.getElementById('pwa-install-banner'), 'PWA banner can now appear safely without overlapping');
+
+        // 5. If user triggers Review modal or banner, PWA banner is hidden automatically
+        window.showReviewPromptBanner();
+        assert.equal(window.document.getElementById('pwa-install-banner'), null, 'PWA banner must be hidden when Review prompt takes precedence');
+    });
 });
 

@@ -142,20 +142,19 @@
                 }
             }
 
-            // 4. Do not show if prompt banner is already on the page
+            // 4. If auto-dismissed without interaction, wait at least 3 spins
+            if (lastAutoDismissSpin > 0 && (sessionSpinCount - lastAutoDismissSpin < 3)) {
+                return false;
+            }
+
+            // 5. Do not show if prompt banner is already on the page
             if (document.getElementById('review-prompt-banner')) {
                 return false;
             }
 
-            // 5. Do not show if review modal is already open
+            // 6. Do not show if review modal is already open
             const modal = document.getElementById('review-modal');
             if (modal && !modal.classList.contains('hidden')) {
-                return false;
-            }
-
-            // 6. Do not show if PWA install banner is visible
-            const pwaBanner = document.getElementById('pwa-install-banner');
-            if (pwaBanner && !pwaBanner.classList.contains('hidden') && pwaBanner.offsetParent !== null) {
                 return false;
             }
 
@@ -165,8 +164,17 @@
         }
     }
 
+    const PROMPT_AUTO_DISMISS_MS = 10000; // 10s default timing to disappear
+    let promptAutoDismissTimer = null;
+    let lastAutoDismissSpin = 0;
+
     function dismissReviewPrompt(isExplicitDismiss) {
         if (typeof isExplicitDismiss === 'undefined') isExplicitDismiss = true;
+
+        if (promptAutoDismissTimer) {
+            clearTimeout(promptAutoDismissTimer);
+            promptAutoDismissTimer = null;
+        }
 
         const banner = document.getElementById('review-prompt-banner');
         if (banner) {
@@ -187,10 +195,22 @@
                     window.sessionStorage.setItem('wheel_prompt_dismissed_session', 'true');
                 }
             } catch (e) {}
+        } else {
+            // Auto-disappeared due to timeout: require at least 3 more spins before reconsidering
+            lastAutoDismissSpin = sessionSpinCount;
         }
     }
 
     function showReviewPromptBanner() {
+        // Zero-Overlap UX: Review prompt has priority #1. Immediately hide PWA banner if present
+        if (typeof window.hidePwaBanner === 'function') {
+            window.hidePwaBanner(true);
+        }
+        const pwaEl = document.getElementById('pwa-install-banner');
+        if (pwaEl && pwaEl.parentNode) {
+            pwaEl.parentNode.removeChild(pwaEl);
+        }
+
         if (!shouldShowReviewPrompt()) return;
 
         const lang = getLang();
@@ -226,6 +246,31 @@
         `;
 
         document.body.appendChild(banner);
+
+        // Auto-disappear timer (10s default) with hover-pause
+        function startAutoDismiss(ms) {
+            if (promptAutoDismissTimer) clearTimeout(promptAutoDismissTimer);
+            promptAutoDismissTimer = setTimeout(function () {
+                dismissReviewPrompt(false);
+            }, ms || PROMPT_AUTO_DISMISS_MS);
+        }
+        startAutoDismiss(PROMPT_AUTO_DISMISS_MS);
+
+        banner.addEventListener('mouseenter', function () {
+            if (promptAutoDismissTimer) {
+                clearTimeout(promptAutoDismissTimer);
+                promptAutoDismissTimer = null;
+            }
+        });
+        banner.addEventListener('mouseleave', function () {
+            startAutoDismiss(4000); // 4s after cursor leaves
+        });
+        banner.addEventListener('touchstart', function () {
+            if (promptAutoDismissTimer) {
+                clearTimeout(promptAutoDismissTimer);
+                promptAutoDismissTimer = null;
+            }
+        }, { passive: true });
 
         const anim = (typeof window.requestAnimationFrame === 'function') ? window.requestAnimationFrame : function (cb) { setTimeout(cb, 20); };
         anim(function () {
@@ -461,4 +506,7 @@
     window.shouldShowReviewPrompt = shouldShowReviewPrompt;
     window.handleSpinEnd = handleSpinEnd;
     window.getLang = getLang;
+    window.isReviewPromptActive = function () {
+        return Boolean(document.getElementById('review-prompt-banner') || (document.getElementById('review-modal') && !document.getElementById('review-modal').classList.contains('hidden')));
+    };
 })();
