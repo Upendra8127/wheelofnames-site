@@ -342,11 +342,22 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
             }
         });
 
-        // 2. Verify Cross-Platform PWA Installation Banner
+        // 2. Verify Cross-Platform PWA Installation Banner & Universal Buttons
         assert.ok(typeof window.triggerPwaInstall === 'function', 'triggerPwaInstall must be exported globally');
-        window.triggerPwaInstall();
+
+        const navInstallBtn = window.document.getElementById('nav-install-pwa-btn');
+        const mobileInstallBtn = window.document.getElementById('mobile-install-pwa-btn');
+        const drawerInstallBtn = window.document.getElementById('drawer-install-pwa-btn');
+        const badgeInstallBtn = window.document.getElementById('badge-install-pwa-btn');
+        assert.ok(navInstallBtn, 'nav-install-pwa-btn must exist in desktop header');
+        assert.ok(mobileInstallBtn, 'mobile-install-pwa-btn must exist in mobile header');
+        assert.ok(drawerInstallBtn, 'drawer-install-pwa-btn must exist in mobile drawer');
+        assert.ok(badgeInstallBtn, 'badge-install-pwa-btn must exist in under-wheel badges');
+
+        // Test clicking nav install button triggers PWA banner via delegation
+        navInstallBtn.click();
         const banner = window.document.getElementById('pwa-install-banner');
-        assert.ok(banner, 'pwa-install-banner must be rendered on screen');
+        assert.ok(banner, 'pwa-install-banner must be rendered on screen after clicking install button');
         assert.ok(banner.textContent.includes('Install Wheel of Names'), 'Banner must display app title');
         assert.ok(banner.querySelector('#pwa-install-action-btn'), 'Install button must exist');
         assert.ok(banner.querySelector('#pwa-close-btn'), 'Close button must exist');

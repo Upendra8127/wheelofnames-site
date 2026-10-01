@@ -176,6 +176,14 @@ test('Comprehensive 35-Tool & Multi-Page Functional Test Suite', async (t) => {
             assert.ok(studioMultiBtn, `studio-multi-wheel-btn must exist on ${pagePath}`);
             assert.ok(window.multiWheelManager, `multiWheelManager must be initialized on ${pagePath}`);
 
+            // 8d. Test Universal PWA Install Buttons
+            const navInstallBtn = window.document.getElementById('nav-install-pwa-btn');
+            const mobileInstallBtn = window.document.getElementById('mobile-install-pwa-btn');
+            const drawerInstallBtn = window.document.getElementById('drawer-install-pwa-btn');
+            assert.ok(navInstallBtn, `nav-install-pwa-btn must exist on ${pagePath}`);
+            assert.ok(mobileInstallBtn, `mobile-install-pwa-btn must exist on ${pagePath}`);
+            assert.ok(drawerInstallBtn, `drawer-install-pwa-btn must exist on ${pagePath}`);
+
             // 9. Test Add Entry Button & Inline Bar
             const addEntryBtn = window.document.getElementById('add-entry-btn');
             if (addEntryBtn) {

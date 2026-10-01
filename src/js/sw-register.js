@@ -122,8 +122,8 @@
         }
     };
 
-    const showPwaBanner = function () {
-        if (isAppStandalone() || isPromptDismissedRecently() || document.getElementById('pwa-install-banner')) {
+    const showPwaBanner = function (force = false) {
+        if (isAppStandalone() || (!force && isPromptDismissedRecently()) || document.getElementById('pwa-install-banner')) {
             return;
         }
 
@@ -132,6 +132,8 @@
         banner.className = 'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[99999] bg-white/95 backdrop-blur-md p-4 rounded-3xl border border-indigo-100 shadow-2xl flex flex-col gap-3 transition-all duration-300 transform translate-y-0 opacity-100';
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-label', 'Install Wheel of Names App');
+
+        const iosDevice = isIosDevice();
 
         banner.innerHTML = `
             <div class="flex items-start justify-between gap-3">
@@ -146,15 +148,15 @@
                 </div>
                 <button id="pwa-close-btn" type="button" class="text-slate-400 hover:text-slate-600 text-sm p-1 rounded-lg cursor-pointer flex-shrink-0" title="Close">✕</button>
             </div>
-            <div id="pwa-ios-instructions" class="hidden text-[11px] bg-indigo-50 p-2.5 rounded-xl border border-indigo-200 text-indigo-900 leading-relaxed">
+            <div id="pwa-ios-instructions" class="${iosDevice ? '' : 'hidden'} text-[11px] bg-indigo-50 p-2.5 rounded-xl border border-indigo-200 text-indigo-900 leading-relaxed">
                 <span>📱 <strong>Install on iOS</strong>: Tap the Share button <span class="font-bold">⎋</span> at the bottom of Safari, then tap <strong class="text-indigo-700">'Add to Home Screen' [+]</strong>.</span>
             </div>
             <div class="flex items-center gap-2 pt-0.5">
-                <button id="pwa-install-action-btn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                <button id="pwa-install-action-btn" type="button" class="${iosDevice ? 'hidden' : 'flex-1'} py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
                     <span>📲</span> <span>Install App</span>
                 </button>
                 <button id="pwa-later-action-btn" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition cursor-pointer">
-                    Not Now
+                    ${iosDevice ? 'Got It' : 'Not Now'}
                 </button>
             </div>
         `;
@@ -238,8 +240,52 @@
         }
     });
 
-    // Expose trigger function globally
-    window.triggerPwaInstall = function () {
-        showPwaBanner();
+    // Expose trigger function globally with force option & native prompt priority
+    window.triggerPwaInstall = function (force = true) {
+        if (isAppStandalone()) {
+            if (typeof showToast === 'function') {
+                showToast('<span>✅</span> <span>App is already running in standalone mode!</span>');
+            }
+            return;
+        }
+
+        if (deferredPwaPrompt) {
+            deferredPwaPrompt.prompt();
+            deferredPwaPrompt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === 'accepted') {
+                    hidePwaBanner();
+                }
+                deferredPwaPrompt = null;
+                window.deferredPwaPrompt = null;
+            });
+            return;
+        }
+
+        showPwaBanner(force);
     };
+
+    // Global Click Event Delegation for any Install PWA trigger buttons
+    document.addEventListener('click', function (e) {
+        const installBtn = e.target.closest('[data-action="install-pwa"], #nav-install-pwa-btn, #mobile-install-pwa-btn, #drawer-install-pwa-btn, #badge-install-pwa-btn');
+        if (installBtn) {
+            e.preventDefault();
+            if (typeof window.triggerPwaInstall === 'function') {
+                window.triggerPwaInstall(true);
+            }
+        }
+    });
+
+    // Clean standalone UX: hide install buttons when already running as standalone app
+    const checkStandaloneUi = function () {
+        if (isAppStandalone()) {
+            document.querySelectorAll('[data-action="install-pwa"], #nav-install-pwa-btn, #mobile-install-pwa-btn, #drawer-install-pwa-btn, #badge-install-pwa-btn').forEach(function (el) {
+                el.style.display = 'none';
+            });
+        }
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkStandaloneUi);
+    } else {
+        checkStandaloneUi();
+    }
 })();
