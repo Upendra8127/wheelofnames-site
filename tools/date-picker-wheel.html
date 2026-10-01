@@ -1560,11 +1560,74 @@ Live Comedy Club</textarea>
 </div>
 
 
+
+<!-- Community Review & Rating Modal -->
+<div id="review-modal" class="fixed inset-0 z-[100000] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full border border-slate-100 p-6 flex flex-col gap-4 transform transition-all duration-300 scale-100">
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-400 to-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
+                    ⭐
+                </div>
+                <div>
+                    <h3 id="review-modal-title" class="text-sm font-black text-slate-900">Rate Wheel of Names</h3>
+                    <p class="text-[11px] text-slate-500">Your feedback helps millions of users worldwide</p>
+                </div>
+            </div>
+            <button id="review-close-btn" type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center text-base cursor-pointer transition" title="Close">✕</button>
+        </div>
+
+        <!-- Star Rating Interactive Selector -->
+        <div class="flex flex-col items-center justify-center py-3 bg-gradient-to-b from-amber-50/60 to-transparent rounded-2xl border border-amber-100/70">
+            <div id="review-stars-container" class="flex items-center gap-2 cursor-pointer select-none">
+                <button type="button" class="review-star-btn text-3xl sm:text-4xl text-amber-400 hover:scale-110 active:scale-95 transition-transform" data-star="1" aria-label="1 Star">★</button>
+                <button type="button" class="review-star-btn text-3xl sm:text-4xl text-amber-400 hover:scale-110 active:scale-95 transition-transform" data-star="2" aria-label="2 Stars">★</button>
+                <button type="button" class="review-star-btn text-3xl sm:text-4xl text-amber-400 hover:scale-110 active:scale-95 transition-transform" data-star="3" aria-label="3 Stars">★</button>
+                <button type="button" class="review-star-btn text-3xl sm:text-4xl text-amber-400 hover:scale-110 active:scale-95 transition-transform" data-star="4" aria-label="4 Stars">★</button>
+                <button type="button" class="review-star-btn text-3xl sm:text-4xl text-amber-400 hover:scale-110 active:scale-95 transition-transform" data-star="5" aria-label="5 Stars">★</button>
+            </div>
+            <div id="review-rating-label" class="mt-1.5 text-xs font-black text-amber-700">⭐⭐⭐⭐⭐ Outstanding!</div>
+        </div>
+
+        <!-- Quick Suggestion Chips -->
+        <div class="flex flex-col gap-1.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Quick Highlights</span>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="review-chip-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer" data-chip="⚡ Fast & Fair">⚡ Fast & Fair</button>
+                <button type="button" class="review-chip-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer" data-chip="🎨 Beautiful Themes">🎨 Beautiful Themes</button>
+                <button type="button" class="review-chip-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer" data-chip="📱 Great on Mobile">📱 Great on Mobile</button>
+                <button type="button" class="review-chip-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer" data-chip="🔊 Fun Sounds">🔊 Fun Sounds</button>
+            </div>
+        </div>
+
+        <!-- Optional Review Textarea -->
+        <div class="flex flex-col gap-1">
+            <label for="review-feedback-input" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                <span>Your Feedback</span>
+                <span class="text-slate-400 font-normal lowercase">(optional)</span>
+            </label>
+            <textarea id="review-feedback-input" rows="3" class="w-full p-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-amber-500 focus:bg-white outline-none transition resize-none leading-relaxed text-slate-800" placeholder="Tell us what you loved or how we can improve (optional)..."></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 pt-1">
+            <button id="review-submit-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-black text-xs shadow-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+                <span>⭐</span> <span>Submit Review</span>
+            </button>
+            <button id="review-cancel-btn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition cursor-pointer">
+                Not Now
+            </button>
+        </div>
+    </div>
+</div>
+
 <script src="../src/js/palettes.js?v=3.0.1"></script>
     <script src="../src/js/lists.js?v=3.0.1"></script>
     <script src="../src/js/wheel-engine.js?v=3.0.1"></script>
     <script src="../src/js/tournament.js?v=3.0.1"></script>
     <script src="../src/js/multi-wheel.js?v=3.0.1"></script>
+    <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
 <script src="/src/js/sw-register.js?v=3.0.1"></script>
