@@ -351,5 +351,49 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.ok(banner.querySelector('#pwa-install-action-btn'), 'Install button must exist');
         assert.ok(banner.querySelector('#pwa-close-btn'), 'Close button must exist');
     });
+
+    await t.test('Roster Import Modal: CSV and TXT 50-entry file parsing', () => {
+        const { window, uncaughtErrors } = setupDOMEnvironment('index.html');
+        assert.equal(uncaughtErrors.length, 0);
+
+        const importBtn = window.document.getElementById('import-btn');
+        const importModal = window.document.getElementById('import-modal');
+        assert.ok(importBtn, 'Import button must exist');
+        assert.ok(importModal, 'Import modal must exist');
+
+        importBtn.click();
+        assert.ok(!importModal.classList.contains('hidden'), 'Modal must open on click');
+
+        // Test CSV content parsing
+        const csvPath = path.resolve(__dirname, '../dummy_names_50.csv');
+        const csvContent = fs.readFileSync(csvPath, 'utf8');
+        const csvLines = csvContent.split(/\r?\n/)
+            .map(l => l.split(',')[0].replace(/^["']|["']$/g, '').trim())
+            .filter(Boolean);
+        if (/^(name|students?|full name|item|roster)$/i.test(csvLines[0])) {
+            csvLines.shift();
+        }
+        assert.equal(csvLines.length, 50, 'CSV should parse into exactly 50 entries');
+        assert.equal(csvLines[0], 'Liam Smith');
+        assert.equal(csvLines[49], 'Zoey Carter');
+
+        // Test TXT content parsing
+        const txtPath = path.resolve(__dirname, '../dummy_names_50.txt');
+        const txtContent = fs.readFileSync(txtPath, 'utf8');
+        const txtLines = txtContent.split(/\r?\n/)
+            .map(l => l.split(',')[0].replace(/^["']|["']$/g, '').trim())
+            .filter(Boolean);
+        assert.equal(txtLines.length, 50, 'TXT should parse into exactly 50 entries');
+        assert.equal(txtLines[0], 'Alex Rivera');
+        assert.equal(txtLines[49], 'Felix Sterling');
+
+        // Apply imported names to textarea and engine
+        const nameInput = window.document.getElementById('name-input');
+        nameInput.value = csvLines.join('\n');
+        window.wheelEngine.updateNames();
+        assert.equal(window.wheelEngine.names.length, 50);
+        assert.equal(window.wheelEngine.items.length, 50);
+    });
 });
+
 
