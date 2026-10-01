@@ -200,11 +200,31 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.equal(window.document.body.classList.contains('zen-mode'), false, 'Body must remove zen-mode class on exit');
         assert.equal(exitBtn.style.display, 'none');
 
-        // Test Escape key exit
+        // Test Winner Modal display during fullscreen mode
         quickFsBtn.click();
         assert.equal(window.document.body.classList.contains('zen-mode'), true);
+        const winnerModal = window.document.getElementById('winner-modal');
+        assert.ok(winnerModal, 'Winner modal must exist');
+        assert.ok(winnerModal.classList.contains('z-[100000]'), 'Winner modal must have elevated z-[100000] class');
+
+        // Complete spin in fullscreen mode
+        window.wheelEngine.finishSpin();
+        assert.equal(winnerModal.classList.contains('hidden'), false, 'Winner modal must be visible after spin in fullscreen mode');
+
+        // Escape key closes open winner modal first without abruptly dropping fullscreen
         window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
-        assert.equal(window.document.body.classList.contains('zen-mode'), false, 'Escape key must exit zen-mode');
+        assert.equal(winnerModal.classList.contains('hidden'), true, 'Winner modal must be dismissed on first Escape');
+        assert.equal(window.document.body.classList.contains('zen-mode'), true, 'Fullscreen mode must remain active after dismissing modal');
+
+        // Second Escape key exits fullscreen mode
+        window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
+        assert.equal(window.document.body.classList.contains('zen-mode'), false, 'Second Escape key must exit zen-mode');
+
+        // Verify dynamic styles allow vertical scrolling and elevate modal z-index
+        const dynamicStyles = window.document.getElementById('zen-mode-dynamic-styles');
+        assert.ok(dynamicStyles, 'Dynamic styles element must exist');
+        assert.ok(dynamicStyles.textContent.includes('overflow-y: auto !important'), 'Styles must preserve vertical scrolling');
+        assert.ok(dynamicStyles.textContent.includes('100000 !important'), 'Styles must elevate modal z-index to 100000');
     });
 
     await t.test('Multi-Wheel Mode: Mode switcher activates multi-wheel stage and synchronizes studio controls', () => {

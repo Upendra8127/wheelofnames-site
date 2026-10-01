@@ -715,40 +715,33 @@ function initApp() {
             const style = document.createElement('style');
             style.id = 'zen-mode-dynamic-styles';
             style.textContent = `
+                :fullscreen, :-webkit-full-screen, :-moz-full-screen, :-ms-fullscreen {
+                    overflow-x: hidden !important;
+                    overflow-y: auto !important;
+                    background-color: #f8fafc !important;
+                }
+                html:fullscreen, html:-webkit-full-screen, html:-moz-full-screen, html:-ms-fullscreen {
+                    overflow-x: hidden !important;
+                    overflow-y: auto !important;
+                }
                 body.zen-mode {
-                    overflow: hidden !important;
+                    overflow-x: hidden !important;
+                    overflow-y: auto !important;
+                    min-height: 100vh !important;
                 }
-                body.zen-mode #wheel-container {
-                    position: fixed !important;
-                    top: 0 !important;
-                    left: 0 !important;
-                    right: 0 !important;
-                    bottom: 0 !important;
-                    width: 100vw !important;
-                    height: 100vh !important;
-                    z-index: 99990 !important;
-                    background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%) !important;
-                    display: flex !important;
-                    flex-direction: column !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-                    padding: 1.5rem 1rem !important;
-                    box-sizing: border-box !important;
-                    margin: 0 !important;
+                body.zen-mode main {
+                    overflow: visible !important;
                 }
-                body.zen-mode .wheel-stage-wrapper {
-                    width: 100% !important;
-                    max-width: min(88vw, 78vh) !important;
-                    height: auto !important;
-                    aspect-ratio: 1 / 1 !important;
-                    margin: auto 0 !important;
-                    display: flex !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-                }
-                body.zen-mode #wheel-canvas {
-                    width: 100% !important;
-                    height: 100% !important;
+                #winner-modal,
+                #certificate-modal,
+                #history-modal,
+                #wheel-config-modal,
+                #embed-modal,
+                #import-modal,
+                #review-modal,
+                #multi-winner-modal,
+                #multi-single-winner-modal {
+                    z-index: 100000 !important;
                 }
                 body.zen-mode #quick-fullscreen-btn {
                     background-color: #0f172a !important;
@@ -891,12 +884,7 @@ function initApp() {
         document.addEventListener('mozfullscreenchange', handleFullscreenChange);
         document.addEventListener('MSFullscreenChange', handleFullscreenChange);
 
-        // Escape key fallback listener for Zen Presenter Mode
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && document.body.classList.contains('zen-mode')) {
-                exitZenPresenter();
-            }
-        });
+
 
         const fullscreenBtn = document.getElementById('fullscreen-btn');
         if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreenMode);
@@ -983,36 +971,73 @@ function initApp() {
             });
         }
 
-        // Global Keyboard Shortcuts (Ctrl+Enter to spin, Esc to close modals)
-        window.addEventListener('keydown', (e) => {
+        // Global Keyboard Shortcuts (Ctrl+Enter to spin, Esc to close modals or exit fullscreen)
+        const handleGlobalKeyDown = (e) => {
+            if (e._handledByApp) return;
+            e._handledByApp = true;
+
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                 e.preventDefault();
                 if (engine && !engine.isSpinning && engine.names.length >= 2) {
                     engine.spin();
                 }
             } else if (e.key === 'Escape') {
+                let modalClosed = false;
                 if (els.winnerModal && !els.winnerModal.classList.contains('hidden')) {
                     els.winnerModal.classList.add('hidden');
                     if (engine) engine.updateNames();
+                    modalClosed = true;
                 }
                 const histModal = document.getElementById('history-modal');
                 if (histModal && !histModal.classList.contains('hidden')) {
                     histModal.classList.add('hidden');
+                    modalClosed = true;
                 }
                 const certModal = document.getElementById('certificate-modal');
                 if (certModal && !certModal.classList.contains('hidden')) {
                     certModal.classList.add('hidden');
+                    modalClosed = true;
                 }
                 const embedModal = document.getElementById('embed-modal');
                 if (embedModal && !embedModal.classList.contains('hidden')) {
                     embedModal.classList.add('hidden');
+                    modalClosed = true;
                 }
                 const cfgModal = document.getElementById('wheel-config-modal');
                 if (cfgModal && !cfgModal.classList.contains('hidden')) {
                     cfgModal.classList.add('hidden');
+                    modalClosed = true;
+                }
+                const importModal = document.getElementById('import-modal');
+                if (importModal && !importModal.classList.contains('hidden')) {
+                    importModal.classList.add('hidden');
+                    modalClosed = true;
+                }
+                const reviewModal = document.getElementById('review-modal');
+                if (reviewModal && !reviewModal.classList.contains('hidden')) {
+                    reviewModal.classList.add('hidden');
+                    modalClosed = true;
+                }
+                const multiWinnerModal = document.getElementById('multi-winner-modal');
+                if (multiWinnerModal && !multiWinnerModal.classList.contains('hidden')) {
+                    multiWinnerModal.classList.add('hidden');
+                    modalClosed = true;
+                }
+                const multiSingleModal = document.getElementById('multi-single-winner-modal');
+                if (multiSingleModal && !multiSingleModal.classList.contains('hidden')) {
+                    multiSingleModal.classList.add('hidden');
+                    modalClosed = true;
+                }
+
+                // If no modal was open, and we are in zen-mode / fullscreen, exit zen presenter!
+                if (!modalClosed && document.body.classList.contains('zen-mode')) {
+                    exitZenPresenter();
                 }
             }
-        });
+        };
+
+        document.addEventListener('keydown', handleGlobalKeyDown);
+        window.addEventListener('keydown', handleGlobalKeyDown);
 
         const historyBtn = document.getElementById('history-button');
         if (historyBtn) {
