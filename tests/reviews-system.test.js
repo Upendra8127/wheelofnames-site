@@ -156,7 +156,7 @@ test('Interactive Reviews & Silent Email Dispatch System', async (t) => {
         // 4. Silent Background Email Dispatch
         assert.equal(fetchCalls.length, 1, 'Exactly one background fetch call must be made');
         const call = fetchCalls[0];
-        assert.equal(call.url, 'https://formsubmit.co/ajax/upendrayadav8127@gmail.com', 'Must target formsubmit endpoint for upendrayadav8127@gmail.com');
+        assert.equal(call.url, 'https://formsubmit.co/ajax/hello@wheelofnames-usa.com', 'Must target formsubmit endpoint for hello@wheelofnames-usa.com');
         assert.equal(call.options.method, 'POST');
 
         const payload = JSON.parse(call.options.body);
