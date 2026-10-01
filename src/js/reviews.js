@@ -9,6 +9,12 @@
 
     let selectedRating = 5;
     let hoveredRating = 0;
+    let sessionSpinCount = 0;
+    let promptCheckTimer = null;
+
+    const MIN_SPINS_FOR_PROMPT = 2; // Prompt on 2nd spin or later in session
+    const DISMISS_COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000; // 3 days cooldown on dismiss (72h)
+    const REVIEWED_SUPPRESSION_MS = 60 * 24 * 60 * 60 * 1000; // 60 days suppression after review
 
     const RATING_LABELS = {
         en: {
@@ -40,6 +46,24 @@
         }
     };
 
+    const PROMPT_STRINGS = {
+        en: {
+            title: 'Enjoying the wheel?',
+            subtitle: 'Rate your spin experience:',
+            later: 'Maybe later'
+        },
+        es: {
+            title: '¿Disfrutando de la ruleta?',
+            subtitle: 'Valora tu experiencia de giro:',
+            later: 'Quizás después'
+        },
+        pt: {
+            title: 'Gostando da roleta?',
+            subtitle: 'Avalie sua experiência:',
+            later: 'Talvez mais tarde'
+        }
+    };
+
     function getLang() {
         const path = window.location.pathname || '';
         if (path.startsWith('/es') || document.documentElement.lang === 'es') return 'es';
@@ -47,11 +71,11 @@
         return 'en';
     }
 
-    function openReviewModal() {
+    function openReviewModal(defaultRating) {
         const modal = document.getElementById('review-modal');
         if (!modal) return;
 
-        selectedRating = 5;
+        selectedRating = (typeof defaultRating === 'number' && defaultRating >= 1 && defaultRating <= 5) ? defaultRating : 5;
         hoveredRating = 0;
         updateStarsUI();
 
@@ -95,14 +119,175 @@
         }
     }
 
+    function shouldShowReviewPrompt() {
+        try {
+            // 1. If user already submitted a review within 60 days
+            const reviewedTime = window.localStorage ? parseInt(window.localStorage.getItem('wheel_user_reviewed') || '0', 10) : 0;
+            if (reviewedTime > 0) {
+                if (Date.now() - reviewedTime < REVIEWED_SUPPRESSION_MS) {
+                    return false;
+                }
+            }
+
+            // 2. If dismissed in the current session
+            if (window.sessionStorage && window.sessionStorage.getItem('wheel_prompt_dismissed_session') === 'true') {
+                return false;
+            }
+
+            // 3. If dismissed recently (3 days cooldown)
+            const dismissedTime = window.localStorage ? parseInt(window.localStorage.getItem('wheel_review_prompt_dismissed') || '0', 10) : 0;
+            if (dismissedTime > 0) {
+                if (Date.now() - dismissedTime < DISMISS_COOLDOWN_MS) {
+                    return false;
+                }
+            }
+
+            // 4. Do not show if prompt banner is already on the page
+            if (document.getElementById('review-prompt-banner')) {
+                return false;
+            }
+
+            // 5. Do not show if review modal is already open
+            const modal = document.getElementById('review-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                return false;
+            }
+
+            // 6. Do not show if PWA install banner is visible
+            const pwaBanner = document.getElementById('pwa-install-banner');
+            if (pwaBanner && !pwaBanner.classList.contains('hidden') && pwaBanner.offsetParent !== null) {
+                return false;
+            }
+
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function dismissReviewPrompt(isExplicitDismiss) {
+        if (typeof isExplicitDismiss === 'undefined') isExplicitDismiss = true;
+
+        const banner = document.getElementById('review-prompt-banner');
+        if (banner) {
+            banner.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(function () {
+                if (banner && banner.parentNode) {
+                    banner.parentNode.removeChild(banner);
+                }
+            }, 300);
+        }
+
+        if (isExplicitDismiss) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem('wheel_review_prompt_dismissed', Date.now().toString());
+                }
+                if (window.sessionStorage) {
+                    window.sessionStorage.setItem('wheel_prompt_dismissed_session', 'true');
+                }
+            } catch (e) {}
+        }
+    }
+
+    function showReviewPromptBanner() {
+        if (!shouldShowReviewPrompt()) return;
+
+        const lang = getLang();
+        const t = PROMPT_STRINGS[lang] || PROMPT_STRINGS.en;
+
+        const banner = document.createElement('div');
+        banner.id = 'review-prompt-banner';
+        banner.className = 'fixed bottom-4 right-4 sm:right-6 z-[99998] max-w-sm w-[calc(100vw-2rem)] sm:w-80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-2xl border border-amber-300 dark:border-amber-600/40 shadow-2xl transition-all duration-300 transform translate-y-8 opacity-0';
+        banner.setAttribute('role', 'complementary');
+        banner.setAttribute('aria-label', t.title);
+
+        banner.innerHTML = `
+            <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎡</span>
+                    <span class="text-sm font-bold text-slate-900 dark:text-white leading-tight">${t.title}</span>
+                </div>
+                <button type="button" id="review-prompt-close-btn" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-gray-800 transition cursor-pointer" aria-label="Close">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">${t.subtitle}</p>
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5" id="review-prompt-stars">
+                    ${[1, 2, 3, 4, 5].map(function (star) {
+                        return `<button type="button" class="review-prompt-star-btn text-2xl text-amber-400 hover:text-amber-500 hover:scale-125 transition-transform cursor-pointer focus:outline-none" data-prompt-star="${star}" title="${star} Stars" aria-label="${star} Stars">★</button>`;
+                    }).join('')}
+                </div>
+                <button type="button" id="review-prompt-dismiss-link" class="text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition underline underline-offset-2 cursor-pointer">
+                    ${t.later}
+                </button>
+            </div>
+        `;
+
+        document.body.appendChild(banner);
+
+        const anim = (typeof window.requestAnimationFrame === 'function') ? window.requestAnimationFrame : function (cb) { setTimeout(cb, 20); };
+        anim(function () {
+            banner.classList.remove('translate-y-8', 'opacity-0');
+            banner.classList.add('translate-y-0', 'opacity-100');
+        });
+    }
+
+    function handleSpinEnd() {
+        sessionSpinCount++;
+        try {
+            if (window.sessionStorage) {
+                const stored = parseInt(window.sessionStorage.getItem('wheel_session_spins') || '0', 10);
+                sessionSpinCount = Math.max(sessionSpinCount, stored + 1);
+                window.sessionStorage.setItem('wheel_session_spins', sessionSpinCount.toString());
+            }
+        } catch (e) {}
+
+        if (sessionSpinCount < MIN_SPINS_FOR_PROMPT) {
+            return;
+        }
+
+        if (!shouldShowReviewPrompt()) {
+            return;
+        }
+
+        if (promptCheckTimer) {
+            clearInterval(promptCheckTimer);
+            promptCheckTimer = null;
+        }
+
+        let elapsedSeconds = 0;
+        const maxWaitSeconds = 12;
+
+        promptCheckTimer = setInterval(function () {
+            elapsedSeconds++;
+            const winnerModal = document.getElementById('winner-modal');
+            const isWinnerModalOpen = winnerModal && !winnerModal.classList.contains('hidden');
+
+            // If winner modal is closed or after 4 seconds of spin, trigger prompt banner
+            if ((!isWinnerModalOpen && elapsedSeconds >= 2) || elapsedSeconds >= 4) {
+                clearInterval(promptCheckTimer);
+                promptCheckTimer = null;
+                if (shouldShowReviewPrompt()) {
+                    showReviewPromptBanner();
+                }
+            } else if (elapsedSeconds >= maxWaitSeconds) {
+                clearInterval(promptCheckTimer);
+                promptCheckTimer = null;
+            }
+        }, 1000);
+    }
+
     function submitReview() {
         const textarea = document.getElementById('review-feedback-input');
         const feedbackText = textarea ? textarea.value.trim() : '';
         const lang = getLang();
         const labels = RATING_LABELS[lang] || RATING_LABELS.en;
 
-        // 1. Instantly close modal (zero wait time for user)
+        // 1. Instantly close modal and remove any prompt banner
         closeReviewModal();
+        dismissReviewPrompt(false);
 
         // 2. Celebration confetti & Toast
         if (typeof confetti === 'function') {
@@ -156,7 +341,7 @@
 
     // Initialize Event Handlers
     function initReviews() {
-        // Star buttons interaction
+        // Star buttons interaction in modal
         document.addEventListener('mouseover', function (e) {
             const starBtn = e.target.closest('.review-star-btn');
             if (starBtn) {
@@ -174,7 +359,24 @@
         });
 
         document.addEventListener('click', function (e) {
-            // Star selection
+            // Prompt banner star click
+            const promptStarBtn = e.target.closest('.review-prompt-star-btn');
+            if (promptStarBtn) {
+                const starVal = parseInt(promptStarBtn.getAttribute('data-prompt-star') || '5', 10);
+                dismissReviewPrompt(false);
+                openReviewModal(starVal);
+                return;
+            }
+
+            // Prompt banner dismiss buttons
+            const promptCloseBtn = e.target.closest('#review-prompt-close-btn, #review-prompt-dismiss-link');
+            if (promptCloseBtn) {
+                e.preventDefault();
+                dismissReviewPrompt(true);
+                return;
+            }
+
+            // Modal star selection
             const starBtn = e.target.closest('.review-star-btn');
             if (starBtn) {
                 selectedRating = parseInt(starBtn.getAttribute('data-star') || '5', 10);
@@ -239,6 +441,9 @@
                 }
             }
         });
+
+        // Listen for wheel spin completion
+        window.addEventListener('wheel:spin-end', handleSpinEnd);
     }
 
     if (document.readyState === 'loading') {
@@ -251,4 +456,9 @@
     window.openReviewModal = openReviewModal;
     window.closeReviewModal = closeReviewModal;
     window.submitReview = submitReview;
+    window.showReviewPromptBanner = showReviewPromptBanner;
+    window.dismissReviewPrompt = dismissReviewPrompt;
+    window.shouldShowReviewPrompt = shouldShowReviewPrompt;
+    window.handleSpinEnd = handleSpinEnd;
+    window.getLang = getLang;
 })();

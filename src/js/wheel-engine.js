@@ -1068,6 +1068,18 @@ class WheelEngine {
         if (!this.suppressWinnerModal && this.els.winnerModal) {
             this.els.winnerModal.classList.remove('hidden');
         }
+
+        // Dispatch spin completion event for non-intrusive experience prompt and analytics
+        try {
+            if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+                window.dispatchEvent(new CustomEvent('wheel:spin-end', {
+                    detail: {
+                        winner: this.lastWinner,
+                        winners: this.currentSpinWinners
+                    }
+                }));
+            }
+        } catch (e) {}
     }
 
     triggerConfetti() {

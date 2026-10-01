@@ -189,4 +189,96 @@ test('Interactive Reviews & Silent Email Dispatch System', async (t) => {
         window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
         assert.ok(modal.classList.contains('hidden'), 'Escape key must close modal');
     });
+
+    await t.test('Post-spin review prompt suppression rules and cooldowns', () => {
+        const { window } = setupDOMForReviews('index.html');
+
+        // Fresh state: should show prompt
+        assert.equal(window.shouldShowReviewPrompt(), true, 'Eligible user should be allowed to see prompt');
+
+        // Rule 1: Reviewed user within 60 days is suppressed
+        window.localStorage.setItem('wheel_user_reviewed', Date.now().toString());
+        assert.equal(window.shouldShowReviewPrompt(), false, 'Reviewed user must be suppressed');
+        window.localStorage.removeItem('wheel_user_reviewed');
+
+        // Rule 2: User dismissed in current session is suppressed
+        window.sessionStorage.setItem('wheel_prompt_dismissed_session', 'true');
+        assert.equal(window.shouldShowReviewPrompt(), false, 'Session dismissed user must be suppressed');
+        window.sessionStorage.removeItem('wheel_prompt_dismissed_session');
+
+        // Rule 3: User dismissed within 72 hours (3 days) is suppressed
+        window.localStorage.setItem('wheel_review_prompt_dismissed', (Date.now() - 3600000).toString()); // 1 hour ago
+        assert.equal(window.shouldShowReviewPrompt(), false, 'Recently dismissed user must be suppressed');
+
+        // Rule 4: User dismissed 4 days ago (cooldown expired) is eligible again
+        window.localStorage.setItem('wheel_review_prompt_dismissed', (Date.now() - (4 * 24 * 3600000)).toString());
+        assert.equal(window.shouldShowReviewPrompt(), true, 'User after 3-day cooldown should be eligible again');
+        window.localStorage.removeItem('wheel_review_prompt_dismissed');
+    });
+
+    await t.test('showReviewPromptBanner creates interactive card and handles star selection', () => {
+        const { window } = setupDOMForReviews('index.html');
+
+        window.showReviewPromptBanner();
+        const banner = window.document.getElementById('review-prompt-banner');
+        assert.ok(banner, '#review-prompt-banner should be appended to DOM');
+        assert.ok(banner.textContent.includes('Enjoying the wheel?'));
+
+        const stars = banner.querySelectorAll('.review-prompt-star-btn');
+        assert.equal(stars.length, 5, 'Should have 5 interactive star rating buttons');
+
+        // Click 4 stars on banner: should open review modal with 4 stars pre-selected
+        const fourStar = banner.querySelector('.review-prompt-star-btn[data-prompt-star="4"]');
+        assert.ok(fourStar, '4-star button must exist in prompt banner');
+        fourStar.click();
+
+        const modal = window.document.getElementById('review-modal');
+        assert.ok(!modal.classList.contains('hidden'), 'Review modal should open after clicking star on banner');
+        const label = window.document.getElementById('review-rating-label');
+        assert.ok(label.textContent.includes('Very Good'), 'Label should reflect 4 stars');
+    });
+
+    await t.test('Dismissing review prompt records 72-hour cooldown and removes banner', () => {
+        const { window } = setupDOMForReviews('index.html');
+
+        window.showReviewPromptBanner();
+        const banner = window.document.getElementById('review-prompt-banner');
+        assert.ok(banner);
+
+        const closeBtn = window.document.getElementById('review-prompt-close-btn');
+        assert.ok(closeBtn, 'Close button must exist on prompt banner');
+        closeBtn.click();
+
+        // Check local storage persistence
+        assert.ok(window.localStorage.getItem('wheel_review_prompt_dismissed'), 'Dismiss timestamp must be saved in localStorage');
+        assert.equal(window.sessionStorage.getItem('wheel_prompt_dismissed_session'), 'true', 'Session dismiss flag must be set');
+    });
+
+    await t.test('Spin threshold: 1st spin suppressed, 2nd spin is eligible', () => {
+        const { window } = setupDOMForReviews('index.html');
+
+        // Spin 1: session spin count = 1 (< 2 threshold)
+        window.handleSpinEnd();
+        assert.equal(window.sessionStorage.getItem('wheel_session_spins'), '1');
+        assert.equal(window.document.getElementById('review-prompt-banner'), null, '1st spin should not display banner');
+
+        // Spin 2: session spin count = 2 (>= 2 threshold)
+        window.handleSpinEnd();
+        assert.equal(window.sessionStorage.getItem('wheel_session_spins'), '2');
+    });
+
+    await t.test('Multi-language prompt titles on ES and PT', () => {
+        const { window: winEs } = setupDOMForReviews('es/index.html');
+        winEs.showReviewPromptBanner();
+        const bannerEs = winEs.document.getElementById('review-prompt-banner');
+        assert.ok(bannerEs, 'ES prompt banner should exist');
+        assert.ok(bannerEs.textContent.includes('¿Disfrutando de la ruleta?'), 'ES banner must have Spanish translation');
+
+        const { window: winPt } = setupDOMForReviews('pt/index.html');
+        winPt.showReviewPromptBanner();
+        const bannerPt = winPt.document.getElementById('review-prompt-banner');
+        assert.ok(bannerPt, 'PT prompt banner should exist');
+        assert.ok(bannerPt.textContent.includes('Gostando da roleta?'), 'PT banner must have Portuguese translation');
+    });
 });
+
