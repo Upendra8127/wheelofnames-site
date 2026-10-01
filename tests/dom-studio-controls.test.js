@@ -46,6 +46,8 @@ function setupDOMEnvironment(htmlPath) {
     };
 
     window.tailwind = { config: {} };
+    global.requestAnimationFrame = window.requestAnimationFrame = (cb) => setTimeout(cb, 16);
+    global.cancelAnimationFrame = window.cancelAnimationFrame = (id) => clearTimeout(id);
 
     const palettesCode = fs.readFileSync(path.resolve(__dirname, '../src/js/palettes.js'), 'utf8');
     const listsCode = fs.readFileSync(path.resolve(__dirname, '../src/js/lists.js'), 'utf8');
@@ -53,6 +55,7 @@ function setupDOMEnvironment(htmlPath) {
     const tournamentCode = fs.readFileSync(path.resolve(__dirname, '../src/js/tournament.js'), 'utf8');
     const multiWheelCode = fs.readFileSync(path.resolve(__dirname, '../src/js/multi-wheel.js'), 'utf8');
     const appCode = fs.readFileSync(path.resolve(__dirname, '../src/js/app.js'), 'utf8');
+    const swRegisterCode = fs.readFileSync(path.resolve(__dirname, '../src/js/sw-register.js'), 'utf8');
 
     const uncaughtErrors = [];
     window.addEventListener('error', (e) => {
@@ -66,6 +69,7 @@ function setupDOMEnvironment(htmlPath) {
     window.eval(tournamentCode);
     window.eval(multiWheelCode);
     window.eval(appCode);
+    window.eval(swRegisterCode);
 
     // Fire DOMContentLoaded
     window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
@@ -319,6 +323,33 @@ test('Studio Controls & DOM Interactivity Verification', async (t) => {
         assert.ok(removeAllBtn, 'Remove All Winners button must exist');
         removeAllBtn.click();
         assert.equal(window.multiWheelManager.wheels[2].names.includes('Tacos'), false, 'Tacos should be removed from Wheel 3');
+    });
+
+    await t.test('Multi-Wheel Sound & PWA Installation Controller Verification', () => {
+        const { window, uncaughtErrors } = setupDOMEnvironment('index.html');
+        assert.equal(uncaughtErrors.length, 0);
+
+        // 1. Verify Multi-Wheel Single Fanfare and Confetti suppression during spinAll
+        const mw = window.multiWheelManager;
+        assert.ok(mw, 'multiWheelManager must exist');
+
+        mw.spinAll();
+        assert.equal(mw.isSpinningAll, true);
+        mw.wheels.forEach(w => {
+            if (w.engine) {
+                assert.equal(w.engine.suppressFanfare, true, 'Sub-wheels must suppress fanfare during spinAll');
+                assert.equal(w.engine.suppressConfetti, true, 'Sub-wheels must suppress confetti during spinAll');
+            }
+        });
+
+        // 2. Verify Cross-Platform PWA Installation Banner
+        assert.ok(typeof window.triggerPwaInstall === 'function', 'triggerPwaInstall must be exported globally');
+        window.triggerPwaInstall();
+        const banner = window.document.getElementById('pwa-install-banner');
+        assert.ok(banner, 'pwa-install-banner must be rendered on screen');
+        assert.ok(banner.textContent.includes('Install Wheel of Names'), 'Banner must display app title');
+        assert.ok(banner.querySelector('#pwa-install-action-btn'), 'Install button must exist');
+        assert.ok(banner.querySelector('#pwa-close-btn'), 'Close button must exist');
     });
 });
 

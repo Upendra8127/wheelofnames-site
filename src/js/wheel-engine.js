@@ -98,6 +98,7 @@ class WheelEngine {
         this.applauseEnabled = true;
         this.confettiEnabled = true;
         this.suppressConfetti = false;
+        this.suppressFanfare = false;
         this.popupWinMessage = 'The Winner Is';
         this.customWinMessageActive = false;
         this.backgroundImage = null;
@@ -904,7 +905,8 @@ class WheelEngine {
             this.drawWheel();
 
             if (progress < 1) {
-                requestAnimationFrame(animate);
+                const req = (typeof window !== 'undefined' && window.requestAnimationFrame) ? window.requestAnimationFrame : (typeof requestAnimationFrame !== 'undefined' ? requestAnimationFrame : (cb => setTimeout(cb, 16)));
+                req(animate);
             } else {
                 this.flapperDeflection = 0;
                 this.drawWheel();
@@ -912,7 +914,8 @@ class WheelEngine {
             }
         };
 
-        requestAnimationFrame(animate);
+        const req = (typeof window !== 'undefined' && window.requestAnimationFrame) ? window.requestAnimationFrame : (typeof requestAnimationFrame !== 'undefined' ? requestAnimationFrame : (cb => setTimeout(cb, 16)));
+        req(animate);
     }
 
     finishSpin() {
@@ -981,7 +984,9 @@ class WheelEngine {
         });
 
         // Trigger Audio Fanfare & Confetti
-        this.playFanfare();
+        if (!this.suppressFanfare) {
+            this.playFanfare();
+        }
         if (!this.suppressConfetti) {
             this.triggerConfetti();
         }

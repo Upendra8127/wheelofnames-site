@@ -493,9 +493,10 @@ class MultiWheelManager {
             spinAllBtn.classList.add('opacity-75', 'cursor-not-allowed');
         }
 
-        // Suppress individual sub-wheel confetti & voice announcements during spin-all
+        // Suppress individual sub-wheel fanfare, confetti & voice announcements during spin-all
         this.wheels.forEach(w => {
             if (w.engine) {
+                w.engine.suppressFanfare = true;
                 w.engine.suppressConfetti = true;
                 w.engine.voiceAnnouncerEnabled = false;
             }
@@ -521,10 +522,16 @@ class MultiWheelManager {
                     // Restore sub-wheels properties for subsequent individual spins
                     this.wheels.forEach(subW => {
                         if (subW.engine) {
+                            subW.engine.suppressFanfare = false;
                             subW.engine.suppressConfetti = false;
                             subW.engine.voiceAnnouncerEnabled = safeStorage.getItem('wheel_voice_enabled') !== 'false';
                         }
                     });
+
+                    // Play celebratory fanfare ONCE for all wheels
+                    if (this.wheels[0] && this.wheels[0].engine && typeof this.wheels[0].engine.playFanfare === 'function') {
+                        this.wheels[0].engine.playFanfare();
+                    }
 
                     if (spinAllBtn) {
                         spinAllBtn.disabled = false;
