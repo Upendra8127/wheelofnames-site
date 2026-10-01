@@ -8,6 +8,7 @@ const palettesCode = fs.readFileSync(path.resolve(__dirname, '../src/js/palettes
 const listsCode = fs.readFileSync(path.resolve(__dirname, '../src/js/lists.js'), 'utf8');
 const wheelEngineCode = fs.readFileSync(path.resolve(__dirname, '../src/js/wheel-engine.js'), 'utf8');
 const tournamentCode = fs.readFileSync(path.resolve(__dirname, '../src/js/tournament.js'), 'utf8');
+const multiWheelCode = fs.readFileSync(path.resolve(__dirname, '../src/js/multi-wheel.js'), 'utf8');
 const appCode = fs.readFileSync(path.resolve(__dirname, '../src/js/app.js'), 'utf8');
 
 function createDOMForPage(relativePath) {
@@ -42,6 +43,8 @@ function createDOMForPage(relativePath) {
         url: `https://wheelofnames-usa.com/${relativePath.replace(/\\/g, '/')}`,
         beforeParse(window) {
             window.tailwind = { config: {} };
+            global.requestAnimationFrame = window.requestAnimationFrame = (cb) => setTimeout(cb, 16);
+            global.cancelAnimationFrame = window.cancelAnimationFrame = (id) => clearTimeout(id);
             window.HTMLCanvasElement.prototype.getContext = function(type) {
                 if (type === '2d') return mockCtx;
                 return null;
@@ -65,6 +68,7 @@ function createDOMForPage(relativePath) {
     window.eval(listsCode);
     window.eval(wheelEngineCode);
     window.eval(tournamentCode);
+    window.eval(multiWheelCode);
     window.eval(appCode);
 
     // Trigger DOM ready
@@ -141,13 +145,36 @@ test('Comprehensive 35-Tool & Multi-Page Functional Test Suite', async (t) => {
                 assert.equal(engine.isMuted, currentMute);
             }
 
-            // 8. Test Ideas Button
-            const ideasBtn = window.document.getElementById('ideas-btn');
-            if (ideasBtn) {
-                const preCount = engine.names.length;
-                ideasBtn.click();
-                assert.equal(engine.names.length, preCount + 1, `Ideas button failed to add entry on ${pagePath}`);
-            }
+            // 8. Test Import Roster Button & Modal
+            const importBtn = window.document.getElementById('import-btn');
+            const importModal = window.document.getElementById('import-modal');
+            assert.ok(importBtn, `Import button must exist on ${pagePath}`);
+            assert.ok(importModal, `Import modal must exist on ${pagePath}`);
+            importBtn.click();
+            assert.ok(!importModal.classList.contains('hidden'), `Import modal must open on ${pagePath}`);
+            const closeImportBtn = window.document.getElementById('close-import-bottom-btn');
+            if (closeImportBtn) closeImportBtn.click();
+            assert.ok(importModal.classList.contains('hidden'), `Import modal must close on ${pagePath}`);
+
+            // 8b. Test Embed Wheel Button & Modal
+            const embedBtn = window.document.getElementById('embed-wheel-btn');
+            const embedModal = window.document.getElementById('embed-modal');
+            assert.ok(embedBtn, `Embed button must exist on ${pagePath}`);
+            assert.ok(embedModal, `Embed modal must exist on ${pagePath}`);
+            embedBtn.click();
+            assert.ok(!embedModal.classList.contains('hidden'), `Embed modal must open on ${pagePath}`);
+            const closeEmbedBtn = window.document.getElementById('close-embed-bottom-btn');
+            if (closeEmbedBtn) closeEmbedBtn.click();
+            assert.ok(embedModal.classList.contains('hidden'), `Embed modal must close on ${pagePath}`);
+
+            // 8c. Test Multi-Wheel Mode Switcher & Container
+            const modeMultiBtn = window.document.getElementById('mode-multiwheel');
+            const multiContainer = window.document.getElementById('multi-wheel-container');
+            const studioMultiBtn = window.document.getElementById('studio-multi-wheel-btn');
+            assert.ok(modeMultiBtn, `mode-multiwheel button must exist on ${pagePath}`);
+            assert.ok(multiContainer, `multi-wheel-container must exist on ${pagePath}`);
+            assert.ok(studioMultiBtn, `studio-multi-wheel-btn must exist on ${pagePath}`);
+            assert.ok(window.multiWheelManager, `multiWheelManager must be initialized on ${pagePath}`);
 
             // 9. Test Add Entry Button & Inline Bar
             const addEntryBtn = window.document.getElementById('add-entry-btn');
