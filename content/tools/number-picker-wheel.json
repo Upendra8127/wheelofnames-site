@@ -1,0 +1,30 @@
+{
+  "h1": "Number Picker Wheel: Random Number Generator Spinner",
+  "title": "Number Picker Wheel – Random Number Generator Spinner",
+  "description": "Spin a random number for raffles, classroom turns and games. Starts at 1 to 20; edit the list for any range, or use multi-wheel to build bigger numbers.",
+  "blocks": [
+    {"p": "A number wheel is the simplest random tool there is, and one of the most useful. It opens with the numbers 1 to 20, one slice each, so every number has the same 1-in-20 chance. Change the list to any range or any set of numbers, such as raffle tickets 101 to 160 or only the odd numbers up to 15."},
+    {"h2": "Raffles, classrooms and games"},
+    {"ul": [
+      "**Raffle and door-prize draws.** Enter the ticket numbers that were actually sold and spin. Remove each winning number as it is drawn so a ticket can only win once, and keep the results tab open to read the order back to the room.",
+      "**Calling on students.** Number the class list and spin to pick who answers. Students stay attentive longer when any number might come up next.",
+      "**Board and party games.** A wheel of 1 to 6 replaces a lost die. A wheel of 1 to 12 is not the same as two dice, though: with two dice a total of 7 comes up six times as often as a total of 2, while on the wheel every number is equally likely. For a faithful two-dice roll, use two six-number wheels and add the results.",
+      "**Choosing an order.** Spin a number for each player to decide who goes first, second and third, removing each result so nobody shares a turn.",
+      "**Maths practice.** Spin two or three numbers and ask students to add them, multiply them or find the largest factor."
+    ]},
+    {"h2": "Getting numbers beyond twenty"},
+    {"p": "A wheel with a hundred slices is hard to read, and one with a thousand is hopeless. The multi-wheel mode solves this by spinning two to four wheels together. Set up three wheels of 0 to 9 and read them left to right as hundreds, tens and ones to get any number from 000 to 999. Each digit is chosen independently with equal odds, so every three-digit number has the same 1-in-1,000 chance."},
+    {"p": "As a rule of thumb, a single wheel works well up to about thirty slices. Past that, the digit method gives you the same fairness with labels you can actually read."},
+    {"h2": "A note on randomness and luck"},
+    {"p": "Random numbers have no memory. If 7 came up on the last spin it is neither more nor less likely on the next one, which is exactly what the gambler's fallacy gets wrong. The wheel takes its stopping angle from the browser's cryptographically secure generator (crypto.getRandomValues), the same class of generator used to create security keys, so the streaks you notice are ordinary chance."},
+    {"p": "One boundary is worth stating. This is a convenient tool for friendly draws, not a certified lottery system. If your raffle is regulated, for instance because tickets are sold for money, check the rules that apply to you before relying on any online wheel. Our [giveaway compliance guide](/blog/fair-online-giveaways-compliance-guide) covers the basics, and our [PRNG versus CSPRNG guide](/blog/prng-vs-csprng-randomness-guide) explains what makes a generator trustworthy."},
+    {"p": "For binary choices there is a [yes or no wheel](/tools/yes-no-picker-wheel), and for splitting a group the [team picker wheel](/tools/team-picker-wheel) does the job."}
+  ],
+  "faq": [
+    {"q": "What numbers are on the wheel by default?", "a": "The numbers 1 to 20, one slice each. Edit the list to use any set of numbers you like, including skipped values and tickets that start at 101."},
+    {"q": "How do I pick a random number from 1 to 100?", "a": "Use two wheels in multi-wheel mode, one for tens (0 to 9) and one for ones (0 to 9), and read them together. Treat 00 as 100 and every number from 1 to 100 has an equal chance."},
+    {"q": "Can the same number come up twice?", "a": "Yes. Each spin is independent, so repeats are possible and perfectly normal. To prevent repeats, remove the winning number after each spin."},
+    {"q": "Is it safe to use for a raffle?", "a": "It is fine for informal draws such as classroom prizes and club raffles. Screen-recording the spin makes the draw easy to show afterwards. For regulated or high-value lotteries, follow the legal requirements for your location instead of relying on a web tool."},
+    {"q": "Does the wheel favour any number?", "a": "No. All slices are the same size and the result is drawn with the browser's secure random generator, so each number has the same chance on every spin."}
+  ]
+}

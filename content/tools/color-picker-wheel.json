@@ -1,0 +1,34 @@
+{
+  "title": "Random Color Generator Wheel – Spin for a Color Name",
+  "description": "Spin a random color for art challenges, crafts, interior design and kids' games. Ten colors preloaded; add shades or hex codes to build your own palette wheel.",
+  "blocks": [
+    {"p": "Art teachers, crafters and designers all hit the same wall: too many good choices and no reason to prefer any of them. A random color wheel supplies the reason. It starts with ten named colors, from Ruby Red to Pure White, and each one has the same chance of landing under the pointer."},
+    {"p": "The entries are plain text, so the wheel can hold whatever your project needs. Swap the defaults for precise shades such as Burnt Sienna, for the color names on a paint chart, or for hex codes like #1E90FF so the result is something you can paste straight into software."},
+    {"h2": "Practical uses for a random color wheel"},
+    {"ul": [
+      "**Drawing and painting challenges.** Spin three times and limit yourself to those colors plus black and white. Restricting a palette is a classic way to break out of habitual color choices.",
+      "**Interior design.** Designers often work from the 60-30-10 guideline: roughly 60 percent of a room in a dominant color, 30 percent in a secondary one and 10 percent in an accent. Use the wheel to choose the accent when two good options are tied.",
+      "**Knitting, crochet and quilting.** Spin for the next stripe or block so a scrap-yarn project does not turn out as predictable as the last one.",
+      "**Kids' games.** Use it for color-matching games, scavenger hunts ('find something Ocean Blue') or deciding whose turn it is to choose the crayon.",
+      "**Design sprints and logo exploration.** Assign a random brand color to each of several rough sketches, then judge the sketches on layout rather than on everyone's favourite color."
+    ]},
+    {"h2": "Turning a color name into something usable"},
+    {"p": "Digital work needs exact values. Pure red is #FF0000, black is #000000 and white is #FFFFFF, and every color in between has its own six-digit code. If you want the wheel to hand you something you can drop into CSS or a design tool, type entries as a name plus a code, for example Teal #008080. Both parts then show on the slice and in the winner popup."},
+    {"p": "Keep in mind that a color looks different on every screen. The slice you see on a laptop will not match a printed swatch, or a phone in a dark room. Treat the wheel as a prompt and confirm the final shade in the medium you are actually working in."},
+    {"h2": "Ways to make the spin count"},
+    {"ul": [
+      "Delete colors you have already used so the wheel keeps pushing you toward new ones.",
+      "Spin twice and treat the second result as your accent.",
+      "Add neutrals such as grey, cream and beige if you want results that are easier to pair.",
+      "Run it with a group and ask each person to defend the combination they land on, which doubles as practice for design critique."
+    ]},
+    {"p": "More creative prompts are on the [art challenges wheel](/tools/art-challenges) and the [outfit planner wheel](/tools/outfit-planner). The [image picker wheel](/tools/image-picker-wheel) is handy for choosing a scene to paint those colors into."}
+  ],
+  "faq": [
+    {"q": "Does the wheel show hex codes?", "a": "Only if you add them. The default entries are color names. Type a name followed by a hex code, such as Coral #FF7F50, and both appear on the slice and in the winner popup."},
+    {"q": "How many colors are on the wheel by default?", "a": "Ten: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan and Pure White. You can edit, add or remove any of them."},
+    {"q": "Can I use it to pick a full palette?", "a": "Yes. Spin several times and remove each winner so colors do not repeat. Three to five spins give you a random palette to work from."},
+    {"q": "Are the colors truly random?", "a": "Each slice is the same size and the pointer position comes from the browser's secure random number generator, so every color has the same chance on every spin."},
+    {"q": "Will the colors match what I see in print?", "a": "Not necessarily. Screens, printers and paints all reproduce color differently. Use the wheel to choose a direction, then check a real swatch before you commit."}
+  ]
+}

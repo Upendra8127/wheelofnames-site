@@ -1,0 +1,38 @@
+{
+  "title": "Picker Wheel – Free Random Decision Maker & Choice Spinner",
+  "description": "Spin the picker wheel to make a choice for you. Add your own options, remove winners, change the spin time and use it free with no sign-up.",
+  "blocks": [
+    {"p": "A picker wheel is a decision tool with one specific talent: it makes a choice when the options are roughly equal and you are tired of weighing them. Type your options, one per line, spin, and the wheel names a winner. It opens with eight weekend activities, from a coffee shop run to a weekend road trip, so you can see how it works before you add your own."},
+    {"h2": "When a picker wheel is the right tool"},
+    {"p": "It works best for low-stakes decisions where every option is acceptable and the cost of deliberating is bigger than the difference between them: where to eat, which film to watch, who goes first, what to tackle first on a to-do list. Psychologists call the mental drain of constant choosing decision fatigue. Our piece on the [psychology of decision fatigue](/blog/psychology-of-decision-fatigue) explains why handing small choices to a wheel can leave more energy for the ones that matter."},
+    {"h2": "How to build a good wheel"},
+    {"ol": [
+      "**Keep it to five to twelve options.** With fewer than five a coin or a die will do, and past about twelve the labels become hard to read.",
+      "**Only add options you would accept.** If an option would make you groan, leave it off. A wheel cannot undo a result you secretly refuse to follow.",
+      "**Make options specific.** The Thai place on Main Street decides more than the word dinner does. Concrete labels turn a result into a plan.",
+      "**Use duplicates as weights.** Type an option twice to give it two slices when you lean toward it but still want chance involved.",
+      "**Agree the rules first.** Decide before spinning that the result stands, or that each person gets one re-spin. Most disputes are about the rules, not the randomness."
+    ]},
+    {"h2": "A useful side effect: your gut reaction"},
+    {"p": "Pay attention to what you feel in the moment the wheel stops. Relief suggests it picked what you wanted. A pang of disappointment tells you your real preference, and you can simply choose that instead. Used this way, the wheel does not override your judgement, it brings it to the surface. If the disappointment shows up every time, the options on the list may not be the right ones."},
+    {"h2": "Picker wheel versus a coin, dice or a hat"},
+    {"p": "A coin handles two options and a die handles six, but real decisions rarely come in those sizes. A hat full of paper slips handles any number, though it takes time to prepare and leaves room for doubt about who wrote what. The wheel handles any list in seconds, lets everyone see the whole list, and keeps a results history so you can check what came up earlier. Each spin takes its stopping angle from the browser's cryptographically secure random number generator, which is why earlier spins have no bearing on the next."},
+    {"h2": "Handy settings"},
+    {"ul": [
+      "Shuffle the list to see the options in a different order, or sort it alphabetically to tidy a long list.",
+      "Set the spin time anywhere from 1 to 30 seconds, and press Ctrl+Enter as a keyboard shortcut to spin.",
+      "Turn on the voice announcer to have the result read aloud, which helps in a noisy room.",
+      "Use fullscreen on a projector or TV so the whole group can follow along."
+    ]},
+    {"h2": "When not to use it"},
+    {"p": "Do not hand genuinely high-stakes decisions about health, money, legal matters or relationships to a wheel. It cannot know your circumstances, and it should never replace professional advice. Use it to get unstuck on everyday choices and to save your attention for the decisions that deserve it."},
+    {"p": "Ready-made wheels for common situations include the [dinner decider](/tools/dinner-decider), the [movie night wheel](/tools/movie-night) and the [chore wheel](/tools/chore-wheel)."}
+  ],
+  "faq": [
+    {"q": "How do I add my own options to the picker wheel?", "a": "Click the entries box and type one option per line, or paste a list. The wheel updates as you type, and you can import a CSV, TXT or TSV file for long lists."},
+    {"q": "How many options can I put on the wheel?", "a": "The wheel is easiest to read with about five to twelve options, and longer lists still work with smaller labels. For a very large list, split it into groups and spin twice."},
+    {"q": "Is the picker wheel really random?", "a": "Yes. The winning position is generated with the browser's cryptographically secure random generator (crypto.getRandomValues), every slice is the same size by default and previous results never affect the next spin."},
+    {"q": "Can I make one option more likely to win?", "a": "Yes. Type that option more than once. Each copy takes its own slice, so the option has proportionally more chance."},
+    {"q": "Do I need an account to use it?", "a": "No. The wheel runs in your browser with no sign-up, and you can use it on a phone, tablet or computer."}
+  ]
+}

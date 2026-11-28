@@ -1,0 +1,42 @@
+{
+  "title": "Yes or No Wheel – Spin for an Instant Answer",
+  "description": "Spin the yes or no wheel for a quick answer to small decisions. Six outcomes including Maybe and Spin Again; change them or weight the odds as you like.",
+  "blocks": [
+    {"p": "Sometimes you just need an answer. The yes or no wheel gives you one in a few seconds, with more personality than a coin flip. It carries six outcomes: Yes, No, Absolutely Yes, Definitely No, Maybe and Spin Again, so a result can come with a little nuance and the occasional redo."},
+    {"h2": "How the six outcomes work"},
+    {"ul": [
+      "**Yes and No** are the plain answers, one slice each.",
+      "**Absolutely Yes and Definitely No** are the same answers with extra emphasis. They make a result feel more decisive, which helps when you are deciding as a group.",
+      "**Maybe** is the honest answer when the wheel cannot settle it. Treat it as a prompt to gather one more fact before you decide.",
+      "**Spin Again** hands the decision back to chance. Spin until you land on one of the other results."
+    ]},
+    {"p": "With the default list the wheel is even-handed. Two slices are yes-type answers, two are no-type answers and two are Maybe or Spin Again, so each group has a one-in-three chance on any spin."},
+    {"h2": "Make it your own"},
+    {"ul": [
+      "**Remove the middle.** Delete Maybe and Spin Again for a clean four-way answer, or delete everything except Yes and No to turn the wheel into a coin.",
+      "**Tilt the odds.** List Yes twice and No once if you lean toward yes. The extra slice gives it a two-in-three chance.",
+      "**Change the question.** Rename the slices to answers such as Go, Wait, Ask someone else or Sleep on it.",
+      "**Add the unusual.** For parties, add answers like Ask again after dinner or Only if you dance first."
+    ]},
+    {"h2": "Good questions for a yes or no wheel"},
+    {"ul": [
+      "Everyday: should I order dessert, or do we take the scenic route?",
+      "Family: can we have pizza tonight? Letting the wheel answer saves an argument.",
+      "Parties: Magic 8-Ball style questions that guests ask and the wheel answers.",
+      "Teams: do we run the optional retrospective this week?",
+      "Self-nudges: should I start the workout now or in an hour?"
+    ]},
+    {"h2": "Is it any fairer than flipping a coin?"},
+    {"p": "A coin is very close to fifty-fifty, though not perfectly. A 2007 analysis by the mathematician Persi Diaconis and colleagues found that a flipped coin tends to land on the side it started on slightly more than half the time, around 51 percent. That bias is tiny and irrelevant for most decisions. A wheel that takes its result from the browser's cryptographically secure random generator has no starting side to favour. More practically, a wheel is visible to everyone, and that settles arguments."},
+    {"h2": "Keep it for the small stuff"},
+    {"p": "A wheel is for light, low-stakes questions. Where a result would affect your health, finances, safety or another person's wellbeing, make the decision with real information and use the wheel only for what is truly trivial. One helpful habit is to decide quietly which answer you are hoping for before you spin. How you feel when the wheel stops can tell you what you wanted all along."},
+    {"p": "Need more than two answers? Try the [picker wheel](/tools/picker-wheel), the [truth or dare wheel](/tools/truth-or-dare) for party games, or the [number picker wheel](/tools/number-picker-wheel) for numeric choices."}
+  ],
+  "faq": [
+    {"q": "What outcomes are on the wheel by default?", "a": "Six: Yes, No, Absolutely Yes, Definitely No, Maybe and Spin Again. Edit or delete any of them from the entries panel."},
+    {"q": "How do I turn it into a simple yes or no coin flip?", "a": "Delete every entry except Yes and No. The wheel then has two equal slices and gives each a fifty percent chance."},
+    {"q": "Can I make yes more likely than no?", "a": "Yes. Type Yes more than once. Two Yes slices against one No slice gives yes a two-in-three chance."},
+    {"q": "What should I do when it lands on Maybe?", "a": "Treat Maybe as a signal that you need one more piece of information, or simply spin again. Delete Maybe from the list if you always want a firm answer."},
+    {"q": "Should I use it for important decisions?", "a": "No. It is meant for small, low-stakes choices. For decisions about health, money, safety or other people, rely on facts and, where appropriate, a professional."}
+  ]
+}

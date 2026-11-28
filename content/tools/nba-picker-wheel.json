@@ -1,0 +1,26 @@
+{
+  "title": "NBA Team Picker Wheel – Spin a Random NBA Team",
+  "description": "Spin a random NBA team for 2K career mode, fantasy drafts, pick'em pools and debates. Starts with 12 teams; add all 30 and weight the odds with duplicate names.",
+  "blocks": [
+    {"p": "Basketball arguments are endless and usually unresolvable, which is exactly when a random pick helps. The NBA wheel starts with twelve well-known franchises, from the Boston Celtics to the Denver Nuggets, and every one has the same chance of landing under the pointer. Use it when a group cannot agree whose team to watch, which club to take in a video game, or who gets which team in an office pool."},
+    {"h2": "Ways to put an NBA team wheel to work"},
+    {"ul": [
+      "**NBA 2K career and franchise modes.** Spin a team and commit to running it for a few seasons. A random franchise forces you to learn rosters and play styles you would normally skip.",
+      "**Fantasy and pick'em contests.** Give every participant a random team to track for a season, with points for regular-season wins, so the draw decides who starts with a strong club.",
+      "**Picking a team to follow.** Fans new to the league, or kids whose local team is hard to watch, can adopt whichever club the wheel chooses and follow it through the year.",
+      "**Debate and trivia nights.** Spin a team and give everyone one minute to name its best-ever player, its home arena and the year of its last title."
+    ]},
+    {"h2": "A mock draft lottery with weighted slices"},
+    {"p": "Under the format introduced in 2019, the three teams with the worst records each have a 14 percent chance of winning the first pick in the draft lottery. You can imitate the idea without any maths. Enter each lottery team once, then repeat the names of the worst teams so they occupy more slices, for example three slices for each of the worst three records and one for everyone else. It is a rough, readable imitation rather than the league's real ping-pong ball procedure, but it makes a good classroom demonstration of weighted probability."},
+    {"h2": "Setting up the full league"},
+    {"p": "The NBA has 30 teams in two conferences, Eastern and Western, each split into three divisions of five. To load every team, paste the 30 names one per line or import a file. For a quick, readable spin during a watch party, build a 15-team wheel for one conference and save the other for later."},
+    {"p": "The pointer position comes from the browser's cryptographically secure random generator, so no team is favoured and a team that just came up is no less likely to come up again. This is an independent fan tool, not affiliated with the NBA or its teams. Football fans have the [NFL team wheel](/tools/nfl-picker-wheel) and baseball fans the [MLB team wheel](/tools/mlb-picker-wheel). For draft-order decisions among friends, the [fantasy draft wheel](/tools/fantasy-draft) is the better fit."}
+  ],
+  "faq": [
+    {"q": "Which NBA teams does the wheel start with?", "a": "Twelve popular franchises, including the Boston Celtics, LA Lakers, Golden State Warriors, Chicago Bulls, Miami Heat, Denver Nuggets and Milwaukee Bucks. Edit the list to include any teams you want."},
+    {"q": "How many teams are in the NBA?", "a": "Thirty, grouped into the Eastern and Western conferences with three five-team divisions each. Paste all thirty into the entries box to spin the whole league."},
+    {"q": "Can I give better teams a bigger chance?", "a": "Yes. Type a team's name more than once and it takes more slices. Two entries give it double the chance of a team listed once."},
+    {"q": "How do I stop the same team coming up twice?", "a": "Remove the winner after each spin. The remaining teams keep equal odds, which is handy when you are handing out one team per person in a group."},
+    {"q": "Is the wheel affiliated with the NBA?", "a": "No, it is an independent tool. Team names appear only so you can identify the entries."}
+  ]
+}

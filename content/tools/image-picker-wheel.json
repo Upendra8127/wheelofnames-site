@@ -1,0 +1,35 @@
+{
+  "h1": "Random Image Prompt Wheel: Spin for a Scene or Photo Idea",
+  "title": "Random Image Prompt Wheel – Spin for a Photo or Scene Idea",
+  "description": "Spin for a random scene, photo subject or drawing reference. Preloaded with 8 landscapes; type your own captions or file names and set a custom wheel background.",
+  "blocks": [
+    {"p": "People often search for a random image generator when what they really want is a starting point: something to photograph, draw, caption or write about. This wheel is built for that job. It spins a list of text labels, and each label stands for a picture or a scene you can go and find, shoot or imagine. It opens with eight American landscapes, from the Golden Gate Vista to Aspen Autumn."},
+    {"p": "To be clear about what it does: the wheel selects a label, not a photo file. If you want an actual image to appear, use the wheel to pick the caption and then open the matching file from your own folder. You can also upload a picture as the wheel's background from the customization panel, which is a nice touch for a branded giveaway or class event."},
+    {"h2": "Ways to use an image prompt wheel"},
+    {"ul": [
+      "**Photography challenges.** Spin a subject and spend an hour photographing your own version of it. A prompt like Pacific Coast Surf or Miami Neon Beach pushes you toward scenes you would not normally shoot.",
+      "**Drawing and painting references.** Art teachers can hand out a spun scene as the week's study subject. Because the result is random, nobody can say the assignment was unfair.",
+      "**Speaking practice for language learners.** Spin a scene and ask learners to describe it in the target language, covering weather, colors, objects and mood.",
+      "**Creative writing.** Use the spun scene as the setting for a 200-word story or a short poem.",
+      "**Caption games.** Put the names of photos from a shared folder on the wheel, spin, then have everyone write a caption for the winning file.",
+      "**Wallpaper and design decisions.** Stuck choosing between ten hero images? Name them on the wheel and let the spin break the tie."
+    ]},
+    {"h2": "Setting up your own image list"},
+    {"ol": [
+      "Collect the pictures in one folder and give each a short, descriptive name, such as Harbour at dusk or Snowy cabin.",
+      "Type or paste those names into the entries box, one per line. For a long list, import a TXT, CSV or TSV file instead.",
+      "Spin, then open the file with the matching name. Remove the winner if you want to work through the whole folder.",
+      "Optionally, upload a background image for the wheel in the customization panel so the spinner matches your event."
+    ]},
+    {"h2": "Copyright and attribution"},
+    {"p": "A random pick does not change who owns a picture. If you use spun images in a handout, a social post or a giveaway, make sure you have the right to use each file. Photos you took yourself, public-domain images and pictures under licences that allow reuse (with the credit those licences ask for) are the safe choices. Images simply copied from a search engine are not. For promotions run on social platforms, our [giveaway compliance guide](/blog/fair-online-giveaways-compliance-guide) covers the rules."},
+    {"p": "Looking for related tools? The [color picker wheel](/tools/color-picker-wheel) helps choose a palette, the [art challenges wheel](/tools/art-challenges) supplies drawing exercises and the [writing prompts wheel](/tools/writing-prompts) offers story starters."}
+  ],
+  "faq": [
+    {"q": "Can the wheel show actual photos on its slices?", "a": "No. Each slice carries a text label. Name your pictures, spin the wheel to choose a name, then open that file. You can set an image as the wheel's background from the customization panel."},
+    {"q": "What does the wheel start with?", "a": "Eight scenic labels: Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn and Miami Neon Beach. Replace them with your own."},
+    {"q": "How can I load a long list of file names?", "a": "Import a TXT, CSV or TSV file from your device, or bring the list in from a Google Sheet using the import dialog. A folder listing saved as a text file works well."},
+    {"q": "Is it okay to use the spun images commercially?", "a": "That depends on each picture's licence, not on the wheel. Use only images you own or that are licensed for your purpose."},
+    {"q": "Can I use it for a classroom drawing prompt?", "a": "Yes. Spin once for the subject and once more on the color wheel for a palette, then give students a fixed time to draw."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Instagram Giveaway Wheel – Pick a Random Winner Fairly",
+  "description": "Pick an Instagram giveaway winner from your entry list with a transparent spin. Paste usernames, remove duplicates and record the draw.",
+  "blocks": [
+    {"p": "Running a giveaway is easy. Proving that you picked the winner fairly is the hard part. Followers want to see that the draw was not rigged, and a visible spin goes further than a post saying 'we picked someone'. This wheel gives you a transparent way to draw a winner from the entries you have collected, with sound and confetti so the result lands as a moment rather than an announcement."},
+    {"p": "One thing to understand first: the wheel does not connect to Instagram and cannot read your comments. You collect the eligible usernames yourself, paste them into the entries box and spin. That keeps your account safe, because you never hand a third-party tool your login, but it also means the quality of the draw depends on the list you build."},
+    {"h2": "A fair giveaway workflow, step by step"},
+    {"ol": [
+      "**Write the rules before you launch.** State what counts as an entry, the closing date and time, how many winners there will be, how the winner will be contacted and how long they have to reply. Post the rules where entrants can see them.",
+      "**Collect entries after the deadline.** Copy the usernames of everyone who completed the required steps. Leave out entries that break your rules, such as comments missing a required tag.",
+      "**Decide the entry policy.** If people may enter several times, list their username once per valid entry. If not, switch on the option that removes duplicates so each person appears once.",
+      "**Spin on camera.** Screen-record the spin or go live while it happens, so viewers can see the full list, the spin and the result in one unbroken clip.",
+      "**Announce, contact and keep a backup.** Spin again for one or two runner-ups in case the first winner does not reply in time, and keep a note of the date, the number of entries and the result."
+    ]},
+    {"h2": "Rules and legal basics"},
+    {"p": "A giveaway is a promotion, and promotions come with rules. Instagram publishes its own promotion guidelines, which among other things require you to make clear that the promotion is not sponsored, endorsed or administered by Instagram. Separate laws apply depending on where you and your entrants live. Free-entry sweepstakes are treated differently from contests that require a purchase, and some US states ask for registration or bonding once the total prize value passes a set threshold. Read the current rules and, for valuable prizes, take legal advice. Our [giveaway compliance guide](/blog/fair-online-giveaways-compliance-guide) walks through the common pitfalls. This page is general information, not legal advice."},
+    {"h2": "Making the draw easy to trust"},
+    {"ul": [
+      "Show the list before spinning so entrants can find their own name.",
+      "Keep the default spin length of about five seconds instead of the shortest setting. A longer spin lets viewers watch the wheel slow down.",
+      "Read the winner's username aloud and keep the results tab visible so the outcome is on record.",
+      "Explain the randomness in your caption. The wheel uses the browser's secure random number generator, and our [explainer on PRNG versus CSPRNG](/blog/prng-vs-csprng-randomness-guide) is a good link for sceptical followers."
+    ]},
+    {"p": "If you run giveaways on a regular schedule, the [streamer giveaways wheel](/tools/streamer-giveaways) has a set-up tailored to live audiences."}
+  ],
+  "faq": [
+    {"q": "Can the wheel import comments directly from Instagram?", "a": "No. It has no connection to Instagram. Copy the eligible usernames yourself and paste them into the entries box, or import them from a CSV, TXT or TSV file."},
+    {"q": "How do I stop one person from winning more than once?", "a": "Remove the winner from the list after the spin. For several prizes, spin once per prize and remove each winner as you go."},
+    {"q": "What if someone entered several times?", "a": "Decide in your rules whether extra entries are allowed. If they are not, use the option that removes duplicates. If they are, list the username once for every valid entry."},
+    {"q": "Is a wheel spin accepted as a fair draw?", "a": "A visible, recorded spin is a clear and widely understood way to show fairness, but what is legally required depends on your location and the prize. The tool does not replace the legal rules for promotions, so check those before you launch."},
+    {"q": "Is this tool affiliated with Instagram?", "a": "No. It is an independent tool and is not sponsored, endorsed or administered by Instagram or Meta."}
+  ]
+}

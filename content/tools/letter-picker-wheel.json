@@ -1,0 +1,34 @@
+{
+  "title": "Random Letter Generator Wheel – Pick a Letter A to Z",
+  "description": "Spin a random letter from A to Z for Scattergories, Name Place Animal Thing, spelling practice and writing games. Edit the list to drop hard letters.",
+  "blocks": [
+    {"p": "Whoever picks the letter in a word game usually chooses one they already have words for, and everyone else at the table notices. This wheel takes that decision away from the people playing. It loads all 26 letters, A to Z, as equal slices, so the spin decides the letter and nobody has to defend it."},
+    {"p": "Every line in the entries list becomes one slice, which makes the wheel easy to reshape for the game in front of you. Delete letters, repeat letters, or swap the alphabet for something else entirely, such as the digraphs TH, SH and CH for a phonics lesson."},
+    {"h2": "Games and activities that run on a random letter"},
+    {"ul": [
+      "**Scattergories and category games.** The commercial game uses a twenty-sided die that leaves out Q, U, V, X, Y and Z because they make rounds close to unplayable. Delete those six lines from the list and you have the same pool of twenty letters, decided by a spin instead of a roll.",
+      "**Name, Place, Animal, Thing.** Spin once, then everyone writes a name, a place, an animal and a thing that begin with that letter. The first person finished calls stop. Five or six spins make a full game, and the winner history tab keeps track of which letters have been used.",
+      "**Spelling and phonics practice.** Teachers can spin a letter of the day and ask pupils to find words that start with it, end with it or hide it in the middle. For younger classes, trim the list to the letters already taught so every spin is answerable.",
+      "**Writing constraints.** Spin a letter, then write six sentences that each begin with it, or a paragraph that avoids it completely. Avoiding a letter is a real literary exercise: the 1939 novel Gadsby runs to about 50,000 words without using the letter E.",
+      "**Road trips and waiting rooms.** Spin a letter and be the first to spot it at the start of a sign, a number plate or a menu item."
+    ]},
+    {"h2": "Making the odds fit the game"},
+    {"p": "With 26 equal slices each letter has a 1-in-26 chance, about 3.8 percent. That is perfectly fair, but English is not evenly spread: E, T and A turn up in far more words than J, Q or Z. If a round keeps landing on a letter nobody can use, there are two quick fixes. Remove the awkward letters, or type common letters twice so they take two slices and come up roughly twice as often."},
+    {"p": "You can also turn the wheel into a shuffled deck. After each spin, remove the winning letter so it cannot repeat until every remaining letter has had a turn. When the list runs out, paste the alphabet back in and begin another cycle."},
+    {"h2": "Tips for classrooms and party hosts"},
+    {"ul": [
+      "Use the fullscreen button when projecting so the back row can read the result.",
+      "Let a different person press spin each round. People accept an outcome more readily when they had a hand in producing it.",
+      "Drag the spin-time slider anywhere from 1 to 30 seconds: short for rapid-fire rounds, long when you want some suspense.",
+      "Other languages work too. The entries are plain text, so you can type any alphabet your device can display."
+    ]},
+    {"p": "If the letter is only one ingredient, pair it with the [writing prompts wheel](/tools/writing-prompts) for story starters or the [improv prompts wheel](/tools/improv-prompts) for performance games. Teachers planning a whole lesson around random selection will find more ideas in our [classroom random selection guide](/blog/classroom-random-selection-guide)."}
+  ],
+  "faq": [
+    {"q": "Does the wheel include every letter of the alphabet?", "a": "Yes. It opens with all 26 English letters, A to Z. You can delete, repeat or rename any of them from the entries panel and the wheel redraws straight away."},
+    {"q": "How do I leave out hard letters like Q, X and Z?", "a": "Open the entries list and delete those lines. Classic Scattergories also drops U, V and Y, so removing Q, U, V, X, Y and Z reproduces its twenty-letter set."},
+    {"q": "Is every letter equally likely to come up?", "a": "With the default list, yes. The stopping angle comes from the browser's cryptographically secure generator (crypto.getRandomValues), so no letter is favoured and earlier spins have no influence on the next one."},
+    {"q": "How do I stop a letter repeating during a game?", "a": "Remove each winning letter after its round. When the list is empty, paste the alphabet in again to start a new cycle."},
+    {"q": "Can I use letters from another alphabet?", "a": "Yes. Type or paste any characters your device can display, for example Spanish letters with accents, Greek, Cyrillic or Devanagari, one per line."}
+  ]
+}

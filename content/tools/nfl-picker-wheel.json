@@ -1,0 +1,29 @@
+{
+  "title": "NFL Team Picker Wheel – Spin a Random NFL Team",
+  "description": "Spin a random NFL team for fantasy draft order, Madden franchise challenges, pick'em pools and game-day fun. Starts with 12 teams; add all 32 in seconds.",
+  "blocks": [
+    {"p": "Football fans make a surprising number of team decisions that nobody wants to own: whose turn it is to pick first in the fantasy draft, which franchise to take in a Madden career, which team the new coworker gets in the office pool. This wheel puts a dozen popular NFL teams on the spin so the choice is made for you, and you can extend it to all 32 clubs by pasting in the rest."},
+    {"h2": "What fans use an NFL team wheel for"},
+    {"ul": [
+      "**Fantasy football draft order.** Put the managers' names on the wheel instead of the teams and spin once per draft slot, removing each name as it is drawn. The order is settled in a minute, everyone watches it happen, and nobody argues that the commissioner favoured a friend.",
+      "**Madden franchise challenges.** Spin a team, then play a full season with it however weak the roster is. A random-team rebuild is a long-running way to keep a franchise mode fresh.",
+      "**Pick'em pools and office games.** Assign each coworker a random team for a season-long points contest so luck, not allegiance, decides who gets the strong clubs.",
+      "**Adopting a team.** New fans, or kids without a local club, can spin for a team and follow it for a season.",
+      "**Game-day party games.** Hand each guest a team on arrival and award small prizes for the first team to score or the biggest winning margin."
+    ]},
+    {"h2": "Getting all 32 teams on the wheel"},
+    {"p": "The NFL has 32 clubs, split between the AFC and the NFC, with four divisions in each conference (East, North, South and West) and four teams per division. The preloaded wheel holds a dozen popular franchises, so for the complete league paste or import all 32 names, one per line. If the labels get cramped, spin a 16-team conference or a 4-team division at a time instead."},
+    {"h2": "Weighted spins for a more realistic draw"},
+    {"p": "Every slice starts the same size, which suits most uses. If you are mocking up a draft lottery, or you want stronger clubs to show up more often, type a team's name twice. A team listed twice has twice the slices, and so twice the chance, of a team listed once."},
+    {"h2": "Fair play and a quick disclaimer"},
+    {"p": "The winning slice is chosen by the browser's cryptographically secure random number generator, so every team on the list has the same chance and earlier spins never influence later ones. This wheel is an independent fan tool and is not affiliated with or endorsed by the NFL or any of its clubs. Team names only identify the entries."},
+    {"p": "For other leagues, try the [NBA team wheel](/tools/nba-picker-wheel) or the [MLB team wheel](/tools/mlb-picker-wheel). The [fantasy draft wheel](/tools/fantasy-draft) is built specifically for draft-order decisions among friends."}
+  ],
+  "faq": [
+    {"q": "Which NFL teams are on the wheel at the start?", "a": "It begins with twelve popular teams, including the Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills and Baltimore Ravens. Add or delete names to match the league you want."},
+    {"q": "How do I add all 32 teams?", "a": "Type or paste the team names into the entries box, one per line, or import a TXT or CSV file. The wheel redraws instantly with the new list."},
+    {"q": "Can I use it for fantasy football draft order?", "a": "Yes. Enter the managers' names, spin once for each draft position and remove each name after it is drawn. The results tab lists the order so you can copy it into your league settings."},
+    {"q": "Does it favour good teams over bad ones?", "a": "No. Every slice is equal unless you duplicate names yourself, so a rebuilding team has exactly the same chance as a champion."},
+    {"q": "Is this an official NFL tool?", "a": "No. It is an independent tool with no affiliation to the NFL or its teams."}
+  ]
+}

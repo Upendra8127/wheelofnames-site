@@ -1,0 +1,64 @@
+{
+  "title": "MLB Team Picker Wheel – Spin a Random Baseball Team",
+  "description": "Spin a random MLB team for franchise-mode runs, fantasy drafts, ballpark road trips and pick'em pools. Starts with 12 teams; add all 30 in seconds.",
+  "blocks": [
+    {
+      "p": "Baseball is a game of patient decisions, and plenty of them are about which team. A new fan needs a club to follow, a video-game player wants a franchise with a story to tell, and an office pool needs a fair way to hand out teams. The wheel starts with twelve well-known clubs, including the Yankees, Dodgers and Red Sox, and gives each an equal slice."
+    },
+    {
+      "h2": "Good uses for a baseball team wheel"
+    },
+    {
+      "ul": [
+        "**Franchise-mode challenges.** Spin a team in a baseball video game and play it through a full run, including the awkward rebuilding years. A random start is a good way to learn how a bullpen or a farm system really works.",
+        "**Ballpark road trips.** Fans who set out to see every major-league park can spin to choose the next one, then plan the trip around that team's home schedule.",
+        "**Fantasy drafts and pools.** Put managers' names on the wheel to settle draft order, or assign each person a team for a season-long contest based on wins.",
+        "**Following a new team.** Children and newcomers can adopt whichever team comes up and learn it through the long schedule. A season is lengthy enough to build a real attachment.",
+        "**Classroom maths.** Assign teams for a baseball statistics unit, where students track a club's wins, losses and batting averages."
+      ]
+    },
+    {
+      "h2": "Putting the whole league on the wheel"
+    },
+    {
+      "p": "Major League Baseball has 30 clubs in two leagues, the American and the National, each divided into East, Central and West divisions of five teams. A full season runs 162 games per team, and since 2022 twelve clubs reach the postseason, six from each league. To spin the entire league, paste all 30 names one per line. For a cleaner display, load one league (15 teams) or one division (5 teams) at a time."
+    },
+    {
+      "h2": "Playing fair"
+    },
+    {
+      "p": "Slices are equal and the winner comes from the browser's cryptographically secure random generator, so a team that has just come up is exactly as likely as any other to come up again. Take the winner off the list when you want to hand out one team per person. This is an independent fan tool with no affiliation to Major League Baseball or any club."
+    },
+    {
+      "h2": "A simple season-long game for friends"
+    },
+    {
+      "p": "Spin in the spring so that every person owns a different club, then keep score from the published standings: one point for each win on a fixed date every month, plus a bonus if your team reaches the postseason. To keep interest alive around midseason, give each player a single re-spin they can use on a team that is out of contention, with the new team scoring from that day onward. The whole game needs nothing more than the wheel and a shared spreadsheet."
+    },
+    {
+      "p": "Related wheels include the [NFL team wheel](/tools/nfl-picker-wheel), the [NBA team wheel](/tools/nba-picker-wheel) and the [fantasy draft wheel](/tools/fantasy-draft) for draft order. The [travel destination wheel](/tools/travel-destination) can help choose a city for that ballpark trip."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which MLB teams are preloaded?",
+      "a": "Twelve popular clubs, among them the Yankees, Dodgers, Red Sox, Cubs, Braves, Astros, Giants and Cardinals. You can change the list at any time."
+    },
+    {
+      "q": "How many teams are there in Major League Baseball?",
+      "a": "Thirty, split evenly between the American League and the National League, with three divisions of five teams in each league."
+    },
+    {
+      "q": "Can I use it for fantasy baseball draft order?",
+      "a": "Yes. Enter the managers' names, spin once per draft slot and remove each name after it is drawn."
+    },
+    {
+      "q": "How do I assign one team per person?",
+      "a": "List the teams, spin once for each person and remove each winner so no team is handed out twice. The results tab records the pairings."
+    },
+    {
+      "q": "Is this site connected to MLB?",
+      "a": "No. It is an independent fan tool and uses team names only to label the slices."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "index.html": {
+    "description": "Free random name picker and decision wheel. Enter names, spin and pick a fair winner, with sound, confetti and bracket mode. No sign-up needed."
+  },
+  "randomness-audit.html": {
+    "title": "Live Randomness Audit – 10,000-Spin Fairness Test",
+    "description": "Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit certificate."
+  },
+  "tools/art-challenges.html": {
+    "title": "Random Art Challenge Wheel – Drawing Prompt Generator",
+    "description": "Spin for a drawing prompt or creative exercise to beat creative block. A free random art challenge wheel for artists, students and teachers."
+  },
+  "tools/chore-wheel.html": {
+    "title": "Random Chore Wheel – Fair Chore Picker for Families",
+    "description": "Spin the chore wheel to assign household tasks fairly to kids, roommates and family members. Edit the task list and remove chores as they get done."
+  },
+  "tools/classroom-picker.html": {
+    "title": "Classroom Name Picker Wheel – Random Student Selector",
+    "description": "A free name picker for teachers. Paste your class list and spin to call on students fairly, then remove each name so everyone gets a turn."
+  },
+  "tools/coding-topics.html": {
+    "title": "Random Coding Project Wheel – Programming Ideas to Build",
+    "description": "Stuck in tutorial hell? Spin for a random programming project idea, hackathon topic or portfolio piece, then go and build it."
+  },
+  "tools/dinner-decider.html": {
+    "title": "Dinner Decider Wheel – What Should We Eat Tonight?",
+    "description": "Cannot agree on dinner? Spin the wheel to pick pizza, sushi, tacos, burgers or takeout, or add your own favourites to the list."
+  },
+  "tools/fantasy-draft.html": {
+    "title": "Fantasy Draft Order Wheel – Random Pick Order Generator",
+    "description": "Set your fantasy football, basketball or baseball draft order fairly. Add your managers, spin for each slot and keep the results on record."
+  },
+  "tools/improv-prompts.html": {
+    "title": "Random Improv Prompt Wheel – Acting & Theater Games",
+    "description": "Spin for a spontaneous acting scenario, comedy setup or theater warm-up. A random improv prompt wheel for drama classes and rehearsals."
+  },
+  "tools/movie-night.html": {
+    "title": "Movie Night Wheel – Pick a Random Movie to Watch",
+    "description": "End the scrolling paralysis. Spin to choose a movie by genre, from your streaming queue or from a personal watchlist."
+  },
+  "tools/music-practice.html": {
+    "title": "Music Practice Wheel – Random Scales and Warm-Ups",
+    "description": "Make practice more varied. Spin for a random scale, arpeggio, tempo drill or warm-up exercise for any instrument."
+  },
+  "tools/outfit-planner.html": {
+    "title": "Random Outfit Wheel – Daily Clothes and Style Ideas",
+    "description": "Tired of staring at your closet? Spin to put together a fresh outfit combination and cut down on daily wardrobe decisions."
+  },
+  "tools/pizza-toppings.html": {
+    "title": "Random Pizza Topping Wheel – Pizza Night Roulette",
+    "description": "Turn pizza night into a game. Spin for surprising topping combinations and family-friendly pizza challenges."
+  },
+  "tools/secret-santa.html": {
+    "title": "Secret Santa Wheel – Random Gift Exchange Picker",
+    "description": "Organize a holiday gift exchange. Spin to match gift givers and receivers for families, offices and friend groups."
+  },
+  "tools/streamer-giveaways.html": {
+    "title": "Streamer Giveaway Wheel – Pick Chat Winners Live",
+    "description": "Draw raffle winners for your Twitch or YouTube viewers. Paste your entries, go fullscreen and spin live on stream."
+  },
+  "tools/team-standups.html": {
+    "title": "Standup Order Wheel – Random Speaker Picker for Teams",
+    "description": "Make daily standups faster. Spin to set a random speaking order for your agile or scrum team and keep every voice in play."
+  },
+  "tools/travel-destination.html": {
+    "title": "Random Travel Destination Wheel – Where to Go Next",
+    "description": "Where should you travel next? Spin for vacation spots, weekend getaways and road trip ideas, then add your own destinations."
+  },
+  "tools/truth-or-dare.html": {
+    "title": "Truth or Dare Wheel – Online Party Game Spinner",
+    "description": "Play Truth or Dare online. Spin for a question or a dare at sleepovers, parties and icebreakers, and add your own cards."
+  },
+  "tools/workout-roulette.html": {
+    "title": "Workout Roulette Wheel – Random Exercise Spinner",
+    "description": "Break workout monotony. Spin for a random bodyweight exercise, interval or fitness challenge that needs no equipment."
+  },
+  "tools/writing-prompts.html": {
+    "title": "Random Writing Prompt Wheel – Story Starters",
+    "description": "Overcome writer's block. Spin for a story idea, character concept or plot twist and start writing."
+  },
+  "blog/classroom-random-selection-guide.html": {
+    "title": "Fair Random Selection in the Classroom: A Teacher's Guide",
+    "description": "How random name selection reduces cold-calling anxiety and builds participation, with practical routines for K-12 and university classrooms."
+  },
+  "blog/fair-online-giveaways-compliance-guide.html": {
+    "title": "How to Run a Fair and Legal Online Giveaway"
+  },
+  "blog/gamification-agile-team-standups.html": {
+    "title": "Gamifying Agile Standups with a Decision Wheel"
+  },
+  "blog/index.html": {
+    "description": "Guides on fair random selection, how digital randomness works, giveaway compliance and decision science from the Wheel of Names team."
+  },
+  "blog/prng-vs-csprng-randomness-guide.html": {
+    "title": "PRNG vs CSPRNG: How Digital Randomness Stays Fair"
+  },
+  "blog/psychology-of-decision-fatigue.html": {
+    "title": "The Psychology of Decision Fatigue and Choice Overload"
+  },
+  "es/index.html": {
+    "description": "Rueda de nombres gratis para sorteos, clases y decisiones. Ruleta aleatoria con sonido, confeti y modo torneo. Sin registro."
+  }
+}

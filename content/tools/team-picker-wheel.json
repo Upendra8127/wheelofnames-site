@@ -1,0 +1,34 @@
+{
+  "title": "Random Team Generator Wheel – Fair Group & Team Picker",
+  "description": "Split people into fair teams with a spin. Learn the deal method for equal team sizes, plus tips for balancing skill in classes, sports and work groups.",
+  "blocks": [
+    {"p": "Picking teams is one of those jobs where every method comes with a complaint attached. Captains choosing in turn leaves the last pick feeling unwanted, friends clump together, and whoever does the picking is accused of bias. A spinning wheel removes human judgement from the step that causes the friction. It opens with six example team names, from Team Red Titans to Team Crimson Storm, and you can replace them with your own."},
+    {"h2": "The deal method: equal teams every time"},
+    {"p": "The obvious way to use a team wheel is to put the team names on it and spin once for each person. The catch is that pure chance can leave one team with six players and another with two. A more reliable method is to put the people on the wheel instead. Spin, remove the winner, and deal the names out like cards: the first person drawn joins Team 1, the second joins Team 2, the third Team 3, then back to Team 1 for the fourth. Twelve people split into three teams of exactly four, and every person had the same chance of being drawn at every step. With eleven people the teams come out at four, four and three, which is as even as it can be."},
+    {"p": "Because the remove button takes a drawn name off the list, you simply keep spinning until the wheel is empty. The results tab keeps the order of the draws, so you can read the teams straight from it."},
+    {"h2": "Numbered slots for fixed team sizes"},
+    {"p": "If team sizes are fixed but uneven, label each place individually: Red 1, Red 2, Red 3, Blue 1, Blue 2 and so on. Each place is a separate entry, so removing a drawn one does not touch the others. Spin once per person, read the team from the label and carry on until every place is filled. Avoid typing the same team name several times for this purpose, because removing a winner takes out every entry with that name."},
+    {"h2": "Balancing skill without losing fairness"},
+    {"ul": [
+      "**Tiered draw.** Sort players into strong, average and developing tiers, then run the wheel separately for each tier, dealing each tier across the teams. Every team gets a similar mix, and chance decides who lands where within a tier.",
+      "**Captains plus wheel.** Choose two captains by spin, then spin the rest onto teams so nobody is picked last.",
+      "**Mix-up rounds.** In a long event, re-spin the teams between rounds so people work with different partners.",
+      "**Splitting friends.** If two people must be kept apart, swap one of them after the draw and announce that rule before you start."
+    ]},
+    {"h2": "Where team wheels earn their keep"},
+    {"ul": [
+      "**Classrooms.** Group projects, lab partners and discussion circles. Random groups mix students who would not choose each other, and our [classroom selection guide](/blog/classroom-random-selection-guide) has more routines.",
+      "**Sports and PE.** Pick-up games, relay teams and scrimmages go faster when the split is quick and nobody can argue with it.",
+      "**Workplaces.** Hackathon groups, trivia nights and workshop breakout rooms. For a speaking order in daily meetings, see the [team stand-ups wheel](/tools/team-standups).",
+      "**Game nights and parties.** Charades, trivia and tournaments. The built-in tournament bracket mode can run a knockout between the teams afterwards."
+    ]},
+    {"p": "For pairs, spin and match names in the order they are drawn. If you only need one person rather than a whole team, the [classroom picker](/tools/classroom-picker) is a closer fit, and the [number picker wheel](/tools/number-picker-wheel) covers number-based draws. The wheel uses the browser's secure random generator, so the split is never influenced by earlier spins."}
+  ],
+  "faq": [
+    {"q": "How do I split a group into equal teams?", "a": "Put the people on the wheel, spin and remove each drawn name, then deal the names to the teams in rotation: first to Team 1, second to Team 2 and so on. Teams end up equal in size, or one apart if the group does not divide evenly."},
+    {"q": "Why not just list the team names and spin for each person?", "a": "That works, but chance alone can produce lopsided teams. Dealing names out in rotation guarantees even sizes while keeping the draw random."},
+    {"q": "Can I give teams their own names?", "a": "Yes. The six defaults, Team Red Titans, Team Blue Comets, Team Golden Hawks, Team Emerald Vipers, Team Silver Phantoms and Team Crimson Storm, are only examples. Type your own names or pick a theme for the event."},
+    {"q": "How do I keep friends or siblings on different teams?", "a": "Draw as normal, then swap one of the pair with someone on another team before play starts. Tell everyone the swap rule in advance so it does not feel like favouritism."},
+    {"q": "Is the split really random?", "a": "Yes. Every name has the same chance at each step because the winning position comes from the browser's cryptographically secure random generator, and earlier draws never influence later ones."}
+  ]
+}

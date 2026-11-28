@@ -1,0 +1,35 @@
+{
+  "h1": "Date Night Idea Wheel: Spin for a Random Date Idea",
+  "title": "Date Night Idea Wheel – Random Date Ideas for Couples",
+  "description": "Cannot decide what to do tonight? Spin a random date night idea. Eight ideas preloaded; add your own, set a budget and take turns choosing.",
+  "blocks": [
+    {"p": "The hardest part of a date night is usually not the evening itself but the 'what do you want to do?' loop that comes first. When both people defer to each other, nothing gets booked and the night ends up on the sofa. This wheel breaks the loop. It opens with eight ideas, from a candlelit dinner to a drive-in movie, and a spin commits you to one of them."},
+    {"p": "If you were after a random calendar date instead, this wheel can do that too: type the dates you are choosing between, such as Friday 6th or Sunday 8th, as the entries and spin."},
+    {"h2": "How couples can use it without it feeling forced"},
+    {"ul": [
+      "**Build the list together.** Each person adds five ideas they would genuinely enjoy. Every slice is then acceptable to both of you, and the spin only decides the order.",
+      "**Set a budget tier.** Keep separate wheels for free ideas, under-$30 ideas and special-occasion ideas, or label slices with a price. Spin the tier that fits the week.",
+      "**Agree on a veto.** Give each person one veto per month. A vetoed result is removed and the wheel is spun again, which keeps things fair without trapping anyone in an evening they dread.",
+      "**Split the planning.** The person who did not spin handles the details: booking, transport, what to wear. Spinning together and planning separately shares the effort.",
+      "**Retire completed ideas.** Remove each idea once you have done it, and add new ones when the list gets short. Before long you will have worked through the whole list."
+    ]},
+    {"h2": "Idea starters for your own list"},
+    {"ul": [
+      "At home: cook a recipe neither of you has made, build a blanket-fort movie night or play a two-player board game.",
+      "Outdoors: a sunset picnic, a hike to a viewpoint or stargazing with a thermos of something hot.",
+      "Out and about: mini golf, an art museum, live comedy, a drive-in screening or a farmers' market breakfast.",
+      "Long-distance: watch the same film on a video call, cook the same recipe at the same time or play an online co-op game.",
+      "Double dates: ask the other couple to add three ideas each, then spin together."
+    ]},
+    {"h2": "First dates and safety"},
+    {"p": "For a first date, choose public, easy-to-leave places such as a coffee shop, a daytime walk or a casual lunch, and tell a friend where you will be. A wheel is a fun way to pick among those options, but it should never push you into a situation that feels unsafe. If a result does not feel right, spin again."},
+    {"p": "Related tools: the [dinner decider wheel](/tools/dinner-decider) for choosing where to eat, the [movie night wheel](/tools/movie-night) for the film and the [outfit planner wheel](/tools/outfit-planner) for the question of what to wear."}
+  ],
+  "faq": [
+    {"q": "Does this wheel pick a calendar date?", "a": "It spins date-night ideas by default. If you want a calendar date, replace the entries with the dates you are choosing between and spin."},
+    {"q": "What ideas are on the wheel at the start?", "a": "Candlelit Dinner, Mini Golf & Arcade, Sunset Picnic, Cook New Recipe, Art Museum Tour, Drive-In Movie, Coffee & Books and Live Comedy Club. You can edit, add or delete any of them."},
+    {"q": "How do we keep it fair if one of us hates a result?", "a": "Agree on a veto rule in advance, such as one veto per person per month. A vetoed idea is removed and the wheel is spun again."},
+    {"q": "Can we use it for a long-distance relationship?", "a": "Yes. Fill the list with online ideas such as a shared movie, a virtual museum tour or cooking the same recipe, and spin it together on a video call."},
+    {"q": "Can I share the wheel with my partner?", "a": "Yes. Open it on a shared screen and take turns spinning, or use the share button to send the page to your partner."}
+  ]
+}

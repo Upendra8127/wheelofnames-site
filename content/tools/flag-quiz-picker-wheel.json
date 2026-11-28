@@ -1,0 +1,28 @@
+{
+  "title": "Flag Quiz Wheel – Spin a Random Flag to Guess",
+  "description": "Spin a random country flag for geography quizzes, classroom warm-ups and trivia nights. 12 flags preloaded; add more and test the look-alikes.",
+  "blocks": [
+    {"p": "Flags are one of the quickest ways to make geography feel like a game. This wheel spins a list of country names with their flag emoji, so each result is both a question and an answer. Show the flag and ask the class to name the country, or hide the name and see who can find it on a map."},
+    {"p": "It opens with twelve well-known flags, including the United States, United Kingdom, Canada, Japan, France, Germany and Brazil. Because an entry is just text, you can add as many countries as you like."},
+    {"h2": "Quiz formats that work"},
+    {"ul": [
+      "**Name that flag.** Spin, reveal the flag and give each team ten seconds to write the country. Score a point for each correct answer, and double if they also name the capital.",
+      "**Flag to continent.** An easier round for younger students: spin a flag and ask which continent the country is on.",
+      "**Hot seat.** One student spins and describes the flag's colors and shapes without saying the country's name, while the others guess.",
+      "**Flag design workshop.** Spin three flags and ask what the designs have in common, such as how many use red, white and blue or how many carry a cross.",
+      "**Trivia-night round.** Prepare twenty flags, spin for the order and score the answers on a sheet."
+    ]},
+    {"h2": "Look-alike flags make the best hard rounds"},
+    {"p": "Once the obvious flags are mastered, move on to the look-alikes. Indonesia and Monaco are both red above white and differ mainly in their proportions. Ireland and Côte d'Ivoire use the same three colors in opposite order. Romania and Chad are both blue, yellow and red vertical stripes that differ only slightly in shade, and Andorra adds a coat of arms to the same pattern. Add a handful of these pairs to the list for a round that separates keen geographers from casual players. The study of flags even has its own name, vexillology, if you want a word for the whiteboard."},
+    {"h2": "A practical note about flag emoji"},
+    {"p": "The flags on this wheel are emoji, and how they look depends on the device. Phones, Macs and many Linux systems draw them as colorful flags, but many Windows computers show two-letter country codes such as US or JP instead, because the system emoji font does not include flag artwork. If you teach from a Windows laptop or projector, test the wheel before the lesson. If it shows letters, use the country names alone and show the flag images from a separate slide."},
+    {"p": "For more geography wheels, see the [country picker wheel](/tools/country-picker-wheel) and the [state picker wheel](/tools/state-picker-wheel). Teachers can find set-up ideas in our [guide to random selection in class](/blog/classroom-random-selection-guide)."}
+  ],
+  "faq": [
+    {"q": "Which flags are on the wheel by default?", "a": "Twelve country entries with flag emoji, including the United States, United Kingdom, Canada, Japan, France, Germany and Brazil. Add any countries you like."},
+    {"q": "Why do I see letters instead of flags?", "a": "Some systems, notably many Windows computers, do not draw flag emoji and show two-letter country codes instead. The wheel still works; use the country names or display flag images separately."},
+    {"q": "How do I make the quiz harder?", "a": "Add look-alike pairs such as Indonesia and Monaco, or Ireland and Côte d'Ivoire, and ask for the capital city as well as the country."},
+    {"q": "Can I make sure a flag is not repeated?", "a": "Yes. Remove each flag after it is spun and the remaining flags keep equal odds."},
+    {"q": "Can students play in teams?", "a": "Yes. Project the wheel, let a different team spin each round and keep score on a board. The wheel only supplies the flag, so keep the answer key with you."}
+  ]
+}
