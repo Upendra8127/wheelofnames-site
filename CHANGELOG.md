@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Unique tool-page content**: 15 templated tool pages (letter, country, color, number, NFL, NBA, MLB, state, image, Instagram, date, flag quiz, picker, team, yes/no) now have hand-written, page-specific articles and FAQs (content/tools/*.json) instead of a shared template. FAQ JSON-LD is generated from the same files.
+- **Quality-gated indexing**: `scripts/seo-audit.js` measures words, sentence uniqueness, title/description/canonical/schema health, links and ads.txt; `scripts/apply-indexing.js` sets index/noindex from the gate. Covered by `tests/seo-quality.test.js`.
+- **Local tooling**: zero-dependency `scripts/dev-server.js` (clean URLs like production), Windows helper .bat files and README-LOCAL.md.
+- **Automation**: `scripts/check-live.js` (ads.txt, robots, sitemap and every sitemap URL on the deployed site), SEO Audit workflow (weekly + on content changes).
+
+### Changed
+- Sitemap is generated from indexable pages only, with real git-based lastmod dates (previously it listed 29 noindex pages).
+- 29 previously noindex pages that already passed the gate are now indexable; embed.html is noindex.
+- Shortened over-long titles and descriptions, removed unverifiable claims ("#1", "100% unbiased") and descriptions that did not match page behaviour (image, color, date and Instagram wheels).
+- Added real Spanish and Portuguese content to /es and /pt; extended two short blog posts.
+
+### Fixed
+- Tests required jsdom but it was not listed in devDependencies; added it and `npm ci` in CI.
+- .htaccess now returns 403 for private project folders (content, scripts, tests, reports, docs, .git).
+
+---
+
 ## [2.3.0] - 2026-09-21
 
 ### Added

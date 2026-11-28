@@ -40,3 +40,6 @@ dist/
 build/
 .cache/
 .parcel-cache/
+
+# SEO audit output
+reports/

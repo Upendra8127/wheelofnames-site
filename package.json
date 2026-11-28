@@ -4,12 +4,20 @@
   "description": "Fast, fair, and interactive Random Name Picker & Decision Wheel with HTML5 Canvas physics, dynamic Tone.js audio synthesis, tournament bracket mode, CSPRNG entropy, and PWA offline support.",
   "main": "index.html",
   "scripts": {
-    "start": "npx serve -s . -l 3000",
+    "start": "node scripts/dev-server.js",
+    "dev": "node scripts/dev-server.js",
+    "serve:static": "npx serve -s . -l 3000",
     "test": "node --test tests/*.test.js",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,json,css,html,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,json,css,html,md,yml,yaml}\"",
-    "validate": "node -c src/js/*.js && node --test tests/*.test.js"
+    "validate": "node -c src/js/*.js && node --test tests/*.test.js",
+    "content": "node scripts/apply-tool-content.js",
+    "indexing": "node scripts/apply-indexing.js --write",
+    "sitemap": "node scripts/generate_clean_sitemap.js",
+    "audit": "node scripts/seo-audit.js",
+    "build:seo": "node scripts/apply-tool-content.js && node scripts/apply-indexing.js --write && node scripts/generate_clean_sitemap.js && node scripts/seo-audit.js",
+    "check:live": "node scripts/check-live.js"
   },
   "repository": {
     "type": "git",
@@ -41,6 +49,7 @@
   "devDependencies": {
     "@eslint/js": "^9.18.0",
     "eslint": "^9.18.0",
+    "jsdom": "^25.0.1",
     "prettier": "^3.4.2"
   },
   "engines": {

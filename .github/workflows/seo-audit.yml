@@ -1,0 +1,72 @@
+name: SEO Audit
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # every Monday, 03:00 UTC
+  workflow_dispatch:
+  push:
+    branches: ['main']
+    paths:
+      - 'content/**'
+      - 'tools/**'
+      - 'blog/**'
+      - 'es/**'
+      - 'pt/**'
+      - 'index.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'ads.txt'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Content quality, sitemap and indexing audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Run SEO audit
+        run: node scripts/seo-audit.js
+
+      - name: Verify sitemap matches indexable pages
+        run: node scripts/generate_clean_sitemap.js --check
+
+      - name: Verify robots meta tags match the quality gate
+        run: node scripts/apply-indexing.js | tee /tmp/indexing.txt && grep -q '^0 page(s)' /tmp/indexing.txt
+
+      - name: Publish report to the job summary
+        if: always()
+        run: |
+          if [ -f reports/seo-audit.md ]; then cat reports/seo-audit.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-report
+          path: reports/
+
+  live-check:
+    name: Live site check (ads.txt, robots, sitemap, pages)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Check the deployed site
+        run: node scripts/check-live.js

@@ -8,6 +8,9 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
 
+# Private project folders are not part of the public site
+RewriteRule ^(content|scripts|tests|reports|docs|node_modules|\.git|\.github)(/|$) - [F,L]
+
 # ----------------------------------------------------------------------
 # 1. SECURITY: Block direct HTTP access to dev/build files
 # ----------------------------------------------------------------------
