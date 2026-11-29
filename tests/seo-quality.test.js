@@ -44,3 +44,15 @@ test('every tool content file has an article and at least four FAQ items', () =>
             c.faq.forEach((q) => assert.ok(q.q && q.a, `${f}: FAQ item missing question or answer`));
         });
 });
+
+test('page heads are optimized and the stylesheet link is current (run: npm run build:seo)', () => {
+    assert.match(node('optimize-head.js', ['--check']), /^0 page\(s\)/m);
+});
+
+test('assets/css/site.css contains every Tailwind class the pages use (run: npm run build:css)', () => {
+    const tmp = path.join(require('node:os').tmpdir(), `site-${process.pid}.css`);
+    execFileSync(process.execPath, [path.join('node_modules', 'tailwindcss', 'lib', 'cli.js'), '-c', 'tailwind.config.js', '-i', 'src/css/site.css', '-o', tmp, '--minify'], { cwd: ROOT, stdio: 'pipe' });
+    const fresh = fs.readFileSync(tmp, 'utf8');
+    fs.unlinkSync(tmp);
+    assert.strictEqual(fresh, fs.readFileSync(path.join(ROOT, 'assets', 'css', 'site.css'), 'utf8'));
+});

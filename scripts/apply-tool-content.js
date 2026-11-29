@@ -86,7 +86,7 @@ function transform(html, c, page) {
     if (c.faq) {
         const chevron = (out.match(/<svg class="faq-chevron[\s\S]*?<\/svg>/) || [])[0];
         if (!chevron) throw new Error(`${page}: FAQ chevron icon not found`);
-        const re = /(<!-- Tailored FAQ Section -->[\s\S]*?<div class="space-y-4">)[\s\S]*?(\s*<\/div>\s*<\/div>\s*<!-- Bottom Action CTA)/;
+        const re = /(<!-- Tailored FAQ Section -->[\s\S]*?<div class="space-y-4">)[\s\S]*?(\s*<\/div>\s*<\/div>\s*(?:<!-- related:start -->[\s\S]*?<!-- related:end -->\s*)?<!-- Bottom Action CTA)/;
         if (!re.test(out)) throw new Error(`${page}: FAQ block not found`);
         const items = c.faq
             .map(

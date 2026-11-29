@@ -18,6 +18,21 @@ Is folder ko tum apne computer par chala sakte ho, changes kar sakte ho, test ka
 | Tests | `run-tests.bat` (ya `npm test`). Sab tests pass hone chahiye. |
 | Deploy ke baad live check | `check-live.bat` (ya `npm run check:live`). ads.txt, robots.txt, sitemap aur har page ko live URL par check karta hai. |
 
+## SEO automation commands
+
+| Command | Kya karta hai |
+|---|---|
+| `npm run build:seo` | Poora pipeline: guides, content, related links, images, CSS, head, indexing, sitemap, audit |
+| `npm run build:css` | Tailwind CSS dobara banata hai (naye classes aane par) |
+| `npm run images` | PNG/JPG ko WebP mein badalta hai aur width/height jodta hai |
+| `npm run audit` | Sirf audit report (`reports\seo-audit.md`) |
+| `npm run indexnow` | Saare URLs Bing/Yandex ko batata hai (deploy ke baad) |
+| `npm run check:live` | Live site check |
+
+Naya blog guide: `content/guides/<slug>.json` banao (kisi maujooda guide jaisa), `content/related.json` mein `blog` entry jodo, phir `npm run build:seo`.
+
+Poori strategy: `docs/seo-playbook.md`.
+
 ## Quality gate (kaun sa page index hoga)
 
 `scripts/seo-audit.js` har tool page, blog post aur es/pt page ko naapta hai:

@@ -16,8 +16,14 @@
     "indexing": "node scripts/apply-indexing.js --write",
     "sitemap": "node scripts/generate_clean_sitemap.js",
     "audit": "node scripts/seo-audit.js",
-    "build:seo": "node scripts/apply-tool-content.js && node scripts/apply-indexing.js --write && node scripts/generate_clean_sitemap.js && node scripts/seo-audit.js",
-    "check:live": "node scripts/check-live.js"
+    "build:seo": "node scripts/build-guides.js && node scripts/apply-tool-content.js && node scripts/apply-related-links.js && node scripts/optimize-images.js && npm run build:css && node scripts/optimize-head.js && node scripts/apply-indexing.js --write && node scripts/generate_clean_sitemap.js && node scripts/seo-audit.js",
+    "check:live": "node scripts/check-live.js",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/css/site.css -o assets/css/site.css --minify",
+    "optimize": "node scripts/optimize-head.js",
+    "images": "node scripts/optimize-images.js",
+    "related": "node scripts/apply-related-links.js",
+    "indexnow": "node scripts/indexnow.js --all",
+    "guides": "node scripts/build-guides.js"
   },
   "repository": {
     "type": "git",
@@ -50,7 +56,9 @@
     "@eslint/js": "^9.18.0",
     "eslint": "^9.18.0",
     "jsdom": "^25.0.1",
-    "prettier": "^3.4.2"
+    "prettier": "^3.4.2",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17"
   },
   "engines": {
     "node": ">=18.0.0"

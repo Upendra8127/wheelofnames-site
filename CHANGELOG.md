@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shortened over-long titles and descriptions, removed unverifiable claims ("#1", "100% unbiased") and descriptions that did not match page behaviour (image, color, date and Instagram wheels).
 - Added real Spanish and Portuguese content to /es and /pt; extended two short blog posts.
 
+### Performance
+- Removed unused Tone.js, the dead Google Translate widget and the Tailwind CDN script; static CSS (assets/css/site.css, ~13 KB gzipped), self-hosted Poppins/JetBrains Mono, WebP images with width/height, deferred confetti.
+- Removed duplicated modal markup (duplicate element ids) from 35 pages.
+
+### Trust
+- Removed fabricated testimonials and hard-coded star ratings/review counts; corrected false claims (Tone.js, "zero tracking/logs", "#1"); corrected unsupported statistics in blog posts. The audit now blocks these patterns.
+
+### Added (SEO)
+- Contextual related-link blocks, two new guides (Secret Santa, White Elephant), IndexNow, docs/seo-playbook.md.
+
 ### Fixed
 - Tests required jsdom but it was not listed in devDependencies; added it and `npm ci` in CI.
 - .htaccess now returns 403 for private project folders (content, scripts, tests, reports, docs, .git).

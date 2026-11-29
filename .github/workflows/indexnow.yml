@@ -1,0 +1,36 @@
+name: IndexNow (Bing, Yandex and others)
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'tools/**'
+      - 'blog/**'
+      - 'es/**'
+      - 'pt/**'
+      - 'index.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    name: Notify IndexNow about changed pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Wait for the deployment to go live
+        run: sleep 120
+
+      - name: Submit changed URLs
+        run: node scripts/indexnow.js --changed

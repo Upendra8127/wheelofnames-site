@@ -232,6 +232,32 @@ function run() {
             else if (p.canon !== p.url) issue('error', p.rel, `canonical ${p.canon} differs from expected ${p.url}`);
         }
         p.ld.filter((x) => !x.ok).forEach((x) => issue('error', p.rel, 'invalid JSON-LD: ' + x.err));
+
+        // performance guardrails: things that were removed on purpose and must not come back
+        const banned = [
+            [/cdn\.tailwindcss\.com/, 'Tailwind CDN script (use assets/css/site.css; run: npm run optimize)'],
+            [/\/ajax\/libs\/tone\//, 'Tone.js (unused, adds hundreds of KB)'],
+            [/translate\.google\.com\/translate_a\/element\.js/, 'Google Translate widget script'],
+            [/fonts\.googleapis\.com\/css/, 'Google Fonts stylesheet (fonts are self-hosted)']
+        ];
+        banned.forEach(([re, why]) => { if (re.test(p.html)) issue('error', p.rel, 'contains ' + why); });
+        if (!/assets\/css\/site\.css/.test(p.html)) issue('error', p.rel, 'does not load assets/css/site.css (run: npm run optimize)');
+        const ids = p.html.match(/\sid="[^"]+"/g) || [];
+        const dupIds = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
+        if (dupIds.length) issue('error', p.rel, 'duplicate element ids: ' + dupIds.slice(0, 4).map((d) => d.trim().slice(4)).join(', '));
+        const lazyless = (p.html.match(/<img\b[^>]*>/gi) || []).filter((t) => /src="\/assets\//.test(t) && !/\swidth=/.test(t) && !/\.svg/.test(t)).length;
+        if (lazyless) issue('warn', p.rel, lazyless + ' local <img> without width/height (run: npm run images)');
+
+        // trust guardrails: claims that cannot be verified must not be published
+        const claims = [
+            [/\bVerified User\b/, 'fake-looking "Verified User" label'],
+            [/\bRanked #1\b|#1 (Top|Random|Rated)/i, 'unverifiable "#1" claim'],
+            [/Zero (Server )?(Tracking|Logs)\b/i, '"zero tracking/logs" claim (the site uses analytics and ads)'],
+            [/Tone\.js/, 'mention of Tone.js (not used)'],
+            [/\d,\d{3}\+? (Reviews|ratings)/i, 'hard-coded review/rating count']
+        ];
+        claims.forEach(([re, why]) => { if (re.test(p.text) || re.test(p.html.replace(/<script[\s\S]*?<\/script>/gi, ''))) issue('error', p.rel, 'unverifiable claim: ' + why); });
+        if (p.ld.some((x) => x.ok && JSON.stringify(x.data).includes('"aggregateRating"'))) issue('error', p.rel, 'aggregateRating schema needs real, visible, verifiable reviews');
         if (p.indexable && !p.passesGate) {
             issue('error', p.rel, `is indexable but fails quality gate (words ${p.words}, unique ${(p.uniqueRatio * 100).toFixed(0)}%)`);
         }
@@ -256,6 +282,25 @@ function run() {
     Object.entries(seen).forEach(([what, map]) =>
         map.forEach((rels) => { if (rels.length > 1) issue('error', rels.join(', '), `duplicate ${what} on indexable pages`); })
     );
+
+    // internal linking: every indexable tool/blog page needs contextual links from other pages
+    const canon = (href) => {
+        let h = (href || '').split('#')[0].split('?')[0];
+        if (!h) return null;
+        if (h.startsWith(SITE)) h = h.slice(SITE.length) || '/';
+        if (!h.startsWith('/')) return null;
+        h = h.replace(/\.html$/, '').replace(/\/index$/, '');
+        return SITE + (h === '' ? '/' : h);
+    };
+    pages.forEach((p) => {
+        const body = p.html.replace(/<(nav|footer|header)\b[\s\S]*?<\/\1>/gi, ' ');
+        p.ctxLinks = new Set((body.match(/<a\b[^>]*>/gi) || []).map((t) => canon(tagAttr(t, 'href'))).filter(Boolean));
+    });
+    pages.filter((p) => p.indexable && (p.type === 'tool' || p.type === 'blog')).forEach((p) => {
+        const n = pages.filter((q) => q !== p && q.ctxLinks.has(p.url)).length;
+        p.inbound = n;
+        if (n < 3) issue('error', p.rel, `only ${n} contextual internal links point here (need 3+; add it to content/related.json)`);
+    });
 
     // sitemap consistency
     const smPath = path.join(ROOT, 'sitemap.xml');
