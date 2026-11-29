@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Improv Prompt Wheel – Acting &amp; Theater Games</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/improv-prompts">
@@ -34,113 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        .prose blockquote { border-left: 4px solid #4f46e5; padding-left: 1rem; font-style: italic; color: #4b5563; background-color: #f9fafb; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -154,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Improv Prompt Wheel – Acting &amp; Theater Games">
     <meta property="og:description" content="Spin for a spontaneous acting scenario, comedy setup or theater warm-up. A random improv prompt wheel for drama classes and rehearsals.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/improv-prompts">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/improv-prompts_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/improv-prompts-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Improv Prompt Wheel – Acting &amp; Theater Games">
     <meta name="twitter:description" content="Spin for a spontaneous acting scenario, comedy setup or theater warm-up. A random improv prompt wheel for drama classes and rehearsals.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/improv-prompts_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/improv-prompts-og.jpg">
 
     <!-- Schema.org JSON-LD for Improv Prompts Wheel -->
     <script type="application/ld+json">
@@ -247,26 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Improv Prompts Wheel ensure fairness?",
+              "name": "Which prompts come preloaded on the Improv Prompts wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "The starter list loads eight imaginative scenarios: Mars with a Toaster, Bakery Secret Agent, Ancient Rome Tourist, Last Donut Detective, Alien at Coffee Bar, Knight in Elevator, Haunted GPS Navigator, and Superhero Interview."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How can we spin a character, location, and emotion at the same time?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Click Multi-Wheel at the top of the wheel area to open up to four parallel wheels—ideal for assigning Relationship, Location, Objective, and Genre in a single unified spin."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "Can I shorten the spin time for fast mid-scene games like Genre Switch?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Yes. Open the Settings tab and drag Spin Duration down to one or two seconds so mid-scene moderator cues land almost instantly without interrupting performers' momentum."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Voice Announcer help actors practicing solo at home?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Turning on Voice Announcer in Settings reads the winning prompt aloud through your speakers, letting solo actors stand away from the screen and react immediately on cue."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do drama teachers avoid repeating the same scenes during a workshop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click Remove Winner after each round to take finished prompts off the wheel while leaving unplayed prompts equally weighted for remaining student pairs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can our theater troupe save and share custom rehearsal lists?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Paste your troupe's scenarios or import a text file via Import Roster, then click Share Wheel to copy a reusable URL loaded with your exact list."
               }
             }
           ]
@@ -274,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -333,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -613,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1043,146 +692,39 @@ Superhero Interview</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    Improvisational theater, or "improv," is the art of creating scenes, characters, and dialogue on the spot without a script. It is an exhilarating high-wire act that requires quick thinking, deep listening, and boundless creativity. However, even the most seasoned performers sometimes hit a wall. The dreaded "blank mind" can strike anyone—whether you are a student in a drama class, a professional comedian on stage, or a writer looking for a spark.
-                </p>
-
-                <p>
-                    Traditionally, improv relies on audience suggestions to get the ball rolling. "Can I get a location?" "Give me a relationship!" But what happens when you are practicing alone, or when the audience keeps shouting "Bathroom!" or "Coffee Shop!" for the hundredth time?
-                </p>
-
-                <p>
-                    This is where technology meets theater. Using a <strong>Wheel of Names</strong> as a digital improv engine transforms the way performers practice and play. It provides an endless stream of unbiased, varied, and unexpected prompts that push actors out of their comfort zones and into bold new creative territories.
-                </p>
-
-                <h2>The Science of Spontaneity: Why Randomness Works</h2>
-                
-                <p>
-                    Creativity thrives on constraints. When you are told "do anything," the possibilities are paralyzing. When you are told "do a scene about two astronauts who are secretly afraid of heights," your brain instantly lights up with specific ideas. This is known as <strong>divergent thinking</strong>.
-                </p>
-                
-                <p>
-                    A random wheel is the perfect tool for generating these constraints because it bypasses your internal filter. Our brains are wired to follow patterns; left to our own devices, we tend to pick the same safe choices over and over. By externalizing the decision-making process to a spinning wheel, you force your brain to react to something it didn't choose. This reaction is the core of authentic improv.
-                </p>
-
-                
-
-                <h2>How to Set Up Your Improv Wheel</h2>
-                
-                <p>
-                    Setting up a digital prompt generator on <strong>wheelofnames-usa.com</strong> is simple. The key is to curate lists that are specific enough to be inspiring but vague enough to allow for interpretation. Here are the four essential categories you should create:
-                </p>
-
-                <h3>1. The Relationship Wheel</h3>
-                <p>
-                    Great scenes are about the dynamic between characters. Populate this wheel with interesting pairings:
-                </p>
-                <ul>
-                    <li>Boss and employee on their first day.</li>
-                    <li>Estranged siblings meeting at a funeral.</li>
-                    <li>Two spies who think the other is a double agent.</li>
-                    <li>A driving instructor and a terrified student.</li>
-                    <li>Roommates where one is a ghost.</li>
-                </ul>
-
-                <h3>2. The Location Wheel</h3>
-                <p>
-                    Environment dictates behavior. A conversation happens very differently in a library than it does in a mosh pit. Try these locations:
-                </p>
-                <ul>
-                    <li>Inside a sinking submarine.</li>
-                    <li>The waiting room of heaven.</li>
-                    <li>A crowded elevator that is stuck.</li>
-                    <li>The top of Mount Everest.</li>
-                    <li>A toddler's birthday party.</li>
-                </ul>
-
-                <h3>3. The Emotion/Status Wheel</h3>
-                <p>
-                    This wheel dictates the emotional undercurrent of the scene. It helps actors practice "playing against" the text:
-                </p>
-                <ul>
-                    <li><strong>Paranoia:</strong> Everyone is out to get you.</li>
-                    <li><strong>High Status:</strong> You are the most important person in the room.</li>
-                    <li><strong>Ecstasy:</strong> Everything is the best news ever.</li>
-                    <li><strong>Apathy:</strong> You literally could not care less.</li>
-                </ul>
-
-                <h2>5 Creative Improv Games Using the Wheel</h2>
-                
-                <p>
-                    Once your lists are ready, it's time to play. Here are five game formats that utilize the spinning wheel to supercharge your rehearsals or drama classes.
-                </p>
-
-                <h3>Game 1: The Genre Switch</h3>
-                <p>
-                    <strong>The Setup:</strong> Two actors start a neutral scene (e.g., folding laundry).<br>
-                    <strong>The Twist:</strong> Create a wheel filled with genres (Film Noir, Western, Soap Opera, Sci-Fi, Musical, Horror). Every 60 seconds, the moderator spins the wheel. The actors must immediately transition the scene into that genre without stopping the action.
-                </p>
-                <blockquote>
-                    <em>Why it works:</em> It forces actors to commit instantly to stylistic changes, focusing on voice, physicality, and tropes.
-                </blockquote>
-
-                <h3>Game 2: Character Roulette</h3>
-                <p>
-                    <strong>The Setup:</strong> Before the scene begins, each actor spins a "Character Quirk" wheel.<br>
-                    <strong>The Twist:</strong> One actor might get "Allergic to the letter 'S'", while the other gets "Thinks they are a chicken." They must play the scene trying to achieve a normal objective (like ordering a pizza) while strictly adhering to their hidden quirks.
-                </p>
-
-                
-
-                <h3>Game 3: The Secret</h3>
-                <p>
-                    <strong>The Setup:</strong> Create a wheel of "Secrets." <br>
-                    <strong>The Twist:</strong> One actor spins the wheel and sees their secret (e.g., "I stole your wallet," "I am secretly in love with you," "I am an alien"). The other actor does not know. The scene must go on for 3 minutes, with the first actor dropping subtle hints until the second actor correctly guesses the secret or the timer runs out.
-                </p>
-
-                <h3>Game 4: Emotional Rollercoaster</h3>
-                <p>
-                    <strong>The Setup:</strong> Similar to Genre Switch, but with emotions.<br>
-                    <strong>The Twist:</strong> Actors start a scene. When the wheel spins and lands on an emotion (e.g., "Rage"), <strong>both</strong> actors must justify a shift to that emotion immediately. The challenge is making the transition logical within the narrative. "I'm so angry that you folded that shirt because... I love wrinkles!"
-                </p>
-
-                <h3>Game 5: Alphabet Soup</h3>
-                <p>
-                    <strong>The Setup:</strong> A wheel with all 26 letters of the alphabet.<br>
-                    <strong>The Twist:</strong> Spin the wheel to get a starting letter (e.g., 'M'). The first line of dialogue must start with 'M'. The next line must start with 'N', then 'O', and so on. If an actor messes up the alphabetical order, they are "out" and a new actor rotates in.
-                </p>
-
-                <h2>Tips for Drama Teachers and Troupe Leaders</h2>
-                
-                <p>
-                    If you are running a classroom or a workshop, the Wheel of Names is an invaluable facilitation tool.
-                </p>
-                <ul>
-                    <li><strong>Warm-Ups:</strong> Use the wheel to pair up students who don't usually work together. This breaks up cliques and fosters a sense of ensemble.</li>
-                    <li><strong>Spotlight Handling:</strong> For shy students, the wheel removes the pressure of volunteering. It frames participation as "destiny" rather than a choice, which can paradoxically lower anxiety.</li>
-                    <li><strong>Assessment:</strong> Create a wheel of technical skills you've taught (e.g., "Pantomime," "Projection," "Blocking"). Spin the wheel and ask the student to demonstrate that specific skill in a 30-second solo improvisation.</li>
-                </ul>
-
-                <h2>Using Multiple Tabs for Advanced Sets</h2>
-                
-                <p>
-                    Pro tip for advanced users: Open <strong>wheelofnames-usa.com</strong> in three separate browser tabs or windows. 
-                </p>
-                <ol>
-                    <li><strong>Tab 1:</strong> The Relationship Wheel</li>
-                    <li><strong>Tab 2:</strong> The Location Wheel</li>
-                    <li><strong>Tab 3:</strong> The Conflict Wheel</li>
-                </ol>
-                <p>
-                    Arrange them side-by-side on your screen. When you need a prompt, spin all three. The combination of "Ex-Lovers" + "Inside a Volcano" + "Fighting over a remote control" creates a complex, high-stakes scenario instantly that no human would likely come up with on their own.
-                </p>
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Improv is about saying "Yes, And..." to the moment. The Wheel of Names is the ultimate partner because it gives you a bold, clear "offer" every single time. It doesn't judge, it doesn't hesitate, and it never runs out of ideas.
-                </p>
-                <p>
-                    Whether you are using it to break writer's block, energize a drama class, or add chaos to a live performance, the wheel is a bridge to your own creativity. So go ahead—spin the wheel, take a breath, and step into the unknown. The scene starts now.
-                </p>
-            </div>
+    <p>Improvisational comedy and unscripted drama thrive on genuine surprise, yet live rehearsal rooms run into the same prompt bottleneck fast. Ask an audience or drama class for a location and somebody yells Dentist Office or Bathroom for the fourth time that semester. Practicing actors need offbeat, specific springboards that spark character physicality before the brain has time to pre-write a joke. This wheel opens loaded with eight crisp comedic premises—<strong>Mars with a Toaster</strong>, <strong>Bakery Secret Agent</strong>, <strong>Ancient Rome Tourist</strong>, <strong>Last Donut Detective</strong>, <strong>Alien at Coffee Bar</strong>, <strong>Knight in Elevator</strong>, <strong>Haunted GPS Navigator</strong>, and <strong>Superhero Interview</strong>—ready to launch an instant two-minute scene.</p>
+    <h2>Why unexpected sparks protect the Yes, and rhythm</h2>
+    <p>The foundational discipline of <strong>improvisational theatre</strong>—accepting a scene partner's reality (<strong>Yes, and...</strong>) and heightening it collaboratively—breaks down whenever performers enter stage with half-baked pre-planned gags. A random spin forces every actor to listen closely and react truthfully in the moment. When the pointer drops onto <strong>Knight in Elevator</strong> or <strong>Haunted GPS Navigator</strong>, nobody on stage owns the punchline ahead of time, leveling status across veteran troupe players and first-year theater students.</p>
+    <h2>Building a four-part CROW scene engine in Multi-Wheel mode</h2>
+    <p>Drama coaches frequently teach scene grounding through <strong>CROW</strong>: Character, Relationship, Objective, and Where. Instead of relying on one flat prompt, click <strong>Multi-Wheel (2–4)</strong> above the wheel canvas to launch four simultaneous dials on a single screen:</p>
+    <ol>
+        <li><strong>Wheel 1 — Relationship Dynamic:</strong> Load high-stakes human pairings such as `New Boss &amp; Nervous Intern`, `Estranged Siblings at an Estate Sale`, `Driving Instructor &amp; Overconfident Teen`, or `Rival Bakers Sharing One Oven`.</li>
+        <li><strong>Wheel 2 — Where (Location &amp; Activity):</strong> Add tactile physical spaces (`Stuck Gondola Lift`, `Midnight Laundromat`, `Museum Gift Shop`, `Sinking Submarine Galley`, `Rooftop Observatory`) so actors immediately establish object work.</li>
+        <li><strong>Wheel 3 — Character Objective or Secret:</strong> Feed hidden motives (`Convince Them Nothing Is Wrong`, `Hide a Missing Heirloom`, `Quit Politely Without Explaining Why`, `Impress an Undercover Critic`).</li>
+        <li><strong>Wheel 4 — Genre or Emotional Status:</strong> Drop in stylistic switches (`1940s Film Noir`, `Medical Soap Opera`, `High-Status Royalty`, `Whispered Suspense`, `Overly Polite Mid-West Diner`).</li>
+    </ol>
+    <p>One simultaneous spin can pair `Rival Bakers Sharing One Oven` + `Midnight Laundromat` + `Hide a Missing Heirloom` + `1940s Film Noir`, handing your ensemble an immediate grounded conflict with endless scenic mileage.</p>
+    <h2>Five drama-class and rehearsal warm-up games</h2>
+    <ul>
+        <li><strong>Mid-scene genre switches.</strong> Start two actors on an ordinary household chore like folding towels. Every forty-five seconds, a moderator spins a genre list with <strong>Spin Duration</strong> set to two seconds; performers snap smoothly into Western, Sci-Fi, Musical, or Documentary voice without breaking eye contact.</li>
+        <li><strong>Secret quirk guessing.</strong> Each performer privately peeks at a quick character quirk spin (`Terrified of Round Objects`, `Speaks Only in Questions`, `Believes Furniture Can Hear`) while pursuing an ordinary goal like returning library books.</li>
+        <li><strong>Solo monologue sprints.</strong> Actors practicing alone turn on the <strong>Voice Announcer</strong> in Settings, spin one starter prompt, and deliver an uninterrupted sixty-second character monologue justified entirely from that cue.</li>
+        <li><strong>Freeze-tag rapid rotation.</strong> Load twenty one-line prompts via <strong>Import Roster</strong>, click <strong>Remove Winner</strong> after every short tag-out scene, and push a fast pace across an entire forty-minute warm-up.</li>
+        <li><strong>Tournament comedy cage match.</strong> Put eight troupe warm-up games (`One-Word Story`, `Questions Only`, `Sound Effects`, `New Choice`, `Dubbing`, `Alphabet Scene`, `Expert Interview`, `Three-Headed Broadway`) into <strong>Tournament Bracket</strong> mode for audience-voted showcase nights.</li>
+    </ul>
+    <h2>Rehearsal room projection and remote online troupe tips</h2>
+    <p>On rehearsal stages, cast the browser tab in <strong>Fullscreen</strong> mode with <strong>8-Bit Arcade</strong> or <strong>Crystal Chime</strong> sound alerts so performers hear cues clearly without glancing toward a laptop desk. Online troupes rehearsing over video calls can use <strong>Share Wheel</strong> to keep a shared ensemble prompt bank pinned in Discord, and instructors running tight classroom blocks can export completed workshop lists cleanly via the <strong>Results</strong> log.</p>
+    <p>To pace an entire sixty-minute ensemble rehearsal cleanly, open with ten minutes of rapid two-person tag-out rounds on <strong>Spin Duration</strong> set to two seconds, transition to twenty-five minutes of deeper four-wheel CROW relationship scenes, and finish with a high-energy <strong>Tournament Bracket</strong> audience vote across your cast's favorite short-form games.</p>
+    <h2>Writing prompts that invite physicality rather than talking heads</h2>
+    <p>Weak improv prompts sound like abstract debate topics (`Two People Discuss Taxes`), tempting performers to stand stiffly in the center of the stage exchanging clever one-liners. Stronger entries anchor hands, posture, and urgency right away—notice how preloaded prompts like <strong>Mars with a Toaster</strong> or <strong>Last Donut Detective</strong> invite immediate prop work, physical movement, and strong point-of-view stakes. When crafting your own scenes in the Entries box, favor vivid sensory locations, physical jobs (`Untangling Holiday Lights`, `Landing a Broken Blimp`, `Assembling Missing Furniture`), and charged relationships over vague adjectives.</p>
+    <p>Want more creative crossover prompts? Try story twists on our <a href="/tools/writing-prompts" class="text-indigo-600 hover:underline font-medium">writing prompts wheel</a>, draw single starting letters for Alphabet scenes on the <a href="/tools/letter-picker-wheel" class="text-indigo-600 hover:underline font-medium">letter picker wheel</a>, explore visual concepts on the <a href="/tools/art-challenges" class="text-indigo-600 hover:underline font-medium">art challenges wheel</a>, or spice up cast socials with the <a href="/tools/truth-or-dare" class="text-indigo-600 hover:underline font-medium">truth or dare wheel</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Improvisational_theatre" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Improvisational theatre</a> — History, stagecraft principles, and short-form vs long-form improv game structures</li>
+        <li><a href="https://en.wikipedia.org/wiki/Yes,_and..." target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Yes, and...</a> — Core collaborative acceptance and heightening principle in unscripted acting</li>
+        <li><a href="https://en.wikipedia.org/wiki/Divergent_thinking" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Divergent thinking</a> — How unexpected external constraints accelerate rapid spontaneous association</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1247,31 +789,56 @@ Superhero Interview</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Improv Prompts Wheel ensure fairness?</span>
+                            <span>Which prompts come preloaded on the Improv Prompts wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            The starter list loads eight imaginative scenarios: Mars with a Toaster, Bakery Secret Agent, Ancient Rome Tourist, Last Donut Detective, Alien at Coffee Bar, Knight in Elevator, Haunted GPS Navigator, and Superhero Interview.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How can we spin a character, location, and emotion at the same time?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Click Multi-Wheel at the top of the wheel area to open up to four parallel wheels—ideal for assigning Relationship, Location, Objective, and Genre in a single unified spin.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>Can I shorten the spin time for fast mid-scene games like Genre Switch?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Yes. Open the Settings tab and drag Spin Duration down to one or two seconds so mid-scene moderator cues land almost instantly without interrupting performers' momentum.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How does Voice Announcer help actors practicing solo at home?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Turning on Voice Announcer in Settings reads the winning prompt aloud through your speakers, letting solo actors stand away from the screen and react immediately on cue.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How do drama teachers avoid repeating the same scenes during a workshop?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Click Remove Winner after each round to take finished prompts off the wheel while leaving unplayed prompts equally weighted for remaining student pairs.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can our theater troupe save and share custom rehearsal lists?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Paste your troupe's scenarios or import a text file via Import Roster, then click Share Wheel to copy a reusable URL loaded with your exact list.
                         </div>
                     </div>
                 </div>
@@ -1281,23 +848,24 @@ Superhero Interview</textarea>
             <div class="mt-10">
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">More wheels you might like</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <a href="/tools/truth-or-dare" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Truth or Dare Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Play Truth or Dare online.</span>
-                    </a>
                     <a href="/tools/writing-prompts" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Writing Prompt Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Overcome writer's block.</span>
                     </a>
-                    <a href="/tools/letter-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Letter Generator Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin a random letter from A to Z for Scattergories, Name Place Animal Thing, spelling practice and writing games.</span>
+                    <a href="/tools/truth-or-dare" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Truth or Dare Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Play Truth or Dare online.</span>
+                    </a>
+                    <a href="/tools/art-challenges" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Random Art Challenge Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin for a drawing prompt or creative exercise to beat creative block.</span>
                     </a>
                     <a href="/tools/board-game-starter" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Who Goes First Picker Wheel</span>
+                        <span class="block font-bold text-slate-900">Who Goes First Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Stop arguing about who starts!</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/classroom-games-using-random-name-picker" class="text-indigo-600 hover:underline">10 Engaging Classroom Games Using a Random Name Picker</a> &middot; <a href="/blog/twitch-streamer-wheel-engagement-ideas" class="text-indigo-600 hover:underline">Twitch Streamer Wheel Ideas to Boost Live Chat Engagement</a></p>
             </div>
             <!-- related:end -->
 
@@ -1438,6 +1006,7 @@ Superhero Interview</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1722,5 +1291,5 @@ Superhero Interview</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

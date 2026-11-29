@@ -2,28 +2,105 @@
   "title": "NFL Team Picker Wheel – Spin a Random NFL Team",
   "description": "Spin a random NFL team for fantasy draft order, Madden franchise challenges, pick'em pools and game-day fun. Starts with 12 teams; add all 32 in seconds.",
   "blocks": [
-    {"p": "Football fans make a surprising number of team decisions that nobody wants to own: whose turn it is to pick first in the fantasy draft, which franchise to take in a Madden career, which team the new coworker gets in the office pool. This wheel puts a dozen popular NFL teams on the spin so the choice is made for you, and you can extend it to all 32 clubs by pasting in the rest."},
-    {"h2": "What fans use an NFL team wheel for"},
-    {"ul": [
-      "**Fantasy football draft order.** Put the managers' names on the wheel instead of the teams and spin once per draft slot, removing each name as it is drawn. The order is settled in a minute, everyone watches it happen, and nobody argues that the commissioner favoured a friend.",
-      "**Madden franchise challenges.** Spin a team, then play a full season with it however weak the roster is. A random-team rebuild is a long-running way to keep a franchise mode fresh.",
-      "**Pick'em pools and office games.** Assign each coworker a random team for a season-long points contest so luck, not allegiance, decides who gets the strong clubs.",
-      "**Adopting a team.** New fans, or kids without a local club, can spin for a team and follow it for a season.",
-      "**Game-day party games.** Hand each guest a team on arrival and award small prizes for the first team to score or the biggest winning margin."
-    ]},
-    {"h2": "Getting all 32 teams on the wheel"},
-    {"p": "The NFL has 32 clubs, split between the AFC and the NFC, with four divisions in each conference (East, North, South and West) and four teams per division. The preloaded wheel holds a dozen popular franchises, so for the complete league paste or import all 32 names, one per line. If the labels get cramped, spin a 16-team conference or a 4-team division at a time instead."},
-    {"h2": "Weighted spins for a more realistic draw"},
-    {"p": "Every slice starts the same size, which suits most uses. If you are mocking up a draft lottery, or you want stronger clubs to show up more often, type a team's name twice. A team listed twice has twice the slices, and so twice the chance, of a team listed once."},
-    {"h2": "Fair play and a quick disclaimer"},
-    {"p": "The winning slice is chosen by the browser's cryptographically secure random number generator, so every team on the list has the same chance and earlier spins never influence later ones. This wheel is an independent fan tool and is not affiliated with or endorsed by the NFL or any of its clubs. Team names only identify the entries."},
-    {"p": "For other leagues, try the [NBA team wheel](/tools/nba-picker-wheel) or the [MLB team wheel](/tools/mlb-picker-wheel). The [fantasy draft wheel](/tools/fantasy-draft) is built specifically for draft-order decisions among friends."}
+    {
+      "p": "Every football autumn kicks off with low-stakes choices nobody wants to make unilaterally: who drafts first in the neighborhood fantasy league, which struggling roster to rescue in Madden NFL, or which visiting club a coworker roots for in a casual office pool. This NFL picker wheel opens with twelve prominent clubs—**Kansas City Chiefs**, **San Francisco 49ers**, **Dallas Cowboys**, **Philadelphia Eagles**, **Buffalo Bills**, **Baltimore Ravens**, **Detroit Lions**, **Green Bay Packers**, **Miami Dolphins**, **Pittsburgh Steelers**, **Cincinnati Bengals**, and **Houston Texans**—all sharing identical slice probability."
+    },
+    {
+      "h2": "Inside the 32-Team NFL Conference and Division Map"
+    },
+    {
+      "p": "Since the [2002 NFL realignment](https://en.wikipedia.org/wiki/2002_NFL_season) welcomed the expansion Houston Texans, the league has maintained an exceptionally symmetrical **32-team structure**: 16 teams in the **American Football Conference (AFC)** and 16 in the **National Football Conference (NFC)**, organized into eight four-team divisions (East, North, South, and West in each conference). Teams play a **17-game regular season** across eighteen weeks before fourteen clubs (seven per conference, with only the top seed earning a first-round bye) enter the single-elimination postseason, as tracked on the [official NFL standings](https://www.nfl.com/standings/)."
+    },
+    {
+      "p": "Paste all 32 team names one per line—or load them via **Import Roster**—whenever you want full-league coverage. If 32 slices look dense on a smartphone screen, spin **AFC** vs. **NFC** first in **Multi-Wheel** mode, or isolate a single four-team division like the AFC North or NFC West for crisp, unmistakable typography."
+    },
+    {
+      "h2": "High-Value Football Workflows for Leagues and Game Days"
+    },
+    {
+      "h3": "Drama-Free Fantasy Football Draft Orders and Consolation Lotteries"
+    },
+    {
+      "p": "Commissioners catch flak whenever a randomizer feels opaque. Replace the football clubs with your league managers' names, click **Shuffle** on screen, and spin once for every slot from pick twelve down to pick one—removing each winner right away so nobody gets drawn twice. Running a dynasty or keeper league that discourages late-season tanking? Award extra draft lottery weight to your consolation-bracket champion using inline syntax such as **Consolation Champ * 4**, **Runner-Up * 3**, and **Bottom Seed * 2**, then download the **Certificate** PNG to post in your league chat."
+    },
+    {
+      "h3": "Real NFL Draft Order Rules vs. Random Wheel Simulators"
+    },
+    {
+      "p": "In the real league, order is strictly merit-inverse rather than random: under the [NFL Rules of the Draft](https://operations.nfl.com/journey-to-the-nfl/the-nfl-draft/the-rules-of-the-draft/), picks 1 through 18 go to the eighteen non-playoff clubs in reverse order of regular-season winning percentage, with **strength of schedule** serving as the primary tiebreaker (the club that faced easier opponents picks earlier). Playoff clubs fill picks 19 through 32 based on elimination round. For mock-draft chaos, trade-down simulators, or fantasy parity, however, spinning a weighted or unweighted wheel brings genuine unpredictability back to draft night."
+    },
+    {
+      "h3": "Madden Franchise Rebuilds and Multi-Wheel Constraints"
+    },
+    {
+      "p": "Rebuilding a cap-strapped franchise is half the joy of football video games. Load all 32 clubs onto Wheel 1 in **Multi-Wheel** mode and stack challenge rules onto Wheel 2 (**No Free Agents Over 80 OVR**, **Run-First Playbook Only**, **Rebuild Through Draft Picks**, or **Rookie Quarterback Required**). A single dual spin sets up an entire offseason narrative."
+    },
+    {
+      "h3": "Sunday Watch-Party Touchdown Games and New-Fan Adoption"
+    },
+    {
+      "p": "Hosting friends with no hometown allegiance on RedZone Sundays? Spin to assign every guest a random AFC or NFC squad before kickoff and hand out bragging rights or snacks for first defensive interception, longest touchdown drive, or highest fourth-quarter comeback. Keep watch-party pools strictly social and non-monetary unless permitted under local regulations. New fans without a local NFL team can also spin once in September and commit to watching that club through January."
+    },
+    {
+      "h3": "Playoff Bracket Simulations and Divisional Rivalry Prompts"
+    },
+    {
+      "p": "During Wild Card weekend or slow offseason weeks, switch to **Tournament Bracket** mode with sixteen clubs to seed a quick single-elimination simulation. Using **Share Wheel**, you can encode a custom AFC North or NFC West rivalry roster straight into a URL and text it to your watch-party thread before kickoff so everyone follows the exact same spin history."
+    },
+    {
+      "h2": "Browser Randomness and Fan-Tool Disclaimer"
+    },
+    {
+      "p": "Slice selection relies on the browser's cryptographic random API (window.crypto.getRandomValues) without external network calls—every team starts equal unless you apply weights directly. Remember to verify any custom weights don't linger between leagues by toggling **Remove Duplicates** or clearing your textarea. This utility is an independent fan resource and is neither affiliated with nor endorsed by the National Football League or any of its 32 member franchises."
+    },
+    {
+      "h2": "Related Sports, Draft & Team Wheels"
+    },
+    {
+      "p": "Lock in draft positions cleanly with the [fantasy draft order wheel](/tools/fantasy-draft), spin across other major leagues on the [NBA team picker wheel](/tools/nba-picker-wheel) and [MLB team picker wheel](/tools/mlb-picker-wheel), divide backyard flag-football squads fairly via the [team picker wheel](/tools/team-picker-wheel), or draw raffle numbers with the [number picker wheel](/tools/number-picker-wheel)."
+    }
+  ],
+  "references": [
+    {
+      "label": "NFL Football Operations: The Rules of the Draft",
+      "url": "https://operations.nfl.com/journey-to-the-nfl/the-nfl-draft/the-rules-of-the-draft/",
+      "note": "Official explanation of how NFL draft slots 1–32 are determined via win percentage, playoff finish, and strength of schedule."
+    },
+    {
+      "label": "NFL Official Standings",
+      "url": "https://www.nfl.com/standings/",
+      "note": "Current AFC and NFC division standings across all 32 National Football League clubs."
+    },
+    {
+      "label": "Wikipedia: 2002 NFL Season and Realignment",
+      "url": "https://en.wikipedia.org/wiki/2002_NFL_season",
+      "note": "Historical record of the 32-team eight-division structure adopted upon the arrival of the Houston Texans."
+    }
   ],
   "faq": [
-    {"q": "Which NFL teams are on the wheel at the start?", "a": "It begins with twelve popular teams, including the Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills and Baltimore Ravens. Add or delete names to match the league you want."},
-    {"q": "How do I add all 32 teams?", "a": "Type or paste the team names into the entries box, one per line, or import a TXT or CSV file. The wheel redraws instantly with the new list."},
-    {"q": "Can I use it for fantasy football draft order?", "a": "Yes. Enter the managers' names, spin once for each draft position and remove each name after it is drawn. The results tab lists the order so you can copy it into your league settings."},
-    {"q": "Does it favour good teams over bad ones?", "a": "No. Every slice is equal unless you duplicate names yourself, so a rebuilding team has exactly the same chance as a champion."},
-    {"q": "Is this an official NFL tool?", "a": "No. It is an independent tool with no affiliation to the NFL or its teams."}
+    {
+      "q": "Which 12 NFL teams are preloaded on the wheel?",
+      "a": "The default list features Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills, Baltimore Ravens, Detroit Lions, Green Bay Packers, Miami Dolphins, Pittsburgh Steelers, Cincinnati Bengals, and Houston Texans."
+    },
+    {
+      "q": "How do I load all 32 NFL clubs at once?",
+      "a": "Paste all 32 franchise names one per line into the Entries box, or click Import Roster to load a local CSV/TXT file or published Google Sheet."
+    },
+    {
+      "q": "How do commissioners run a fantasy football draft order with this wheel?",
+      "a": "Clear the NFL clubs, enter your managers' names, click Shuffle, and spin once per draft slot while clicking Remove after each name so every manager receives one unique pick."
+    },
+    {
+      "q": "Can I weight draft lottery odds so last place gets more chances?",
+      "a": "Yes. Add a weight after any manager or team name—such as Jordan * 4 or Alex (3x)—to expand that slice proportionally while keeping the spin live and visible."
+    },
+    {
+      "q": "Why doesn't the wheel show all 32 teams by default?",
+      "a": "Twelve teams keep the starter canvas clean and readable on smaller screens right away, while letting serious leagues paste all 32 clubs or isolate a single 16-team conference whenever needed."
+    },
+    {
+      "q": "Is this tool affiliated with the NFL?",
+      "a": "No. It is an independent randomizer built for fans and fantasy leagues, with no official affiliation or endorsement from the National Football League."
+    }
   ]
 }

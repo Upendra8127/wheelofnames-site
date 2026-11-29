@@ -1,0 +1,126 @@
+{
+  "title": "Random Pizza Topping Wheel – Pizza Night Roulette",
+  "description": "Turn pizza night into a game. Spin for surprising topping combinations and family-friendly pizza challenges.",
+  "blocks": [
+    {
+      "p": "Every pizza order starts amicably and still turns into a ten-minute negotiation over half-and-half toppings, spice tolerance, and whether fruit belongs anywhere near marinara. The Random Pizza Topping Wheel settles the debate by turning custom pie building into a party game. It comes preloaded with twelve crowd-tested ingredients — **Pepperoni**, **Fresh Mushrooms**, **Italian Sausage**, **Crispy Bacon**, **Extra Mozzarella**, **Black Olives**, **Bell Peppers**, **Fresh Basil**, **Hot Honey Drizzle**, **Jalapeños**, **Sweet Pineapple**, and **Roasted Garlic** — giving every slice an equal spin."
+    },
+    {
+      "h2": "How to Play Pizza Roulette Without Ruining Dinner"
+    },
+    {
+      "p": "Pure chaos sounds hilarious until someone accidentally stacks six salty meats and raw vegetables onto one soggy crust. A few simple guardrails keep pizza roulette genuinely delicious whether you are calling a neighborhood pizzeria or stretching dough on a home baking stone:"
+    },
+    {
+      "ol": [
+        "**Cap the pie at three or four spun toppings.** Overloading dough traps steam and prevents the center from crisping. Spin three times for a classic pizzeria balance, clicking **Remove** after each win so a single topping is never picked twice on the same pie.",
+        "**Pre-set dietary rules before the first spin.** Remove pork products, dairy extras, or scorching chilies if anyone at the table avoids them, or designate one **All-Play Pie** and one **Adventure Pie** so picky eaters stay happy.",
+        "**Respect finishing versus baking ingredients.** Delicate toppings like **Fresh Basil** or **Hot Honey Drizzle** go onto the pizza **after** it leaves the oven so leaves do not scorch and sugars do not burn.",
+        "**Pre-cook watery vegetables and raw sausage.** When baking at home, sauté **Fresh Mushrooms** and **Bell Peppers** briefly to drive off excess moisture, and ensure any raw **Italian Sausage** reaches a safe minimum internal temperature according to USDA food-safety guidance."
+      ]
+    },
+    {
+      "h2": "Four-Wheel Custom Pie Builder via Multi-Wheel"
+    },
+    {
+      "p": "If you make dough from scratch or order from a build-your-own counter, click **Multi-Wheel** at the top of the stage to spin an entire pizza blueprint in one go:"
+    },
+    {
+      "ul": [
+        "**Wheel 1 — Crust Style:** Neapolitan thin, New York foldable, Detroit pan, sourdough, or gluten-free cauliflower.",
+        "**Wheel 2 — Base Sauce:** Crushed San Marzano tomato, garlic Alfredo white sauce, basil pesto, smoky BBQ, or olive oil and herb.",
+        "**Wheel 3 — Cheese Blend:** Fresh mozzarella, aged provolone, shaved parmesan, ricotta dollops, or dairy-free mozzarella.",
+        "**Wheel 4 — Signature Topping:** Keep the twelve preloaded toppings or narrow them down to what sits in your refrigerator tonight."
+      ]
+    },
+    {
+      "h2": "Party Modes and Family Challenges"
+    },
+    {
+      "h3": "The Personal Mini-Pie Bake-Off"
+    },
+    {
+      "p": "Give every family member or dinner guest a personal ball of dough (or pita flatbreads for fast weeknights). Each person gets three spins to assemble their custom mini-pizza, using **Slow Spin Mode** under **Settings** to draw out the suspense when **Jalapeños** or **Sweet Pineapple** starts creeping toward the red pointer."
+    },
+    {
+      "h3": "Taste-Test Bracket Showdown"
+    },
+    {
+      "p": "Settle the eternal pineapple-versus-pepperoni rivalry once and for all by switching to **Tournament Bracket**. Load eight classic regional styles or eight signature combinations, then spin or vote round by round until one undefeated topping combination takes the crown. Export an **Official Certificate of Victory** from the winner popup if you want bragging rights taped to the kitchen fridge."
+    },
+    {
+      "h3": "Fridge-Cleanout Economy Night"
+    },
+    {
+      "p": "Instead of ordering delivery, inventory every leftover veggie, cheese end, and deli cut in the crisper drawer — caramelized onions, artichoke hearts, spinach, pepperoni slices, feta crumbles — and list only what you already own. Spinning turns leftover cleanup into an impromptu kitchen game while cutting food waste."
+    },
+    {
+      "h2": "Pairing Flavor Profiles Like a Pizzaiolo"
+    },
+    {
+      "p": "Notice why the twelve default entries combine so smoothly: they span savory umami (**Fresh Mushrooms**, **Roasted Garlic**), cured richness (**Pepperoni**, **Italian Sausage**, **Crispy Bacon**), brightness and brine (**Black Olives**, **Bell Peppers**, **Fresh Basil**), and contrasting heat-sweetness (**Jalapeños**, **Hot Honey Drizzle**, **Sweet Pineapple**). If two heavy meats land back-to-back, give the third spin a gentle nudge toward freshness by weighting vegetables like \"Fresh Basil * 2\" or \"Bell Peppers * 2\"."
+    },
+    {
+      "h2": "Practical Kitchen Tips for Crispy Home-Baked Roulette Pies"
+    },
+    {
+      "p": "Even the best topping spin falls flat if the center slice flops under excess liquid. Keep your homemade bake crisp with three habits used in pizzerias: spread a thin, even layer of sauce instead of ladling thick puddles; grate low-moisture mozzarella yourself rather than using wet pre-shredded bags; and preheat a baking steel or inverted sheet pan at your oven's highest safe setting before sliding the dough onto parchment."
+    },
+    {
+      "h3": "Half-and-Half Compromises for Mixed Tables"
+    },
+    {
+      "p": "Hosting spicy-food fans alongside cautious young eaters? Spin two shared base toppings like **Extra Mozzarella** and **Fresh Mushrooms** across the whole pie, then spin one bold finisher — such as **Jalapeños** or **Hot Honey Drizzle** — reserved strictly for the adventurous half. When guests paste favorite toppings straight out of a group chat into the Entries textarea, switch on **Remove Duplicates** in **Settings** so repeated suggestions stay fairly weighted at one slice each. Outsourcing the topping call eliminates table debates in seconds, much like the strategies in our [decision fatigue guide](/blog/psychology-of-decision-fatigue)."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Dinner Decider Wheel](/tools/dinner-decider) — Still undecided on whether tonight is pizza, tacos, burgers, or Thai curry? Spin cuisine types first.",
+        "[Movie Night Wheel](/tools/movie-night) — Pick a feature film to enjoy while the pizza finishes baking.",
+        "[Board Game Starter Wheel](/tools/board-game-starter) — Decide who takes the opening turn once dinner hits the table.",
+        "[Truth or Dare Wheel](/tools/truth-or-dare) — Keep the party rolling after the last slice disappears."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "USDA FSIS — Safe Minimum Internal Temperature Chart",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+      "note": "Official U.S. food-safety temperatures (such as 160°F for ground pork or Italian sausage) when baking homemade pizzas."
+    },
+    {
+      "label": "Wikipedia — Neapolitan Pizza",
+      "url": "https://en.wikipedia.org/wiki/Neapolitan_pizza",
+      "note": "Background on traditional dough hydration, crushed tomato sauces, and fresh basil finishing techniques."
+    },
+    {
+      "label": "Wikipedia — Pizza",
+      "url": "https://en.wikipedia.org/wiki/Pizza",
+      "note": "Overview of regional crust styles and classic topping combinations worldwide."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which pizza toppings are preloaded on the wheel?",
+      "a": "Twelve popular choices start on the wheel: Pepperoni, Fresh Mushrooms, Italian Sausage, Crispy Bacon, Extra Mozzarella, Black Olives, Bell Peppers, Fresh Basil, Hot Honey Drizzle, Jalapeños, Sweet Pineapple, and Roasted Garlic."
+    },
+    {
+      "q": "How many toppings should we spin for one pizza?",
+      "a": "Three to four toppings is the practical sweet spot. More than four ingredients often release too much moisture during baking and weigh down the crust."
+    },
+    {
+      "q": "How do I prevent the wheel from picking the same topping twice on one pizza?",
+      "a": "After each winning topping appears, click Remove in the popup modal. That removes it from the current pie's pool before your next spin."
+    },
+    {
+      "q": "Can I spin for crust style and sauce along with toppings?",
+      "a": "Yes. Switch to Multi-Wheel mode above the wheel to spin separate wheels for Crust, Sauce, Cheese, and Toppings simultaneously."
+    },
+    {
+      "q": "How do we keep pizza roulette fair for vegetarians or kids?",
+      "a": "Clear or delete meats and hot chilies from the Entries box before spinning for a vegetarian pie, or spin separate personal flatbreads for each diner."
+    }
+  ]
+}

@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Color Generator Wheel – Spin for a Color Name</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/color-picker-wheel">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Color Generator Wheel – Spin for a Color Name">
     <meta property="og:description" content="Spin a random color for art challenges, crafts, interior design and kids' games. Ten colors preloaded; add shades or hex codes to build your own palette wheel.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/color-picker-wheel">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/color-picker-wheel_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/color-picker-wheel-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Color Generator Wheel – Spin for a Color Name">
     <meta name="twitter:description" content="Spin a random color for art challenges, crafts, interior design and kids' games. Ten colors preloaded; add shades or hex codes to build your own palette wheel.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/color-picker-wheel_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/color-picker-wheel-og.jpg">
 
     <!-- Schema.org JSON-LD for Color Picker Wheel -->
     <script type="application/ld+json">
@@ -246,42 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Does the wheel show hex codes?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Only if you add them. The default entries are color names. Type a name followed by a hex code, such as Coral #FF7F50, and both appear on the slice and in the winner popup."
-              }
-            },
-            {
-              "@type": "Question",
               "name": "How many colors are on the wheel by default?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ten: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan and Pure White. You can edit, add or remove any of them."
+                "text": "The wheel opens with ten named shades: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan, and Pure White. You can replace, add, or trim entries at any time in the Entries box."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I use it to pick a full palette?",
+              "name": "Can I put CSS hex codes, RGB values, or Pantone names on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Spin several times and remove each winner so colors do not repeat. Three to five spins give you a random palette to work from."
+                "text": "Yes. Each line accepts any plain-text label, so entries like Terracotta #E2725B or Cobalt rgb(0, 71, 171) display cleanly on the slices and inside the winner modal. Use # for hex values rather than ending a line with a colon and number so the weight parser leaves your color code untouched."
               }
             },
             {
               "@type": "Question",
-              "name": "Are the colors truly random?",
+              "name": "How do I weight neutral colors so they land more often than bright accents?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Each slice is the same size and the pointer position comes from the browser's secure random number generator, so every color has the same chance on every spin."
+                "text": "Append a multiplier such as * 3 or (3x) after an entry—for example, Warm Beige * 3—and the wheel automatically widens that slice proportionally. You can still return to strict equal odds later by toggling Remove Duplicates in Settings or deleting the weight suffix."
               }
             },
             {
               "@type": "Question",
-              "name": "Will the colors match what I see in print?",
+              "name": "How do I spin a non-repeating three-color palette?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Not necessarily. Screens, printers and paints all reproduce color differently. Use the wheel to choose a direction, then check a real swatch before you commit."
+                "text": "Spin once, click Remove in the winner popup so that shade drops off the wheel, and spin twice more. Every remaining hue retains equal probability, guaranteeing three distinct colors without manual sorting."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do slice colors on screen look different from my paint or printed cardstock?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Computer monitors emit additive RGB light, while paints and printers use subtractive pigments that absorb light. Always confirm spun hex codes or color names against physical swatches under your room's actual lighting before committing to print or paint."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I customize the actual wheel slice palette and background artwork?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Open Settings and click Wheel Colors & Custom BG to add or remove custom swatch colors via the native color picker, set a custom winner banner message, or upload a wheel background image."
               }
             }
           ]
@@ -289,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -348,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -628,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1060,27 +694,37 @@ Pure White</textarea>
             </div>
 
             <div class="prose max-w-none">
-    <p>Art teachers, crafters and designers all hit the same wall: too many good choices and no reason to prefer any of them. A random color wheel supplies the reason. It starts with ten named colors, from Ruby Red to Pure White, and each one has the same chance of landing under the pointer.</p>
-    <p>The entries are plain text, so the wheel can hold whatever your project needs. Swap the defaults for precise shades such as Burnt Sienna, for the color names on a paint chart, or for hex codes like #1E90FF so the result is something you can paste straight into software.</p>
-    <h2>Practical uses for a random color wheel</h2>
+    <p>Every creative discipline runs into palette paralysis sooner or later. Whether an illustrator is staring at forty markers, a knitter is rummaging through leftover yarn skeins, or a home decorator cannot pick between two accent pillows, having too many viable shades slows work to a crawl. This color picker wheel breaks the deadlock by turning shade selection into an instant, equal-odds spin across ten preloaded hues: <strong>Ruby Red</strong>, <strong>Ocean Blue</strong>, <strong>Emerald Green</strong>, <strong>Sunshine Gold</strong>, <strong>Tangerine Orange</strong>, <strong>Royal Purple</strong>, <strong>Bubblegum Pink</strong>, <strong>Charcoal Black</strong>, <strong>Teal Cyan</strong>, and <strong>Pure White</strong>.</p>
+    <p>Because every line in the <strong>Entries</strong> box accepts plain text, you are never stuck with generic crayons. Replace the starter ten with historical pigment names such as Burnt Umber and Ultramarine, wall-paint sample codes from a hardware store fan deck, or exact web hex triplets like <strong>Coral #FF7F50</strong> so you can drop the winning value straight into CSS or Figma.</p>
+    <h2>Formatting Color Labels, Hex Codes, and Slice Weights</h2>
+    <p>Working designers often need machine-readable color values rather than poetic labels. Under the <a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">W3C CSS Color Module Level 4</a> standard, sRGB colors map directly to six-digit hexadecimal notation where <strong>#FF0000</strong> represents pure red, <strong>#000000</strong> represents black, and <strong>#FFFFFF</strong> represents white. Entering labels such as <strong>Slate Blue #6A5ACD</strong> or <strong>Warm Ivory #FDFBF7</strong> displays both the readable name and the exact hex code on the slice face and inside the winner modal.</p>
+    <p>If your project calls for higher odds on certain neutrals or base tones, the wheel engine reads inline weight syntax directly from each line. Typing <strong>Warm Linen * 3</strong> or <strong>Stone Grey (3x)</strong> gives that slice three times the angular width of a standard entry, which raises its landing probability without cluttering your list with duplicate lines. One formatting nuance worth watching: use the hash symbol for hex values and avoid ending a shade name with a colon followed by digits, because a trailing colon-number pattern is interpreted as a slice weight multiplier rather than text.</p>
+    <h2>Practical Color Workflows Across Art, Interiors, and UI</h2>
+    <h3>Illustration and Limited-Palette Sketchbook Drills</h3>
+    <p>Experienced concept artists frequently restrict their palette to force stronger value relationships. Load twenty gouache tubes or digital swatches onto the wheel, click <strong>Spin</strong>, and click <strong>Remove</strong> after each draw until you have three colors. Treat those three hues plus white and a dark neutral as your entire painting kit for the afternoon. Pairing a restricted palette with a subject from the <a href="/tools/art-challenges" class="text-indigo-600 hover:underline font-medium">random art challenges wheel</a> or a scene from the <a href="/tools/image-picker-wheel" class="text-indigo-600 hover:underline font-medium">image prompt wheel</a> turns warm-up sketches into cohesive studies.</p>
+    <h3>Interior Decorating with the 60-30-10 Proportion Rule</h3>
+    <p>Interior stylists rely on the <strong>60-30-10 guideline</strong> to keep rooms balanced: roughly sixty percent of visual area goes to a dominant background color on walls and rugs, thirty percent goes to secondary furniture or curtains, and ten percent goes to bold accent objects such as cushions, throws, or artwork. Load only your shortlisted accent hues onto the wheel when two or three directions look equally good on paper. Once a color wins, tape physical paint chips to the wall and inspect them in daylight and warm evening lamps before buying gallons, because metamerism causes identical pigments to shift noticeably under different bulbs.</p>
+    <h3>Fiber Arts, Quilting, and Scrap-Yarn Sequencing</h3>
+    <p>Knitters, crocheters, and quilters often struggle to make scrappy stripe blankets look genuinely improvised; human hands naturally alternate warm and cool yarns too neatly. List every skein or fat-quarter fabric bundle in your basket, hit <strong>Shuffle</strong>, and let consecutive spins dictate the stripe order. Keep <strong>Remove</strong> turned off if you want organic back-to-back repeats, or remove depleted yarns as you finish them so the wheel mirrors your remaining stash.</p>
+    <h3>Digital UI Sprints and Accessibility Contrast Testing</h3>
+    <p>During wireframing workshops, stakeholders often reject strong layouts simply because they dislike a placeholder brand color. Assigning a random hex palette to each prototype strips away personal attachment during critique. Whenever a spun palette enters production UI, always check foreground-to-background luminance against the <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">W3C WCAG 2.2 Contrast Minimum</a> guideline, which specifies at least a <strong>4.5:1</strong> contrast ratio for normal body copy and <strong>3:1</strong> for large headings.</p>
+    <h2>Why Screens Never Match Ink, Paint, or Fabric</h2>
+    <p>A bright slice rendered on a backlit phone display uses additive RGB light, whereas house paint, fabric dye, and magazine ink rely on subtractive pigments and CMYK absorption. Fluorescent or ultra-saturated cyans and magentas that look electric on an OLED monitor often turn muted once printed onto matte cardstock. Even between two laptops, uncalibrated color profiles shift warmth and saturation. Treat the wheel's visual slice colors—which you can customize under <strong>Wheel Colors &amp; Custom BG</strong> in Settings—as playful visual separators, and always verify final creative purchases against real swatches.</p>
+    <h2>Multi-Wheel Combos and Classroom Color Games</h2>
     <ul>
-        <li><strong>Drawing and painting challenges.</strong> Spin three times and limit yourself to those colors plus black and white. Restricting a palette is a classic way to break out of habitual color choices.</li>
-        <li><strong>Interior design.</strong> Designers often work from the 60-30-10 guideline: roughly 60 percent of a room in a dominant color, 30 percent in a secondary one and 10 percent in an accent. Use the wheel to choose the accent when two good options are tied.</li>
-        <li><strong>Knitting, crochet and quilting.</strong> Spin for the next stripe or block so a scrap-yarn project does not turn out as predictable as the last one.</li>
-        <li><strong>Kids' games.</strong> Use it for color-matching games, scavenger hunts ('find something Ocean Blue') or deciding whose turn it is to choose the crayon.</li>
-        <li><strong>Design sprints and logo exploration.</strong> Assign a random brand color to each of several rough sketches, then judge the sketches on layout rather than on everyone's favourite color.</li>
+        <li><strong>Harmony builder with Multi-Wheel:</strong> Switch to <strong>Multi-Wheel</strong> mode and load a base hue wheel alongside a mood-modifier wheel (Pastel, Earthy, High-Contrast Neon, Monochrome Tints) to generate structured design briefs in one click.</li>
+        <li><strong>Early-childhood scavenger hunts:</strong> Project the wheel in Fullscreen mode, let a student press <strong>Ctrl+Enter</strong> to spin, and challenge the class to spot an object matching <strong>Tangerine Orange</strong> or <strong>Teal Cyan</strong> within fifteen seconds.</li>
+        <li><strong>Color-blind-friendly labeling:</strong> Include descriptive text and hex values on every slice rather than relying solely on colored graphics so players with color vision deficiency can participate equally.</li>
+        <li><strong>Tied-vote tiebreakers:</strong> When a creative team splits evenly between two seasonal palettes, run a best-of-three <strong>Tournament Bracket</strong> to resolve the final colorway cleanly.</li>
     </ul>
-    <h2>Turning a color name into something usable</h2>
-    <p>Digital work needs exact values. Pure red is #FF0000, black is #000000 and white is #FFFFFF, and every color in between has its own six-digit code. If you want the wheel to hand you something you can drop into CSS or a design tool, type entries as a name plus a code, for example Teal #008080. Both parts then show on the slice and in the winner popup.</p>
-    <p>Keep in mind that a color looks different on every screen. The slice you see on a laptop will not match a printed swatch, or a phone in a dark room. Treat the wheel as a prompt and confirm the final shade in the medium you are actually working in.</p>
-    <h2>Ways to make the spin count</h2>
+    <h2>Related Creative Wheels &amp; Decision Guides</h2>
+    <p>Explore complementary tools for building complete visual briefs: generate drawing concepts on the <a href="/tools/art-challenges" class="text-indigo-600 hover:underline font-medium">art challenges wheel</a>, pick reference scenes on the <a href="/tools/image-picker-wheel" class="text-indigo-600 hover:underline font-medium">image prompt wheel</a>, assemble daily wardrobe combinations with the <a href="/tools/outfit-planner" class="text-indigo-600 hover:underline font-medium">outfit planner wheel</a>, or read our <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">guide to overcoming decision fatigue</a> when creative choices start draining momentum.</p>
+    <h2>References &amp; Further Reading</h2>
     <ul>
-        <li>Delete colors you have already used so the wheel keeps pushing you toward new ones.</li>
-        <li>Spin twice and treat the second result as your accent.</li>
-        <li>Add neutrals such as grey, cream and beige if you want results that are easier to pair.</li>
-        <li>Run it with a group and ask each person to defend the combination they land on, which doubles as practice for design critique.</li>
+        <li><a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">W3C CSS Color Module Level 4 Specification</a> — Official web standard defining CSS named colors, sRGB hex notation, and modern color spaces.</li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">W3C WCAG 2.2 Understanding Contrast (Minimum)</a> — Accessibility standard setting 4.5:1 text and 3:1 large-text luminance contrast thresholds.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Color_theory" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Color Theory</a> — Overview of additive RGB versus subtractive CMYK color mixing, harmonies, and visual contrast.</li>
     </ul>
-    <p>More creative prompts are on the <a href="/tools/art-challenges" class="text-indigo-600 hover:underline">art challenges wheel</a> and the <a href="/tools/outfit-planner" class="text-indigo-600 hover:underline">outfit planner wheel</a>. The <a href="/tools/image-picker-wheel" class="text-indigo-600 hover:underline">image picker wheel</a> is handy for choosing a scene to paint those colors into.</p>
 </div>
             
         
@@ -1146,47 +790,56 @@ Pure White</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Does the wheel show hex codes?</span>
-                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Only if you add them. The default entries are color names. Type a name followed by a hex code, such as Coral #FF7F50, and both appear on the slice and in the winner popup.
-                        </div>
-                    </div>
-                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
-                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
                             <span>How many colors are on the wheel by default?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Ten: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan and Pure White. You can edit, add or remove any of them.
+                            The wheel opens with ten named shades: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan, and Pure White. You can replace, add, or trim entries at any time in the Entries box.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I use it to pick a full palette?</span>
+                            <span>Can I put CSS hex codes, RGB values, or Pantone names on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes. Spin several times and remove each winner so colors do not repeat. Three to five spins give you a random palette to work from.
+                            Yes. Each line accepts any plain-text label, so entries like Terracotta #E2725B or Cobalt rgb(0, 71, 171) display cleanly on the slices and inside the winner modal. Use # for hex values rather than ending a line with a colon and number so the weight parser leaves your color code untouched.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Are the colors truly random?</span>
+                            <span>How do I weight neutral colors so they land more often than bright accents?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Each slice is the same size and the pointer position comes from the browser's secure random number generator, so every color has the same chance on every spin.
+                            Append a multiplier such as * 3 or (3x) after an entry—for example, Warm Beige * 3—and the wheel automatically widens that slice proportionally. You can still return to strict equal odds later by toggling Remove Duplicates in Settings or deleting the weight suffix.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Will the colors match what I see in print?</span>
+                            <span>How do I spin a non-repeating three-color palette?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Not necessarily. Screens, printers and paints all reproduce color differently. Use the wheel to choose a direction, then check a real swatch before you commit.
+                            Spin once, click Remove in the winner popup so that shade drops off the wheel, and spin twice more. Every remaining hue retains equal probability, guaranteeing three distinct colors without manual sorting.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Why do slice colors on screen look different from my paint or printed cardstock?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Computer monitors emit additive RGB light, while paints and printers use subtractive pigments that absorb light. Always confirm spun hex codes or color names against physical swatches under your room's actual lighting before committing to print or paint.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can I customize the actual wheel slice palette and background artwork?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Open Settings and click Wheel Colors &amp; Custom BG to add or remove custom swatch colors via the native color picker, set a custom winner banner message, or upload a wheel background image.
                         </div>
                     </div>
                 </div>
@@ -1200,19 +853,20 @@ Pure White</textarea>
                         <span class="block font-bold text-slate-900">Random Art Challenge Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin for a drawing prompt or creative exercise to beat creative block.</span>
                     </a>
-                    <a href="/tools/image-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Image Prompt Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin for a random scene, photo subject or drawing reference.</span>
-                    </a>
                     <a href="/tools/outfit-planner" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Outfit Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Tired of staring at your closet?</span>
                     </a>
-                    <a href="/tools/writing-prompts" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Writing Prompt Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Overcome writer's block.</span>
+                    <a href="/tools/image-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Random Image Prompt Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin for a random scene, photo subject or drawing reference.</span>
+                    </a>
+                    <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Picker Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/decision-fatigue-at-work-randomizers" class="text-indigo-600 hover:underline">Beating Decision Fatigue at Work With Smart Randomizers</a> &middot; <a href="/blog/alphabet-letter-wheel-games-for-kids" class="text-indigo-600 hover:underline">Alphabet Letter Wheel Games for Kids &amp; Phonics Play</a></p>
             </div>
             <!-- related:end -->
 
@@ -1353,6 +1007,7 @@ Pure White</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1637,5 +1292,5 @@ Pure White</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

@@ -3,7 +3,7 @@
 # 🎡 Wheel of Names
 
 ### High-Performance Random Name Picker, Decision Wheel & Tournament Bracket Engine
-**Engineered with Pure Vanilla JavaScript (ES6+), HTML5 2D Canvas Physics, Dynamic Tone.js Audio Synthesis, and Cryptographic Entropy.**
+**Engineered with Pure Vanilla JavaScript (ES6+), HTML5 2D Canvas Physics, Zero-Dependency Web Audio API Synthesis, and Cryptographic Entropy.**
 
 <p align="center">
   <a href="https://wheelofnames-usa.com/"><strong>🚀 Launch Live Application »</strong></a> |
@@ -83,7 +83,7 @@
 
 Adhering to the open-source engineering standards of **Google**, **Microsoft**, and the **Linux Foundation**:
 - **Hardware-Accelerated 60 FPS Physics**: High-DPI Canvas 2D render loop modeling realistic rotational deceleration, spring deflection, and momentum.
-- **Tone.js Procedural Audio Synthesis**: Velocity-synced ticking and harmonic celebratory chords synthesized directly in Web Audio without external audio downloads.
+- **Web Audio API Procedural Synthesis**: Velocity-synced ticking and harmonic celebratory chords synthesized directly in native Web Audio without external audio downloads.
 - **Tournament Bracket Mode**: Full single-elimination tournament engine that automatically pairs contenders and advances winners.
 - **Progressive Web App (PWA)**: 100% offline-first architecture via Service Workers.
 - **Cryptographic Fairness**: Web Crypto CSPRNG (`window.crypto.getRandomValues`) guarantees true uniform randomness.

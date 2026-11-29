@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <title>Who Goes First Picker Wheel – Fair Board Game Turn Decider [Free]</title>
-    <meta name="theme-color" content="#1E90FF">
+    <title>Who Goes First Wheel – Fair Board Game Turn Decider</title>
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/board-game-starter">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Who Goes First Picker Wheel – Fair Board Game Turn Decider [Free]">
+    <meta property="og:title" content="Who Goes First Wheel – Fair Board Game Turn Decider">
     <meta property="og:description" content="Stop arguing about who starts! Spin the Who Goes First picker wheel to fairly and randomly choose the starting player for any board game or card match.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/board-game-starter">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/board-game-starter_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/board-game-starter-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Who Goes First Picker Wheel – Fair Board Game Turn Decider [Free]">
+    <meta name="twitter:title" content="Who Goes First Wheel – Fair Board Game Turn Decider">
     <meta name="twitter:description" content="Stop arguing about who starts! Spin the Who Goes First picker wheel to fairly and randomly choose the starting player for any board game or card match.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/board-game-starter_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/board-game-starter-og.jpg">
 
     <!-- Schema.org JSON-LD for Board Game Starter Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Board Game Starter Wheel ensure fairness?",
+              "name": "What entries are preloaded on the Who Goes First wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "The dial starts with six numbered seats: Player 1 First, Player 2 First, Player 3 First, Player 4 First, Player 5 First, and Player 6 First. You can assign numbers around the table immediately or swap in real player names."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How do I pick a full turn order instead of just one starting player?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Enter every player's name on a separate line, spin for the first seat, and click Remove Winner on the announcement card. Repeat until the last name remains; the Results tab shows the complete turn order from start to finish."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "Can I adjust the wheel for two, three, or four players?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Yes. Edit the Entries panel to keep only the exact number of seats or names at the table. The wheel recalculates equal slice angles instantaneously on every edit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why use a wheel instead of rolling dice to decide who starts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dice frequently tie among four or more players, scatter pieces on the board, or spark disputes over cocked rolls. One wheel spin resolves cleanly with zero ties and lets the whole table watch the slowdown."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we also use it to choose which board game to play?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Type four to eight games from your shelf into the Entries box—or switch to Multi-Wheel mode to pick the game and the starting player in one simultaneous spin."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I save our regular weekly board game group list?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Type your group's names once and click Share Wheel to generate a bookmarkable link containing that exact roster, so anyone at the table can reopen it next game night."
               }
             }
           ]
@@ -273,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1040,114 +690,41 @@ Player 6 First</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    The pizza has arrived, the drinks are poured, and the board is set up. The excitement is palpable as you and your friends gather around the table for game night. But then, the inevitable question stops the action cold: <strong>"So, who goes first?"</strong>
-                </p>
-
-                <p>
-                    It seems like a trivial question, but in the world of tabletop gaming, it is surprisingly contentious. Every rulebook offers a different, often quirky, solution. <em>Monopoly</em> suggests rolling dice. <em>Cards Against Humanity</em> famously suggests the person who "pooped most recently" goes first. <em>Small World</em> picks the player with the "pointiest ears." While these rules add flavor, they often become repetitive, unfair, or just plain awkward after the first few playthroughs.
-                </p>
-
-                <p>
-                    Enter the <strong>Board Game Starter Wheel</strong>. By using a digital random name picker like <strong>Wheel of Names</strong>, you can eliminate the debates, ensure mathematical fairness, and kick off your game night with a burst of high-tech excitement.
-                </p>
-
-                <h2>The Science of "First Player Advantage"</h2>
-                
-                <p>
-                    Why does it matter who starts? In game theory, there is a well-documented phenomenon known as <strong>First Player Advantage (FPA)</strong>. In many turn-based strategy games, the player who moves first secures a statistical edge. They get the first pick of resources, the best territory, or the ability to dictate the tempo of the game.
-                </p>
-
-                
-
-                <p>
-                    For example, in Chess, White (who moves first) has a win rate consistently between 52-56%. In <em>Settlers of Catan</em>, going first allows you to place the most optimal settlement, potentially securing high-probability resource hexes before anyone else. If your group relies on "the youngest player goes first" rule, you are handing a permanent statistical advantage to the same person every single game night. That isn't just boring—it's competitively unbalanced.
-                </p>
-
-                <p>
-                    A random wheel removes this bias entirely. It ensures that over the course of many game nights, every player has an equal probability of securing that coveted first-turn advantage.
-                </p>
-
-                <h2>The Flaws of Traditional Selection Methods</h2>
-
-                <p>
-                    Veterans of board game nights are familiar with the "classic" ways of choosing a starting player, but each has significant flaws that slow down the fun:
-                </p>
-
-                <ul>
-                    <li><strong>Dice Rolls:</strong> The most common method. However, with large groups, ties are frequent. You roll a 5, someone else rolls a 5, and now you have to roll off again. Dice also fly off the table, knock over game pieces (creating chaos), or land "cocked" (leaning against the board), leading to arguments about whether it counts.</li>
-                    <li><strong>Rock-Paper-Scissors:</strong> Works fine for two people. For five people? It’s a messy nightmare of confusing hand signals that takes forever to resolve.</li>
-                    <li><strong>"Whose Birthday is Next?":</strong> This requires everyone to pull out their phones and check calendars. It also tends to favor the same people depending on the time of year.</li>
-                    <li><strong>Chits in a Bag:</strong> Writing names on paper and drawing them is fair, but it creates trash and requires finding a pen and paper—items not always handy at a dining table covered in snacks.</li>
-                </ul>
-
-                <h2>How to Use the Wheel of Names for Board Games</h2>
-
-                <p>
-                    Using a digital wheel is the cleanest, fastest solution. Here is the optimal workflow for your game night:
-                </p>
-
-                <ol>
-                    <li><strong>Load the Players:</strong> Open <a href="/" class="text-indigo-600 hover:underline">wheelofnames-usa.com</a> on your phone or tablet. Enter the names of everyone at the table.</li>
-                    <li><strong>Place it Center Stage:</strong> Put the device in the middle of the board (or cast it to the TV if you want to be fancy). Ensure everyone can see the screen.</li>
-                    <li><strong>The "Start Player" Spin:</strong> Spin once. The winner takes the "First Player Token." Usually, play then proceeds clockwise from that person.</li>
-                    <li><strong>The "Full Turn Order" Spin:</strong> For games where turn order isn't strictly clockwise (like drafting games), use the wheel to determine the full sequence. Spin for 1st, remove the winner, spin for 2nd, and so on.</li>
-                </ol>
-
-                
-
-                <h2>Advanced Strategies: Creative Uses for the Wheel</h2>
-
-                <p>
-                    The wheel isn't just for deciding who starts. Creative gaming groups use it to enhance the gameplay itself, acting as a "Digital Dungeon Master" or random event generator.
-                </p>
-
-                <h3>1. Tie-Breaking &amp; Disputes</h3>
-                <p>
-                    In games like <em>Risk</em> or <em>Diplomacy</em>, players often end up in stalemates or arguments about rule interpretations. Instead of arguing for 20 minutes, agree to "Let the Wheel Decide." It acts as an impartial judge, keeping the game moving and friendships intact.
-                </p>
-
-                <h3>2. Randomizing Teams</h3>
-                <p>
-                    For party games like <em>Codenames</em> or <em>Pictionary</em>, players often gravitate toward the same partners (husbands with wives, best friends with best friends). This can lead to unbalanced teams. Use the wheel to assign teams randomly. Spin two names: "You two are Team A." Spin the next two: "You are Team B." This shakes up the social dynamic and makes for a fresher experience.
-                </p>
-
-                <h3>3. Character Selection (The "Iron Man" Mode)</h3>
-                <p>
-                    In games with variable player powers like <em>Cosmic Encounter</em>, <em>Gloomhaven</em>, or <em>Overwatch</em> (video games count too!), players often stick to characters they are comfortable with. To spice things up, create a wheel with all available character classes. Force everyone to spin for their character. It challenges players to adapt to new strategies and keeps the meta from becoming stale.
-                </p>
-
-                <h3>4. Determining "The Traitor"</h3>
-                <p>
-                    In social deduction games where you need to assign a secret role (like a hidden traitor) but don't have the cards to do it, the wheel can help—provided only one person looks! Or, use the wheel to select a "Moderator" for games like <em>Werewolf</em> or <em>Mafia</em> who will then run the game for everyone else.
-                </p>
-
-                <h2>Why the "Spin" Builds Hype</h2>
-
-                <p>
-                    There is a psychological element to the wheel that dice simply cannot match: <strong>Suspense</strong>.
-                </p>
-                <p>
-                    When you roll a die, the result is instant. There is no build-up. But a wheel <em>decelerates</em>. It teases you. It spins past "Steve," slows down over "Sarah," and creeps toward "Mike." The table leans in. "Is it gonna stop? Is it gonna pass?" That 5 seconds of shared anticipation acts as a perfect icebreaker. It wakes everyone up, gets them laughing or cheering, and transitions the group from "chatting mode" to "gaming mode."
-                </p>
-
-                <h2>Technical Tips for the Table</h2>
-
-                <ul>
-                    <li><strong>Save Your Group:</strong> If you play with the same regular group every week, save the list of names so you don't have to retype them.</li>
-                    <li><strong>Sound Matters:</strong> Turn the volume up! The "tick-tick-tick" sound is crucial for the dramatic effect.</li>
-                    <li><strong>Dark Mode:</strong> If you are playing atmospheric horror games like <em>Betrayal at House on the Hill</em> or <em>Arkham Horror</em>, switch your device to Dark Mode (if available) or lower the brightness so the glowing screen doesn't ruin the spooky vibe.</li>
-                </ul>
-
-                <h2>Conclusion</h2>
-
-                <p>
-                    Board games are about bringing people together, but the administrative parts—choosing teams, picking colors, and deciding turn order—are often the least fun parts of the night. The <strong>Board Game Starter Wheel</strong> automates the boring stuff so you can get straight to the strategy.
-                </p>
-                <p>
-                    It guarantees fairness, eliminates "First Player Advantage" bias, and adds a layer of digital polish to your analog hobby. So next time you crack open a box, leave the dice in the bag for the actual game—and let the wheel start the show.
-                </p>
-            </div>
+    <p>Every tabletop session hits the same small traffic jam once the cardboard tiles are sorted and snacks hit the table: <strong>who takes the opening turn?</strong> Rulebooks love playful tie-breakers—the youngest player, whoever most recently visited an island, the person wearing the darkest shirt, or the player with the longest surname. Cute the first evening, those gimmicks quickly hand the exact same friend the opening seat week after week. This spinner settles turn order neutrally out of the box with six ready-to-spin labels—<strong>Player 1 First</strong> through <strong>Player 6 First</strong>—so you can spin immediately or swap in real names in ten seconds.</p>
+    <h2>Why first-player advantage matters more than casual players think</h2>
+    <p>Game designers work hard to balance turn order, yet going first still confers measurable tactical leverage across dozens of classic and modern tabletop titles. In tournament chess, statistical databases consistently show White—moving first—scoring roughly <strong>52 to 56 percent</strong> of decisive points over Black. In gateway Eurogames like Catan (where first placement locks down prime intersection hexes before opponents touch the board) or competitive card drafters, opening momentum shapes the opening economy for the entire table.</p>
+    <p>Leaving starting priority to static trivia rules tilts win percentages permanently toward one seat. Spinning a browser wheel powered by `crypto.getRandomValues` gives every seat at the table identical long-run probability, removing house-rule bias and saving ten minutes of hunting for an unchipped six-sided die.</p>
+    <h2>Why spinning beats cocked dice and multi-way Rock-Paper-Scissors</h2>
+    <ul>
+        <li><strong>No scattered components.</strong> Rolling six-sided dice across a freshly set game board knocks over wooden cubes, flips hidden cards, or stalls on cocked dice leaning against resource trays—plus frequent three-way ties require roll-offs.</li>
+        <li><strong>Clean scaling past two players.</strong> Rock-paper-scissors resolves cleanly for a duel, yet turns chaotic with five or six people throwing mixed signs.</li>
+        <li><strong>Visible shared deceleration.</strong> Unlike a quick die drop, watching the pointer slow down past everyone's name builds five seconds of collective anticipation that turns setup into an icebreaker.</li>
+    </ul>
+    <h2>Three tabletop workflows for every game night</h2>
+    <ol>
+        <li><strong>Quick clockwise starter.</strong> Keep the preloaded <strong>Player 1 First</strong> through <strong>Player 6 First</strong> labels (delete extras for three-, four-, or five-player matches), assign seat numbers clockwise around the table, spin once, and hand the winner the start-player marker.</li>
+        <li><strong>Full non-clockwise turn draft.</strong> For games where every turn seat carries distinct compensation or snake-draft seating matters, replace the placeholders with players' actual names. Spin for seat one, click <strong>Remove Winner</strong>, spin for seat two, and continue until the full turn order sits cleanly in the <strong>Results</strong> tab.</li>
+        <li><strong>Head-to-head knockout brackets.</strong> Running a quick Crokinole, chess blitz, or party-duel tournament? Click <strong>Tournament Bracket</strong> above the wheel to auto-seed every player at the table into an elimination bracket.</li>
+    </ol>
+    <h2>Creative ways board game groups expand the wheel</h2>
+    <p>Once players' names or game titles are typed in, the dial doubles as an impartial tabletop referee all evening:</p>
+    <ul>
+        <li><strong>Shelf-indecision tie-breaker.</strong> Load six candidate boxes when everyone arrives indecisive (`Ticket to Ride`, `Wingspan`, `Azul`, `Codenames`, `Cascadia`, `7 Wonders`) and let one spin pick tonight's main event.</li>
+        <li><strong>Asymmetric faction and character assignment.</strong> Veterans often default to the same comfortable player powers in games like Cosmic Encounter, Root, or Scythe. Put available factions on the wheel and assign each player their faction randomly—or run <strong>Multi-Wheel</strong> mode with players on Wheel 1 and factions on Wheel 2.</li>
+        <li><strong>Randomized team shuffling.</strong> For partnership games like Spades, Bridge, or Codenames, spin teams freshly between rounds or jump straight to the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline font-medium">team picker wheel</a> so couples and regular partners mix up naturally.</li>
+        <li><strong>Clean rule-ambiguity coin flip.</strong> When a tricky edge case stalls gameplay and the FAQ pdf is twenty pages long, agree to play by a quick ruling spin now and look up the official errata after scoring.</li>
+    </ul>
+    <h2>Table-ready sound and display tips</h2>
+    <p>Place a phone flat beside the board or cast a laptop tab onto the living-room TV in <strong>Fullscreen</strong> mode. In Settings, <strong>Woodblock Mechanical</strong> gives a crisp tabletop click as wedges pass the peg, while pushing <strong>Spin Duration</strong> up to eight seconds dials up late-night drama. Click <strong>Share Wheel</strong> to bookmark your regular Friday group's saved roster so next week's setup takes one tap.</p>
+    <p>If expansion packs add a fifth or sixth seat to your usual four-player table, use the <strong>Add Entry</strong> inline bar to drop late arrivals onto the dial right before spinning—and press <strong>Ctrl+Enter</strong> from across the sofa when you want quick back-to-back spins between mini-games.</p>
+    <p>Hosting a larger social evening? Pair turn selection with icebreakers on the <a href="/tools/truth-or-dare" class="text-indigo-600 hover:underline font-medium">truth or dare wheel</a>, roll numeric tiebreakers on the <a href="/tools/number-picker-wheel" class="text-indigo-600 hover:underline font-medium">number picker wheel</a>, or review gift-swapping rules in our <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline font-medium">white elephant exchange guide</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Tabletop_game" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Tabletop game</a> — Overview of board, card, tile, and turn-based tabletop game mechanics</li>
+        <li><a href="https://en.wikipedia.org/wiki/First-move_advantage_in_chess" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: First-move advantage in chess</a> — Empirical evidence on how moving first shifts win probabilities in turn-based play</li>
+        <li><a href="https://en.wikipedia.org/wiki/Catan" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Catan</a> — Classic resource-placement turn order dynamics where opening seat order shapes board position</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1212,31 +789,56 @@ Player 6 First</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Board Game Starter Wheel ensure fairness?</span>
+                            <span>What entries are preloaded on the Who Goes First wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            The dial starts with six numbered seats: Player 1 First, Player 2 First, Player 3 First, Player 4 First, Player 5 First, and Player 6 First. You can assign numbers around the table immediately or swap in real player names.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How do I pick a full turn order instead of just one starting player?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Enter every player's name on a separate line, spin for the first seat, and click Remove Winner on the announcement card. Repeat until the last name remains; the Results tab shows the complete turn order from start to finish.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>Can I adjust the wheel for two, three, or four players?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Yes. Edit the Entries panel to keep only the exact number of seats or names at the table. The wheel recalculates equal slice angles instantaneously on every edit.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Why use a wheel instead of rolling dice to decide who starts?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Dice frequently tie among four or more players, scatter pieces on the board, or spark disputes over cocked rolls. One wheel spin resolves cleanly with zero ties and lets the whole table watch the slowdown.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can we also use it to choose which board game to play?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Type four to eight games from your shelf into the Entries box—or switch to Multi-Wheel mode to pick the game and the starting player in one simultaneous spin.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How do I save our regular weekly board game group list?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Type your group's names once and click Share Wheel to generate a bookmarkable link containing that exact roster, so anyone at the table can reopen it next game night.
                         </div>
                     </div>
                 </div>
@@ -1246,24 +848,24 @@ Player 6 First</textarea>
             <div class="mt-10">
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">More wheels you might like</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <a href="/tools/truth-or-dare" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Truth or Dare Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Play Truth or Dare online.</span>
+                    <a href="/tools/number-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Number Picker Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin a random number for raffles, classroom turns and games.</span>
                     </a>
                     <a href="/tools/team-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Team Generator Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Split people into fair teams with a spin.</span>
                     </a>
-                    <a href="/tools/pizza-toppings" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Pizza Topping Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Turn pizza night into a game.</span>
+                    <a href="/tools/truth-or-dare" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Truth or Dare Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Play Truth or Dare online.</span>
                     </a>
-                    <a href="/tools/number-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Number Picker Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin a random number for raffles, classroom turns and games.</span>
+                    <a href="/tools/secret-santa" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Secret Santa Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Organize a holiday gift exchange.</span>
                     </a>
                 </div>
-                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline">White Elephant Gift Exchange: Rules, Steals and How to Play</a></p>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline">White Elephant Gift Exchange: Rules, Steals, and Turn Order</a> &middot; <a href="/blog/secret-santa-rules-and-name-drawing-guide" class="text-indigo-600 hover:underline">How to Run a Secret Santa: Rules, Budget, and Fair Drawing</a> &middot; <a href="/blog/random-team-generator-methods-compared" class="text-indigo-600 hover:underline">Random Team Generator Methods Compared for Fair Groups</a></p>
             </div>
             <!-- related:end -->
 
@@ -1404,6 +1006,7 @@ Player 6 First</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1688,5 +1291,5 @@ Player 6 First</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

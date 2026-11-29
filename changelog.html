@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <title>Changelog &amp; Release History – Wheel of Names USA</title>
+    <meta name="description" content="Public release notes for Wheel of Names USA covering CSPRNG randomness, new guides, JavaScript bundling, GDPR consent, and 35 tool upgrades.">
+    <link rel="canonical" href="https://wheelofnames-usa.com/changelog">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/changelog">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/changelog">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ff2040">
+
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Changelog &amp; Release History – Wheel of Names USA">
+    <meta property="og:description" content="Track feature updates, performance optimizations, SEO enhancements, and open-source test releases on wheelofnames-usa.com.">
+    <meta property="og:url" content="https://wheelofnames-usa.com/changelog">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/og/changelog.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Changelog &amp; Release History – Wheel of Names USA">
+    <meta name="twitter:description" content="Track release milestones, security enhancements, and new content on Wheel of Names USA.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/og/changelog.jpg">
+
+
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wheelofnames-usa.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Changelog", "item": "https://wheelofnames-usa.com/changelog" }
+      ]
+    }
+    </script>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
+
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <div class="bg-gradient-to-r from-rose-50/90 via-indigo-50/90 to-emerald-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-900 font-bold">Active Development</span>
+            <span class="text-slate-400">•</span>
+            <span class="hidden sm:inline text-slate-600">Semantic Versioning 2.0 · Open-Source Releases on GitHub</span>
+        </p>
+    </div>
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center shadow-[0_4px_14px_rgba(255,32,64,0.35)] border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter">W</span>
+            </div>
+            <div class="flex flex-col font-sans justify-center">
+                <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">wheel of names</span>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">ONLINE</span>
+            </div>
+        </a>
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <div class="relative group py-6" id="tools-dropdown-container">
+                    <button id="tools-dropdown-btn" type="button" class="flex items-center gap-2 hover:text-[#ff2040] transition duration-200 text-slate-800 font-black cursor-pointer" aria-expanded="false" aria-haspopup="true">
+                        <span>Tools</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-50 text-[#ff2040] border border-rose-200 shadow-sm">35</span>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
+                </div>
+                <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Guides</a>
+                <a href="/how-it-works" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">How It Works</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
+                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
+            </nav>
+            <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+                <a href="/" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-[0_4px_14px_rgba(255,32,64,0.35)]">🎡 Spin Wheel</a>
+            </div>
+        </div>
+        <div class="flex lg:hidden items-center gap-2.5">
+            <button id="menu-toggle" type="button" class="text-slate-800 hover:text-[#ff2040] p-2 cursor-pointer" aria-label="Open Navigation Menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex flex-col gap-4">
+            <a href="/" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black uppercase text-sm py-3 px-6 rounded-xl">🎡 Open Main Wheel</a>
+            <div class="grid grid-cols-2 gap-2">
+                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Tools</a>
+                <a href="/blog" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Guides</a>
+            </div>
+            <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full text-left">
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-rose-600 transition font-bold">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">Changelog</span>
+    </nav>
+
+    <div class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
+        <header class="border-b border-slate-200 pb-6 mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black uppercase tracking-wider mb-3">Release History</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mb-3">Wheel of Names Changelog</h1>
+            <p class="text-base text-slate-600 leading-relaxed">
+                Every notable architecture, fairness, performance, privacy, and content improvement published to <a href="https://github.com/Upendra8127/wheelofnames-site" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">github.com/Upendra8127/wheelofnames-site</a>.
+            </p>
+        </header>
+
+        <article class="prose max-w-none space-y-8">
+            <section class="p-6 rounded-2xl bg-rose-50/40 border border-rose-200">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <h2 class="text-2xl font-black text-slate-900 mt-0 mb-0">v2.4.0 — Content Depth, Bundling &amp; Privacy Compliance</h2>
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">November 29, 2026</span>
+                </div>
+                <ul>
+                    <li><strong>35 Deep, Unique Tool Pages:</strong> Expanded all 35 specialized decision wheels to 950–1,600+ unique editorial words each, external references, and tailored FAQPage JSON-LD schema.</li>
+                    <li><strong>16 Long-Form Guides Hub:</strong> Added 9 brand-new comprehensive guides and upgraded all existing articles with clickable Tables of Contents, unique featured illustrations, external citations, FAQ accordions, and author attribution.</li>
+                    <li><strong>5 Topical Hubs:</strong> Launched dedicated resource pages for <a href="/for-teachers">Teachers</a>, <a href="/for-streamers">Streamers</a>, <a href="/how-it-works">Engineering &amp; CSPRNG Architecture</a>, <a href="/embed-guide">Website &amp; LMS Embeds</a>, and this HTML Changelog.</li>
+                    <li><strong>GDPR/CCPA Cookie Consent &amp; Contact Form:</strong> Added consent-gated analytics banner, updated Privacy Policy user rights disclosures, and launched interactive FormSubmit support on <a href="/contact-us">Contact Us</a>.</li>
+                    <li><strong>Performance &amp; Cache Optimization:</strong> Consolidated all CSS into external <code>site.css</code>, bundled deferred JavaScript modules (<code>app.bundle.min.js</code> &amp; <code>site-shell.bundle.min.js</code>), lazy-hydrated the 35-tool mega-menu, generated 1200x630 OG cards (&lt; 60 KB each) and PNG PWA icons, and enabled long-term immutable asset caching.</li>
+                    <li><strong>Security &amp; CSPRNG Hardening:</strong> Replaced remaining <code>Array.sort()</code> shuffles across multi-wheel and tournament modes with unbiased CSPRNG Fisher-Yates shuffling and enforced <code>escapeHtml</code> sanitization across all dynamic templates.</li>
+                </ul>
+            </section>
+
+            <section class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <h2 class="text-xl font-black text-slate-900 mt-0 mb-0">v2.3.1 — Static CSS, Self-Hosted Fonts &amp; SEO Audit Automation</h2>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">November 2026</span>
+                </div>
+                <ul>
+                    <li>Replaced browser Tailwind CDN with pre-built minified CSS and self-hosted WOFF2 fonts; converted tool tutorial images to sized WebP files.</li>
+                    <li>Removed unverifiable claims and synthetic ratings; introduced automated quality-gated indexing (<code>scripts/seo-audit.js</code>) and contextual internal linking.</li>
+                </ul>
+            </section>
+
+            <section class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <h2 class="text-xl font-black text-slate-900 mt-0 mb-0">v2.3.0 — Web Crypto CSPRNG, 10,000-Spin Audit &amp; Multi-Wheel</h2>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">September 21, 2026</span>
+                </div>
+                <ul>
+                    <li>Added Web Cryptography API entropy via <code>getCryptoRandom()</code> and launched the browser-executable <a href="/randomness-audit">10,000-Spin Randomness Audit</a> with printable certificates.</li>
+                    <li>Added automated native Node.js statistical, math geometry, tournament, and DOM unit test suites.</li>
+                </ul>
+            </section>
+
+            <section class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <h2 class="text-xl font-black text-slate-900 mt-0 mb-0">v2.0.0 — Tournament Brackets &amp; 35 Specialized Wheels</h2>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">January 20, 2026</span>
+                </div>
+                <ul>
+                    <li>Launched single-elimination 1v1 Tournament Bracket playoff mode and categorized library of 35 ready-made wheels across classroom, workplace, gaming, and everyday life decisions.</li>
+                </ul>
+            </section>
+        </article>
+    </div>
+</main>
+
+<footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-14 pb-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Wheel of Names (<a href="/" class="hover:text-indigo-400">wheelofnames-usa.com</a>) · <a href="/about-us" class="hover:text-white">About</a> · <a href="/how-it-works" class="hover:text-white">How It Works</a> · <a href="/privacy-policy" class="hover:text-white">Privacy</a> · <a href="/contact-us" class="hover:text-white">Contact</a></p>
+        <button type="button" data-open-cookie-preferences class="text-indigo-300 hover:text-white font-bold cursor-pointer">🍪 Cookie Settings</button>
+    </div>
+</footer>
+
+<script defer src="/assets/js/site-shell.bundle.min.js?v=790c03d7"></script>
+</body>
+</html>

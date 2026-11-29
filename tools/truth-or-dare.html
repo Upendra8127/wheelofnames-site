@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Truth or Dare Wheel – Online Party Game Spinner</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/truth-or-dare">
@@ -34,113 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        .example-box { background-color: #f3f4f6; padding: 1.5rem; border-radius: 0.75rem; border-left: 4px solid #4f46e5; margin-bottom: 2rem; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -154,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Truth or Dare Wheel – Online Party Game Spinner">
     <meta property="og:description" content="Play Truth or Dare online. Spin for a question or a dare at sleepovers, parties and icebreakers, and add your own cards.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/truth-or-dare">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/truth-or-dare_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/truth-or-dare-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Truth or Dare Wheel – Online Party Game Spinner">
     <meta name="twitter:description" content="Play Truth or Dare online. Spin for a question or a dare at sleepovers, parties and icebreakers, and add your own cards.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/truth-or-dare_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/truth-or-dare-og.jpg">
 
     <!-- Schema.org JSON-LD for Truth Or Dare Wheel -->
     <script type="application/ld+json">
@@ -247,26 +125,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Truth Or Dare Wheel ensure fairness?",
+              "name": "What cards come preloaded on the Truth or Dare Wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "Eight starter prompts load automatically: Truth: Secret Crush, Dare: 15 Pushups, Truth: Most Awkward Moment, Dare: British Accent, Truth: Wildest Dream, Dare: Dance with No Music, Truth: Biggest Phobia, and Dare: Show 5th Photo."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "Can we keep only Truths or only Dares on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Yes. Open the Entries panel and edit or delete any line so the wheel holds exclusively Truth questions, exclusively Dares, or a custom ratio of both."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How do I avoid landing on the same prompt twice?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Click Remove inside the winner modal right after a player completes their turn. The spent card disappears immediately from the remaining circle."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can one wheel pick the player while another picks the prompt?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Switch to Multi-Wheel mode above the wheel stage, put player names on Wheel 1 and Truth or Dare cards on Wheel 2, then press Spin All Wheels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do we share a custom family-friendly card list before a party?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Edit your custom prompts in the Entries box and click Share Wheel to generate a link carrying your custom list, or save a TXT file to load via Import Roster."
               }
             }
           ]
@@ -274,20 +168,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -333,219 +222,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -613,43 +290,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1043,141 +684,53 @@ Dare: Show 5th Photo</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    <strong>Truth or Dare</strong> is the undisputed champion of party games. It has broken the ice at sleepovers, college dorm parties, and office happy hours for generations. It requires no equipment, costs nothing, and guarantees a reaction. However, every veteran player knows the game has two major weaknesses: the <strong>"I don't know what to ask"</strong> creative block, and the awkward arguments over <strong>whose turn it is next</strong>.
-                </p>
-
-                <p>
-                    This is where technology steps in to save the night. By integrating a <strong>Wheel of Names</strong> randomizer into your game, you can eliminate the awkward pauses and inject a new level of suspense and fairness into the experience. Whether you are playing in a living room or over a Zoom call, a digital wheel transforms Truth or Dare from a stalling conversation into a high-energy event.
-                </p>
-
-                
-
-                <h2>Why Use a Wheel for Truth or Dare?</h2>
-
-                <p>
-                    Transitioning from the classic "bottle spin" to a digital wheel offers several distinct advantages that improve the flow of the game:
-                </p>
-
-                <ul>
-                    <li><strong>Total Fairness:</strong> We all have that one friend who targets specific people with impossible dares. The wheel is neutral. It doesn't hold grudges, and it doesn't play favorites. When the wheel selects "Dave," Dave has to play.</li>
-                    <li><strong>Endless Creativity:</strong> Instead of relying on your tired brain to come up with a question on the spot, you can pre-load the wheel with hundreds of creative prompts. This keeps the game moving fast.</li>
-                    <li><strong>Visual Suspense:</strong> The slow deceleration of the wheel creates a cinematic moment of tension. Watching the pointer tick past "Safe Truth" and inch toward "Embarrassing Dare" is a thrill that verbal questions just can't match.</li>
-                </ul>
-
-                <h2>3 Ways to Set Up Your Game</h2>
-
-                <p>
-                    There isn't just one way to use <strong>wheelofnames-usa.com</strong> for Truth or Dare. Depending on your group size and vibe, you can choose one of these three setup styles:
-                </p>
-
-                <h3>Method 1: The "Who Goes Next?" Wheel</h3>
-                <p>
-                    This is the simplest method. You simply enter the names of all players (e.g., Alice, Bob, Charlie, Dana) into the wheel. Spin the wheel to determine who is in the "Hot Seat." That person must then choose Truth or Dare, and the group (or the previous winner) asks the question.
-                </p>
-
-                <h3>Method 2: The "Fate Decider" Wheel</h3>
-                <p>
-                    In this version, you create a wheel with just two entries: "Truth" and "Dare." When it's a player's turn, they don't get to choose the easy way out—they have to spin the wheel to see what fate has in store for them. You can spice this up by adding wedges like "Double Dare," "Skip Turn," or "Drink."
-                </p>
-
-                <h3>Method 3: The "Prompt Generator" Wheel</h3>
-                <p>
-                    This is the most advanced and fun version. You create two separate wheels (or list lists). One is filled with specific Truth questions, and the other is filled with specific Dares. When a player chooses Truth, you spin the Truth wheel to give them their question. This removes the pressure on the group to think of questions instantly.
-                </p>
-
-                <h2>Ultimate List of Truths and Dares for Your Wheel</h2>
-
-                <p>
-                    Struggling to fill your wheel? We have curated a list of the best prompts ranging from lighthearted fun to spicy challenges. Simply copy and paste these lists into the <a href="/" class="text-indigo-600 hover:underline">main wheel generator</a>.
-                </p>
-
-                
-
-                <h3>20 Fun &amp; Safe "Truth" Questions</h3>
-                <div class="example-box">
-                    <ul style="margin-bottom: 0;">
-                        <li>What is the most embarrassing thing you've ever done in public?</li>
-                        <li>Have you ever stalked an ex on social media?</li>
-                        <li>What is the biggest lie you've ever told your parents?</li>
-                        <li>What is a secret talent you have that no one knows about?</li>
-                        <li>Who was your first celebrity crush?</li>
-                        <li>What is the weirdest food combination you secretly enjoy?</li>
-                        <li>If you could swap lives with one person in this room, who would it be?</li>
-                        <li>What is the worst gift you have ever received?</li>
-                        <li>Have you ever peed in a swimming pool?</li>
-                        <li>What is the longest you’ve gone without showering?</li>
-                        <li>What is your biggest fear?</li>
-                        <li>If you were invisible for a day, what is the first thing you would do?</li>
-                        <li>Have you ever cheated on a test?</li>
-                        <li>What is the most expensive thing you’ve bought and regretted?</li>
-                        <li>Who is your favorite sibling (if you have one)?</li>
-                        <li>What is a movie you love that everyone else hates?</li>
-                        <li>Have you ever broken the law?</li>
-                        <li>What is the wildest rumor you’ve heard about yourself?</li>
-                        <li>If you had to delete one app from your phone forever, what would it be?</li>
-                        <li>What is the last text message you sent? Read it out loud.</li>
-                    </ul>
-                </div>
-
-                <h3>20 Exciting &amp; Funny "Dares"</h3>
-                <div class="example-box">
-                    <ul style="margin-bottom: 0;">
-                        <li>Do 20 pushups immediately.</li>
-                        <li>Talk in a British accent for the next 3 rounds.</li>
-                        <li>Let the group send one text message to anyone in your contacts.</li>
-                        <li>Show the last photo in your camera roll.</li>
-                        <li>Attempt to breakdance for 30 seconds.</li>
-                        <li>Eat a spoonful of hot sauce or mustard.</li>
-                        <li>Call a random pizza place and ask if they sell hamburgers.</li>
-                        <li>Let the person to your right redo your hairstyle.</li>
-                        <li>Stand on one leg for the next two turns.</li>
-                        <li>Speak in rhymes for the rest of the game.</li>
-                        <li>Post an embarrassing selfie on your Instagram Story for 10 minutes.</li>
-                        <li>Imitate a celebrity until the group guesses who it is.</li>
-                        <li>Let the group draw something on your arm with a pen.</li>
-                        <li>Walk across the room like a fashion model.</li>
-                        <li>Sing the chorus of a pop song at the top of your lungs.</li>
-                        <li>Try to lick your elbow.</li>
-                        <li>Swap shoes with the person to your left.</li>
-                        <li>Do not blink for 60 seconds.</li>
-                        <li>Let someone tickle you for 20 seconds.</li>
-                        <li>Act like a chicken until your next turn.</li>
-                    </ul>
-                </div>
-
-                <h2>Playing Truth or Dare Remotely (Zoom/Discord)</h2>
-
-                <p>
-                    Long-distance friendships don't have to miss out on the fun. The Wheel of Names is the perfect tool for remote parties. Here is how to set it up:
-                </p>
-
-                <ol>
-                    <li><strong>Start the Call:</strong> Gather everyone on Zoom, Discord, Google Meet, or FaceTime.</li>
-                    <li><strong>Share Screen:</strong> The host should open <strong>wheelofnames-usa.com</strong> in their browser and share their screen so everyone can see the wheel.</li>
-                    <li><strong>Input Names:</strong> The host types in the names of all attendees.</li>
-                    <li><strong>Spin Live:</strong> The host spins the wheel. The animation ensures everyone knows the result is legitimate and not "picked" by the host.</li>
-                    <li><strong>Execute the Dare:</strong> If a dare involves physical action (like pushups), the player must adjust their camera so everyone can witness the glory (or failure).</li>
-                </ol>
-
-                <h2>Setting Boundaries: The "X" Card Rule</h2>
-                
-                <p>
-                    While the goal is to have fun, it is important to ensure everyone feels safe. We recommend establishing a "Safety Rule" before spinning the wheel.
-                </p>
-                <p>
-                    Agree that every player has one "Veto" or "X Card" they can use per game. If a Truth is too personal or a Dare feels unsafe or too embarrassing, they can play their Veto card to skip it without penalty. This keeps the vibe lighthearted and prevents the game from crossing the line into bullying or genuine discomfort.
-                </p>
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Truth or Dare is a classic for a reason—it creates memories. By adding a digital wheel to the mix, you modernize the experience, ensuring it moves faster, feels fairer, and stays exciting. Whether you are trying to break the ice with new friends or roasting your best friends of ten years, the wheel is your ultimate party wingman.
-                </p>
-                <p>
-                    Ready to play? <strong>Scroll back up, click "Home," and start spinning!</strong>
-                </p>
-            </div>
+    <p>Truth or Dare rarely stalls because players lack enthusiasm — it stalls because nobody wants to be the person inventing spicy questions or goofy dares on the spot while everyone waits in a circle. The Truth or Dare Wheel takes the pressure off the host. It opens with eight balanced party prompts — <strong>Truth: Secret Crush</strong>, <strong>Dare: 15 Pushups</strong>, <strong>Truth: Most Awkward Moment</strong>, <strong>Dare: British Accent</strong>, <strong>Truth: Wildest Dream</strong>, <strong>Dare: Dance with No Music</strong>, <strong>Truth: Biggest Phobia</strong>, and <strong>Dare: Show 5th Photo</strong> — so a group can start playing in seconds and edit cards to fit the crowd.</p>
+    <h2>Setting Group Boundaries Before the First Spin</h2>
+    <p>The best party games keep everyone laughing without crossing personal lines or pushing anyone into uncomfortable stunts. Establishing clear, consent-first house rules takes thirty seconds before you spin and prevents awkward moments later:</p>
+    <ol>
+        <li><strong>Agree on a zero-pressure pass policy.</strong> Give each player one or two no-questions-asked skips per game, or let anyone swap a daring stunt for a harmless forfeit like telling a two-sentence terrible joke.</li>
+        <li><strong>Keep dares physically safe and phone-respectful.</strong> Never include stunts involving driving, dangerous heights, allergens, property damage, or sending real texts from someone else's phone without consent. Keep camera-roll prompts lighthearted — like showing the fifth oldest screenshot or last pet photo.</li>
+        <li><strong>Match card spice to the actual room.</strong> A family game night, a middle-school sleepover, and an adult birthday gathering need completely different decks. Edit the Entries panel together before playing so nobody sees an unwelcome surprise slice.</li>
+    </ol>
+    <h2>Two-Wheel and Three-Wheel Party Setups via Multi-Wheel</h2>
+    <p>Classic circle play goes clockwise, yet switching to <strong>Multi-Wheel</strong> mode makes group parties and remote video calls far more lively because nobody knows who is up next until the wheels stop:</p>
+    <ul>
+        <li><strong>Wheel 1 — Player Roster:</strong> Add every guest's name so chance selects the next challenger fairly instead of targeting the shyest person in the room twice.</li>
+        <li><strong>Wheel 2 — Truth or Dare Prompt:</strong> Load eight to sixteen tailored Truth and Dare cards, or run two separate prompt wheels if players choose their own category first.</li>
+        <li><strong>Wheel 3 — Point Multiplier or Wildcard:</strong> Add bonus twists like &quot;Double Points&quot;, &quot;Pass to Neighbor&quot;, &quot;Ask Anyone Else&quot;, or &quot;Partner Dare&quot; for points-based party scoring.</li>
+    </ul>
+    <h2>Fresh Prompt Ideas by Audience</h2>
+    <h3>Teen Sleepovers and Family Game Nights</h3>
+    <p>Swap edgy questions for playful theatrical challenges: sing the chorus of a random pop song without background music, hold a plank while naming five breakfast cereals, share the worst haircut you ever received, or explain a favorite childhood toy using only dramatic movie-trailer voiceover.</p>
+    <h3>Clean Coworker and Classroom Icebreakers</h3>
+    <p>Facilitators running remote team socials can trim out physical dares and focus on harmless workplace trivia and storytelling prompts — such as &quot;Truth: First job you ever worked&quot;, &quot;Dare: Show your coffee mug on webcam&quot;, or &quot;Truth: Most underrated productivity shortcut&quot;. Pair it with our <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline font-medium">White Elephant gift exchange guide</a> when hosting holiday office socials.</p>
+    <h3>Long-Distance Video Calls</h3>
+    <p>When friends hang out over Discord or FaceTime, click <strong>Fullscreen</strong> and turn on <strong>Voice Announcer (TTS)</strong> alongside <strong>Crystal Chime Bell</strong> or <strong>8-Bit Arcade Blip</strong> sound effects in <strong>Settings</strong>. Screen-sharing the wheel gives distant groups a shared focal point, and clicking <strong>Remove</strong> after each completed card guarantees fresh prompts all evening.</p>
+    <h2>Running a Zero-Repeat Deck</h2>
+    <p>Nothing drains momentum faster than landing on <strong>Dare: British Accent</strong> three times in twenty minutes. Every time a card resolves, press <strong>Remove</strong> inside the winner popup so that slice leaves the active pool. You can verify which cards already played under the <strong>Results</strong> tab, or paste a fresh custom deck via <strong>Import Roster</strong> whenever your stack runs thin.</p>
+    <h2>Game Variations and Atmosphere Controls for Better Parties</h2>
+    <p>Once everyone learns the basic spin-and-answer rhythm, tweaking a few settings or house scoring rules keeps late-night sessions engaging without dragging:</p>
+    <ul>
+        <li><strong>Points-Based Team Relay:</strong> Split guests into pairs and award one point per completed Truth or two points per completed Dare. If someone uses their free skip, the opposing pair scores a bonus point and spins next.</li>
+        <li><strong>Suspenseful Finals with Slow Spin Mode:</strong> Open <strong>Settings</strong>, increase <strong>Spin Duration</strong> to eight or ten seconds, and turn on <strong>Slow Spin Mode</strong> when only three dramatic cards remain on the wheel so the whole circle leans in watching the pointer tick.</li>
+        <li><strong>Custom Win Banners and Party Colors:</strong> Click <strong>Wheel Colors &amp; Custom BG</strong> inside Settings to shift the palette to neon or pastel party hues and change the popup banner from the default heading to a custom line like &quot;No Backing Out Now&quot;.</li>
+        <li><strong>Lightning Hot-Seat Round:</strong> Set a fifteen-second answer timer on Truth cards so hesitation forces an automatic Dare spin next round.</li>
+    </ul>
+    <h3>Tailoring Cards for Couples Nights vs. Large House Parties</h3>
+    <p>Two-person date nights work best with reflective conversation starters and low-prop indoor dares — naming an underrated memory from your first trip together, reciting song lyrics dramatically, or cooking tomorrow's breakfast on request. By contrast, rooms with eight or more friends thrive on fast, group-visible moments like <strong>Dare: British Accent</strong> or <strong>Dare: Dance with No Music</strong> that trigger shared laughter within thirty seconds and pass the spotlight smoothly to the next player.</p>
+    <h2>Related Tools</h2>
+    <ul>
+        <li><a href="/tools/board-game-starter" class="text-indigo-600 hover:underline font-medium">Board Game Starter Wheel</a> — Pick who goes first in party games or rotate between tabletop titles after Truth or Dare.</li>
+        <li><a href="/tools/improv-prompts" class="text-indigo-600 hover:underline font-medium">Random Improv Prompt Wheel</a> — Upgrade comedic dares into full two-person acting scenes and theater warm-ups.</li>
+        <li><a href="/tools/yes-no-picker-wheel" class="text-indigo-600 hover:underline font-medium">Yes or No Wheel</a> — Settle sudden tie-breakers, dare swaps, or rapid-fire Magic 8-Ball party questions.</li>
+        <li><a href="/tools/secret-santa" class="text-indigo-600 hover:underline font-medium">Secret Santa Wheel</a> — Organize group gift swaps once your holiday party circle wraps up.</li>
+    </ul>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Truth_or_dare%3F" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Truth or Dare?</a> — History, cultural variations, and traditional turn-taking formats for the classic party game.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Icebreaker_(facilitation)" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Icebreaker (Facilitation)</a> — Facilitation principles for designing welcoming, low-anxiety group prompts and games.</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1242,31 +795,47 @@ Dare: Show 5th Photo</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Truth Or Dare Wheel ensure fairness?</span>
+                            <span>What cards come preloaded on the Truth or Dare Wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            Eight starter prompts load automatically: Truth: Secret Crush, Dare: 15 Pushups, Truth: Most Awkward Moment, Dare: British Accent, Truth: Wildest Dream, Dare: Dance with No Music, Truth: Biggest Phobia, and Dare: Show 5th Photo.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>Can we keep only Truths or only Dares on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Yes. Open the Entries panel and edit or delete any line so the wheel holds exclusively Truth questions, exclusively Dares, or a custom ratio of both.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How do I avoid landing on the same prompt twice?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Click Remove inside the winner modal right after a player completes their turn. The spent card disappears immediately from the remaining circle.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can one wheel pick the player while another picks the prompt?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Switch to Multi-Wheel mode above the wheel stage, put player names on Wheel 1 and Truth or Dare cards on Wheel 2, then press Spin All Wheels.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How do we share a custom family-friendly card list before a party?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Edit your custom prompts in the Entries box and click Share Wheel to generate a link carrying your custom list, or save a TXT file to load via Import Roster.
                         </div>
                     </div>
                 </div>
@@ -1277,7 +846,7 @@ Dare: Show 5th Photo</textarea>
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">More wheels you might like</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <a href="/tools/board-game-starter" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Who Goes First Picker Wheel</span>
+                        <span class="block font-bold text-slate-900">Who Goes First Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Stop arguing about who starts!</span>
                     </a>
                     <a href="/tools/improv-prompts" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
@@ -1293,7 +862,7 @@ Dare: Show 5th Photo</textarea>
                         <span class="block text-sm text-slate-600 mt-1">Organize a holiday gift exchange.</span>
                     </a>
                 </div>
-                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline">White Elephant Gift Exchange: Rules, Steals and How to Play</a></p>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline">White Elephant Gift Exchange: Rules, Steals, and Turn Order</a> &middot; <a href="/blog/twitch-streamer-wheel-engagement-ideas" class="text-indigo-600 hover:underline">Twitch Streamer Wheel Ideas to Boost Live Chat Engagement</a></p>
             </div>
             <!-- related:end -->
 
@@ -1434,6 +1003,7 @@ Dare: Show 5th Photo</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1718,5 +1288,5 @@ Dare: Show 5th Photo</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

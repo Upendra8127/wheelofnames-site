@@ -1,26 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <title>Picker Wheel – Free Random Decision Maker &amp; Choice Spinner</title>
     <meta name="description" content="Spin the picker wheel to make a choice for you. Add your own options, remove winners, change the spin time and use it free with no sign-up.">
     <meta name="keywords" content="picker wheel, random picker wheel, pickerwheel, decision maker, choice spinner, spin the wheel, random choice generator">
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/picker-wheel">
 
@@ -30,125 +18,21 @@
     <meta property="og:site_name" content="Picker Wheel">
     <meta property="og:title" content="Picker Wheel – Free Random Decision Maker &amp; Choice Spinner">
     <meta property="og:description" content="Spin the picker wheel to make a choice for you. Add your own options, remove winners, change the spin time and use it free with no sign-up.">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/picker-wheel-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Picker Wheel – Free Random Decision Maker &amp; Choice Spinner">
     <meta name="twitter:description" content="Spin the picker wheel to make a choice for you. Add your own options, remove winners, change the spin time and use it free with no sign-up.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/picker-wheel-og.jpg">
     
     
     
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -162,8 +46,6 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Picker Wheel – Free Random Decision Maker [Spin Instantly]">
@@ -261,42 +143,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How do I add my own options to the picker wheel?",
+              "name": "What 8 options come preloaded on the general picker wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Click the entries box and type one option per line, or paste a list. The wheel updates as you type, and you can import a CSV, TXT or TSV file for long lists."
+                "text": "The default list includes Coffee Shop Run, Movie Marathon, Sunny Beach Day, Mountain Hiking, Board Game Night, Art Museum Visit, Cooking Workshop, and Weekend Road Trip. Replace them anytime in the Entries textarea."
               }
             },
             {
               "@type": "Question",
-              "name": "How many options can I put on the wheel?",
+              "name": "How many options should I put on one wheel for best readability?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The wheel is easiest to read with about five to twelve options, and longer lists still work with smaller labels. For a very large list, split it into groups and spin twice."
+                "text": "Between five and twelve options gives the cleanest balance of crisp typography and genuine variety. Larger lists of 30+ items still spin accurately, though short labels or multi-round bracket elimination improve legibility on mobile screens."
               }
             },
             {
               "@type": "Question",
-              "name": "Is the picker wheel really random?",
+              "name": "How do I give a preferred choice higher odds without breaking fairness?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. The winning position is generated with the browser's cryptographically secure random generator (crypto.getRandomValues), every slice is the same size by default and previous results never affect the next spin."
+                "text": "Add a weight syntax suffix such as Coffee Shop Run * 2 or Movie Marathon (3x) on its line. The wheel scales that slice's arc angle proportionally while keeping the cryptographic spin strictly unbiased."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I make one option more likely to win?",
+              "name": "When should I use Multi-Wheel or Tournament Bracket instead of Single Wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Type that option more than once. Each copy takes its own slice, so the option has proportionally more chance."
+                "text": "Use Single Wheel for one quick decision, Multi-Wheel when combining two to four independent factors (such as person plus chore), and Tournament Bracket when a group wants head-to-head knockout voting across multiple rounds."
               }
             },
             {
               "@type": "Question",
-              "name": "Do I need an account to use it?",
+              "name": "Can I save and share my custom wheel entries with friends or students?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. The wheel runs in your browser with no sign-up, and you can use it on a phone, tablet or computer."
+                "text": "Yes. Click Share Wheel to copy a link containing your exact entries list, or click Embed to copy an HTML iframe for websites, Notion pages, or learning portals—with no account registration needed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the picker wheel remember previous winners or favor certain spots?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Clicking Shuffle applies a cryptographic Fisher-Yates shuffle, and every spin draws an independent target angle via window.crypto.getRandomValues() so prior outcomes never affect future spins."
               }
             }
           ]
@@ -304,20 +194,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -363,219 +248,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -643,43 +316,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1073,31 +710,42 @@ Weekend Road Trip</textarea>
             </div>
 
             <div class="prose max-w-none">
-    <p>A picker wheel is a decision tool with one specific talent: it makes a choice when the options are roughly equal and you are tired of weighing them. Type your options, one per line, spin, and the wheel names a winner. It opens with eight weekend activities, from a coffee shop run to a weekend road trip, so you can see how it works before you add your own.</p>
-    <h2>When a picker wheel is the right tool</h2>
-    <p>It works best for low-stakes decisions where every option is acceptable and the cost of deliberating is bigger than the difference between them: where to eat, which film to watch, who goes first, what to tackle first on a to-do list. Psychologists call the mental drain of constant choosing decision fatigue. Our piece on the <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">psychology of decision fatigue</a> explains why handing small choices to a wheel can leave more energy for the ones that matter.</p>
-    <h2>How to build a good wheel</h2>
+    <p>Every day piles up dozens of minor, reversible choices that drain far more focus than they deserve—which neighborhood restaurant to try, which chore gets tackled first on Saturday morning, or which brainstormed campaign idea goes into mockup testing. This flagship picker wheel solves that friction cleanly. It launches with eight weekend ideas—<strong>Coffee Shop Run</strong>, <strong>Movie Marathon</strong>, <strong>Sunny Beach Day</strong>, <strong>Mountain Hiking</strong>, <strong>Board Game Night</strong>, <strong>Art Museum Visit</strong>, <strong>Cooking Workshop</strong>, and <strong>Weekend Road Trip</strong>—ready for you to spin immediately or overwrite with any list of options.</p>
+    <h2>Why Outsourcing Small Decisions Works: Choice Overload and Gut Checks</h2>
+    <p>Psychologists have documented for decades that abundant, nearly tied options do not always make people happier. In research on <a href="https://en.wikipedia.org/wiki/Overchoice" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">overchoice</a>—popularized by consumer choice experiments comparing six-option displays against twenty-four-option displays—excessive alternatives delay action and leave choosers second-guessing what they left behind. Coupled with <a href="https://en.wikipedia.org/wiki/Decision_fatigue" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">decision fatigue</a>, where sustained mental trade-offs erode self-control over the course of a workday, agonizing over low-stakes weekend plans steals clarity from work and relationships that genuinely need careful thought.</p>
+    <p>Even better, spinning a wheel triggers an immediate <strong>gut-check reaction</strong>. Notice the split second right as the flapper slows down onto a winning slice: if you feel relief, execute the plan without another thought. If your stomach sinks and you catch yourself wishing it had landed one wedge earlier, you just uncovered your true unspoken preference—skip the spin and go do the option you actually wanted.</p>
+    <h2>Five Design Rules for Effective Decision Lists</h2>
     <ol>
-        <li><strong>Keep it to five to twelve options.</strong> With fewer than five a coin or a die will do, and past about twelve the labels become hard to read.</li>
-        <li><strong>Only add options you would accept.</strong> If an option would make you groan, leave it off. A wheel cannot undo a result you secretly refuse to follow.</li>
-        <li><strong>Make options specific.</strong> The Thai place on Main Street decides more than the word dinner does. Concrete labels turn a result into a plan.</li>
-        <li><strong>Use duplicates as weights.</strong> Type an option twice to give it two slices when you lean toward it but still want chance involved.</li>
-        <li><strong>Agree the rules first.</strong> Decide before spinning that the result stands, or that each person gets one re-spin. Most disputes are about the rules, not the randomness.</li>
+        <li><strong>Aim for 5 to 12 readable slices:</strong> Under five entries, a coin or die handles the split effortlessly; beyond fifteen or twenty slices, text shrinks on mobile displays. For thirty-item brainstorms, cluster options into categories and run two quick rounds.</li>
+        <li><strong>Vet out dealbreakers beforehand:</strong> Never paste an option you already know you will refuse. A single unwelcome wedge turns a fun ritual into second-guessing.</li>
+        <li><strong>Replace vague nouns with actionable commitments:</strong> Writing Tacos from El Camino at 6 PM settles dinner far faster than writing Food, because clear labels leave zero ambiguity once confetti fires.</li>
+        <li><strong>Weight preferences cleanly with multipliers:</strong> Lean slightly toward one choice? Type <strong>Mountain Hiking * 2</strong> or <strong>Board Game Night (3x)</strong> to widen its slice proportionally without typing duplicate lines—or turn on <strong>Remove Duplicates</strong> in Settings whenever group polls require strict one-person-one-vote parity.</li>
+        <li><strong>Lock the re-spin contract before hitting Ctrl+Enter:</strong> Groups rarely argue over randomness; they argue over shifting rules mid-spin. State upfront whether the first spin is binding or whether everyone shares one collective re-spin.</li>
     </ol>
-    <h2>A useful side effect: your gut reaction</h2>
-    <p>Pay attention to what you feel in the moment the wheel stops. Relief suggests it picked what you wanted. A pang of disappointment tells you your real preference, and you can simply choose that instead. Used this way, the wheel does not override your judgement, it brings it to the surface. If the disappointment shows up every time, the options on the list may not be the right ones.</p>
-    <h2>Picker wheel versus a coin, dice or a hat</h2>
-    <p>A coin handles two options and a die handles six, but real decisions rarely come in those sizes. A hat full of paper slips handles any number, though it takes time to prepare and leaves room for doubt about who wrote what. The wheel handles any list in seconds, lets everyone see the whole list, and keeps a results history so you can check what came up earlier. Each spin takes its stopping angle from the browser's cryptographically secure random number generator, which is why earlier spins have no bearing on the next.</p>
-    <h2>Handy settings</h2>
+    <h2>Choosing the Right Wheel Mode for Your Situation</h2>
+    <h3>Single Wheel Mode for One Clear Winner</h3>
+    <p>Standard single-wheel mode handles 90 percent of daily picks: settling lunch spots, selecting reading-group presenters, picking chores, or rotating who hosts next month's trivia night. Clicking <strong>Shuffle</strong> runs an unbiased <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Fisher-Yates shuffle</a> backed by browser cryptography so list order never biases the visual rhythm of the wheel.</p>
+    <h3>Multi-Wheel Mode for Pairing 2 to 4 Independent Dimensions</h3>
+    <p>Some plans require combining separate variables—for example pairing a <strong>Person</strong> with a <strong>Task</strong>, a <strong>Main Course</strong> with a <strong>Side Dish</strong>, or a <strong>Topic</strong> with a <strong>Time Limit</strong>. Click <strong>Multi-Wheel</strong> above the canvas to run two to four synchronized spinners together, complete with quick-start templates or fully custom per-wheel lists.</p>
+    <h3>Tournament Bracket Mode for Knockout Showdowns</h3>
+    <p>When eight friends each champion a different movie or board game, one quick spin can feel anti-climactic. Switching to <strong>Tournament Bracket</strong> seeds your entries into randomized head-to-head brackets so the group advances winners round by round until a single champion survives.</p>
+    <h2>Power Controls Built Into the Studio Panel</h2>
     <ul>
-        <li>Shuffle the list to see the options in a different order, or sort it alphabetically to tidy a long list.</li>
-        <li>Set the spin time anywhere from 1 to 30 seconds, and press Ctrl+Enter as a keyboard shortcut to spin.</li>
-        <li>Turn on the voice announcer to have the result read aloud, which helps in a noisy room.</li>
-        <li>Use fullscreen on a projector or TV so the whole group can follow along.</li>
+        <li><strong>Google Sheets and CSV roster import:</strong> Click <strong>Import Roster</strong> to drop in TXT, CSV, or TSV files locally—or sync a published Google Sheet URL—when working with dozens of team suggestions.</li>
+        <li><strong>Share Wheel links and LMS embeds:</strong> Use <strong>Share Wheel</strong> to generate a URL encoding your custom choices for group chats, or grab the <strong>Embed</strong> iframe snippet for Notion, WordPress, or Canvas LMS.</li>
+        <li><strong>Custom audio themes and Voice Announcer:</strong> Choose from six Web Audio profiles (Casino Reel, 8-Bit Arcade, Crystal Chime Bell, Snare Drumroll, Woodblock, or Mute), pace deceleration between <strong>1 and 30 seconds</strong>, and toggle text-to-speech announcements for crowded rooms.</li>
+        <li><strong>Custom slice colors and Certificate export:</strong> Open <strong>Wheel Colors &amp; Custom BG</strong> in Settings to tailor your palette or upload a backdrop image, and export a 1200x800 <strong>Certificate</strong> PNG whenever an office contest deserves playful proof.</li>
     </ul>
-    <h2>When not to use it</h2>
-    <p>Do not hand genuinely high-stakes decisions about health, money, legal matters or relationships to a wheel. It cannot know your circumstances, and it should never replace professional advice. Use it to get unstuck on everyday choices and to save your attention for the decisions that deserve it.</p>
-    <p>Ready-made wheels for common situations include the <a href="/tools/dinner-decider" class="text-indigo-600 hover:underline">dinner decider</a>, the <a href="/tools/movie-night" class="text-indigo-600 hover:underline">movie night wheel</a> and the <a href="/tools/chore-wheel" class="text-indigo-600 hover:underline">chore wheel</a>.</p>
+    <h2>Clear Boundaries: Decisions That Never Belong on a Wheel</h2>
+    <p>Randomizers excel at reversible, low-consequence forks where every slice is acceptable. Never delegate irreversible or high-stakes decisions—medical care, major financial investments, legal contracts, employment rulings, or personal safety—to a game of chance. Save your deliberate reasoning for high-impact calls and let the wheel absorb the everyday clutter.</p>
+    <h2>Specialized Wheels &amp; Decision Science Reading</h2>
+    <p>Jump straight to pre-built lists tailored to common dilemmas: settle quick binary calls on the <a href="/tools/yes-no-picker-wheel" class="text-indigo-600 hover:underline font-medium">yes or no wheel</a>, resolve restaurant debates on the <a href="/tools/dinner-decider" class="text-indigo-600 hover:underline font-medium">dinner decider wheel</a>, rotate housework fairly with the <a href="/tools/chore-wheel" class="text-indigo-600 hover:underline font-medium">chore wheel</a>, split groups cleanly on the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline font-medium">team picker wheel</a>, or explore the cognitive research behind small-choice burnout in our <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">psychology of decision fatigue guide</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Overchoice" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Overchoice</a> — Review of choice overload studies demonstrating how narrowing options reduces paralysis and regret.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Decision_fatigue" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Decision Fatigue</a> — Psychological overview of cognitive depletion across sequential daily decisions.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Fisher-Yates Shuffle</a> — Algorithmic standard for producing unbiased random permutations without positional favoritism.</li>
+    </ul>
 </div>
 
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1162,47 +810,56 @@ Weekend Road Trip</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How do I add my own options to the picker wheel?</span>
+                            <span>What 8 options come preloaded on the general picker wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Click the entries box and type one option per line, or paste a list. The wheel updates as you type, and you can import a CSV, TXT or TSV file for long lists.
+                            The default list includes Coffee Shop Run, Movie Marathon, Sunny Beach Day, Mountain Hiking, Board Game Night, Art Museum Visit, Cooking Workshop, and Weekend Road Trip. Replace them anytime in the Entries textarea.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How many options can I put on the wheel?</span>
+                            <span>How many options should I put on one wheel for best readability?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            The wheel is easiest to read with about five to twelve options, and longer lists still work with smaller labels. For a very large list, split it into groups and spin twice.
+                            Between five and twelve options gives the cleanest balance of crisp typography and genuine variety. Larger lists of 30+ items still spin accurately, though short labels or multi-round bracket elimination improve legibility on mobile screens.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Is the picker wheel really random?</span>
+                            <span>How do I give a preferred choice higher odds without breaking fairness?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes. The winning position is generated with the browser's cryptographically secure random generator (crypto.getRandomValues), every slice is the same size by default and previous results never affect the next spin.
+                            Add a weight syntax suffix such as Coffee Shop Run * 2 or Movie Marathon (3x) on its line. The wheel scales that slice's arc angle proportionally while keeping the cryptographic spin strictly unbiased.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I make one option more likely to win?</span>
+                            <span>When should I use Multi-Wheel or Tournament Bracket instead of Single Wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes. Type that option more than once. Each copy takes its own slice, so the option has proportionally more chance.
+                            Use Single Wheel for one quick decision, Multi-Wheel when combining two to four independent factors (such as person plus chore), and Tournament Bracket when a group wants head-to-head knockout voting across multiple rounds.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Do I need an account to use it?</span>
+                            <span>Can I save and share my custom wheel entries with friends or students?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            No. The wheel runs in your browser with no sign-up, and you can use it on a phone, tablet or computer.
+                            Yes. Click Share Wheel to copy a link containing your exact entries list, or click Embed to copy an HTML iframe for websites, Notion pages, or learning portals—with no account registration needed.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Does the picker wheel remember previous winners or favor certain spots?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            No. Clicking Shuffle applies a cryptographic Fisher-Yates shuffle, and every spin draws an independent target angle via window.crypto.getRandomValues() so prior outcomes never affect future spins.
                         </div>
                     </div>
                 </div>
@@ -1229,7 +886,7 @@ Weekend Road Trip</textarea>
                         <span class="block text-sm text-slate-600 mt-1">Spin a random number for raffles, classroom turns and games.</span>
                     </a>
                 </div>
-                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a></p>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a> &middot; <a href="/blog/why-csprng-matters-for-fair-wheels" class="text-indigo-600 hover:underline">Why CSPRNG Matters for Fair Picker Wheels (Deep Dive)</a> &middot; <a href="/blog/decision-fatigue-at-work-randomizers" class="text-indigo-600 hover:underline">Beating Decision Fatigue at Work With Smart Randomizers</a></p>
             </div>
             <!-- related:end -->
 
@@ -1370,6 +1027,7 @@ Weekend Road Trip</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1654,5 +1312,5 @@ Weekend Road Trip</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

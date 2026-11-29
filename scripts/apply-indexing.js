@@ -19,7 +19,7 @@ const { run } = require('./seo-audit');
 const ROOT = path.resolve(__dirname, '..');
 const WRITE = process.argv.includes('--write');
 const FORCE_NOINDEX = new Set(['embed.html']);
-const INDEX_TAG = '<meta name="robots" content="index, follow, max-image-preview:large">';
+const INDEX_TAG = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">';
 const NOINDEX_TAG = '<meta name="robots" content="noindex, follow">';
 
 function setRobots(html, tag) {

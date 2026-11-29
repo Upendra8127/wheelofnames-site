@@ -1,0 +1,110 @@
+{
+  "title": "Random Art Challenge Wheel – Drawing Prompt Generator",
+  "description": "Spin for a drawing prompt or creative exercise to beat creative block. A free random art challenge wheel for artists, students and teachers.",
+  "blocks": [
+    {
+      "p": "Every illustrator recognizes the quiet stall that hits right after sharpening a pencil or opening a fresh digital canvas. Skill rarely causes that pause; unlimited choice does. When an entire visual universe sits on the table, picking a single direction burns studio momentum before the first mark lands. This spinner clears that threshold by giving you a clean creative assignment in seconds. The starter wheel loads eight varied mediums and concepts—**Charcoal Sketch**, **Watercolor Sunset**, **Palette Knife Oil**, **Monochrome Ink**, **Continuous Line**, **Cyberpunk Concept**, **Clay Sculpture**, and **Pastel Landscape**—so you can dive straight into an unfamiliar medium or swap in your own subjects."
+    },
+    {
+      "h2": "Why narrow constraints fuel divergent visual thinking"
+    },
+    {
+      "p": "Studio instructors rely on arbitrary limits for a practical reason: tight boundaries push artists past habitual muscle memory. Left completely unguided, most people default to comfortable three-quarter portraits, familiar color schemes, and safe silhouettes. An external prompt disrupts that autopilot and triggers **divergent thinking**—finding surprising visual bridges between tools, subjects, and lighting you would rarely pair deliberately."
+    },
+    {
+      "p": "When the pointer settles on **Monochrome Ink** or **Clay Sculpture**, your focus shifts immediately from wondering what to make to solving technical problems: how to control edge weight, balance negative space, or build rhythm across light and shadow."
+    },
+    {
+      "h2": "Building a multi-part brief with Multi-Wheel mode"
+    },
+    {
+      "p": "Single-word prompts sometimes feel too broad on their own. Instead of opening separate browser windows, switch to **Multi-Wheel (2–4)** at the top of the stage to spin an entire art director's brief in one motion. Configure two, three, or four synchronized dials:"
+    },
+    {
+      "ol": [
+        "**Wheel 1 — Medium or Technique:** Keep the starter mediums (`Charcoal Sketch`, `Watercolor Sunset`, `Monochrome Ink`, `Continuous Line`) or add gouache, graphite crosshatching, collage, and pixel sprites.",
+        "**Wheel 2 — Core Subject:** List character archetypes, botanical specimens, vehicles, or architectural settings such as `Deep-Sea Diver`, `Greenhouse Interior`, `Clockwork Fox`, or `Stormy Lighthouse`.",
+        "**Wheel 3 — Mood or Lighting Twist:** Add atmospheric cues like `Harsh Rim Light`, `Overgrown Ruins`, `Rain-Slicked Neon`, `Golden Hour Haze`, or `Tiny Miniature Scale`.",
+        "**Wheel 4 — Time Box or Palette Rule:** Drop in practical execution constraints (`15-Minute Value Study`, `Two-Hue Split Palette`, `No Undo Allowed`, `Thumbnails Only`)."
+      ]
+    },
+    {
+      "p": "One simultaneous spin can hand you **Monochrome Ink + Greenhouse Interior + Rain-Slicked Neon + 15-Minute Value Study**—a vivid thumbnail problem ready for immediate sketching."
+    },
+    {
+      "h2": "Five studio drills to sharpen illustration habits"
+    },
+    {
+      "ul": [
+        "**Continuous-line warm-up loops.** Before a serious painting session, load five everyday objects alongside **Continuous Line**, set **Spin Duration** to three seconds, and spend five minutes drawing each winner without lifting your nib or stylus from the page.",
+        "**Three-animal chimera studies.** Paste twenty distinct animal names into the Entries box and spin three times, clicking **Remove Winner** after each draw so no creature repeats. Design one believable fantasy species combining skeletal posture, texture, and locomotion from all three picks.",
+        "**Limited-palette color translations.** Spin an artistic medium here while running a companion spin on our [color picker wheel](/tools/color-picker-wheel) to force harmonious triad or muted earth-tone studies instead of reaching for default saturated hues.",
+        "**Monthly daily-drawing prep.** Artists preparing for October ink streaks or thirty-day sketchbook sprints can import thirty prompts via **Import Roster**, remove each finished prompt after completion, and track completed pieces inside the **Results** log.",
+        "**Opposite-expectation character sheets.** Pair contrasting traits like `Frail Dragon`, `Cheerful Necromancer`, or `Exhausted Superhero` on the dial and communicate the twist strictly through silhouette, posture, and prop choices."
+      ]
+    },
+    {
+      "h2": "Classroom critiques, Discord art nights, and portfolio sprints"
+    },
+    {
+      "p": "Art teachers, life-drawing facilitators, and online critique servers often struggle to pick prompt themes everyone buys into. Project the wheel in **Fullscreen** mode during studio warm-ups, or build a shared prompt list and click **Share Wheel** to drop a preloaded link directly into a student portal or community Discord channel. For live community events, **Tournament Bracket** mode turns finished challenge thumbnails into a lighthearted bracket showcase."
+    },
+    {
+      "p": "If a prompt feels intimidating—say **Palette Knife Oil** when you only have graphite pencils on your desk—focus on translating the core visual quality rather than abandoning the spin. Heavy, blocky value planes drawn with the side of a soft 4B pencil capture the same bold edge discipline without needing oil tubes or turpentine."
+    },
+    {
+      "p": "At the end of a month-long study sprint, inspect the **Results** log to review every prompt you tackled in chronological order and save your favorite four-wheel brief combinations using **Share Wheel** so future sketchbook warm-ups launch immediately."
+    },
+    {
+      "p": "Need additional spark across adjacent creative disciplines? Pair visual exercises with reference moods from the [image picker wheel](/tools/image-picker-wheel), story twists on the [writing prompts wheel](/tools/writing-prompts), or spontaneous character dynamics from the [improv prompts wheel](/tools/improv-prompts)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Sketchbook",
+      "url": "https://en.wikipedia.org/wiki/Sketchbook",
+      "note": "Role of daily observational sketching, thumbnails, and iterative visual studies in artistic training"
+    },
+    {
+      "label": "Wikipedia: Concept art",
+      "url": "https://en.wikipedia.org/wiki/Concept_art",
+      "note": "Iterative creature, prop, and environment ideation workflows used in animation and games"
+    },
+    {
+      "label": "Wikipedia: Divergent thinking",
+      "url": "https://en.wikipedia.org/wiki/Divergent_thinking",
+      "note": "Cognitive mechanics of generating novel visual associations under structured constraints"
+    },
+    {
+      "label": "Wikipedia: Jake Parker (Inktober)",
+      "url": "https://en.wikipedia.org/wiki/Jake_Parker#Inktober",
+      "note": "Background on daily ink prompt challenges and disciplined sketchbook habits"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which drawing prompts come loaded on the Art Challenges wheel?",
+      "a": "The starter list includes eight prompts spanning traditional and concept disciplines: Charcoal Sketch, Watercolor Sunset, Palette Knife Oil, Monochrome Ink, Continuous Line, Cyberpunk Concept, Clay Sculpture, and Pastel Landscape."
+    },
+    {
+      "q": "How can I combine subjects, mediums, and color limits in one spin?",
+      "a": "Select Multi-Wheel at the top of the wheel canvas to open two to four wheels side by side. Assign one wheel to mediums, one to subjects, and another to lighting or palette constraints, then spin them together."
+    },
+    {
+      "q": "How do I run a 30-day sketchbook challenge without repeating prompts?",
+      "a": "Paste thirty prompts into the Entries box or upload a TXT file with Import Roster. After completing each day's drawing, click Remove Winner so that prompt leaves the rotation while completed picks stay logged in Results."
+    },
+    {
+      "q": "Can art teachers share a customized class prompt wheel with students?",
+      "a": "Yes. Once you enter your unit prompts in the Entries panel, click Share Wheel to copy a direct URL containing your custom list, or display the canvas in Fullscreen mode on a classroom projector."
+    },
+    {
+      "q": "Are all art prompts chosen evenly without favoring earlier entries?",
+      "a": "Yes. Each line gets an identical slice width and the winning angle comes from the browser's crypto.getRandomValues generator, ensuring uniform odds across every medium or prompt."
+    },
+    {
+      "q": "What if I draw a medium I do not physically own right now?",
+      "a": "Edit the Entries box before spinning to keep only materials on your desk, or adapt unfamiliar picks like Palette Knife Oil digitally using textured brushes and thick impasto shapes."
+    }
+  ]
+}

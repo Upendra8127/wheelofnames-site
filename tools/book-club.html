@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <title>Book Club Picker Wheel – Random Book Selection Spinner [Free]</title>
-    <meta name="theme-color" content="#1E90FF">
+    <title>Book Club Picker Wheel – Random Book Selection Spinner</title>
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/book-club">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Book Club Picker Wheel – Random Book Selection Spinner [Free]">
+    <meta property="og:title" content="Book Club Picker Wheel – Random Book Selection Spinner">
     <meta property="og:description" content="Can't decide what book to read next? Spin the free Book Club picker wheel to fairly pick your group's next novel, classic, or bestseller without debate.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/book-club">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/book-club_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/book-club-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Book Club Picker Wheel – Random Book Selection Spinner [Free]">
+    <meta name="twitter:title" content="Book Club Picker Wheel – Random Book Selection Spinner">
     <meta name="twitter:description" content="Can't decide what book to read next? Spin the free Book Club picker wheel to fairly pick your group's next novel, classic, or bestseller without debate.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/book-club_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/book-club-og.jpg">
 
     <!-- Schema.org JSON-LD for Book Club Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Book Club Wheel ensure fairness?",
+              "name": "What genres are preloaded on the Book Club picker wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "The starter wheel includes eight reading categories: Sci-Fi Epic, Mystery Thriller, Historical Fiction, Memoir & Biography, Psychological Drama, Fantasy World, True Crime, and Dystopian Classic."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How should we format specific book nominations on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Enter one title per line inside the Entries box—for example, Piranesi – Susanna Clarke (272p). Including author and approximate page length keeps every slice informative without cluttering the wheel."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How do we make sure every member gets to pick a book across the year?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Put members' names on the wheel instead of book titles, spin once each meeting to choose that month's curator, and click Remove Winner so nobody hosts twice before everyone has had a turn."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we spin both a genre and a reading challenge at the same time?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Click Multi-Wheel at the top of the stage to display two wheels side by side—one loaded with genres and a second loaded with modifiers like Under 300 Pages or Audiobook Pick."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if a winning book turns out to have a six-month library waitlist?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run a quick availability and paperback check before spinning and pull hard-to-find titles beforehand. If something slips past, click Remove Winner on the unavailable title and spin once more from the remaining shortlist."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do we share the club's nomination wheel with remote Zoom members?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click Share Wheel under the Entries box to copy a direct link preloaded with your club's shortlist, or open Fullscreen mode while sharing your browser window on video."
               }
             }
           ]
@@ -273,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1042,123 +692,35 @@ Dystopian Classic</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    Book clubs are a sanctuary for readers. They provide community, intellectual stimulation, and—perhaps most importantly—an excuse to drink wine and eat snacks on a Tuesday night. However, every book club eventually faces the same recurring hurdle: <strong>The Selection Process</strong>.
-                </p>
-
-                <p>
-                    Choosing the next book should be exciting, but it often descends into a polite (or not-so-polite) battle of wills. You have the "Historical Fiction Lover" who refuses to read sci-fi, the "Literary Snob" who turns their nose up at bestsellers, and the "Non-Fiction Reader" who just wants everyone to read a biography of Winston Churchill.
-                </p>
-
-                <p>
-                    Traditional voting methods often fail. A simple majority vote can alienate the minority, leading to members dropping out because "we never read what I pick." It also tends to result in "safe" choices that satisfy the most people but excite no one. This is where technology offers a solution. Using a <strong>Book Club Wheel of Names</strong> transforms the selection process from a potential conflict into a moment of shared suspense and absolute fairness.
-                </p>
-
-                
-
-                <h2>The Paradox of Choice in Book Clubs</h2>
-                
-                <p>
-                    Why is picking a book so hard? It’s often a classic case of the <strong>Paradox of Choice</strong>. With millions of books in existence and dozens of "Must Read" lists published every month, narrowing it down to <em>one</em> title for the next 30 days is paralyzed.
-                </p>
-                
-                <p>
-                    When a group tries to decide by consensus, the conversation can drag on for hours. "How about this one? No, I read that last year." "What about this? It's too long." By the time a decision is made, the energy is drained. A random picker wheel cuts through this analysis paralysis instantly. It validates everyone's suggestion equally and creates a definitive "action" that moves the club forward.
-                </p>
-
-                <h2>Why Smart Book Clubs Are Switching to the Wheel</h2>
-                
-                <p>
-                    Implementing a random selection tool like <strong>Wheel of Names</strong> does more than just save time. It fundamentally changes the dynamic of the club for the better.
-                </p>
-
-                <h3>1. It Eliminates Social Pressure</h3>
-                <p>
-                    In many clubs, there is a subtle hierarchy. Maybe the founder of the club always gets their way, or the loudest member dominates the conversation. Quieter members may feel intimidated to suggest their quirky or niche picks. When you put every suggestion on the wheel, the playing field is leveled. The wheel doesn't care who suggested the book; it treats the obscure indie novel with the same weight as the New York Times bestseller.
-                </p>
-
-                <h3>2. It Encourages "Reading Outside the Box"</h3>
-                <p>
-                    We all have reading comfort zones. Left to our own devices, we pick what we know. A random picker forces the group to embrace variety. If the wheel lands on a Graphic Novel or a collection of Poetry, the group <em>has</em> to try it. This often leads to the most surprising and rewarding discussions, as members explore genres they would never have touched otherwise.
-                </p>
-
-                
-
-                <h3>3. It Creates a Ritual</h3>
-                <p>
-                    The "Spin" becomes an event in itself. At the end of your meeting, pull up the wheel on a phone, tablet, or cast it to a TV. The visual drama of the spinning wheel—the colors blurring, the clicking sound slowing down—builds genuine excitement. It ends the meeting on a high note of anticipation rather than a debate.
-                </p>
-
-                <h2>How to Set Up Your Book Club Wheel</h2>
-                
-                <p>
-                    Ready to digitize your decision-making? Here is a simple, foolproof workflow for using the wheel at your next meeting.
-                </p>
-
-                <ol>
-                    <li><strong>Gather Nominations:</strong> Ask every member to bring <strong>one</strong> book suggestion to the meeting. This ensures everyone has skin in the game.</li>
-                    <li><strong>Input the Data:</strong> Open <a href="/" class="text-indigo-600 hover:underline">wheelofnames-usa.com</a>. Type the book titles into the text box.
-                        <ul>
-                            <li><em>Pro Tip:</em> Format it as "Title (Genre)" so everyone knows what they are rooting for. Example: "Dune (Sci-Fi)" or "Becoming (Memoir)".</li>
-                        </ul>
-                    </li>
-                    <li><strong>Verify Constraints:</strong> Before spinning, do a quick "availability check." Is the book available in paperback? Is the library waitlist 6 months long? If a book is impossible to get, remove it from the list before spinning.</li>
-                    <li><strong>Spin and Commit:</strong> Click SPIN! The golden rule of the wheel is: <strong>You must respect the wheel.</strong> Unless there is a dire reason (e.g., triggering content), the selected book is final.</li>
-                </ol>
-
-                
-
-                <h2>Creative Variations for Different Clubs</h2>
-                
-                <p>
-                    The standard "pick a book" method is great, but you can get creative with how you use the tool to spice up your reading year.
-                </p>
-
-                <h3>The "Genre Roulette"</h3>
-                <p>
-                    Instead of specific titles, fill the wheel with genres: <em>Mystery, Romance, Biography, Classic, Dystopian, Self-Help.</em> Spin the wheel to determine the <strong>theme</strong> for the month. Once the genre is picked, members can simply read <em>any</em> book that fits that genre, or you can do a secondary vote for specific titles within that category. This is great for clubs that want thematic cohesion but individual freedom.
-                </p>
-
-                <h3>The "Backlog Clearer"</h3>
-                <p>
-                    Does your club have a list of "Books We Meant to Read" from three years ago? Compile all the runner-ups from previous months—the books that came in second place during voting. Put them all on a massive "Second Chance" wheel. Spin it once a year for a special "blast from the past" meeting.
-                </p>
-
-                <h3>The "Member Picker"</h3>
-                <p>
-                    Instead of picking a book directly, use the wheel to pick a <strong>Member</strong>. The selected person becomes the "Dictator" for the month and gets to choose the book unilaterally. This ensures that eventually, every single person gets to force the club to read their favorite obsession. Use the "Remove Winner" feature so the same person isn't picked twice until everyone has had a turn.
-                </p>
-
-                <h2>Handling "Bad" Picks and Disappointment</h2>
-                
-                <p>
-                    It happens. The wheel lands on a 900-page dense history of salt mining, and half the room groans. How do you handle it?
-                </p>
-                <p>
-                    First, remind the group that <strong>disliking a book leads to the best discussions</strong>. If everyone loves a book, the meeting is often just 20 minutes of agreement. If half the group hated it, you're in for a fiery, passionate, and memorable debate.
-                </p>
-                <p>
-                    Second, implement a "Veto" rule if your club is sensitive. Allow the group <strong>one</strong> veto per year. If the wheel lands on something truly universally detested, the group can burn their veto to spin again. But once the veto is gone, it's gone!
-                </p>
-
-                <h2>Beyond the Book: Using the Wheel for Discussion</h2>
-                
-                <p>
-                    The utility of the wheel doesn't stop once the book is chosen. You can use it <em>during</em> the meeting to facilitate discussion.
-                </p>
-                <ul>
-                    <li><strong>Icebreaker Wheel:</strong> Load the wheel with generic questions like "Favorite Character," "Least Favorite Plot Twist," "Who would play the lead in the movie?", or "Rate it 1-10." Spin to keep the conversation moving if there is a lull.</li>
-                    <li><strong>The "Hot Seat":</strong> If your group is large and some people dominate the conversation, put member names on the wheel. Spin to ask, "Sarah, what did you think of the ending?" This gently encourages quieter members to share their thoughts without feeling attacked.</li>
-                </ul>
-
-                <h2>Final Thoughts</h2>
-                <p>
-                    A book club should be a joy, not a chore. By outsourcing the difficult decision of "what to read next" to an impartial, digital moderator, you remove the politics and fatigue from the process. You open your group up to serendipity, surprise, and a much wider literary world.
-                </p>
-                <p>
-                    So, gather your recommendations, pour a glass of your favorite beverage, and let the wheel decide your next literary adventure. Happy reading!
-                </p>
-            </div>
+    <p>Most reading groups form for lively conversation over coffee or wine, yet selecting the next title often turns into the trickiest part of the evening. One member champions translated literary fiction, another pushes brisk crime mysteries, and someone else lobbies politely for historical biographies. Traditional majority hands-up voting quietly favors safe middle-ground picks while sidelining adventurous suggestions from quieter readers. Dropping nominations onto a spinning wheel settles the monthly read in thirty seconds and puts every suggestion on equal footing. Right out of the gate, the wheel loads eight popular categories—<strong>Sci-Fi Epic</strong>, <strong>Mystery Thriller</strong>, <strong>Historical Fiction</strong>, <strong>Memoir &amp; Biography</strong>, <strong>Psychological Drama</strong>, <strong>Fantasy World</strong>, <strong>True Crime</strong>, and <strong>Dystopian Classic</strong>—so you can spin a monthly theme right away or swap in specific titles.</p>
+    <h2>Why majority voting drains enthusiasm from reading groups</h2>
+    <p>Consensus polls look democratic on paper, yet small groups under twelve people frequently run into social friction. Vocal regulars steer nominations, indecisive voters fall into <strong>overchoice</strong> when handed a fifteen-title reading spreadsheet, and compromises tend toward familiar bestsellers nobody dislikes—yet nobody truly feels excited to champion. A transparent wheel breaks that gridlock by honoring every single pitch equally. Even an unconventional graphic novel, essay collection, or indie translation holds the same probability as a chart-topping thriller.</p>
+    <h2>Four proven selection formats for monthly book clubs</h2>
+    <ol>
+        <li><strong>One-pitch-per-member blind wheel.</strong> Have every attendee nominate one title in the Entries box formatted cleanly as `Title – Author (320p)`. Including page count right on the slice helps everyone see pacing expectations before the spin, and clicking <strong>Shuffle</strong> mixes the order ahead of the reveal.</li>
+        <li><strong>Two-step genre roulette via Multi-Wheel.</strong> Keep the eight starter genres on Wheel 1, switch to <strong>Multi-Wheel</strong> mode, and load era or format modifiers on Wheel 2 (`Under 300 Pages`, `Published Before 1980`, `Debut Author`, `Translated Fiction`, `Available on Audio`). Spin both simultaneously to narrow down next month's shortlist before pitching titles.</li>
+        <li><strong>Annual curator rotation.</strong> Put members' names instead of book titles on the dial. Spin once a month and click <strong>Remove Winner</strong> so that month's winner chooses the book unchallenged until all twelve members have had a turn curating.</li>
+        <li><strong>Year-end runner-up redemption.</strong> Collect all the titles that missed out in earlier months into a master backlog list via <strong>Import Roster</strong> and dedicate December's meeting to spinning a second-chance winner from past contenders.</li>
+    </ol>
+    <h2>A sixty-second checklist before locking the wheel</h2>
+    <p>Before tapping the SPIN button at the close of tonight's meeting, run three quick logistics checks so the winning book never stalls the group next week:</p>
+    <ul>
+        <li><strong>Public library and format check.</strong> Confirm that local library systems carry enough print, ebook, and audiobook holds without a four-month waiting queue, and verify that affordable paperback copies are still in print.</li>
+        <li><strong>Page-count guardrail.</strong> Agree upfront on a ceiling—say 450 pages during busy autumn months—so nobody gets blindsided by a 900-page doorstopper right before finals or holiday travel.</li>
+        <li><strong>Open content boundaries.</strong> Give every reader a no-questions-asked pre-spin pass to flag topics they prefer not to read, swapping that nominee out before the dial turns rather than debating after a winner lands.</li>
+    </ul>
+    <h2>Turning disliked picks into your liveliest discussions</h2>
+    <p>Occasionally the pointer lands on an oddball premise that leaves half the living room skeptical. Paradoxically, <strong>divisive books often spark far better club nights than polite five-star crowd-pleasers</strong>. When everyone adores a novel equally, conversation wraps up in twenty minutes of nodding; when half the group loved the unreliable narrator and the other half wanted to throw the paperback across the room, you get ninety minutes of passionate character analysis.</p>
+    <p>For summer reading festivals, switch into <strong>Tournament Bracket</strong> mode to seed eight or sixteen club favorites into a playful head-to-head knockout bracket. You can also load open-ended discussion prompts (`Favorite Minor Character`, `Ending Rewrite`, `Best Opening Line`, `Casting the Film Adaptation`, `Biggest Unanswered Question`) whenever table talk slows down, or combine two dials in <strong>Multi-Wheel</strong> mode to match a discussion prompt with the member who answers first.</p>
+    <p>Consistent clubs also benefit from tracking past winners: check the <strong>Results</strong> tab at the end of a nomination spin to record the final pick in your reading calendar before closing the browser window.</p>
+    <p>Use <strong>Share Wheel</strong> to post your active reading shortlist in your group's text thread or Goodreads forum, and turn on <strong>Crystal Chime Bell</strong> in Settings for a fitting end-of-meeting chime. Exploring adjacent creative picks? Try the <a href="/tools/movie-night" class="text-indigo-600 hover:underline font-medium">movie night wheel</a> for adaptation watch parties, spark creative writing offshoots on the <a href="/tools/writing-prompts" class="text-indigo-600 hover:underline font-medium">writing prompts wheel</a>, borrow group rotation ideas from the <a href="/tools/classroom-picker" class="text-indigo-600 hover:underline font-medium">classroom picker</a>, or browse our article on <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">decision fatigue and choice overload</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Book_discussion_club" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Book discussion club</a> — History, structure, and collaborative reading practices of community book clubs</li>
+        <li><a href="https://en.wikipedia.org/wiki/List_of_genres" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: List of genres</a> — Taxonomy of literary and nonfiction categories for building themed reading wheels</li>
+        <li><a href="https://en.wikipedia.org/wiki/Overchoice" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Overchoice</a> — Why narrowing long candidate lists restores satisfaction in group decisions</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1223,31 +785,56 @@ Dystopian Classic</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Book Club Wheel ensure fairness?</span>
+                            <span>What genres are preloaded on the Book Club picker wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            The starter wheel includes eight reading categories: Sci-Fi Epic, Mystery Thriller, Historical Fiction, Memoir &amp; Biography, Psychological Drama, Fantasy World, True Crime, and Dystopian Classic.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How should we format specific book nominations on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Enter one title per line inside the Entries box—for example, Piranesi – Susanna Clarke (272p). Including author and approximate page length keeps every slice informative without cluttering the wheel.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How do we make sure every member gets to pick a book across the year?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Put members' names on the wheel instead of book titles, spin once each meeting to choose that month's curator, and click Remove Winner so nobody hosts twice before everyone has had a turn.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can we spin both a genre and a reading challenge at the same time?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Click Multi-Wheel at the top of the stage to display two wheels side by side—one loaded with genres and a second loaded with modifiers like Under 300 Pages or Audiobook Pick.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>What if a winning book turns out to have a six-month library waitlist?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Run a quick availability and paperback check before spinning and pull hard-to-find titles beforehand. If something slips past, click Remove Winner on the unavailable title and spin once more from the remaining shortlist.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How do we share the club's nomination wheel with remote Zoom members?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Click Share Wheel under the Entries box to copy a direct link preloaded with your club's shortlist, or open Fullscreen mode while sharing your browser window on video.
                         </div>
                     </div>
                 </div>
@@ -1265,15 +852,16 @@ Dystopian Classic</textarea>
                         <span class="block font-bold text-slate-900">Movie Night Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">End the scrolling paralysis.</span>
                     </a>
+                    <a href="/tools/date-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Date Night Idea Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Cannot decide what to do tonight?</span>
+                    </a>
                     <a href="/tools/classroom-picker" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Classroom Name Picker Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">A free name picker for teachers.</span>
                     </a>
-                    <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Picker Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
-                    </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/alphabet-letter-wheel-games-for-kids" class="text-indigo-600 hover:underline">Alphabet Letter Wheel Games for Kids &amp; Phonics Play</a> &middot; <a href="/blog/classroom-random-selection-guide" class="text-indigo-600 hover:underline">Fair Random Selection in the Classroom: A Teacher's Guide</a></p>
             </div>
             <!-- related:end -->
 
@@ -1414,6 +1002,7 @@ Dystopian Classic</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1698,5 +1287,5 @@ Dystopian Classic</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

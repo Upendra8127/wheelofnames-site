@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Workout Roulette Wheel – Random Exercise Spinner</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/workout-roulette">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Workout Roulette Wheel – Random Exercise Spinner">
     <meta property="og:description" content="Break workout monotony. Spin for a random bodyweight exercise, interval or fitness challenge that needs no equipment.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/workout-roulette">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/workout-roulette_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/workout-roulette-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Workout Roulette Wheel – Random Exercise Spinner">
     <meta name="twitter:description" content="Break workout monotony. Spin for a random bodyweight exercise, interval or fitness challenge that needs no equipment.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/workout-roulette_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/workout-roulette-og.jpg">
 
     <!-- Schema.org JSON-LD for Workout Roulette Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Workout Roulette Wheel ensure fairness?",
+              "name": "Which exercises come preloaded on the Workout Roulette Wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "Eight equipment-free bodyweight moves start on the wheel: 45s Core Plank, 20 Push-Ups, 15 Jump Squats, 10 Burpees, 25 Mountain Climbers, 15 Lunges per Leg, 30 Jumping Jacks, and 20 Bicycle Crunches."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How do I prevent spinning the exact same muscle exercise back to back?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Click Remove in the winner announcement popup as soon as a movement lands. That clears the completed exercise until you finish the rest of the circuit."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "Can the wheel read out the next exercise so I do not touch my screen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Yes. Open the Settings tab and enable Voice Announcer (TTS). You can also adjust Voice Volume and test the speech voice before starting your warm-up."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I make this workout low-impact or beginner-friendly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Edit the Entries textarea to swap high-impact jumps for step-back squats, wall push-ups, glute bridges, or shorter plank timers before you spin."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I customize reps and equipment movements inside the wheel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Type any movement, dumbbell rep scheme, stretching hold, or rest break one per line, or import a full weekly training spreadsheet via Import Roster."
               }
             }
           ]
@@ -273,20 +168,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +222,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +290,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1042,155 +684,52 @@
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    We have all been there. You lace up your sneakers, fill your water bottle, and step into your workout space—whether it’s a living room yoga mat or a crowded gym floor. You’re ready to move, but then you hit a wall. <em>"What should I do today?"</em>
-                </p>
-
-                <p>
-                    You did legs yesterday. You find treadmill running boring. You don't have the energy to plan a complex circuit. So, you end up doing the same three exercises you always do, at the same intensity, for the same amount of time. Eventually, boredom sets in, your progress stalls, and skipping a workout becomes easier than doing one.
-                </p>
-
-                <p>
-                    This is known as the "fitness rut," and it kills more New Year's resolutions than junk food ever could. The solution isn't more willpower; it's <strong>unpredictability</strong>. Enter <strong>Workout Roulette</strong>, a training method powered by <strong>Wheel of Names</strong> that turns your daily exercise into a game of chance. By randomizing your routine, you can eliminate decision fatigue, shock your muscles into new growth, and actually make fitness fun again.
-                </p>
-
-                
-
-                <h2>The Science of Randomness in Exercise</h2>
-                
-                <p>
-                    Why does letting a wheel decide your workout make such a difference? It comes down to two key psychological and physiological concepts: <strong>Decision Fatigue</strong> and <strong>Variability</strong>.
-                </p>
-
-                <h3>1. Eliminating Decision Fatigue</h3>
-                <p>
-                    Psychologists define decision fatigue as the deteriorating quality of decisions made by an individual after a long session of decision making. By the time you finish work, manage household chores, and figure out dinner, your brain is exhausted. Asking it to plan a workout is often the straw that breaks the camel's back.
-                </p>
-                <p>
-                    Workout Roulette outsources the executive function. You don't have to choose; you just have to obey the wheel. This lowers the barrier to entry significantly. When the cognitive load is removed, all your energy can go into the physical effort.
-                </p>
-
-                <h3>2. The Power of Variability</h3>
-                <p>
-                    Physiologically, the human body is an adaptation machine. If you run the same 5K route at the same pace three times a week, your body becomes efficient at it, burning fewer calories and building less muscle over time. To continue making progress, you need <strong>progressive overload</strong> or <strong>novelty</strong>.
-                </p>
-                <p>
-                    Randomizing your exercises forces your body to adapt to unexpected movement patterns, rep ranges, and intensities. This prevents overuse injuries caused by repetitive strain and ensures a more well-rounded athletic foundation.
-                </p>
-
-                <h2>How to Set Up Your Workout Wheel</h2>
-                
-                <p>
-                    Creating a Workout Roulette is simple, but the key is to tailor it to your equipment and fitness level. Here is a step-by-step guide to building your first routine on <a href="/" class="text-indigo-600 hover:underline">wheelofnames-usa.com</a>.
-                </p>
-
-                <h3>Step 1: Choose Your Category</h3>
-                <p>
-                    Don't mix everything together initially. Create themed wheels for the type of session you want.
-                </p>
-                <ul>
-                    <li><strong>The HIIT Burner:</strong> Focused on high heart rate and calorie burn.</li>
-                    <li><strong>The Strength Builder:</strong> Focused on slow, controlled compound movements.</li>
-                    <li><strong>The Active Recovery:</strong> Focused on mobility and stretching.</li>
-                </ul>
-
-                <h3>Step 2: Populate the Wheel</h3>
-                <p>
-                    Enter 8–12 exercises into the text box. Be specific about reps or time. Here is a "No Equipment" example you can copy-paste right now:
-                </p>
-                <ul>
-                    <li>20 Push-ups</li>
-                    <li>45 Seconds Plank</li>
-                    <li>30 Squat Jumps</li>
-                    <li>15 Burpees</li>
-                    <li>20 Lunges (Each Leg)</li>
-                    <li>50 Mountain Climbers</li>
-                    <li>30 Seconds High Knees</li>
-                    <li>1 Minute Wall Sit</li>
-                    <li><strong>LUCKY BREAK:</strong> 1 Minute Rest</li>
-                    <li><strong>WILDCARD:</strong> Sprint in Place 30s</li>
-                </ul>
-
-                <h3>Step 3: The Rules of Engagement</h3>
-                <p>
-                    Decide how you will play. The most common format is <strong>"Spin and Perform."</strong> Spin the wheel, do the exercise immediately, take a 30-second break, and spin again. Aim for a specific total time (e.g., 20 minutes) or a specific number of spins (e.g., 15 spins).
-                </p>
-
-                
-
-                <h2>Creative Workout Game Modes</h2>
-                
-                <p>
-                    Once you have mastered the basic spin, try these advanced game modes to keep things fresh.
-                </p>
-
-                <h3>The "Survivor" Mode</h3>
-                <p>
-                    This is great for groups or tough solo sessions. Use the <strong>"Remove Winner"</strong> feature on the wheel. Once you complete an exercise, it disappears from the wheel. You cannot stop the workout until the wheel is empty. This adds a psychological finish line—you can literally see the workout shrinking as you progress.
-                </p>
-
-                <h3>The "Add-On" Challenge</h3>
-                <p>
-                    In this mode, you don't reset. If you spin "10 Burpees," you do them. If you spin "20 Squats" next, you do 20 Squats <em>AND</em> 10 Burpees. By the fifth spin, you are doing a massive circuit chain. This builds incredible endurance and mental toughness.
-                </p>
-
-                <h3>Partner "I Pick, You Do"</h3>
-                <p>
-                    If you are training with a friend, take turns spinning. If I spin the wheel, <em>you</em> have to do the exercise it lands on. Then you spin for me. This adds a layer of friendly competition and accountability—you won't skip a rep if your partner is watching and waiting for their turn to punish you with the wheel!
-                </p>
-
-                <h2>Customizing for Different Goals</h2>
-                
-                <p>
-                    The beauty of the wheel is its flexibility. Here are curated lists for specific fitness goals:
-                </p>
-
-                <h3>For Muscle Growth (Gym Required)</h3>
-                <p>
-                    <em>Load this wheel when you are at the gym and don't know what to hit.</em>
-                </p>
-                <ul>
-                    <li>3 Sets of 8 Bench Press</li>
-                    <li>3 Sets of 10 Dumbbell Rows</li>
-                    <li>3 Sets of 12 Overhead Press</li>
-                    <li>3 Sets of 15 Bicep Curls</li>
-                    <li>3 Sets of 15 Tricep Dips</li>
-                    <li>3 Sets of 12 Goblet Squats</li>
-                </ul>
-
-                <h3>For Mobility &amp; Office Breaks</h3>
-                <p>
-                    <em>Keep this wheel in a browser tab while you work. Spin it once every hour.</em>
-                </p>
-                <ul>
-                    <li>10 Neck Rolls</li>
-                    <li>30 Seconds Chest Opener</li>
-                    <li>10 Torso Twists</li>
-                    <li>1 Minute Deep Squat Hold</li>
-                    <li>20 Wrist Circles</li>
-                    <li>10 Desk Push-ups</li>
-                </ul>
-
-                <h2>Safety First: A Note on Randomization</h2>
-                
-                <p>
-                    While randomization is fun, safety is paramount. The wheel doesn't know your injury history or current energy levels.
-                </p>
-                <ul>
-                    <li><strong>Always Warm Up:</strong> Never spin the wheel cold. Do 5 minutes of dynamic stretching before your first spin.</li>
-                    <li><strong>Form Over Speed:</strong> When the wheel dictates "50 Burpees," it’s tempting to rush. Prioritize technique to prevent injury.</li>
-                    <li><strong>The Veto Rule:</strong> Give yourself one "Veto" card per workout. If the wheel lands on something that causes pain (bad pain, not just muscle burn), use your Veto to spin again without guilt.</li>
-                </ul>
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Fitness doesn't always have to be a serious, rigid pursuit of data and metrics. Sometimes, the best workout is the one that actually happens. <strong>Workout Roulette</strong> injects a sense of playfulness back into movement. It reminds us that our bodies are capable of adapting to chaos and that sweating can actually be a game.
-                </p>
-                <p>
-                    So, clear some space in your living room, open the wheel, and let fate decide your fitness. You might just find that the uncertainty is exactly the motivation you’ve been missing.
-                </p>
-            </div>
+    <p>Repeating the exact same living-room circuit every Tuesday morning drains willpower fast, and scrolling through fitness videos mid-session wastes half your training window. Workout Roulette turns solo sessions, partner workouts, and PE warm-ups into an adaptive bodyweight circuit. It arrives preloaded with eight zero-equipment movements — <strong>45s Core Plank</strong>, <strong>20 Push-Ups</strong>, <strong>15 Jump Squats</strong>, <strong>10 Burpees</strong>, <strong>25 Mountain Climbers</strong>, <strong>15 Lunges per Leg</strong>, <strong>30 Jumping Jacks</strong>, and <strong>20 Bicycle Crunches</strong> — so you can press spin and start moving immediately.</p>
+    <h2>Turning Random Spins into Balanced Conditioning Circuits</h2>
+    <p>Randomness sparks motivation, yet poorly structured randomness can overload a single joint if you hit push-ups three rounds straight. Pairing the wheel's <strong>Remove</strong> workflow with smart movement categories keeps intensity high while protecting form:</p>
+    <ol>
+        <li><strong>Spin a five-minute warm-up before your first round.</strong> Loosen ankles, hips, shoulders, and thoracic spine with light marching, arm circles, and bodyweight squats before landing on explosive moves like 15 Jump Squats or 10 Burpees.</li>
+        <li><strong>Use Remove to build an unbroken EMOM or circuit.</strong> Spin once per minute or work block, complete the landed movement, and click <strong>Remove</strong> in the winner modal so every muscle group in the eight-exercise pool gets worked before anything repeats.</li>
+        <li><strong>Rotate push, lower-body, core, and cardio evenly.</strong> Notice the default list already spans upper push (20 Push-Ups), legs (15 Jump Squats, 15 Lunges per Leg), core stability (45s Core Plank, 20 Bicycle Crunches), and conditioning (10 Burpees, 25 Mountain Climbers, 30 Jumping Jacks).</li>
+    </ol>
+    <h2>Scaling Reps and Impact for Any Fitness Level</h2>
+    <p>Never treat a preloaded rep count as mandatory if form breaks down or your knees feel tender. Customize lines in the <strong>Entries</strong> panel before you start so every slice matches your current conditioning:</p>
+    <ul>
+        <li><strong>Low-impact joint-friendly swaps:</strong> Replace Jump Squats and Burpees with 15 Chair Squats, 10 Step-Back Burpees without the jump, or 20 Glute Bridges to eliminate floor-impact shock.</li>
+        <li><strong>Beginner pacing adjustments:</strong> Change 20 Push-Ups to 10 Incline Push-Ups against a sturdy countertop or wall, and trim 45s Core Plank down to 25s while keeping a braced neutral spine.</li>
+        <li><strong>Advanced equipment upgrades:</strong> If you own kettlebells, pull-up bars, or resistance bands, add lines like 12 Kettlebell Swings, 8 Inverted Rows, or 30s Hollow Body Hold.</li>
+        <li><strong>Double-spin Multi-Wheel intensity:</strong> Open <strong>Multi-Wheel</strong> mode with Exercises on Wheel 1 and Modifiers on Wheel 2 (for instance, &quot;Normal Pace&quot;, &quot;3-Second Negative&quot;, &quot;Half Rest&quot;, or &quot;Add 5 Extra Reps&quot;) for seasoned athletes.</li>
+    </ul>
+    <h2>Hands-Free Training with Voice Announcer and Shortcuts</h2>
+    <p>Nobody enjoys wiping sweaty palms to read a tiny phone screen mid-workout. Open <strong>Settings</strong>, enable <strong>Voice Announcer (TTS)</strong>, choose a clear system voice, and place your laptop or tablet across the mat in <strong>Fullscreen</strong> mode. Whenever a rest interval ends, press Ctrl+Enter on a keyboard (or tap the big center SPIN button) and listen as the speaker announces the next move aloud over your playlist.</p>
+    <h2>How Weekly Roulette Fits Health Guidelines</h2>
+    <p>According to the CDC's physical activity guidelines for adults, accumulating at least 150 minutes of moderate-intensity aerobic movement (or 75 minutes of vigorous activity) plus two days of full-body muscle-strengthening exercises each week delivers broad health benefits. Short ten- to twenty-minute roulette circuits fit easily into busy workdays and count meaningfully toward weekly totals while beating the monotony that causes routines to stall — a mental hurdle closely tied to our guide on <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">overcoming choice fatigue</a>.</p>
+    <h3>Safety and Form Reminder</h3>
+    <p>Always stop immediately if you feel sharp joint pain, dizziness, or chest discomfort, and consult a qualified healthcare professional before starting high-intensity intervals if you are returning from injury or managing a medical condition.</p>
+    <h2>Four Ready-to-Use Workout Lists for Home, Travel, and Partners</h2>
+    <p>Instead of spinning random exercises forever without a goal, paste one of these focused routines into the Entries box depending on your energy and space:</p>
+    <ul>
+        <li><strong>10-Minute Desk-Break Mobility Reset:</strong> Load 30s Cat-Cow Stretch, 15 Bodyweight Good Mornings, 12 Scapular Wall Slides, 30s World's Greatest Stretch, 20 Calf Raises, and 30s Deep Squat Hold for mid-afternoon posture relief.</li>
+        <li><strong>15-Minute Apartment-Friendly No-Jumping Set:</strong> Combine 45s Core Plank, 20 Glute Bridges, 15 Reverse Lunges per Leg, 12 Slow Push-Ups, 20 Dead Bugs, and 30s Wall Sit so downstairs neighbors hear zero impact.</li>
+        <li><strong>20-Minute Core &amp; Upper-Body Finisher:</strong> Spin between 20 Bicycle Crunches, 15 Pike Push-Ups, 30s Side Plank per Side, 15 Diamond or Knee Push-Ups, 20 Bird-Dogs, and 25 Mountain Climbers.</li>
+        <li><strong>Partner I-Go-You-Go Multi-Wheel Duel:</strong> Enable <strong>Multi-Wheel</strong> with Training Partners on Wheel 1 and Conditioning Drills on Wheel 2. Spin both together so the named partner completes the rep target while the other rests, then swap.</li>
+    </ul>
+    <h3>Choosing Work-to-Rest Ratios and Tracking Completed Volume</h3>
+    <p>Pair the spinner with any simple interval timer depending on your conditioning: beginners thrive on thirty seconds of controlled movement followed by thirty seconds of nasal breathing recovery, while seasoned athletes can push forty seconds of work with twenty seconds of transition rest. Before closing your browser tab, open the <strong>Results</strong> tab to tally total spins and record completed push-ups, squats, or planks inside your training log so random sessions still build measurable weekly consistency.</p>
+    <h2>Related Tools</h2>
+    <ul>
+        <li><a href="/tools/music-practice" class="text-indigo-600 hover:underline font-medium">Music Practice Wheel</a> — Apply structured, randomized interval rotations to daily instrument training.</li>
+        <li><a href="/tools/chore-wheel" class="text-indigo-600 hover:underline font-medium">Random Chore Wheel</a> — Gamify household tidying sprints using the same timed-round mindset.</li>
+        <li><a href="/tools/outfit-planner" class="text-indigo-600 hover:underline font-medium">Random Outfit Wheel</a> — Pick gym gear or post-workout casual layers in five seconds flat.</li>
+        <li><a href="/tools/picker-wheel" class="text-indigo-600 hover:underline font-medium">Classic Picker Wheel</a> — Customize stretch routines, recovery yoga flows, or walking routes.</li>
+    </ul>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">CDC — Adult Physical Activity Guidelines</a> — Official weekly aerobic and muscle-strengthening benchmarks for adults.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Bodyweight_exercise" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Bodyweight Exercise</a> — Overview of resistance movements using body mass without gym equipment.</li>
+        <li><a href="https://en.wikipedia.org/wiki/High-intensity_interval_training" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — High-Intensity Interval Training</a> — Background on alternating brief work intervals and recovery bouts.</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1255,31 +794,47 @@
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Workout Roulette Wheel ensure fairness?</span>
+                            <span>Which exercises come preloaded on the Workout Roulette Wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            Eight equipment-free bodyweight moves start on the wheel: 45s Core Plank, 20 Push-Ups, 15 Jump Squats, 10 Burpees, 25 Mountain Climbers, 15 Lunges per Leg, 30 Jumping Jacks, and 20 Bicycle Crunches.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How do I prevent spinning the exact same muscle exercise back to back?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Click Remove in the winner announcement popup as soon as a movement lands. That clears the completed exercise until you finish the rest of the circuit.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>Can the wheel read out the next exercise so I do not touch my screen?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Yes. Open the Settings tab and enable Voice Announcer (TTS). You can also adjust Voice Volume and test the speech voice before starting your warm-up.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can I make this workout low-impact or beginner-friendly?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Edit the Entries textarea to swap high-impact jumps for step-back squats, wall push-ups, glute bridges, or shorter plank timers before you spin.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can I customize reps and equipment movements inside the wheel?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Type any movement, dumbbell rep scheme, stretching hold, or rest break one per line, or import a full weekly training spreadsheet via Import Roster.
                         </div>
                     </div>
                 </div>
@@ -1289,23 +844,24 @@
             <div class="mt-10">
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">More wheels you might like</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <a href="/tools/music-practice" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Music Practice Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Make practice more varied.</span>
-                    </a>
                     <a href="/tools/chore-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Chore Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin the chore wheel to assign household tasks fairly to kids, roommates and family members.</span>
                     </a>
-                    <a href="/tools/outfit-planner" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Outfit Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Tired of staring at your closet?</span>
+                    <a href="/tools/music-practice" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Music Practice Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Make practice more varied.</span>
                     </a>
                     <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Picker Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
                     </a>
+                    <a href="/tools/number-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Number Picker Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin a random number for raffles, classroom turns and games.</span>
+                    </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/family-chore-wheel-fair-task-system" class="text-indigo-600 hover:underline">Family Chore Wheel: A Fair Task System Without Nagging</a> &middot; <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a></p>
             </div>
             <!-- related:end -->
 
@@ -1446,6 +1002,7 @@
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1730,5 +1287,5 @@
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Pizza Topping Wheel – Pizza Night Roulette</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/pizza-toppings">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Pizza Topping Wheel – Pizza Night Roulette">
     <meta property="og:description" content="Turn pizza night into a game. Spin for surprising topping combinations and family-friendly pizza challenges.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/pizza-toppings">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/pizza-toppings_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/pizza-toppings-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Pizza Topping Wheel – Pizza Night Roulette">
     <meta name="twitter:description" content="Turn pizza night into a game. Spin for surprising topping combinations and family-friendly pizza challenges.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/pizza-toppings_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/pizza-toppings-og.jpg">
 
     <!-- Schema.org JSON-LD for Pizza Toppings Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Pizza Toppings Wheel ensure fairness?",
+              "name": "Which pizza toppings are preloaded on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "Twelve popular choices start on the wheel: Pepperoni, Fresh Mushrooms, Italian Sausage, Crispy Bacon, Extra Mozzarella, Black Olives, Bell Peppers, Fresh Basil, Hot Honey Drizzle, Jalapeños, Sweet Pineapple, and Roasted Garlic."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How many toppings should we spin for one pizza?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Three to four toppings is the practical sweet spot. More than four ingredients often release too much moisture during baking and weigh down the crust."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How do I prevent the wheel from picking the same topping twice on one pizza?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "After each winning topping appears, click Remove in the popup modal. That removes it from the current pie's pool before your next spin."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I spin for crust style and sauce along with toppings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Switch to Multi-Wheel mode above the wheel to spin separate wheels for Crust, Sauce, Cheese, and Toppings simultaneously."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do we keep pizza roulette fair for vegetarians or kids?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clear or delete meats and hot chilies from the Entries box before spinning for a vegetarian pie, or spin separate personal flatbreads for each diner."
               }
             }
           ]
@@ -273,20 +168,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +222,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +290,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1046,180 +688,50 @@ Roasted Garlic</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    It’s Friday night. You’ve had a long week at work, the fridge is empty, and the universal signal for relaxation has been lit: <strong>it’s pizza night.</strong> But then, the inevitable question arises, echoing through living rooms across the world: <em>"What toppings should we get?"</em>
-                </p>
-
-                <p>
-                    What should be a simple joy quickly descends into chaos. One person wants meat lovers, another is strictly vegetarian, someone is debating the merits of pineapple (a controversial subject we will get to later), and the indecisive friend keeps saying, "I don't care," while vetoing every single suggestion. This phenomenon is known as <strong>decision fatigue</strong>, and it ruins appetites.
-                </p>
-
-                <p>
-                    Enter the <strong>Pizza Topping Roulette</strong>. By using a tool like <strong>Wheel of Names</strong>, you can outsource the stress of decision-making to the impartial hands of fate. It transforms dinner from a negotiation into a gameshow, injecting excitement, laughter, and a bit of culinary risk-taking into your meal.
-                </p>
-
-                <h2>Why Use a Wheel for Pizza?</h2>
-
-                <p>
-                    Using a random wheel generator for your pizza order isn't just about avoiding arguments; it’s about breaking out of your culinary comfort zone.
-                </p>
-                
-                
-
-
-        <div class="my-8 p-6 rounded-2xl bg-indigo-50/70  border border-indigo-100  text-center flex flex-col items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl mb-3 shadow">💡</div>
-            <h4 class="font-bold text-slate-900  text-base mb-1">Pro Tip for Pizza Toppings Wheel</h4>
-            <p class="text-sm text-slate-600  max-w-xl">Use our interactive wheel pre-configured with these custom choices. Click 'Launch Interactive Wheel' above or below to test different combinations with audio fanfare &amp; confetti!</p>
-        </div>
-    
-
-
-                <p>
-                    Most of us are creatures of habit. We order the same Pepperoni and Mushroom pizza every time because it’s "safe." But the world of pizza toppings is vast and beautiful! Artichokes, feta cheese, hot honey, prosciutto, roasted garlic—these flavors are waiting to be discovered. The wheel forces you to try combinations you would never think of, often leading to the discovery of a new favorite.
-                </p>
-
-                <h2>How to Play: 3 Different Game Modes</h2>
-
-                <p>
-                    There isn't just one way to use the Pizza Wheel. Depending on how adventurous (or hungry) your group is, you can choose from these three popular game modes:
-                </p>
-
-                <h3>Mode 1: The "Chaos Pizza" (For the Brave)</h3>
-                <p>
-                    This is the purest form of Pizza Roulette. You agree to put <em>every</em> available topping on the wheel—yes, even anchovies and jalapeños.
-                </p>
-                <ol>
-                    <li>Load the wheel with all toppings from your local pizzeria's menu.</li>
-                    <li>Spin the wheel <strong>three times</strong>.</li>
-                    <li>Whatever three ingredients land are locked in. No take-backs (unless allergies apply).</li>
-                    <li>Order it and eat it.</li>
-                </ol>
-                <p>
-                    <strong>Why it’s fun:</strong> You might end up with a masterpiece like "Bacon, Pineapple, and Jalapeño" (a sweet and spicy delight) or a confusing mess like "Anchovies, Olives, and Pesto." The anticipation of the spin is half the fun!
-                </p>
-
-                <h3>Mode 2: The "Build-Your-Own" Party (Best for Groups)</h3>
-                <p>
-                    If you are hosting a homemade pizza night where everyone gets their own small dough, this is the perfect icebreaker.
-                </p>
-                <ul>
-                    <li>Prepare bowls of various ingredients in the kitchen.</li>
-                    <li>Each guest must spin the wheel <strong>twice</strong> to determine their two mandatory toppings.</li>
-                    <li>They can choose a third topping of their own free will to balance it out.</li>
-                </ul>
-                <p>
-                    This sparks creativity ("How do I make pickles work on a pizza?") and conversation as guests compare their randomly assigned flavor profiles.
-                </p>
-
-                
-
-                <h3>Mode 3: The "Tie-Breaker" (The Peacekeeper)</h3>
-                <p>
-                    This is for when the group is split down the middle. Half the room wants BBQ Chicken; the other half wants Supreme.
-                </p>
-                <ul>
-                    <li>Put only the 2 or 3 final contenders on the wheel.</li>
-                    <li>Agree that the wheel’s decision is binding and final.</li>
-                    <li>Spin once. Order immediately.</li>
-                </ul>
-                <p>
-                    This eliminates the passive-aggressive "Well, we can get what <em>you</em> want..." comments. It wasn't your decision; it was the wheel's.
-                </p>
-
-                <h2>The Ultimate Topping List to Copy/Paste</h2>
-
-                <p>
-                    Ready to spin? Here is a curated list of toppings you can copy directly into the text box on <a href="/" class="text-indigo-600 hover:underline">wheelofnames-usa.com</a>. We’ve categorized them so you can build specific wheels if you prefer.
-                </p>
-
-                <h3>The Classics</h3>
-                <ul class="grid grid-cols-2 gap-2 text-sm">
-                    <li>Pepperoni</li>
-                    <li>Mushrooms</li>
-                    <li>Extra Cheese</li>
-                    <li>Sausage</li>
-                    <li>Onions</li>
-                    <li>Black Olives</li>
-                    <li>Green Peppers</li>
-                    <li>Bacon</li>
-                </ul>
-
-                <h3>The Gourmet</h3>
-                <ul class="grid grid-cols-2 gap-2 text-sm">
-                    <li>Prosciutto</li>
-                    <li>Goat Cheese</li>
-                    <li>Roasted Red Peppers</li>
-                    <li>Sun-dried Tomatoes</li>
-                    <li>Spinach</li>
-                    <li>Artichoke Hearts</li>
-                    <li>Feta Cheese</li>
-                    <li>Caramelized Onions</li>
-                </ul>
-
-                <h3>The Controversial (Risk Factor High!)</h3>
-                <ul class="grid grid-cols-2 gap-2 text-sm">
-                    <li>Pineapple</li>
-                    <li>Anchovies</li>
-                    <li>Jalapeños</li>
-                    <li>Broccoli</li>
-                    <li>Pickles</li>
-                    <li>BBQ Sauce Swirl</li>
-                    <li>Hot Sauce Drizzle</li>
-                    <li>Tuna (Popular in Europe!)</li>
-                </ul>
-
-                <h2>The "Base" Spin: Don't Forget the Sauce!</h2>
-                
-                <p>
-                    Most people focus on the cheese and meat, but the sauce changes everything. If you really want to shake things up, create a separate wheel just for the base sauce.
-                </p>
-                <ul>
-                    <li><strong>Classic Red:</strong> The safe choice.</li>
-                    <li><strong>White Garlic (Alfredo):</strong> Rich and creamy.</li>
-                    <li><strong>Pesto:</strong> Herby and fresh.</li>
-                    <li><strong>BBQ Base:</strong> Sweet and tangy.</li>
-                    <li><strong>Buffalo Sauce:</strong> Spicy kick.</li>
-                    <li><strong>Olive Oil &amp; Garlic:</strong> Light and crispy.</li>
-                </ul>
-                <p>
-                    Imagine spinning "Pesto Base" followed by "Sausage" and "Feta." That sounds like a restaurant-quality meal you might never have ordered on your own!
-                </p>
-
-                <h2>Overcoming "The Pineapple Debate"</h2>
-
-                <p>
-                    We have to address the elephant in the room: <strong>Pineapple on pizza.</strong>
-                </p>
-                <p>
-                    It ruins friendships. It divides families. But the Pizza Topping Roulette offers a diplomatic solution. If Pineapple is on the wheel, everyone agrees to the "Rules of Engagement" <em>before</em> the spin. If it lands on Pineapple, the anti-pineapple faction must accept their fate (or at least pick it off).
-                </p>
-                <p>
-                    Conversely, you can create a rule where one player gets a <strong>"Veto Card."</strong> If the wheel lands on something truly detestable to the group (like Anchovies for some), the Veto Card can be played to force a re-spin. This keeps the game fun without forcing anyone to eat something they are allergic to or truly hate.
-                </p>
-
-                <h2>Technical Setup Tips</h2>
-
-                <p>
-                    To make your Pizza Roulette night run smoothly on our website:
-                </p>
-                <ol>
-                    <li><strong>Use Full Screen:</strong> If you are casting to a TV, zoom in so everyone can see the options flying by.</li>
-                    <li><strong>Turn Up the Volume:</strong> The sound of the wheel slowing down ("tick... tick... tick...") builds incredible suspense.</li>
-                    <li><strong>Save Your Wheel:</strong> Once you type in your favorite toppings, keep the tab open or save the list in a note on your phone so you can paste it in quickly next Friday.</li>
-                </ol>
-
-                
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Food is meant to be enjoyed, not debated for 45 minutes until everyone is "hangry." The Pizza Topping Roulette brings the joy back to ordering out. It reminds us that low-stakes risks can be fun and that sometimes, the universe (or a JavaScript algorithm) knows exactly what we need to eat.
-                </p>
-                <p>
-                    So next time you reach for the menu, stop. Open <strong>wheelofnames-usa.com</strong>, load up the ingredients, and let the spin decide. Bon appétit!
-                </p>
-            </div>
+    <p>Every pizza order starts amicably and still turns into a ten-minute negotiation over half-and-half toppings, spice tolerance, and whether fruit belongs anywhere near marinara. The Random Pizza Topping Wheel settles the debate by turning custom pie building into a party game. It comes preloaded with twelve crowd-tested ingredients — <strong>Pepperoni</strong>, <strong>Fresh Mushrooms</strong>, <strong>Italian Sausage</strong>, <strong>Crispy Bacon</strong>, <strong>Extra Mozzarella</strong>, <strong>Black Olives</strong>, <strong>Bell Peppers</strong>, <strong>Fresh Basil</strong>, <strong>Hot Honey Drizzle</strong>, <strong>Jalapeños</strong>, <strong>Sweet Pineapple</strong>, and <strong>Roasted Garlic</strong> — giving every slice an equal spin.</p>
+    <h2>How to Play Pizza Roulette Without Ruining Dinner</h2>
+    <p>Pure chaos sounds hilarious until someone accidentally stacks six salty meats and raw vegetables onto one soggy crust. A few simple guardrails keep pizza roulette genuinely delicious whether you are calling a neighborhood pizzeria or stretching dough on a home baking stone:</p>
+    <ol>
+        <li><strong>Cap the pie at three or four spun toppings.</strong> Overloading dough traps steam and prevents the center from crisping. Spin three times for a classic pizzeria balance, clicking <strong>Remove</strong> after each win so a single topping is never picked twice on the same pie.</li>
+        <li><strong>Pre-set dietary rules before the first spin.</strong> Remove pork products, dairy extras, or scorching chilies if anyone at the table avoids them, or designate one <strong>All-Play Pie</strong> and one <strong>Adventure Pie</strong> so picky eaters stay happy.</li>
+        <li><strong>Respect finishing versus baking ingredients.</strong> Delicate toppings like <strong>Fresh Basil</strong> or <strong>Hot Honey Drizzle</strong> go onto the pizza <strong>after</strong> it leaves the oven so leaves do not scorch and sugars do not burn.</li>
+        <li><strong>Pre-cook watery vegetables and raw sausage.</strong> When baking at home, sauté <strong>Fresh Mushrooms</strong> and <strong>Bell Peppers</strong> briefly to drive off excess moisture, and ensure any raw <strong>Italian Sausage</strong> reaches a safe minimum internal temperature according to USDA food-safety guidance.</li>
+    </ol>
+    <h2>Four-Wheel Custom Pie Builder via Multi-Wheel</h2>
+    <p>If you make dough from scratch or order from a build-your-own counter, click <strong>Multi-Wheel</strong> at the top of the stage to spin an entire pizza blueprint in one go:</p>
+    <ul>
+        <li><strong>Wheel 1 — Crust Style:</strong> Neapolitan thin, New York foldable, Detroit pan, sourdough, or gluten-free cauliflower.</li>
+        <li><strong>Wheel 2 — Base Sauce:</strong> Crushed San Marzano tomato, garlic Alfredo white sauce, basil pesto, smoky BBQ, or olive oil and herb.</li>
+        <li><strong>Wheel 3 — Cheese Blend:</strong> Fresh mozzarella, aged provolone, shaved parmesan, ricotta dollops, or dairy-free mozzarella.</li>
+        <li><strong>Wheel 4 — Signature Topping:</strong> Keep the twelve preloaded toppings or narrow them down to what sits in your refrigerator tonight.</li>
+    </ul>
+    <h2>Party Modes and Family Challenges</h2>
+    <h3>The Personal Mini-Pie Bake-Off</h3>
+    <p>Give every family member or dinner guest a personal ball of dough (or pita flatbreads for fast weeknights). Each person gets three spins to assemble their custom mini-pizza, using <strong>Slow Spin Mode</strong> under <strong>Settings</strong> to draw out the suspense when <strong>Jalapeños</strong> or <strong>Sweet Pineapple</strong> starts creeping toward the red pointer.</p>
+    <h3>Taste-Test Bracket Showdown</h3>
+    <p>Settle the eternal pineapple-versus-pepperoni rivalry once and for all by switching to <strong>Tournament Bracket</strong>. Load eight classic regional styles or eight signature combinations, then spin or vote round by round until one undefeated topping combination takes the crown. Export an <strong>Official Certificate of Victory</strong> from the winner popup if you want bragging rights taped to the kitchen fridge.</p>
+    <h3>Fridge-Cleanout Economy Night</h3>
+    <p>Instead of ordering delivery, inventory every leftover veggie, cheese end, and deli cut in the crisper drawer — caramelized onions, artichoke hearts, spinach, pepperoni slices, feta crumbles — and list only what you already own. Spinning turns leftover cleanup into an impromptu kitchen game while cutting food waste.</p>
+    <h2>Pairing Flavor Profiles Like a Pizzaiolo</h2>
+    <p>Notice why the twelve default entries combine so smoothly: they span savory umami (<strong>Fresh Mushrooms</strong>, <strong>Roasted Garlic</strong>), cured richness (<strong>Pepperoni</strong>, <strong>Italian Sausage</strong>, <strong>Crispy Bacon</strong>), brightness and brine (<strong>Black Olives</strong>, <strong>Bell Peppers</strong>, <strong>Fresh Basil</strong>), and contrasting heat-sweetness (<strong>Jalapeños</strong>, <strong>Hot Honey Drizzle</strong>, <strong>Sweet Pineapple</strong>). If two heavy meats land back-to-back, give the third spin a gentle nudge toward freshness by weighting vegetables like &quot;Fresh Basil * 2&quot; or &quot;Bell Peppers * 2&quot;.</p>
+    <h2>Practical Kitchen Tips for Crispy Home-Baked Roulette Pies</h2>
+    <p>Even the best topping spin falls flat if the center slice flops under excess liquid. Keep your homemade bake crisp with three habits used in pizzerias: spread a thin, even layer of sauce instead of ladling thick puddles; grate low-moisture mozzarella yourself rather than using wet pre-shredded bags; and preheat a baking steel or inverted sheet pan at your oven's highest safe setting before sliding the dough onto parchment.</p>
+    <h3>Half-and-Half Compromises for Mixed Tables</h3>
+    <p>Hosting spicy-food fans alongside cautious young eaters? Spin two shared base toppings like <strong>Extra Mozzarella</strong> and <strong>Fresh Mushrooms</strong> across the whole pie, then spin one bold finisher — such as <strong>Jalapeños</strong> or <strong>Hot Honey Drizzle</strong> — reserved strictly for the adventurous half. When guests paste favorite toppings straight out of a group chat into the Entries textarea, switch on <strong>Remove Duplicates</strong> in <strong>Settings</strong> so repeated suggestions stay fairly weighted at one slice each. Outsourcing the topping call eliminates table debates in seconds, much like the strategies in our <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">decision fatigue guide</a>.</p>
+    <h2>Related Tools</h2>
+    <ul>
+        <li><a href="/tools/dinner-decider" class="text-indigo-600 hover:underline font-medium">Dinner Decider Wheel</a> — Still undecided on whether tonight is pizza, tacos, burgers, or Thai curry? Spin cuisine types first.</li>
+        <li><a href="/tools/movie-night" class="text-indigo-600 hover:underline font-medium">Movie Night Wheel</a> — Pick a feature film to enjoy while the pizza finishes baking.</li>
+        <li><a href="/tools/board-game-starter" class="text-indigo-600 hover:underline font-medium">Board Game Starter Wheel</a> — Decide who takes the opening turn once dinner hits the table.</li>
+        <li><a href="/tools/truth-or-dare" class="text-indigo-600 hover:underline font-medium">Truth or Dare Wheel</a> — Keep the party rolling after the last slice disappears.</li>
+    </ul>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">USDA FSIS — Safe Minimum Internal Temperature Chart</a> — Official U.S. food-safety temperatures (such as 160°F for ground pork or Italian sausage) when baking homemade pizzas.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Neapolitan_pizza" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Neapolitan Pizza</a> — Background on traditional dough hydration, crushed tomato sauces, and fresh basil finishing techniques.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Pizza" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Pizza</a> — Overview of regional crust styles and classic topping combinations worldwide.</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1284,31 +796,47 @@ Roasted Garlic</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Pizza Toppings Wheel ensure fairness?</span>
+                            <span>Which pizza toppings are preloaded on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            Twelve popular choices start on the wheel: Pepperoni, Fresh Mushrooms, Italian Sausage, Crispy Bacon, Extra Mozzarella, Black Olives, Bell Peppers, Fresh Basil, Hot Honey Drizzle, Jalapeños, Sweet Pineapple, and Roasted Garlic.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How many toppings should we spin for one pizza?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Three to four toppings is the practical sweet spot. More than four ingredients often release too much moisture during baking and weigh down the crust.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How do I prevent the wheel from picking the same topping twice on one pizza?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            After each winning topping appears, click Remove in the popup modal. That removes it from the current pie's pool before your next spin.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can I spin for crust style and sauce along with toppings?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Switch to Multi-Wheel mode above the wheel to spin separate wheels for Crust, Sauce, Cheese, and Toppings simultaneously.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How do we keep pizza roulette fair for vegetarians or kids?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Clear or delete meats and hot chilies from the Entries box before spinning for a vegetarian pie, or spin separate personal flatbreads for each diner.
                         </div>
                     </div>
                 </div>
@@ -1327,14 +855,15 @@ Roasted Garlic</textarea>
                         <span class="block text-sm text-slate-600 mt-1">End the scrolling paralysis.</span>
                     </a>
                     <a href="/tools/board-game-starter" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Who Goes First Picker Wheel</span>
+                        <span class="block font-bold text-slate-900">Who Goes First Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Stop arguing about who starts!</span>
                     </a>
-                    <a href="/tools/truth-or-dare" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Truth or Dare Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Play Truth or Dare online.</span>
+                    <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Picker Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/how-to-decide-what-to-eat-for-dinner" class="text-indigo-600 hover:underline">How to Decide What to Eat for Dinner Without Arguing</a> &middot; <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a></p>
             </div>
             <!-- related:end -->
 
@@ -1475,6 +1004,7 @@ Roasted Garlic</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1759,5 +1289,5 @@ Roasted Garlic</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

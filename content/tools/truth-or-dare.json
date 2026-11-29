@@ -1,0 +1,127 @@
+{
+  "title": "Truth or Dare Wheel – Online Party Game Spinner",
+  "description": "Play Truth or Dare online. Spin for a question or a dare at sleepovers, parties and icebreakers, and add your own cards.",
+  "blocks": [
+    {
+      "p": "Truth or Dare rarely stalls because players lack enthusiasm — it stalls because nobody wants to be the person inventing spicy questions or goofy dares on the spot while everyone waits in a circle. The Truth or Dare Wheel takes the pressure off the host. It opens with eight balanced party prompts — **Truth: Secret Crush**, **Dare: 15 Pushups**, **Truth: Most Awkward Moment**, **Dare: British Accent**, **Truth: Wildest Dream**, **Dare: Dance with No Music**, **Truth: Biggest Phobia**, and **Dare: Show 5th Photo** — so a group can start playing in seconds and edit cards to fit the crowd."
+    },
+    {
+      "h2": "Setting Group Boundaries Before the First Spin"
+    },
+    {
+      "p": "The best party games keep everyone laughing without crossing personal lines or pushing anyone into uncomfortable stunts. Establishing clear, consent-first house rules takes thirty seconds before you spin and prevents awkward moments later:"
+    },
+    {
+      "ol": [
+        "**Agree on a zero-pressure pass policy.** Give each player one or two no-questions-asked skips per game, or let anyone swap a daring stunt for a harmless forfeit like telling a two-sentence terrible joke.",
+        "**Keep dares physically safe and phone-respectful.** Never include stunts involving driving, dangerous heights, allergens, property damage, or sending real texts from someone else's phone without consent. Keep camera-roll prompts lighthearted — like showing the fifth oldest screenshot or last pet photo.",
+        "**Match card spice to the actual room.** A family game night, a middle-school sleepover, and an adult birthday gathering need completely different decks. Edit the Entries panel together before playing so nobody sees an unwelcome surprise slice."
+      ]
+    },
+    {
+      "h2": "Two-Wheel and Three-Wheel Party Setups via Multi-Wheel"
+    },
+    {
+      "p": "Classic circle play goes clockwise, yet switching to **Multi-Wheel** mode makes group parties and remote video calls far more lively because nobody knows who is up next until the wheels stop:"
+    },
+    {
+      "ul": [
+        "**Wheel 1 — Player Roster:** Add every guest's name so chance selects the next challenger fairly instead of targeting the shyest person in the room twice.",
+        "**Wheel 2 — Truth or Dare Prompt:** Load eight to sixteen tailored Truth and Dare cards, or run two separate prompt wheels if players choose their own category first.",
+        "**Wheel 3 — Point Multiplier or Wildcard:** Add bonus twists like \"Double Points\", \"Pass to Neighbor\", \"Ask Anyone Else\", or \"Partner Dare\" for points-based party scoring."
+      ]
+    },
+    {
+      "h2": "Fresh Prompt Ideas by Audience"
+    },
+    {
+      "h3": "Teen Sleepovers and Family Game Nights"
+    },
+    {
+      "p": "Swap edgy questions for playful theatrical challenges: sing the chorus of a random pop song without background music, hold a plank while naming five breakfast cereals, share the worst haircut you ever received, or explain a favorite childhood toy using only dramatic movie-trailer voiceover."
+    },
+    {
+      "h3": "Clean Coworker and Classroom Icebreakers"
+    },
+    {
+      "p": "Facilitators running remote team socials can trim out physical dares and focus on harmless workplace trivia and storytelling prompts — such as \"Truth: First job you ever worked\", \"Dare: Show your coffee mug on webcam\", or \"Truth: Most underrated productivity shortcut\". Pair it with our [White Elephant gift exchange guide](/blog/white-elephant-gift-exchange-rules) when hosting holiday office socials."
+    },
+    {
+      "h3": "Long-Distance Video Calls"
+    },
+    {
+      "p": "When friends hang out over Discord or FaceTime, click **Fullscreen** and turn on **Voice Announcer (TTS)** alongside **Crystal Chime Bell** or **8-Bit Arcade Blip** sound effects in **Settings**. Screen-sharing the wheel gives distant groups a shared focal point, and clicking **Remove** after each completed card guarantees fresh prompts all evening."
+    },
+    {
+      "h2": "Running a Zero-Repeat Deck"
+    },
+    {
+      "p": "Nothing drains momentum faster than landing on **Dare: British Accent** three times in twenty minutes. Every time a card resolves, press **Remove** inside the winner popup so that slice leaves the active pool. You can verify which cards already played under the **Results** tab, or paste a fresh custom deck via **Import Roster** whenever your stack runs thin."
+    },
+    {
+      "h2": "Game Variations and Atmosphere Controls for Better Parties"
+    },
+    {
+      "p": "Once everyone learns the basic spin-and-answer rhythm, tweaking a few settings or house scoring rules keeps late-night sessions engaging without dragging:"
+    },
+    {
+      "ul": [
+        "**Points-Based Team Relay:** Split guests into pairs and award one point per completed Truth or two points per completed Dare. If someone uses their free skip, the opposing pair scores a bonus point and spins next.",
+        "**Suspenseful Finals with Slow Spin Mode:** Open **Settings**, increase **Spin Duration** to eight or ten seconds, and turn on **Slow Spin Mode** when only three dramatic cards remain on the wheel so the whole circle leans in watching the pointer tick.",
+        "**Custom Win Banners and Party Colors:** Click **Wheel Colors & Custom BG** inside Settings to shift the palette to neon or pastel party hues and change the popup banner from the default heading to a custom line like \"No Backing Out Now\".",
+        "**Lightning Hot-Seat Round:** Set a fifteen-second answer timer on Truth cards so hesitation forces an automatic Dare spin next round."
+      ]
+    },
+    {
+      "h3": "Tailoring Cards for Couples Nights vs. Large House Parties"
+    },
+    {
+      "p": "Two-person date nights work best with reflective conversation starters and low-prop indoor dares — naming an underrated memory from your first trip together, reciting song lyrics dramatically, or cooking tomorrow's breakfast on request. By contrast, rooms with eight or more friends thrive on fast, group-visible moments like **Dare: British Accent** or **Dare: Dance with No Music** that trigger shared laughter within thirty seconds and pass the spotlight smoothly to the next player."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Board Game Starter Wheel](/tools/board-game-starter) — Pick who goes first in party games or rotate between tabletop titles after Truth or Dare.",
+        "[Random Improv Prompt Wheel](/tools/improv-prompts) — Upgrade comedic dares into full two-person acting scenes and theater warm-ups.",
+        "[Yes or No Wheel](/tools/yes-no-picker-wheel) — Settle sudden tie-breakers, dare swaps, or rapid-fire Magic 8-Ball party questions.",
+        "[Secret Santa Wheel](/tools/secret-santa) — Organize group gift swaps once your holiday party circle wraps up."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia — Truth or Dare?",
+      "url": "https://en.wikipedia.org/wiki/Truth_or_dare%3F",
+      "note": "History, cultural variations, and traditional turn-taking formats for the classic party game."
+    },
+    {
+      "label": "Wikipedia — Icebreaker (Facilitation)",
+      "url": "https://en.wikipedia.org/wiki/Icebreaker_(facilitation)",
+      "note": "Facilitation principles for designing welcoming, low-anxiety group prompts and games."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What cards come preloaded on the Truth or Dare Wheel?",
+      "a": "Eight starter prompts load automatically: Truth: Secret Crush, Dare: 15 Pushups, Truth: Most Awkward Moment, Dare: British Accent, Truth: Wildest Dream, Dare: Dance with No Music, Truth: Biggest Phobia, and Dare: Show 5th Photo."
+    },
+    {
+      "q": "Can we keep only Truths or only Dares on the wheel?",
+      "a": "Yes. Open the Entries panel and edit or delete any line so the wheel holds exclusively Truth questions, exclusively Dares, or a custom ratio of both."
+    },
+    {
+      "q": "How do I avoid landing on the same prompt twice?",
+      "a": "Click Remove inside the winner modal right after a player completes their turn. The spent card disappears immediately from the remaining circle."
+    },
+    {
+      "q": "Can one wheel pick the player while another picks the prompt?",
+      "a": "Yes. Switch to Multi-Wheel mode above the wheel stage, put player names on Wheel 1 and Truth or Dare cards on Wheel 2, then press Spin All Wheels."
+    },
+    {
+      "q": "How do we share a custom family-friendly card list before a party?",
+      "a": "Edit your custom prompts in the Entries box and click Share Wheel to generate a link carrying your custom list, or save a TXT file to load via Import Roster."
+    }
+  ]
+}

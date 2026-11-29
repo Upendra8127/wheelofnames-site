@@ -1,24 +1,80 @@
-/* Self-hosted fonts (latin subset) + Tailwind. Build: npm run build:css */
+/* Self-hosted fonts (core Poppins weights 400, 700, 900) + Tailwind. Build: npm run build:css */
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/poppins-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/poppins-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/poppins-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/poppins-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url('/assets/fonts/poppins-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url('/assets/fonts/poppins-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Readable article typography on small screens (tool pages use a page-level .prose block) */
+/* Global Layout & Component Styles (extracted from inline <style> blocks) */
+body { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; touch-action: manipulation; overflow-x: hidden; }
+select option { background-color: #ffffff !important; color: #0f172a !important; }
+textarea { resize: none; }
+
+.wheel-pointer {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
+    z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+}
+@keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
+@keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
+.inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes pulse-success { 0% { transform: scale(1); } 50% { transform: scale(1.015); border-color: #10b981; } 100% { transform: scale(1); } }
+.pulse-success { animation: pulse-success 0.35s ease-out; }
+#wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.use-case-card:hover { transform: translateY(-4px); }
+
+@keyframes spinPulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3); }
+    60% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3); }
+}
+.spin-button:not(.spinning) { animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+.spin-button.spinning { animation: none !important; pointer-events: none; }
+
+@keyframes spinPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 4px 14px rgba(0, 0, 0, 0.25); }
+    50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0), 0 6px 20px rgba(0, 0, 0, 0.35); }
+}
+.spin-btn-pulse:not(.spinning) { animation: spinPulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+.spin-btn-pulse.spinning { animation: none !important; pointer-events: none; }
+
+.hero-wheel-layout {
+    display: grid; grid-template-columns: 1fr 410px; align-items: center;
+    max-width: 1360px; margin-left: auto; margin-right: auto; gap: 2.5rem; width: 100%;
+}
+@media (max-width: 991px) {
+    .hero-wheel-layout { grid-template-columns: 1fr; gap: 2rem; }
+}
+.wheel-stage-wrapper {
+    position: relative; width: 100%; max-width: min(600px, 78vh); aspect-ratio: 1 / 1;
+    margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: center;
+}
+body.zen-mode .wheel-stage-wrapper,
+:fullscreen .wheel-stage-wrapper { max-width: min(720px, 85vh); }
+.studio-card { width: 100%; max-width: 410px; }
+@media (max-width: 991px) { .studio-card { max-width: 100%; } }
+#tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+
+/* Editorial prose typography */
+.prose p { margin-bottom: 1.5rem; line-height: 1.85; color: #334155; font-size: 1.05rem; }
+.prose h2 { font-size: 1.85rem; font-weight: 800; color: #0f172a; margin-top: 2.75rem; margin-bottom: 1.25rem; line-height: 1.3; scroll-margin-top: 2rem; }
+.prose h3 { font-size: 1.4rem; font-weight: 700; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.4; }
+.prose ul { list-style-type: disc; padding-left: 1.75rem; margin-bottom: 1.75rem; color: #475569; }
+.prose ol { list-style-type: decimal; padding-left: 1.75rem; margin-bottom: 1.75rem; color: #475569; }
+.prose li { margin-bottom: 0.75rem; line-height: 1.75; }
+.prose strong { color: #0f172a; font-weight: 700; }
+.prose blockquote { border-left: 4px solid #ff2040; font-style: italic; color: #475569; margin: 1.75rem 0; background: #fff1f2; padding: 1rem 1.25rem; border-radius: 0 0.75rem 0.75rem 0; }
+.prose code { background: #f1f5f9; color: #0f172a; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-size: 0.9em; font-family: ui-monospace, monospace; }
+.prose pre { background: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 1rem; overflow-x: auto; margin: 1.5rem 0; font-size: 0.88rem; }
+.prose pre code { background: transparent; color: inherit; padding: 0; }
+
 @media (max-width: 640px) {
     .prose h2 { font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem; }
     .prose h3 { font-size: 1.25rem; margin-top: 1.5rem; }
     .prose p { font-size: 1rem; line-height: 1.7; margin-bottom: 1.25rem; }
 }
-
-/* Blog articles: visible list markers (Tailwind's reset removes them) */
 article.prose ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0 1.5rem; }
 article.prose ol { list-style: decimal; padding-left: 1.5rem; margin: 1rem 0 1.5rem; }
 article.prose li { margin: 0.5rem 0; padding-left: 0.25rem; }

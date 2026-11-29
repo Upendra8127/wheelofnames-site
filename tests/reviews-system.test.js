@@ -55,12 +55,12 @@ test('Interactive Reviews & Silent Email Dispatch System', async (t) => {
         assert.doesNotThrow(() => new Function(code));
     });
 
-    await t.test('index.html, es, pt, and tools all have #review-modal and reviews.js script', () => {
+    await t.test('index.html, es, pt, and tools all have #review-modal and app bundle (including reviews.js)', () => {
         const pagesToCheck = ['index.html', 'es/index.html', 'pt/index.html', 'tools/classroom-picker.html'];
         for (const p of pagesToCheck) {
             const html = fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
             assert.ok(html.includes('id="review-modal"'), `Page ${p} missing #review-modal`);
-            assert.ok(html.includes('reviews.js?v=3.0.1'), `Page ${p} missing reviews.js script tag`);
+            assert.ok(/app\.bundle\.min\.js|reviews\.js\?v=3\.0\.1/.test(html), `Page ${p} missing app bundle / reviews.js script tag`);
         }
     });
 
@@ -156,7 +156,7 @@ test('Interactive Reviews & Silent Email Dispatch System', async (t) => {
         // 4. Silent Background Email Dispatch
         assert.equal(fetchCalls.length, 1, 'Exactly one background fetch call must be made');
         const call = fetchCalls[0];
-        assert.equal(call.url, 'https://formsubmit.co/ajax/hello@wheelofnames-usa.com', 'Must target formsubmit endpoint for hello@wheelofnames-usa.com');
+        assert.equal(call.url, 'https://formsubmit.co/ajax/upendrayadav8127@gmail.com', 'Must target FormSubmit relay endpoint');
         assert.equal(call.options.method, 'POST');
 
         const payload = JSON.parse(call.options.body);

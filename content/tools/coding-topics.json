@@ -1,0 +1,103 @@
+{
+  "title": "Random Coding Project Wheel – Programming Ideas to Build",
+  "description": "Stuck in tutorial hell? Spin for a random programming project idea, hackathon topic or portfolio piece, then go and build it.",
+  "blocks": [
+    {
+      "p": "Scrolling through hours of walkthrough videos feels productive right up until you open a blank editor and freeze. Self-taught learners and computer science students rarely stall because they lack syntax knowledge; they stall because open-ended freedom invites endless planning, stack switching, and scope creep before a single line gets committed. Real software teams ship because requirements, budgets, and legacy constraints narrow the field. This spinner simulates that practical friction immediately. It opens preloaded with eight concrete engineering disciplines—**REST APIs**, **GraphQL Queries**, **Docker Builds**, **Tailwind Systems**, **React Hooks**, **TypeScript Generics**, **Postgres Indexing**, and **CI/CD Pipelines**—giving you a clear technical focus instead of vague busywork."
+    },
+    {
+      "h2": "Breaking free from passive coding tutorials with strict boundaries"
+    },
+    {
+      "p": "Following step-by-step clones hides the hardest engineering work: choosing data models, troubleshooting undocumented error states, and deciding when an edge case matters. When you hand topic selection to an unbiased wheel spin, you step outside comfortable habits. Landing on **Postgres Indexing** or **TypeScript Generics** forces you to look up documentation, write tiny reproduction tests, and build mental models through friction—the exact troubleshooting loop evaluated in technical interviews and production debugging."
+    },
+    {
+      "h2": "Assembling full-stack project briefs in Multi-Wheel mode"
+    },
+    {
+      "p": "Picking one skill at a time is great for evening practice, yet portfolio builds come alive when stack, product domain, and constraints collide. Switch to **Multi-Wheel (2–4)** at the top of the screen to create a three-column software spec generator:"
+    },
+    {
+      "ol": [
+        "**Wheel 1 — Core Engineering Focus:** Keep the starter technical subjects (`REST APIs`, `Docker Builds`, `TypeScript Generics`, `Postgres Indexing`, `CI/CD Pipelines`) or substitute languages like Go, Rust, Python, or Swift.",
+        "**Wheel 2 — Concrete Application:** Load small, finishable products such as `Webhook Debugger`, `Habit Streak API`, `Expense Splitter`, `Markdown Note Sync`, `Rate Limiter Middleware`, or `Local Transit Tracker`.",
+        "**Wheel 3 — Technical Guardrail:** Add real-world engineering constraints like `Zero Runtime Dependencies`, `Sub-50KB Production Bundle`, `Full Keyboard Navigation`, `100% Automated Unit Tests`, or `Offline-First Browser Storage`."
+      ]
+    },
+    {
+      "p": "Spinning **GraphQL Queries + Expense Splitter + Offline-First Browser Storage** hands you an original weekend build with built-in architectural tension you will never find inside a generic tutorial playlist."
+    },
+    {
+      "h2": "Hackathon theme reveals, study groups, and interview drills"
+    },
+    {
+      "ul": [
+        "**Live hackathon kickoff ceremonies.** Broad themes invite pre-baked side projects. Organizers project the wheel in **Fullscreen** mode with **Snare Drumroll** audio enabled and spin a theme plus constraint live on stage so every team starts from zero at the exact same minute.",
+        "**Mock technical interview roulette.** Load computer science fundamentals (`Sliding Window`, `Topological Sort`, `Trie Autocomplete`, `LRU Cache`, `Binary Search on Answer`, `Idempotent API Design`) into the Entries box, set a twenty-five-minute timer, and click **Remove Winner** after solving each drill.",
+        "**Pair-programming rotation.** Bootcamps and study cohorts can combine random project prompts here with **pair programming** partner draws on the [team picker wheel](/tools/team-picker-wheel) or daily sprint check-ins using the [team stand-ups wheel](/tools/team-standups).",
+        "**Code review and refactor bingo.** List maintenance targets (`Kill Dead Code`, `Add Type Strictness`, `Write Integration Tests`, `Profile Slow SQL Queries`, `Improve Accessibility Labels`) and spin once every Friday afternoon for a focused ninety-minute cleanup."
+      ]
+    },
+    {
+      "h2": "Turning a single spin into a shippable weekend MVP"
+    },
+    {
+      "p": "Treat each spin as a time-boxed spike rather than an unfinished six-month startup. Immediately write down three bare-minimum acceptance criteria, initialize a repository, and build only enough UI or CLI output to prove the chosen topic works end-to-end. For example, if the wheel lands on **Docker Builds**, resist spending four hours tweaking frontend themes; focus strictly on writing a multi-stage Dockerfile, pinning exact base image versions, optimizing layer caching, and verifying container startup in CI."
+    },
+    {
+      "p": "Similarly, landing on **React Hooks** or **Tailwind Systems** works best when scoped around one focused interaction—like an accessible keyboard combobox or a reusable spacing token grid—paired with a concise README documenting trade-offs and edge cases. Commit automated tests before declaring victory, click **Remove Winner** so finished topics retire from the active rotation, and watch the **Results** tab fill up as an eight-week engineering skill roadmap."
+    },
+    {
+      "h2": "Curating custom stacks for different experience levels"
+    },
+    {
+      "p": "Adjust the Entries box to match your current stage instead of spinning frameworks you do not need yet. Early learners get tremendous traction loading focused fundamentals like `Semantic HTML Forms`, `CSS Grid Layouts`, `Fetch Error Handling`, `Array Methods`, and `Local Storage State`, while senior engineers preparing for architecture reviews can swap in `Distributed Rate Limiting`, `Idempotent Webhooks`, `Zero-Downtime Migrations`, and `Observability Tracing`. Keeping **Remove Duplicates** active cleans pasted study roadmaps automatically, and **Share Wheel** lets study partners pull up identical challenge wheels in seconds."
+    },
+    {
+      "p": "Behind the scenes, our wheel selects angles using `crypto.getRandomValues`—a **cryptographically secure pseudorandom number generator**—which you can inspect live on our [10,000-spin randomness audit](/randomness-audit) or study further in our [PRNG vs CSPRNG technical guide](/blog/prng-vs-csprng-randomness-guide). Need structured practice ideas outside software? Try the [music practice wheel](/tools/music-practice) or run sprint check-ins with our [gamified agile standup guide](/blog/gamification-agile-team-standups)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Hackathon",
+      "url": "https://en.wikipedia.org/wiki/Hackathon",
+      "note": "Time-boxed collaborative software building and constraint-driven prototyping formats"
+    },
+    {
+      "label": "Wikipedia: Pair programming",
+      "url": "https://en.wikipedia.org/wiki/Pair_programming",
+      "note": "Driver-navigator coding workflows suited to rotating topic sprints"
+    },
+    {
+      "label": "Wikipedia: Cryptographically secure pseudorandom number generator",
+      "url": "https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator",
+      "note": "Technical foundation behind unbiased browser randomness via crypto.getRandomValues"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which programming topics come preloaded on the Coding Topics wheel?",
+      "a": "The starter list holds eight modern development skills: REST APIs, GraphQL Queries, Docker Builds, Tailwind Systems, React Hooks, TypeScript Generics, Postgres Indexing, and CI/CD Pipelines."
+    },
+    {
+      "q": "How do I generate a full project idea instead of just one technology?",
+      "a": "Click Multi-Wheel above the canvas to run two or three dials together: put technologies on Wheel 1, small app ideas on Wheel 2, and technical constraints like Zero Dependencies or Offline Storage on Wheel 3."
+    },
+    {
+      "q": "Can I import my own LeetCode or system-design study sheet?",
+      "a": "Yes. Paste a line-separated study list directly into the Entries textarea or upload a TXT or CSV file via Import Roster, then click Remove Winner after solving each topic."
+    },
+    {
+      "q": "Is this wheel useful for organizing live hackathons?",
+      "a": "Yes. Organizers use Fullscreen mode and the Snare Drumroll sound theme to reveal hackathon prompts or wild-card constraints live at kickoff so teams build fresh concepts."
+    },
+    {
+      "q": "How do I share a curated project challenge list with a bootcamp cohort?",
+      "a": "Customize the Entries panel and click Share Wheel to copy a direct link preloaded with your cohort's topics, ready to paste into Slack, Discord, or a syllabus."
+    },
+    {
+      "q": "Does the wheel balance randomness across all coding topics?",
+      "a": "Yes. Every topic claims an identical angular wedge, and the final landing angle is drawn through crypto.getRandomValues so no entry is favored."
+    }
+  ]
+}

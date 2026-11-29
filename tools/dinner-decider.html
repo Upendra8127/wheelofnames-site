@@ -1,24 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <title>Dinner Decider Wheel – What Should We Eat Tonight?</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/dinner-decider">
@@ -30,112 +18,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -149,18 +31,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Dinner Decider Wheel – What Should We Eat Tonight?">
     <meta property="og:description" content="Cannot agree on dinner? Spin the wheel to pick pizza, sushi, tacos, burgers or takeout, or add your own favourites to the list.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/dinner-decider">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/dinner-decider_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/dinner-decider-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dinner Decider Wheel – What Should We Eat Tonight?">
     <meta name="twitter:description" content="Cannot agree on dinner? Spin the wheel to pick pizza, sushi, tacos, burgers or takeout, or add your own favourites to the list.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/dinner-decider_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/dinner-decider-og.jpg">
 
     <!-- Schema.org JSON-LD for Dinner Decider Wheel -->
     <script type="application/ld+json">
@@ -242,26 +124,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Dinner Decider Wheel ensure fairness?",
+              "name": "What meals are preloaded on the Dinner Decider wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "The starter list loads nine popular dinner choices: Artisan Pizza, Street Tacos, Smash Burgers, Fresh Sushi, Thai Red Curry, Italian Pasta, BBQ Pulled Pork, Chicken Tikka, and Chipotle Bowl."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "What if someone really does not want the dish the wheel lands on?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Use a pre-agreed One-Veto rule: allow one veto per dinner decision, click Remove Winner to take that rejected option off the dial, and spin once more from the remaining meals."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "Can I save a custom list of our local restaurants and home recipes?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Yes. Type or paste your own meals one per line in the Entries box, then click Share Wheel to generate a bookmarkable link loaded with your household's exact dinner list."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I use this wheel to plan five weekday meals at once?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter ten to twelve weekday recipes, spin five times in a row while clicking Remove Winner after each selection, and read your full Monday-through-Friday schedule from the Results tab."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we favor home-cooked dinners over takeout on weekdays?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Turn off Remove Duplicates in Settings and list home recipes twice while listing takeout once, giving cooking at home twice the slice coverage without removing the fun of a surprise takeout win."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can a large group vote on dinner using the wheel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Let everyone add two restaurants to the Entries list, then switch to Tournament Bracket mode at the top of the screen for a quick multi-round knockout bracket."
               }
             }
           ]
@@ -269,20 +175,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -328,219 +229,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -608,43 +297,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1039,146 +692,36 @@ Chipotle Bowl</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    It is 6:30 PM. You are hungry, tired, and staring blankly into the refrigerator. Your partner, roommate, or family member asks the most dreaded question of the modern age: <strong>"What do you want for dinner?"</strong>
-                </p>
-
-                <p>
-                    You reply, "I don't know, what do <em>you</em> want?" They shrug. "I'm fine with anything." But when you suggest Italian, they say they had pasta for lunch. You suggest tacos, and they say they aren't in the mood for spicy food. Thirty minutes later, you are both "hangry" (hungry + angry), frustrated, and still haven't decided.
-                </p>
-
-                <p>
-                    This scenario plays out in millions of households every single night. We live in an era of culinary abundance, with endless delivery apps, grocery options, and restaurant choices at our fingertips. Yet, somehow, this abundance makes choosing harder, not easier.
-                </p>
-
-                
-
-                <p>
-                    This is where the <strong>Dinner Decider</strong>—powered by <strong>Wheel of Names</strong>—saves the day. By outsourcing the decision to a random wheel, you eliminate the mental burden of choosing, prevent arguments, and inject a little bit of fun into mealtime.
-                </p>
-
-                <h2>The Psychology of "Decision Fatigue"</h2>
-                
-                <p>
-                    Why is picking a restaurant so hard? Psychologists call this the <strong>Paradox of Choice</strong>. When we have too many options, our brains become overwhelmed. We fear making the "wrong" choice (e.g., ordering a pizza that turns out to be mediocre when the sushi might have been amazing). This anxiety leads to <em>decision paralysis</em>.
-                </p>
-                
-                <p>
-                    Furthermore, by the end of the day, most people suffer from <strong>decision fatigue</strong>. You have spent all day making choices at work, in traffic, and with your finances. Your brain's "executive function" fuel tank is empty. The Dinner Decider works because it removes the responsibility. You aren't choosing; fate is choosing for you.
-                </p>
-
-                <h2>How to Set Up Your Ultimate Food Wheel</h2>
-                
-                <p>
-                    Ready to end the debate? Setting up your Dinner Decider is simple, but the strategy you use depends on <em>why</em> you can't decide. Here are three different ways to configure your wheel:
-                </p>
-
-                <h3>Strategy 1: The "Cuisine" Wheel (Broad Strokes)</h3>
-                <p>
-                    Use this when you have no idea where to start. Instead of specific restaurants, list broad categories. This helps narrow the field without forcing a specific venue immediately.
-                </p>
-                <ul>
-                    <li>Italian (Pasta/Pizza)</li>
-                    <li>Mexican (Tacos/Burritos)</li>
-                    <li>Asian (Sushi/Thai/Chinese)</li>
-                    <li>American (Burgers/Steak)</li>
-                    <li>Healthy (Salads/Wraps)</li>
-                    <li>Breakfast for Dinner</li>
-                </ul>
-
-                <h3>Strategy 2: The "Specific Venue" Wheel (The Final Showdown)</h3>
-                <p>
-                    Use this when you have a shortlist but can't pull the trigger. Maybe you and your partner have narrowed it down to three places. Put those specific names on the wheel.
-                </p>
-                <ul>
-                    <li>Joe's Pizza Palace</li>
-                    <li>The Sushi Spot</li>
-                    <li>Burger Barn</li>
-                    <li>Downtown Tacos</li>
-                </ul>
-
-                <h3>Strategy 3: The "Cook vs. Order" Wheel (Budget Saver)</h3>
-                <p>
-                    This is great for saving money. If you are tempted to order takeout but know you have food in the fridge, let the wheel be the impartial judge.
-                </p>
-                <ul>
-                    <li>Order Takeout 🥡</li>
-                    <li>Cook Pasta at Home 🍝</li>
-                    <li>Make a Sandwich 🥪</li>
-                    <li>Leftovers Night 🥡</li>
-                </ul>
-
-                
-
-                <h2>The "Veto Rule": How to keep it Fair</h2>
-                
-                <p>
-                    Sometimes, the wheel lands on "Sushi," and you immediately feel a pang of disappointment. Believe it or not, this is actually a good thing! The wheel has just revealed your true preference.
-                </p>
-                
-                <p>
-                    To make this work for couples or groups, implementing the <strong>"Spin Twice, Veto Once"</strong> rule is highly effective:
-                </p>
-                <ol>
-                    <li><strong>Spin the wheel.</strong> Let's say it lands on "Indian Food."</li>
-                    <li><strong>The Veto:</strong> If <em>anyone</em> in the group absolutely cannot stomach Indian food right now, they can use their one "Veto."</li>
-                    <li><strong>Respin:</strong> If a veto is used, you remove "Indian Food" and spin again. The result of the second spin is final. No arguments allowed.</li>
-                </ol>
-                <p>
-                    This method ensures that nobody is forced to eat something they despise, but it prevents endless deliberation.
-                </p>
-
-                <h2>Creative Dinner Games with the Wheel</h2>
-                
-                <p>
-                    The Dinner Decider isn't just for avoiding arguments; it can turn mealtime into an adventure. Here are a few creative games you can play:
-                </p>
-
-                <h3>1. "Mystery Takeout"</h3>
-                <p>
-                    List 6 restaurants on the wheel. Spin it. You <em>must</em> order from that place, but here is the twist: use the wheel again to pick the menu item number (e.g., "Item #12"). You order whatever the wheel chooses. It’s a fun way to try new dishes you would never pick yourself.
-                </p>
-
-                <h3>2. "Pantry Chopped"</h3>
-                <p>
-                    For the home cooks! List 5 random ingredients you have in your kitchen (e.g., "Rice," "Canned Beans," "Eggs," "Frozen Spinach," "Cheese"). Spin the wheel to select three of them. Your challenge is to cook a meal using those three ingredients. It sparks creativity and reduces food waste.
-                </p>
-
-                <h3>3. The "Who Pays?" Spin</h3>
-                <p>
-                    Dining out with friends? Put everyone’s name on the wheel. Spin it at the end of the meal. The winner... pays the tip? Or maybe the winner <em>doesn't</em> have to pay? You decide the stakes! (Just make sure everyone agrees beforehand).
-                </p>
-
-                <h2>Why This is Better Than a Coin Flip</h2>
-                
-                <p>
-                    You might ask, "Why not just flip a coin?" A coin only offers two options. The Dinner Decider allows for unlimited options. Whether you are choosing between 50 fast-food chains or just three local bistros, the wheel scales to your needs.
-                </p>
-                
-                <p>
-                    Additionally, the visual aspect of the wheel builds anticipation. Watching the wheel slow down, clicking past "Pizza" and landing on "Salad," creates a moment of shared suspense that a coin flip just can't match.
-                </p>
-
-                <h2>Advanced Tip: Weighting Your Options</h2>
-                
-                <p>
-                    Do you secretly want Pizza, but want to appear open to other options? Here is a pro tip: <strong>add "Pizza" to the list three times</strong> and the other options only once.
-                </p>
-                <p>
-                    Technically, it's cheating. But practically? It's just tilting the odds in favor of happiness. If the wheel <em>still</em> lands on "Salad" despite the odds, then maybe it was simply meant to be.
-                </p>
-
-                
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Food is meant to be enjoyed, not debated. The Dinner Decider brings the joy back to mealtime by removing the stress of selection. It works for indecisive couples, busy families, and adventurous eaters alike.
-                </p>
-                <p>
-                    So the next time you hear those four dreaded words—"What should we eat?"—don't sigh. Just pull out your phone, load up <strong>Wheel of Names</strong>, and let fate decide your flavor. Bon appétit!
-                </p>
-            </div>
+    <p>At six-thirty on a busy weeknight, nobody in the kitchen wants to debate restaurant menus for forty minutes while blood sugar drops. Asking what everyone feels like eating almost always loops back to polite shrugs followed by quiet vetoes of every concrete suggestion. Outsourcing supper to a neutral dial skips the circular polite standoff and gets food on the table faster. Right away, the wheel opens with nine crowd-pleasing favorites—<strong>Artisan Pizza</strong>, <strong>Street Tacos</strong>, <strong>Smash Burgers</strong>, <strong>Fresh Sushi</strong>, <strong>Thai Red Curry</strong>, <strong>Italian Pasta</strong>, <strong>BBQ Pulled Pork</strong>, <strong>Chicken Tikka</strong>, and <strong>Chipotle Bowl</strong>—and updates live whenever you add neighborhood spots or pantry meals.</p>
+    <h2>Why late-evening hunger collides with menu overload</h2>
+    <p>After eight hours of workplace messages, errands, and traffic, your brain hits <strong>decision fatigue</strong> right as delivery apps present eighty competing storefronts with hundreds of dishes each. When every dinner option sits in front of you simultaneously, fear of ordering an underwhelming meal slows choices to a crawl. Narrowing tonight's field down to five to nine genuinely acceptable dinners before spinning cuts out scrolling paralysis while leaving everyone satisfied with the winner.</p>
+    <h2>Four household dinner setups worth keeping bookmarked</h2>
+    <ul>
+        <li><strong>Neighborhood takeout shortlist.</strong> Replace broad cuisines with your household's actual go-to spots—include travel time or delivery minimums right in the label (`Ramen Shop - 20 min`, `Taco Truck`, `Corner Thai`, `Brick Oven Pizza`) so every winning slice translates straight into an order.</li>
+        <li><strong>Weeknight fridge-clearing cook-at-home wheel.</strong> Load realistic thirty-minute recipes you actually keep ingredients for (`Sheet-Pan Fajitas`, `Garlic Butter Pasta`, `Veggie Fried Rice`, `Black Bean Quesadillas`, `Breakfast Eggs &amp; Toast`) so the dial steers you away from expensive impulse delivery.</li>
+        <li><strong>Budget vs splurge weighted odds.</strong> Keep <strong>Remove Duplicates</strong> switched off inside Settings, then enter a home-cooked staple two or three times alongside one `Friday Takeout Splurge` line so takeout stays possible without dominating weeknights.</li>
+        <li><strong>Two-wheel dinner plus entertainment pairing.</strong> Open <strong>Multi-Wheel</strong> mode at the top of the stage to put supper options on Wheel 1 and evening activities (`Watch a Movie`, `Board Game`, `Evening Walk`, `Cook Together`) on Wheel 2.</li>
+    </ul>
+    <h2>Fair veto rules and tournament brackets for hungry groups</h2>
+    <p>Sometimes the pointer slows down over <strong>Fresh Sushi</strong> and half the couch instantly realizes sushi sounds wrong tonight. That mild recoil is actually helpful—the dial just surfaced an unspoken preference faster than twenty minutes of guessing.</p>
+    <ol>
+        <li><strong>Agree on the One-Veto protocol before spinning.</strong> Each person at the table gets a single veto per evening. If someone vetoes the first winner, click <strong>Remove Winner</strong> immediately so that dish leaves the dial and spin once more; the second winner stands with zero further debate.</li>
+        <li><strong>Elimination showdown for big friend groups.</strong> Have four friends or roommates contribute two contenders each into the Entries box, then click <strong>Tournament Bracket</strong> mode to run quick head-to-head votes or sudden-death spins down to one undefeated supper champion.</li>
+        <li><strong>Sunday five-minute weekly menu builder.</strong> Load ten favorite weeknight dinners on Sunday afternoon, spin five times while clicking <strong>Remove Winner</strong> after every match, and copy your Monday-through-Friday meal plan straight out of the <strong>Results</strong> tab before writing your grocery list.</li>
+    </ol>
+    <h2>Keeping dietary needs and shared favorites organized</h2>
+    <p>Mixed households—vegetarian plus omnivore, gluten-free, or spice-sensitive—work smoothly when you spin only places or recipes where every eater has a clear plate on the menu. Keep separate plain-text lists on your phone for `Quick 20-Min Weeknights`, `Date-Night Sit-Downs`, and `Late-Night Takeout` so uploading via <strong>Import Roster</strong> takes two taps. Once you build a clean, allergy-safe family dinner list, click <strong>Share Wheel</strong> to save a direct URL in your household group text so whoever gets home first can spin without retyping anything.</p>
+    <h2>Turning leftovers and pantry staples into zero-cost wins</h2>
+    <p>A surprisingly effective way to trim monthly grocery bills is creating a dedicated `Clean Out the Pantry` wheel whenever Thursday arrives with stray vegetables, half-used rice bags, and leftover roasted chicken. List quick rescue templates—<strong>Frittata with Fridge Veggies</strong>, <strong>Loaded Baked Potatoes</strong>, <strong>Crispy Fried Rice</strong>, <strong>Quesadilla Clean-Out</strong>, <strong>Pantry Chickpea Curry</strong>, and <strong>Tomato Soup &amp; Melts</strong>—then let one fast spin settle supper using ingredients already paid for.</p>
+    <p>When friends visit for a weekend, turn <strong>Voice Announcer</strong> on in Settings alongside <strong>Casino Reel</strong> audio and cast the dial onto a kitchen tablet so everyone hears tonight's call together while pouring drinks. Keeping <strong>Remove Duplicates</strong> active whenever multiple guests paste suggestions prevents popular spots from accidentally hijacking extra slices unless the group deliberately agrees to weight them.</p>
+    <p>Want even more evening variety? Customize crust ideas on the <a href="/tools/pizza-toppings" class="text-indigo-600 hover:underline font-medium">pizza toppings wheel</a>, pick tonight's screen time on the <a href="/tools/movie-night" class="text-indigo-600 hover:underline font-medium">movie night wheel</a>, plan weekend outings with the <a href="/tools/date-picker-wheel" class="text-indigo-600 hover:underline font-medium">date picker wheel</a>, or explore how small random choices preserve willpower in our guide to <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">decision fatigue and choice overload</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Decision_fatigue" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Decision fatigue</a> — Psychological research explaining why end-of-day mental exhaustion makes routine food choices harder</li>
+        <li><a href="https://en.wikipedia.org/wiki/Meal_preparation" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Meal preparation</a> — Benefits of batching and pre-planning weeknight menus ahead of busy evenings</li>
+        <li><a href="https://en.wikipedia.org/wiki/Take-out" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Take-out</a> — History and everyday logistics of restaurant delivery and carryout dining</li>
+    </ul>
+</div>
             
         
             
@@ -1261,31 +804,56 @@ Chipotle Bowl</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Dinner Decider Wheel ensure fairness?</span>
+                            <span>What meals are preloaded on the Dinner Decider wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            The starter list loads nine popular dinner choices: Artisan Pizza, Street Tacos, Smash Burgers, Fresh Sushi, Thai Red Curry, Italian Pasta, BBQ Pulled Pork, Chicken Tikka, and Chipotle Bowl.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>What if someone really does not want the dish the wheel lands on?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Use a pre-agreed One-Veto rule: allow one veto per dinner decision, click Remove Winner to take that rejected option off the dial, and spin once more from the remaining meals.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>Can I save a custom list of our local restaurants and home recipes?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Yes. Type or paste your own meals one per line in the Entries box, then click Share Wheel to generate a bookmarkable link loaded with your household's exact dinner list.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How can I use this wheel to plan five weekday meals at once?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Enter ten to twelve weekday recipes, spin five times in a row while clicking Remove Winner after each selection, and read your full Monday-through-Friday schedule from the Results tab.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can we favor home-cooked dinners over takeout on weekdays?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Turn off Remove Duplicates in Settings and list home recipes twice while listing takeout once, giving cooking at home twice the slice coverage without removing the fun of a surprise takeout win.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can a large group vote on dinner using the wheel?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Let everyone add two restaurants to the Entries list, then switch to Tournament Bracket mode at the top of the screen for a quick multi-round knockout bracket.
                         </div>
                     </div>
                 </div>
@@ -1303,16 +871,16 @@ Chipotle Bowl</textarea>
                         <span class="block font-bold text-slate-900">Movie Night Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">End the scrolling paralysis.</span>
                     </a>
-                    <a href="/tools/date-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Date Night Idea Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Cannot decide what to do tonight?</span>
+                    <a href="/tools/yes-no-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Yes or No Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin the yes or no wheel for a quick answer to small decisions.</span>
                     </a>
                     <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Picker Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
                     </a>
                 </div>
-                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a></p>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/how-to-decide-what-to-eat-for-dinner" class="text-indigo-600 hover:underline">How to Decide What to Eat for Dinner Without Arguing</a> &middot; <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a> &middot; <a href="/blog/family-chore-wheel-fair-task-system" class="text-indigo-600 hover:underline">Family Chore Wheel: A Fair Task System Without Nagging</a></p>
             </div>
             <!-- related:end -->
 
@@ -1453,6 +1021,7 @@ Chipotle Bowl</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1737,5 +1306,5 @@ Chipotle Bowl</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

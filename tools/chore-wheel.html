@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Chore Wheel – Fair Chore Picker for Families</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/chore-wheel">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Chore Wheel – Fair Chore Picker for Families">
     <meta property="og:description" content="Spin the chore wheel to assign household tasks fairly to kids, roommates and family members. Edit the task list and remove chores as they get done.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/chore-wheel">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/chore-wheel_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/chore-wheel-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Chore Wheel – Fair Chore Picker for Families">
     <meta name="twitter:description" content="Spin the chore wheel to assign household tasks fairly to kids, roommates and family members. Edit the task list and remove chores as they get done.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/chore-wheel_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/chore-wheel-og.jpg">
 
     <!-- Schema.org JSON-LD for Chore Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Chore Wheel ensure fairness?",
+              "name": "Which household tasks come preloaded on the chore wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "The starter list loads eight common chores: Wash Dishes, Take Out Trash, Vacuum Living Room, Wipe Counters, Mop Kitchen Floor, Clean Bathroom, Fold Laundry, and Water Houseplants. Edit or replace any item directly in the Entries panel."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How do I prevent one person from getting all the hardest chores?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Separate chores by effort level—run one spin cycle for longer tasks like mopping and bathroom cleaning, then a second spin cycle for quick five-minute jobs like wiping counters and watering plants."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "Can we assign both a person and a chore in a single click?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Yes. Switch to Multi-Wheel mode above the canvas, enter family or roommate names on Wheel 1 and chores on Wheel 2, and spin both dials together."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the Remove Winner button help during family cleanups?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Once a task or family member is drawn, clicking Remove Winner takes that entry off the wheel immediately so chores are never assigned twice and everyone sees remaining jobs shrink."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the best way to save our household's custom chore list?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click Share Wheel under the Entries textarea to copy a link encoded with your custom task list, then pin or bookmark that URL in your family or roommate chat."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we keep track of who completed chores during the week?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every spin result is recorded chronologically inside the Results tab during your browser session, making it easy to screenshot or read off assigned tasks."
               }
             }
           ]
@@ -273,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1042,123 +692,34 @@ Water Houseplants</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    It is a scene that plays out in homes across the world every single evening: a sink full of soaking dishes, an overflowing trash can, and a group of people—whether family members, partners, or roommates—staring at each other, waiting for someone else to blink. The question "Who is going to clean this up?" is perhaps the most common source of low-grade friction in shared living spaces.
-                </p>
-
-                <p>
-                    Household chores are rarely evenly distributed. In families, the "mental load" often falls disproportionately on one parent, leading to nagging and resentment. In roommate situations, the person with the lowest tolerance for mess ends up doing everything, while others coast. The <strong>Chore Wheel</strong>, powered by tools like <strong>Wheel of Names</strong>, offers a modern, psychological hack to solve this age-old problem. By turning chore assignment into a game of chance, you can remove the conflict, eliminate the nagging, and actually make cleaning (somewhat) fun.
-                </p>
-
-                
-
-                <h2>Why Traditional Chore Charts Fail</h2>
-                
-                <p>
-                    Most of us have tried the traditional paper "Chore Chart" stuck to the fridge. It usually starts well. You draw grid lines, assign "Monday: Dishes" to one person and "Tuesday: Trash" to another. But within two weeks, the chart is ignored. Why?
-                </p>
-                <ul>
-                    <li><strong>Rigidity:</strong> Life happens. If someone works late on their "Dish Night," the system breaks down.</li>
-                    <li><strong>Monotony:</strong> Doing the exact same task on the exact same day every week feels like a sentence, not a contribution.</li>
-                    <li><strong>Lack of Engagement:</strong> A static piece of paper has no urgency. It’s easy to walk past a fridge magnet; it’s much harder to ignore a digital wheel spinning in real-time on the living room TV.</li>
-                </ul>
-
-                <h2>The Psychology of the Chore Wheel</h2>
-
-                <p>
-                    The Chore Wheel works because it shifts the authority figure. When a parent or a head roommate assigns a task, it feels like an order. This can trigger oppositional behavior, especially in teenagers (and let's be honest, many adults).
-                </p>
-                <p>
-                    However, when a <strong>random wheel</strong> assigns the task, there is no one to argue with. The algorithm is neutral. It didn't pick you because it's mad at you; it picked you because of probability. This phenomenon, known as "externalizing the decision," drastically reduces interpersonal tension. Furthermore, the element of randomness introduces <strong>gamification</strong>. The split-second of suspense—"Will it land on 'Vacuuming' or 'Clean the Bathroom'?"—triggers a small dopamine response that makes the process engaging rather than dreadful.
-                </p>
-
-                <h2>Method 1: The "Who Does It?" Spin</h2>
-
-                <p>
-                    This is the most common method, perfect for daily tasks that must be done immediately, like doing the dishes after dinner.
-                </p>
-                <ol>
-                    <li><strong>Setup:</strong> Enter the names of all household members into the wheel at <a href="/" class="text-indigo-600 hover:underline">wheelofnames-usa.com</a>.</li>
-                    <li><strong>The Scenario:</strong> Dinner is finished. The table is messy.</li>
-                    <li><strong>The Spin:</strong> Bring up the wheel on your phone or cast it to the TV. Spin it once.</li>
-                    <li><strong>The Rule:</strong> Whoever the wheel lands on clears the table. If you want to make it fairer, spin for three roles: Washer, Dryer, and Put-Awayer.</li>
-                </ol>
-                <p>
-                    <em>Pro Tip:</em> Use the "Remove Winner" feature. If Mom does the dishes on Monday, remove her name from the wheel for Tuesday. This guarantees that over the course of the week, everyone contributes evenly.
-                </p>
-
-                <h2>Method 2: The "Task Roulette" Spin</h2>
-
-                <p>
-                    This method is better for weekly deep-cleaning sessions, often called "Power Hours" or "Saturday Morning Cleans." Instead of names, you put <strong>tasks</strong> on the wheel.
-                </p>
-                <p>
-                    <strong>Example Wheel Entries:</strong>
-                </p>
-                <ul>
-                    <li>Scrub the Toilet</li>
-                    <li>Vacuum the Living Room</li>
-                    <li>Mop the Kitchen Floor</li>
-                    <li>Wipe Down Mirrors</li>
-                    <li>Dust the Blinds</li>
-                    <li>Take Out All Trash</li>
-                </ul>
-                <p>
-                    Gather the family. Each person walks up to the screen and spins to see what their "Mission" is for the hour. This adds an element of luck—someone might get the easy task (Dusting), while someone else gets the hard task (Toilet). Because it’s luck-based, the resentment is minimized. You can even add a "Wildcard" or "Free Pass" slice to the wheel to raise the stakes!
-                </p>
-
-                <h2>Age-Appropriate Chores for the Wheel</h2>
-
-                <p>
-                    If you are using this with children, it is vital to ensure the tasks on the wheel match their ability. Setting a child up to fail creates frustration. Here is a quick guide to populating your wheel:
-                </p>
-
-                
-
-                <ul>
-                    <li><strong>Ages 3-5:</strong> Put away toys, put dirty clothes in the hamper, dust low surfaces (give them a sock on their hand!), match socks.</li>
-                    <li><strong>Ages 6-9:</strong> Set the table, sweep the porch, fold towels, empty small trash cans, feed pets.</li>
-                    <li><strong>Ages 10-13:</strong> Load/unload dishwasher, vacuum, clean mirrors, fold laundry, take trash to the curb.</li>
-                    <li><strong>Ages 14+:</strong> Mow the lawn, clean bathrooms, cook a simple meal, wash the car, laundry (start to finish).</li>
-                </ul>
-
-                <h2>A Survival Tool for Roommates</h2>
-
-                <p>
-                    For university students or young professionals sharing an apartment, cleanliness is the #1 cause of broken leases. Passive-aggressive sticky notes ("Please wash your bowl :)") rarely work.
-                </p>
-                <p>
-                    We recommend a weekly "Wheel Spin Sunday." Order pizza, sit in the living room, and spin the wheel to assign the coming week's duties.
-                </p>
-                <p>
-                    <strong>The "Gross Tax" Rule:</strong>
-                    In roommate situations, no one wants to do the grossest chores (unclogging the drain, cleaning the litter box, taking out the compost). Create a separate "High Stakes Wheel" just for these tasks. Seeing the wheel slowly tick past "Clean the Fridge Mold" and land on "Safe" is genuinely thrilling.
-                </p>
-
-                <h2>Implementing Rewards (The Carrot vs. The Stick)</h2>
-
-                <p>
-                    The Chore Wheel doesn't just have to be about work. You can use it to dispense rewards after the work is done. Once the house is clean, load a new list into the wheel:
-                </p>
-                <ul>
-                    <li>Pick the Friday Movie</li>
-                    <li>Choose Tonight's Takeout Restaurant</li>
-                    <li>Get out of Dish Duty next time</li>
-                    <li>Extra hour of Screen Time</li>
-                </ul>
-                <p>
-                    This closes the loop. The brain associates the labor of cleaning not just with a tidy house, but with the excitement of a potential win immediately after.
-                </p>
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Technology doesn't always have to isolate us; sometimes, it can help us live together better. The Chore Wheel transforms a source of tension into a neutral, randomized, and interactive event. It creates a transparent system where everyone knows the rules and everyone takes a turn.
-                </p>
-                <p>
-                    So, stop arguing about whose turn it is to scrub the pan. Load up <strong>Wheel of Names</strong>, gather the household, and let fate decide.
-                </p>
-            </div>
+    <p>Sharing a home rarely breaks down over grand disagreements; it frays over an overflowing kitchen sink at nine in the evening. Most conflicts around housework stem less from laziness than from the exhausting mental load of tracking who did what yesterday and nagging others to step in. Turning chore distribution over to a neutral spinning dial replaces recurring reminders with one shared moment of chance. By default, the wheel loads eight everyday tasks—<strong>Wash Dishes</strong>, <strong>Take Out Trash</strong>, <strong>Vacuum Living Room</strong>, <strong>Wipe Counters</strong>, <strong>Mop Kitchen Floor</strong>, <strong>Clean Bathroom</strong>, <strong>Fold Laundry</strong>, and <strong>Water Houseplants</strong>—ready for immediate family or roommate sessions.</p>
+    <h2>Why static fridge chore charts lose steam within weeks</h2>
+    <p>Printed magnetic grid charts look tidy on Sunday evening and collect dust by the following Wednesday. Fixed schedules crack the moment someone works late, catches a cold, or stays out of town, and doing the identical scrub routine every Tuesday breeds quiet resentment. A browser spinner sidesteps both pitfalls: assignments adapt instantly to whoever is actually home that evening, and shifting authority from a parent or neat-freak roommate to an impartial `crypto.getRandomValues` spin eliminates interpersonal pushback. Economists and mathematicians even study <strong>chore division</strong> as a formal fair-allocation problem—dividing undesirable obligations transparently—and gamifying the draw gives routine upkeep real momentum.</p>
+    <h2>Three practical ways to run chores on the wheel</h2>
+    <ol>
+        <li><strong>Task roulette for Saturday power hours.</strong> Keep the eight starter household tasks (or paste your apartment's own weekly checklist), gather everyone in the kitchen, and have each person spin once to claim their twenty-minute mission. Click <strong>Remove Winner</strong> after every turn so no two people draw the exact same room and the <strong>Results</strong> tab serves as your live completion checklist.</li>
+        <li><strong>Name-based daily duty draws.</strong> Replace the tasks with household members' names when a single daily job—clearing dinner dishes, walking the dog at night, or taking recycling to the curb—needs one volunteer. Remove each drawn name for the rest of the week so everyone carries equal turns before resetting on Sunday.</li>
+        <li><strong>Simultaneous pairing in Multi-Wheel mode.</strong> Click <strong>Multi-Wheel</strong> above the dial to place household names on Wheel 1 and chores on Wheel 2. One spin announces both who is working and which task they drew, making evening resets wrap up twice as fast.</li>
+    </ol>
+    <h2>Balancing heavy work against five-minute resets</h2>
+    <p>Nobody enjoys seeing one roommate pull <strong>Water Houseplants</strong> while another draws <strong>Clean Bathroom</strong> three Saturdays running. Keep luck fair without turning small tasks into big headaches by grouping chores into comparable effort tiers:</p>
+    <ul>
+        <li><strong>Tiered heavy vs light spins.</strong> Run a separate quick spin for thirty-minute jobs (`Mop Kitchen Floor`, `Clean Bathroom`, `Vacuum Living Room`) before spinning quick ten-minute jobs (`Wipe Counters`, `Take Out Trash`, `Water Houseplants`). Each person spins once on each tier so total effort stays balanced.</li>
+        <li><strong>Age-tailored lists for children.</strong> Younger kids ages four to six thrive on concrete, visible wins like sorting matching socks, putting picture books back on shelves, or wiping low dining chairs. Tweens and teenagers can handle loading dishwashers, sweeping entryways, stripping bedsheets, and folding laundry loads.</li>
+        <li><strong>Adding a single breather slice.</strong> Drop one `Wildcard: Skip or Trade` entry onto an eight-item Saturday list to inject playful suspense—if someone lands on <strong>Clean Bathroom</strong> right after narrowly passing the skip wedge, everyone laughs instead of groaning.</li>
+    </ul>
+    <h2>Keeping roommate apartments peaceful without passive-aggressive notes</h2>
+    <p>Sticky notes taped over unwashed skillets rank among the fastest ways to sour a shared lease. Instead, schedule a ten-minute Sunday evening reset while dinner cooks: review the shared Entries list, display the wheel on a living-room screen in <strong>Fullscreen</strong> mode, turn on the <strong>Voice Announcer</strong> or <strong>8-Bit Arcade</strong> sound effects, and spin out the week's responsibilities. Click <strong>Share Wheel</strong> to save a direct URL for your apartment group chat so anyone can pull up the exact household list midweek.</p>
+    <p>For households tackling seasonal deep cleans or garage clear-outs, set <strong>Spin Duration</strong> to three seconds, pair a twenty-minute timer with <strong>Remove Winner</strong>, and agree on a shared reward once the <strong>Results</strong> tab hits zero remaining items—such as picking Friday's takeout without debating.</p>
+    <p>Remember to tailor frequency realistically as seasons shift: add `Rake Fallen Leaves` or `Sweep Patio` during autumn weekends, swap in `Check Smoke Detector Batteries` and `Wipe Fridge Shelves` once a month, and click <strong>Shuffle</strong> before spinning so tasks never settle into a predictable visual pattern on the canvas.</p>
+    <p>For households dividing bigger weekend projects, try the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline font-medium">team picker wheel</a> to split into two-person cleanup squads, pair chore sprints with fast bodyweight intervals on the <a href="/tools/workout-roulette" class="text-indigo-600 hover:underline font-medium">workout roulette wheel</a>, choose dinner once the kitchen is spotless using the <a href="/tools/dinner-decider" class="text-indigo-600 hover:underline font-medium">dinner decider</a>, or settle miscellaneous household ties on the general <a href="/tools/picker-wheel" class="text-indigo-600 hover:underline font-medium">picker wheel</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Chore_division" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Chore division</a> — Fair-division principles for distributing undesirable shared obligations transparently</li>
+        <li><a href="https://en.wikipedia.org/wiki/Division_of_labour" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Division of labour</a> — How rotating or specialized task sharing improves household efficiency and fairness</li>
+        <li><a href="https://en.wikipedia.org/wiki/Gamification" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Gamification</a> — Using game-like suspense, feedback loops, and micro-rewards to sustain everyday habits</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1223,31 +784,56 @@ Water Houseplants</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Chore Wheel ensure fairness?</span>
+                            <span>Which household tasks come preloaded on the chore wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            The starter list loads eight common chores: Wash Dishes, Take Out Trash, Vacuum Living Room, Wipe Counters, Mop Kitchen Floor, Clean Bathroom, Fold Laundry, and Water Houseplants. Edit or replace any item directly in the Entries panel.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How do I prevent one person from getting all the hardest chores?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Separate chores by effort level—run one spin cycle for longer tasks like mopping and bathroom cleaning, then a second spin cycle for quick five-minute jobs like wiping counters and watering plants.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>Can we assign both a person and a chore in a single click?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Yes. Switch to Multi-Wheel mode above the canvas, enter family or roommate names on Wheel 1 and chores on Wheel 2, and spin both dials together.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How does the Remove Winner button help during family cleanups?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Once a task or family member is drawn, clicking Remove Winner takes that entry off the wheel immediately so chores are never assigned twice and everyone sees remaining jobs shrink.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>What is the best way to save our household's custom chore list?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Click Share Wheel under the Entries textarea to copy a link encoded with your custom task list, then pin or bookmark that URL in your family or roommate chat.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can we keep track of who completed chores during the week?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Every spin result is recorded chronologically inside the Results tab during your browser session, making it easy to screenshot or read off assigned tasks.
                         </div>
                     </div>
                 </div>
@@ -1261,10 +847,6 @@ Water Houseplants</textarea>
                         <span class="block font-bold text-slate-900">Random Team Generator Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Split people into fair teams with a spin.</span>
                     </a>
-                    <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Picker Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
-                    </a>
                     <a href="/tools/dinner-decider" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Dinner Decider Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Cannot agree on dinner?</span>
@@ -1273,7 +855,12 @@ Water Houseplants</textarea>
                         <span class="block font-bold text-slate-900">Workout Roulette Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Break workout monotony.</span>
                     </a>
+                    <a href="/tools/date-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Date Night Idea Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Cannot decide what to do tonight?</span>
+                    </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/family-chore-wheel-fair-task-system" class="text-indigo-600 hover:underline">Family Chore Wheel: A Fair Task System Without Nagging</a> &middot; <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a></p>
             </div>
             <!-- related:end -->
 
@@ -1414,6 +1001,7 @@ Water Houseplants</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1698,5 +1286,5 @@ Water Houseplants</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

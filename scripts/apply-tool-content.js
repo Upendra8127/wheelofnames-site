@@ -35,16 +35,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const inline = (s) =>
     esc(s)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2" class="text-indigo-600 hover:underline">$1</a>');
+        .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2" class="text-indigo-600 hover:underline font-medium">$1</a>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">$1</a>');
 
-const plain = (s) => String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '$1');
+const plain = (s) =>
+    String(s)
+        .replace(/\*\*(.+?)\*\*/g, '$1')
+        .replace(/\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]+)\)/g, '$1');
 
-function blocksHtml(blocks) {
-    return blocks
+function blocksHtml(blocks, references) {
+    const body = blocks
         .map((b) => {
             if (b.h2) return `    <h2>${inline(b.h2)}</h2>`;
             if (b.h3) return `    <h3>${inline(b.h3)}</h3>`;
             if (b.p) return `    <p>${inline(b.p)}</p>`;
+            if (b.quote) return `    <blockquote>${inline(b.quote)}</blockquote>`;
             if (b.ul || b.ol) {
                 const tag = b.ul ? 'ul' : 'ol';
                 const items = (b.ul || b.ol).map((i) => `        <li>${inline(i)}</li>`).join('\n');
@@ -53,6 +58,13 @@ function blocksHtml(blocks) {
             throw new Error('Unknown block: ' + JSON.stringify(b).slice(0, 80));
         })
         .join('\n');
+    if (Array.isArray(references) && references.length > 0) {
+        const refItems = references
+            .map((r) => `        <li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">${esc(r.label)}</a>${r.note ? ' — ' + esc(r.note) : ''}</li>`)
+            .join('\n');
+        return `${body}\n    <h2>References &amp; Further Reading</h2>\n    <ul>\n${refItems}\n    </ul>`;
+    }
+    return body;
 }
 
 function setMeta(html, attr, key, value) {
@@ -78,9 +90,9 @@ function transform(html, c, page) {
 
     if (c.blocks) {
         if ((out.match(/class="prose max-w-none"/g) || []).length !== 1) throw new Error(`${page}: expected exactly one prose block`);
-        const re = /(<div class="prose max-w-none">)[\s\S]*?(<\/div>\s*<!-- Step-by-Step Visual Instruction Cards)/;
+        const re = /(<div class="prose max-w-none">)[\s\S]*?(<\/div>\s*(?:<!-- Contextual Educational Research Banner|<!-- Step-by-Step Visual Instruction Cards))/;
         if (!re.test(out)) throw new Error(`${page}: article block not found`);
-        out = out.replace(re, (m, a, b) => `${a}\n${blocksHtml(c.blocks)}\n${b}`);
+        out = out.replace(re, (m, a, b) => `${a}\n${blocksHtml(c.blocks, c.references)}\n${b}`);
     }
 
     if (c.faq) {

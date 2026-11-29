@@ -440,13 +440,21 @@ class MultiWheelManager {
         this.initStudioIntegration();
         this.updateStudioBtn();
         if (typeof showToast === 'function') {
-            showToast(`<span>🗑️</span> <span>Removed ${removedTitle}</span>`);
+            showToast(`<span>🗑️</span> <span>Removed ${escapeHtml(removedTitle)}</span>`);
         }
     }
 
     shuffleAll() {
         this.wheels.forEach((w, idx) => {
-            w.names.sort(() => Math.random() - 0.5);
+            if (typeof window !== 'undefined' && typeof window.cryptoShuffle === 'function') {
+                window.cryptoShuffle(w.names);
+            } else {
+                for (let i = w.names.length - 1; i > 0; i--) {
+                    const r = (typeof window !== 'undefined' && window.getCryptoRandom) ? window.getCryptoRandom() : Math.random();
+                    const j = Math.floor(r * (i + 1));
+                    [w.names[i], w.names[j]] = [w.names[j], w.names[i]];
+                }
+            }
             if (w.engine) {
                 w.engine.names = [...w.names];
                 w.engine.updateNames();
@@ -608,7 +616,7 @@ class MultiWheelManager {
                 navigator.clipboard.writeText(`${wheelTitle}: ${winner}`).then(() => {
                     copyBtn.textContent = '✓ Copied!';
                     setTimeout(() => { copyBtn.innerHTML = '<span>📋</span> <span>Copy</span>'; }, 2000);
-                    if (typeof showToast === 'function') showToast(`<span>📋</span> <span>Copied "${winner}" to clipboard!</span>`);
+                    if (typeof showToast === 'function') showToast(`<span>📋</span> <span>Copied "${escapeHtml(winner)}" to clipboard!</span>`);
                 }).catch(() => {});
             };
         }
@@ -647,7 +655,7 @@ class MultiWheelManager {
                 }
                 modal.classList.add('hidden');
                 if (typeof showToast === 'function') {
-                    showToast(`<span>🗑️</span> <span>Removed "${winner}" from ${wheelTitle}</span>`);
+                    showToast(`<span>🗑️</span> <span>Removed "${escapeHtml(winner)}" from ${escapeHtml(wheelTitle)}</span>`);
                 }
             };
         }

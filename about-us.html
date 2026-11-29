@@ -1,136 +1,117 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
-    
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
-    <link rel="canonical" href="https://wheelofnames-usa.com/about-us">
-    <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us & The Developer – Wheel of Names</title>
-    <meta name="description" content="👋 Meet the creator behind Wheel of Names. Discover why we built a fast, fair, and fun random picker wheel tool for everyone.">
-    <meta name="theme-color" content="#1E90FF">
-    <link rel="manifest" href="/manifest.json">
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
-    
-    <style>
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    </style>
-
-
-
-
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <title>About Upendra Yadav &amp; Our Mission – Wheel of Names</title>
+    <meta name="description" content="Meet Upendra Yadav, the developer behind Wheel of Names USA. Learn why we built a fast, privacy-first, cryptographically fair random picker wheel.">
+    <link rel="canonical" href="https://wheelofnames-usa.com/about-us">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/about-us">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/about-us">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-    
-
-    
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ff2040">
 
 
-    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="About Us - Wheel of Names">
-    <meta property="og:description" content="Learn about the mission, technology, and engineering team behind Wheel of Names, building fair randomization tools for millions.">
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="profile">
     <meta property="og:url" content="https://wheelofnames-usa.com/about-us">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta property="og:site_name" content="Wheel of Names">
+    <meta property="og:title" content="About Upendra Yadav &amp; Our Mission – Wheel of Names">
+    <meta property="og:description" content="Meet Upendra Yadav, the software developer behind Wheel of Names USA. Explore our client-side fairness architecture and open-source mission.">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/og/about.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="About Us - Wheel of Names">
-    <meta name="twitter:description" content="Learn about the mission, technology, and engineering team behind Wheel of Names, building fair randomization tools for millions.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:title" content="About Upendra Yadav &amp; Our Mission – Wheel of Names">
+    <meta name="twitter:description" content="Meet Upendra Yadav, the software developer behind Wheel of Names USA. Explore our client-side fairness architecture and open-source mission.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/og/about.jpg">
 
-    <!-- Schema.org BreadcrumbList -->
+
+
+    <!-- Schema.org Person, Organization & BreadcrumbList -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+      "@graph": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://wheelofnames-usa.com/"
+          "@type": "AboutPage",
+          "@id": "https://wheelofnames-usa.com/about-us#page",
+          "url": "https://wheelofnames-usa.com/about-us",
+          "name": "About Upendra Yadav & Wheel of Names USA",
+          "description": "Founder story, engineering principles, and cryptographic fairness architecture behind wheelofnames-usa.com."
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About Us",
-          "item": "https://wheelofnames-usa.com/about-us"
+          "@type": "Person",
+          "@id": "https://wheelofnames-usa.com/about-us#upendra-yadav",
+          "name": "Upendra Yadav",
+          "jobTitle": "Founder & Full-Stack Web Developer",
+          "image": "https://wheelofnames-usa.com/assets/images/author-upendra-yadav.jpg",
+          "url": "https://wheelofnames-usa.com/about-us",
+          "sameAs": [
+            "https://github.com/Upendra8127",
+            "https://github.com/Upendra8127/wheelofnames-site"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://wheelofnames-usa.com/#organization",
+          "name": "Wheel of Names USA",
+          "url": "https://wheelofnames-usa.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://wheelofnames-usa.com/assets/icons/icon-512.png"
+          },
+          "founder": {
+            "@id": "https://wheelofnames-usa.com/about-us#upendra-yadav"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "url": "https://wheelofnames-usa.com/contact-us",
+            "contactType": "customer support"
+          },
+          "sameAs": [
+            "https://github.com/Upendra8127/wheelofnames-site"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wheelofnames-usa.com/" },
+            { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://wheelofnames-usa.com/about-us" }
+          ]
         }
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
-
-
-            <header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-    <!-- Top Micro Announcement Bar -->
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
     <div class="bg-gradient-to-r from-rose-50/90 via-indigo-50/90 to-purple-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
         <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-slate-900 font-bold">100% Fair Random PRNG</span>
+            <span class="text-slate-900 font-bold">100% Fair CSPRNG Wheel</span>
             <span class="text-slate-400">•</span>
-            <span class="hidden sm:inline text-slate-600">Entries Stay in Your Browser &amp; Instant Spin Results</span>
+            <span class="hidden sm:inline text-slate-600">Entries Stay in Your Browser &amp; Instant Results</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
             <span class="text-rose-600 font-black">35 Free Decision Wheels</span>
         </p>
     </div>
 
     <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
-        
-        <!-- Logo -->
         <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] group-hover:shadow-[0_6px_20px_rgba(255,32,64,0.5)] group-hover:scale-105 transition-all duration-300 border border-white/40">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] border border-white/40">
                 <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 0 2px 4px rgba(0,0,0,0.25);">W</span>
             </div>
             <div class="flex flex-col font-sans justify-center">
@@ -142,425 +123,141 @@
             </div>
         </a>
 
-        <!-- Desktop Navigation & Actions -->
         <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
-            <!-- Nav Links -->
             <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
-                <!-- Mega Tools Dropdown Trigger -->
                 <div class="relative group py-6" id="tools-dropdown-container">
                     <button id="tools-dropdown-btn" type="button" class="flex items-center gap-2 hover:text-[#ff2040] transition duration-200 text-slate-800 font-black cursor-pointer" aria-expanded="false" aria-haspopup="true">
                         <span>Tools</span>
                         <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-50 text-[#ff2040] border border-rose-200 shadow-sm">35</span>
-                        <svg class="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
-                    
-                    <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
-
                 <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Guides</a>
-                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
+                <a href="/for-teachers" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Educators</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-[#ff2040] font-black">About</a>
                 <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
                 <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
             </nav>
 
-            <!-- Desktop Actions Suite -->
             <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
-                <!-- Share Button -->
-                <button id="share-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer active:scale-95" title="Copy shareable link with current wheel list">
-                    <span>🔗</span> <span class="hidden xl:inline">Share</span>
-                </button>
-
-                <!-- Fullscreen Button -->
-                <button id="fullscreen-btn" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 flex items-center justify-center text-slate-700 transition duration-200 cursor-pointer active:scale-95" title="Toggle Fullscreen Presenter Mode">
-                    <span class="text-base leading-none">⛶</span>
-                </button>
-                
-                <!-- CTA Spin Button -->
-                <a href="/#wheel-container" onclick="if(document.getElementById('wheel-container')){document.getElementById('wheel-container').scrollIntoView({behavior:'smooth'});return false;}" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] hover:shadow-[0_6px_20px_rgba(255,32,64,0.45)] transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer">
+                <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] flex items-center gap-2 cursor-pointer">
                     <span>🎡</span> <span>Spin Now</span>
                 </a>
             </div>
         </div>
 
-        <!-- Mobile Layout Actions (< lg) -->
         <div class="flex lg:hidden items-center gap-2.5">
-            <button id="menu-toggle" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
+            <button id="menu-toggle" type="button" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
             </button>
         </div>
     </div>
 
-    <!-- Mobile Menu Drawer (Complete with all 35 Tools in High-Contrast Light Theme) -->
     <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
         <div class="flex flex-col gap-4">
-            <a href="/#wheel-container" onclick="const m=document.getElementById('mobile-menu');if(m)m.classList.add('hidden');if(document.getElementById('wheel-container')){document.getElementById('wheel-container').scrollIntoView({behavior:'smooth'});return false;}" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black tracking-widest uppercase text-sm py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+            <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black tracking-widest uppercase text-sm py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2">
                 <span>🎡</span> <span>Spin Main Wheel</span>
             </a>
-            
             <div class="grid grid-cols-2 gap-2 pt-2">
-                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Home</a>
-                <a href="/blog" class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold text-center hover:bg-rose-100 text-[#ff2040]">Guides</a>
-                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">About Us</a>
-                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">FAQ</a>
-                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Contact</a>
-                <a href="/privacy-policy" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Privacy</a>
-                <a href="/terms-and-conditions" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Terms</a>
+                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Home</a>
+                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">All 35 Tools</a>
+                <a href="/blog" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Guides</a>
+                <a href="/about-us" class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-black text-center text-[#ff2040]">About Us</a>
+                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">FAQ</a>
+                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Contact</a>
             </div>
-
             <div class="pt-3 border-t border-slate-100">
-                <div class="text-xs font-black uppercase tracking-widest text-[#ff2040] mb-3 flex items-center justify-between">
-                    <span>Explore All 35 Tools</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div class="text-xs font-black uppercase tracking-widest text-[#ff2040] mb-3">Explore All 35 Tools</div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
 </header>
 
-    <main class="flex-grow flex flex-col items-center justify-start p-4 md:p-8 space-y-8 w-full overflow-hidden">
-        <div class="w-full max-w-5xl mx-auto bg-white  p-8 sm:p-12 rounded-2xl shadow-lg border border-slate-200  mt-10 mb-20 text-left">
-            
-            <h1 class="text-4xl sm:text-5xl font-black text-indigo-600  mb-10 tracking-tight text-center sm:text-left">About Us</h1>
-            
-            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-10 mb-12">
-                <div class="w-48 h-48 sm:w-56 sm:h-56 shrink-0 relative group flex items-center justify-center bg-slate-50  rounded-2xl shadow-inner border-4 border-indigo-100 ">
-                    <img src="/favicon.svg" alt="Wheel of Names Logo" class="w-3/4 h-3/4 object-contain transition transform duration-300 group-hover:scale-105" />
-                </div>
-                <div class="flex-grow text-center sm:text-left">
-                    <h2 class="text-2xl font-bold text-slate-900  mb-4">Wheel of Names</h2>
-                    <p class="text-lg text-slate-700  leading-relaxed">
-                        <strong>Wheel of Names</strong> is a dynamic tech startup dedicated to building intuitive, fun, and highly customizable random selector tools for users across the globe. We believe that decision-making should be engaging, fair, and effortless. Whether it's for classrooms, corporate events, giveaways, or casual game nights, our platform provides a seamless experience for all your selection needs.
-                    </p>
+<main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full text-left">
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-rose-600 transition font-bold">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">About Us</span>
+    </nav>
+
+    <div class="bg-white p-6 sm:p-12 rounded-3xl shadow-sm border border-slate-200/80 space-y-10">
+        <!-- Hero Identity Block -->
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8 pb-8 border-b border-slate-200">
+            <img src="/assets/images/author-upendra-yadav.webp" alt="Upendra Yadav, Founder and Developer of Wheel of Names USA" width="224" height="224" class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl object-cover shadow-md border-4 border-rose-50 shrink-0" decoding="async">
+            <div class="space-y-4 text-center md:text-left">
+                <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black uppercase tracking-wider">Founder &amp; Independent Developer</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">About Wheel of Names &amp; Upendra Yadav</h1>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Hi, I am <strong>Upendra Yadav</strong>, a software developer and open-source builder based in India who created <a href="/" class="text-rose-600 font-bold hover:underline">wheelofnames-usa.com</a> to give teachers, developers, streamers, and families a fast, fair, and privacy-respecting random picker wheel without paywalls or account walls.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                    <a href="https://github.com/Upendra8127" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">GitHub Profile (@Upendra8127) ↗</a>
+                    <a href="https://github.com/Upendra8127/wheelofnames-site" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition">View Open-Source Repository ↗</a>
+                    <a href="/contact-us" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">Contact Me</a>
                 </div>
             </div>
-
-            <hr class="border-slate-200  my-10" />
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
-                <!-- Our Mission & Values -->
-                <section>
-                    <div class="flex items-center gap-3 mb-6">
-                        <span class="text-3xl">🚀</span>
-                        <h3 class="text-2xl font-bold text-slate-900 ">Our Mission &amp; Values</h3>
-                    </div>
-                    <p class="text-slate-600  mb-6 leading-relaxed">At Wheel of Names, we are driven by innovation, reliability, and user-centric design:</p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <span class="text-indigo-500 mt-1">✓</span>
-                            <p class="text-slate-700  leading-relaxed"><strong>User-Centric Experience:</strong> We design tools that are simple to use yet powerful enough to handle complex randomization needs.</p>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-indigo-500 mt-1">✓</span>
-                            <p class="text-slate-700  leading-relaxed"><strong>Continuous Innovation:</strong> Our team is constantly pushing updates and new features based on community feedback to ensure we stay ahead of the curve.</p>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-indigo-500 mt-1">✓</span>
-                            <p class="text-slate-700  leading-relaxed"><strong>Uncompromising Quality:</strong> Built with robust infrastructure, our tools guarantee fairness and true randomness in every spin.</p>
-                        </li>
-                    </ul>
-                </section>
-
-                <!-- Why Choose Us -->
-                <section>
-                    <div class="flex items-center gap-3 mb-6">
-                        <span class="text-3xl">⭐</span>
-                        <h3 class="text-2xl font-bold text-slate-900 ">Why Choose Us?</h3>
-                    </div>
-                    <p class="text-slate-600  mb-6 leading-relaxed">We provide top-tier utility tools that cater to millions of users looking for a reliable selection platform:</p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <span class="text-indigo-500 mt-1">🎯</span>
-                            <p class="text-slate-700  leading-relaxed"><strong>Customizable Tools:</strong> A vast array of specialized wheels for different occasions, from chore wheels to trivia selectors.</p>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-indigo-500 mt-1">⚡</span>
-                            <p class="text-slate-700  leading-relaxed"><strong>Lightning Fast:</strong> Optimized for speed and performance on both desktop and mobile devices.</p>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-indigo-500 mt-1">🔒</span>
-                            <p class="text-slate-700  leading-relaxed"><strong>Privacy First:</strong> We respect your data. Our tools are designed to keep your inputs secure and private without unnecessary tracking.</p>
-                        </li>
-                    </ul>
-                </section>
-            </div>
-
-            <hr class="border-slate-200  my-10" />
-
-            <!-- Vision -->
-            <section class="max-w-4xl mx-auto flex flex-col items-center text-center">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100  text-indigo-600  mb-6 text-3xl shadow-sm">
-                    👁️
-                </div>
-                <h3 class="text-2xl font-bold text-slate-900  mb-6">Our Vision</h3>
-                <blockquote class="text-lg md:text-xl italic text-slate-700  border-l-4 border-indigo-500 pl-6 text-justify sm:text-left max-w-3xl mx-auto bg-slate-50 /50 p-6 rounded-r-lg shadow-sm">
-                    "To become the world's most trusted and entertaining platform for randomized decision making, empowering teachers, streamers, professionals, and families to bring a spark of joy and fairness into every choice they make."
-                </blockquote>
-            </section>
-
         </div>
-    </main>
 
-    
-            <footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-16 pb-12 mt-auto">
+        <article class="prose max-w-none">
+            <h2>Why I Built a Privacy-First Spinning Wheel</h2>
+            <p>
+                Every classroom, standup call, live broadcast, and game night eventually hits the same awkward moment: choosing a name or making a fair decision when nobody wants to volunteer or look biased. For years, teachers told me they loved physical popsicle sticks or hat draws, while online alternatives often came with slow page loads, mandatory logins, distracting video ads on classroom projectors, or unclear randomness.
+            </p>
+            <p>
+                I started building <strong>Wheel of Names USA</strong> with three practical rules: every spin must run directly inside your browser so student rosters and private participant lists never get uploaded to a database; the math behind each spin must use genuine hardware-backed cryptographic entropy rather than basic predictable shortcuts; and the interface must load fast on everything from an older school Chromebook to a phone on cellular data.
+            </p>
+            <p>
+                What began as a single clean HTML5 Canvas spinner grew steadily through teacher suggestions, developer feedback, and community requests into 35 specialized decision wheels, multi-wheel synchronized spinners, head-to-head tournament brackets, CSV and Google Sheets importing, synthesized Web Audio feedback, and a library of educational guides covering pedagogy, giveaway rules, and statistical fairness.
+            </p>
+
+            <h2>How We Guarantee Fair, Verifiable Randomness</h2>
+            <p>
+                Trust matters whenever a real prize, classroom turn, or fantasy draft order is on the line. When an audience watches a spinner on stream or in a Zoom standup, they need confidence that the host cannot rig the outcome and that no slice gets favored over time.
+            </p>
+            <ul>
+                <li><strong>Cryptographic Entropy via Web Crypto API:</strong> Every spin angle is derived from <code>window.crypto.getRandomValues()</code> using 32-bit unsigned integers divided evenly across <code>[0, 1)</code>, rather than relying solely on predictable browser <code>Math.random()</code> sequences.</li>
+                <li><strong>Equal Geometric Arcs:</strong> With <em>N</em> options on the wheel, each option occupies an exact <code>2π / N</code> radian slice on the Canvas surface. If you want higher probability for a specific contestant or option, you simply duplicate that entry so weighted probability remains completely transparent to everyone watching.</li>
+                <li><strong>Quartic Deceleration Physics &amp; Collision Detection:</strong> The wheel accelerates cleanly and slows down along a smooth 4th-order easing curve before reporting the exact slice resting under the top pointer at <code>3π / 2</code> radians. You can read the complete breakdown on our <a href="/how-it-works">How It Works engineering page</a>.</li>
+                <li><strong>Open Public Fairness Verification:</strong> Don't take my word on faith—run 10,000 spins right inside your own browser on our <a href="/randomness-audit">Live Randomness Audit page</a>, inspect the Pearson Chi-Square (χ²) statistic, or read our automated fairness tests directly on <a href="https://github.com/Upendra8127/wheelofnames-site/blob/main/tests/fairness.test.js" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
+            </ul>
+
+            <h2>Zero-Dependency Engineering &amp; Privacy Commitment</h2>
+            <p>
+                As an independent developer, keeping the architecture lean allows one maintainer to test every release thoroughly. Instead of bundling megabytes of third-party frameworks, Wheel of Names runs on modular vanilla JavaScript, HTML5 Canvas 2D rendering, pre-compiled static CSS, self-hosted fonts, and native Web Audio synthesis.
+            </p>
+            <p>
+                Just as important is how your lists are handled. Teachers paste full class rosters containing real student names; companies load employee standup rosters; families run Secret Santa exchanges. Your entries remain exclusively in your browser memory and local session storage unless you explicitly choose to share an encoded list URL with someone else. For complete details on analytics cookies and your GDPR/CCPA rights, please read our <a href="/privacy-policy">Privacy Policy</a>.
+            </p>
+
+            <h2>Editorial Standards &amp; Original Guides</h2>
+            <p>
+                Beyond interactive wheels, I publish practical documentation and research-backed articles in our <a href="/blog">Guides Hub</a> to help organizers apply random selection thoughtfully. Whether an article explains the "30-second warm call" technique to reduce classroom anxiety, contrasts deterministic PRNGs with hardware-seeded CSPRNGs, or breaks down U.S. sweepstakes compliance rules ("No Purchase Necessary"), every guide is written to be accurate, nuanced, and immediately usable—even if you never spin a digital wheel.
+            </p>
+            <p>
+                Where guides cite academic psychology, education practices, cryptography standards (such as NIST recommendations and the W3C Web Cryptography specification), or regulatory guidance, we link directly to primary external documentation and clearly note limitations—such as current replication caveats in decision-fatigue research or reminding readers that legal overviews are informational rather than formal legal counsel.
+            </p>
+
+            <h2>Connect, Contribute, or Report an Issue</h2>
+            <p>
+                Because Wheel of Names is maintained in the open under the MIT license, educators, developers, and community organizers directly shape what gets improved next. You can view recent changes in our <a href="/changelog">Changelog</a>, suggest improvements or report bugs through the <a href="/contact-us">Contact page</a>, or open a GitHub issue directly.
+            </p>
+            <ul>
+                <li><strong>Direct Support Contact Form:</strong> <a href="/contact-us">wheelofnames-usa.com/contact-us</a> (typical response within 24–48 business hours)</li>
+                <li><strong>Source Code, Issues &amp; Security Policy:</strong> <a href="https://github.com/Upendra8127/wheelofnames-site" target="_blank" rel="noopener noreferrer">github.com/Upendra8127/wheelofnames-site</a></li>
+                <li><strong>Dedicated Educator &amp; Creator Hubs:</strong> Visit <a href="/for-teachers">Wheel of Names for Teachers</a>, <a href="/for-streamers">Wheel of Names for Streamers</a>, or check our <a href="/embed-guide">Website &amp; LMS Embed Guide</a>.</li>
+            </ul>
+        </article>
+    </div>
+</main>
+
+<footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-16 pb-12 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-                <!-- 5 Structured Columns -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-indigo-900/40 text-left">
-            
-            <!-- Column 1: Brand & Credibility -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-indigo-900/40 text-left">
             <div class="flex flex-col gap-4">
                 <a href="/" class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2040] to-[#ff6b8b] flex items-center justify-center shadow-[0_0_20px_rgba(255,32,64,0.4)]">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2040] to-[#ff6b8b] flex items-center justify-center">
                         <span class="text-white font-black text-2xl italic">W</span>
                     </div>
                     <div class="flex flex-col text-white font-sans">
@@ -568,391 +265,45 @@
                         <span class="text-xl font-black tracking-widest leading-none text-white">ONLINE</span>
                     </div>
                 </a>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    The premier free, client-side decision-making platform in North America. High-entropy cryptographic random selection for teachers, remote teams, streamers, and organizers.
-                </p>
-                <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
-                    <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-amber-400">📱</span> <span>High-DPI Retina Touch Display Ready</span>
-                    </div>
-                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Free, client-side random selection tools powered by the Web Crypto API.</p>
             </div>
-
-            <!-- Column 2: Popular Classroom & Team Wheels -->
             <div class="flex flex-col gap-3">
-                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-emerald-400">🎓</span> <span>Education & Workplace</span>
-                </h4>
+                <h4 class="text-xs font-black uppercase tracking-widest text-white">Popular Wheels</h4>
                 <ul class="space-y-2 text-xs">
                     <li><a href="/tools/classroom-picker" class="hover:text-[#ff4365] transition">Classroom Student Picker</a></li>
-                    <li><a href="/tools/team-standups" class="hover:text-[#ff4365] transition">Agile Team Standups</a></li>
                     <li><a href="/tools/team-picker-wheel" class="hover:text-[#ff4365] transition">Random Team Generator</a></li>
-                    <li><a href="/tools/secret-santa" class="hover:text-[#ff4365] transition">Secret Santa Gift Exchange</a></li>
-                    <li><a href="/tools/streamer-giveaways" class="hover:text-[#ff4365] transition">Twitch & YouTube Giveaways</a></li>
-                    <li><a href="/tools/instagram-comment-picker" class="hover:text-[#ff4365] transition">Instagram Raffle Picker</a></li>
-                    <li><a href="/tools/fantasy-draft" class="hover:text-[#ff4365] transition">Fantasy Draft Order Decider</a></li>
-                    <li><a href="/tools/coding-topics" class="hover:text-[#ff4365] transition">Developer Learning Topics</a></li>
+                    <li><a href="/tools/yes-no-picker-wheel" class="hover:text-[#ff4365] transition">Yes or No Wheel</a></li>
+                    <li><a href="/tools" class="hover:text-[#ff4365] transition text-indigo-300 font-bold">Browse All 35 Wheels →</a></li>
                 </ul>
             </div>
-
-            <!-- Column 3: Fun, Lifestyle & Decisions -->
             <div class="flex flex-col gap-3">
-                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-purple-400">✨</span> <span>Lifestyle & Games</span>
-                </h4>
+                <h4 class="text-xs font-black uppercase tracking-widest text-white">Guides &amp; Hubs</h4>
                 <ul class="space-y-2 text-xs">
-                    <li><a href="/tools/picker-wheel" class="hover:text-[#ff4365] transition text-amber-300 font-bold">🎯 Picker Wheel (Decision Maker)</a></li>
-                    <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition text-indigo-300 font-bold">⚡ Wheel of Names Alternative</a></li>
-                    <li><a href="/tools/dinner-decider" class="hover:text-[#ff4365] transition">Dinner & Takeout Decider</a></li>
-                    <li><a href="/tools/yes-no-picker-wheel" class="hover:text-[#ff4365] transition">Yes or No Decision Wheel</a></li>
-                    <li><a href="/tools/movie-night" class="hover:text-[#ff4365] transition">Movie Night Film Decider</a></li>
-                    <li><a href="/tools/truth-or-dare" class="hover:text-[#ff4365] transition">Truth or Dare Generator</a></li>
-                    <li><a href="/tools/workout-roulette" class="hover:text-[#ff4365] transition">Fitness Workout Roulette</a></li>
-                    <li><a href="/tools/number-picker-wheel" class="hover:text-[#ff4365] transition">Random Number Generator (1-100)</a></li>
-                    <li><a href="/tools/pizza-toppings" class="hover:text-[#ff4365] transition">Pizza Topping Decider</a></li>
-                    <li><a href="/tools/travel-destination" class="hover:text-[#ff4365] transition">Vacation Travel Destination</a></li>
+                    <li><a href="/for-teachers" class="hover:text-[#ff4365] transition">For Teachers &amp; Schools</a></li>
+                    <li><a href="/for-streamers" class="hover:text-[#ff4365] transition">For Twitch &amp; YouTube Streamers</a></li>
+                    <li><a href="/how-it-works" class="hover:text-[#ff4365] transition">How It Works (CSPRNG)</a></li>
+                    <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">All Educational Guides →</a></li>
                 </ul>
             </div>
-
-            <!-- Column 4: Educational Guides & Science Research -->
             <div class="flex flex-col gap-3">
-                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-amber-400">📚</span> <span>Guides & Science</span>
-                </h4>
+                <h4 class="text-xs font-black uppercase tracking-widest text-white">Company &amp; Trust</h4>
                 <ul class="space-y-2 text-xs">
-                    <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">📚 All Educational Guides →</a></li>
-                    <li><a href="/blog/classroom-random-selection-guide" class="hover:text-[#ff4365] transition">Classroom Random Selection</a></li>
-                    <li><a href="/blog/prng-vs-csprng-randomness-guide" class="hover:text-[#ff4365] transition">PRNG vs CSPRNG Cryptography</a></li>
-                    <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-[#ff4365] transition">Online Giveaway Compliance</a></li>
-                    <li><a href="/blog/gamification-agile-team-standups" class="hover:text-[#ff4365] transition">Agile Scrum Gamification</a></li>
-                    <li><a href="/blog/psychology-of-decision-fatigue" class="hover:text-[#ff4365] transition">Cognitive Decision Fatigue</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 5: Transparency, Policies & Company -->
-            <div class="flex flex-col gap-3">
-                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-blue-400">🛡️</span> <span>Transparency & Trust</span>
-                </h4>
-                <ul class="space-y-2 text-xs">
-                    <li><a href="/randomness-audit" class="hover:text-[#ff4365] transition text-emerald-400 font-bold">🔬 Cryptographic Fairness Audit (Live)</a></li>
-                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Wheel of Names</a></li>
-                    <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
-                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
+                    <li><a href="/randomness-audit" class="hover:text-[#ff4365] transition text-emerald-400 font-bold">Live Fairness Audit</a></li>
+                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Upendra Yadav</a></li>
+                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
-                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
-                    <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
-                    <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms &amp; Conditions</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                 </ul>
             </div>
-
         </div>
-
-        <!-- Bottom Copyright & Security Row -->
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>© 2026 Wheel of Names (<a href="/" class="hover:text-indigo-400 transition">wheelofnames-usa.com</a>). All rights reserved.</p>
-            <div class="flex items-center gap-4 text-[11px]">
-                <span class="inline-flex items-center gap-1 text-emerald-400">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> System Operational
-                </span>
-                <span class="hidden sm:inline text-slate-600">•</span>
-                <span>Cryptographic PRNG Enabled</span>
-                <span class="hidden sm:inline text-slate-600">•</span>
-                <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:text-indigo-300 transition font-bold">
-                    Back to Top ↑
-                </a>
-            </div>
+            <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:text-indigo-300 transition font-bold">Back to Top ↑</a>
         </div>
-
     </div>
 </footer>
 
-    <canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
-
-    <div id="winner-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-animate bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center max-w-lg w-full relative border border-slate-200">
-            <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-500 border border-amber-200 text-3xl flex items-center justify-center mx-auto mb-3 shadow-sm">
-                🏆
-            </div>
-            <div id="winner-category" class="inline-block px-3.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-black uppercase tracking-wider mb-2 border border-rose-200">★ WINNER ★</div>
-            <h2 id="winner-name" class="text-3xl sm:text-5xl font-black text-slate-900 break-words my-3"></h2>
-            <p id="winner-description" class="text-xs sm:text-sm text-slate-600 mb-5 max-w-md mx-auto leading-relaxed">Selected fairly and cryptographically using client-side PRNG.</p>
-            
-            <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
-                <button id="copy-winner-button" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md cursor-pointer">
-                    <span>📋</span> <span>Copy</span>
-                </button>
-                <button id="download-cert-button" class="bg-amber-500 hover:bg-amber-600 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md hover:scale-105 cursor-pointer">
-                    <span>📜</span> <span>Certificate</span>
-                </button>
-                <button id="remove-winner-button" class="bg-rose-500 hover:bg-rose-600 text-white py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 shadow-md cursor-pointer">
-                    <span>🗑️</span> <span>Remove</span>
-                </button>
-                <button id="close-modal-button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-3 rounded-xl transition border border-slate-200 cursor-pointer">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-    </div>
-
-    <div id="history-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-animate bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative flex flex-col max-h-[80vh] border border-slate-200">
-            <h2 class="text-2xl font-black text-center mb-4 text-slate-900">Winner History</h2>
-            <div id="history-list-container" class="flex-grow overflow-y-auto pr-2"><ul id="history-list" class="space-y-2 text-left"></ul></div>
-            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-                 <button id="clear-history-button" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 px-6 rounded-xl transition shadow-sm cursor-pointer">Clear History</button>
-                <button id="close-history-modal-button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-xl transition border border-slate-200 cursor-pointer">Close</button>
-            </div>
-        </div>
-    </div>
-    </div>
-
-    
-<script>
-    const els = {
-        nameInput: document.getElementById('name-input'),
-        entryCount: document.getElementById('entry-count'),
-        wheelCanvas: document.getElementById('wheel-canvas'),
-        spinButton: document.getElementById('spin-button'),
-        winnerModal: document.getElementById('winner-modal'),
-        winnerName: document.getElementById('winner-name'),
-        confettiCanvas: document.getElementById('confetti-canvas'),
-        historyList: document.getElementById('history-list')
-    };
-
-    if (els.wheelCanvas) {
-        const ctx = els.wheelCanvas.getContext('2d');
-        const confettiCtx = els.confettiCanvas.getContext('2d');
-        let names = [], winnerHistory = [], isSpinning = false, lastWinner = null;
-        let currentRotation = 0, lastSoundSegment = 0, lastSoundTime = 0;
-        const colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'];
-
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        let synth;
-        try {
-            if (window.Tone) {
-                synth = new Tone.PolySynth(Tone.Synth, {
-                    oscillator: { type: "triangle" },
-                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.2, release: 2.5 }
-                }).toDestination();
-                synth.volume.value = -3;
-            }
-        } catch(e) {}
-
-        const unlockAudio = async () => { 
-            if (audioCtx.state === 'suspended') await audioCtx.resume(); 
-            if (window.Tone && Tone.context.state !== 'running') await Tone.start(); 
-        };
-        ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, unlockAudio, { once: true }));
-
-        const playTick = () => {
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.frequency.setValueAtTime(900, audioCtx.currentTime); gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-        };
-        
-        const playCelebration = () => {
-             if (!window.Tone || !synth) return;
-             // Sweet Majestic Triumphant Fanfare
-             const now = Tone.now();
-             const notes = ["C4", "E4", "G4", "B4", "C5", "E5"];
-             notes.forEach((note, i) => {
-                 synth.triggerAttackRelease(note, "8n", now + (i * 0.1));
-             });
-             synth.triggerAttackRelease(["C4", "E4", "G4", "C5", "E5"], "2n", now + (notes.length * 0.1));
-        };
-        const updateNames = () => {
-            names = els.nameInput.value.split('\n').filter(n => n.trim() !== '');
-            els.entryCount.textContent = names.length;
-            if(!isSpinning) els.spinButton.disabled = names.length < 2;
-            if(names.length > 0) { 
-                const anglePerSeg = (2 * Math.PI) / names.length; 
-                lastSoundSegment = Math.floor(currentRotation / anglePerSeg); 
-            }
-            drawWheel();
-        };
-
-        const drawWheel = () => {
-            const dpr = window.devicePixelRatio || 1; 
-            const radius = els.wheelCanvas.width / 2;
-            ctx.clearRect(0, 0, els.wheelCanvas.width, els.wheelCanvas.height);
-            if (names.length === 0) { 
-                ctx.textAlign = 'center'; ctx.fillStyle = '#9ca3af'; ctx.font = 'bold 16px Poppins'; ctx.fillText('Add names!', radius, radius); return; 
-            }
-            const anglePerSeg = (2 * Math.PI) / names.length;
-            ctx.save(); ctx.translate(radius, radius); ctx.rotate(currentRotation);
-            names.forEach((name, i) => {
-                const start = i * anglePerSeg;
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, radius, start, start + anglePerSeg);
-                ctx.fillStyle = colors[i % colors.length]; ctx.fill();
-                ctx.save(); ctx.rotate(start + anglePerSeg / 2); ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
-                const fontSize = Math.max(12, radius * 0.08); ctx.font = `bold ${fontSize}px Poppins`;
-                ctx.fillText(name.length > 15 ? name.substring(0, 15) + '...' : name, radius * 0.9, fontSize * 0.35);
-                ctx.restore();
-            });
-            ctx.restore();
-            ctx.beginPath(); ctx.arc(radius, radius, radius * 0.2, 0, 2*Math.PI); ctx.fillStyle = 'white'; ctx.fill();
-            ctx.lineWidth = 2; ctx.strokeStyle = '#e5e7eb'; ctx.stroke();
-            if(!isSpinning) { 
-                ctx.fillStyle = '#4f46e5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${radius * 0.1}px Poppins`; ctx.fillText('SPIN', radius, radius); 
-            }
-        };
-
-        const spin = async () => {
-            if (isSpinning || names.length < 2) return;
-            await unlockAudio(); isSpinning = true; els.spinButton.disabled = true;
-            const spinAmount = (5 * 2 * Math.PI) + (Math.random() * 2 * Math.PI);
-            const startRotation = currentRotation;
-            const finalTarget = startRotation + spinAmount;
-            const duration = 14000; const start = performance.now();
-            
-            const animate = (time) => {
-                const elapsed = time - start;
-                if (elapsed >= duration) { currentRotation = finalTarget; finishSpin(); return; }
-                const progress = 1 - Math.pow(1 - elapsed/duration, 4);
-                currentRotation = startRotation + (progress * spinAmount);
-                
-                const anglePerSeg = (2 * Math.PI) / names.length;
-                const currentSegIndex = Math.floor(currentRotation / anglePerSeg);
-                if (currentSegIndex > lastSoundSegment) {
-                    if (time > lastSoundTime + 50) { playTick(); lastSoundTime = time; }
-                    lastSoundSegment = currentSegIndex;
-                }
-                drawWheel(); requestAnimationFrame(animate);
-            };
-            requestAnimationFrame(animate);
-        };
-
-        const finishSpin = () => {
-            isSpinning = false; els.spinButton.disabled = false;
-            const normalizedRotation = currentRotation % (2 * Math.PI);
-            const effectiveAngle = (2 * Math.PI) - normalizedRotation + (3 * Math.PI / 2);
-            const winningIndex = Math.floor((effectiveAngle % (2 * Math.PI)) / ((2 * Math.PI) / names.length));
-            lastWinner = names[winningIndex]; winnerHistory.unshift(lastWinner);
-            els.winnerName.textContent = lastWinner; els.winnerModal.classList.remove('hidden');
-            playCelebration(); drawWheel();
-            startConfetti();
-        };
-
-        const startConfetti = () => {
-              if (typeof confetti === 'undefined') return;
-              var duration = 5 * 1000;
-              var animationEnd = Date.now() + duration;
-              var skew = 1;
-              function randomInRange(min, max) { return Math.random() * (max - min) + min; }
-              (function frame() {
-                var timeLeft = animationEnd - Date.now();
-                var ticks = Math.max(200, 500 * (timeLeft / duration));
-                skew = Math.max(0.8, skew - 0.001);
-                confetti({
-                  particleCount: 2,
-                  startVelocity: 0,
-                  ticks: ticks,
-                  origin: { x: Math.random(), y: (Math.random() * skew) - 0.2 },
-                  colors: ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'],
-                  shapes: ['circle', 'square'],
-                  gravity: randomInRange(0.4, 0.6),
-                  scalar: randomInRange(0.4, 1),
-                  drift: randomInRange(-0.4, 0.4),
-                  zIndex: 2000
-                });
-                if (timeLeft > 0 && els.winnerModal && !els.winnerModal.classList.contains('hidden')) {
-                  requestAnimationFrame(frame);
-                }
-              }());
-          };
-
-        const resize = () => {
-            if(!els.wheelCanvas || !els.wheelCanvas.parentElement) return;
-            const dpr = window.devicePixelRatio || 1;
-            const container = els.wheelCanvas.parentElement; const rect = container.getBoundingClientRect();
-            els.wheelCanvas.width = rect.width * dpr; els.wheelCanvas.height = rect.height * dpr;
-            ctx.setTransform(1, 0, 0, 1, 0, 0); 
-            els.confettiCanvas.width = window.innerWidth * dpr; els.confettiCanvas.height = window.innerHeight * dpr; 
-            confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWheel();
-        };
-
-        els.wheelCanvas.addEventListener('click', (e) => {
-            if (isSpinning || names.length < 2) return;
-            const rect = els.wheelCanvas.getBoundingClientRect(); const cx = els.wheelCanvas.width/2; const cy = els.wheelCanvas.height/2;
-            const x = (e.clientX - rect.left) * (els.wheelCanvas.width/rect.width); const y = (e.clientY - rect.top) * (els.wheelCanvas.height/rect.height);
-            if (Math.sqrt((x-cx)**2 + (y-cy)**2) < cx * 0.2) spin();
-        });
-
-        els.nameInput.addEventListener('input', updateNames);
-        els.spinButton.addEventListener('click', spin);
-        document.getElementById('shuffle-button').addEventListener('click', () => { names.sort(() => Math.random() - 0.5); els.nameInput.value = names.join('\n'); updateNames(); });
-        document.getElementById('sort-button').addEventListener('click', () => { names.sort((a,b) => a.localeCompare(b)); els.nameInput.value = names.join('\n'); updateNames(); });
-        document.getElementById('close-modal-button').addEventListener('click', () => { els.winnerModal.classList.add('hidden'); updateNames(); });
-        document.getElementById('remove-winner-button').addEventListener('click', () => { names = names.filter(n => n !== lastWinner); els.nameInput.value = names.join('\n'); els.winnerModal.classList.add('hidden'); updateNames(); });
-        document.getElementById('history-button').addEventListener('click', () => { 
-            els.historyList.innerHTML = winnerHistory.map((w,i) => `<li class="border-b  p-2">#${winnerHistory.length-i} ${w}</li>`).join('') || '<li class="p-2 text-center text-slate-500 ">No winners yet</li>'; 
-            document.getElementById('history-modal').classList.remove('hidden'); 
-        });
-        document.getElementById('close-history-modal-button').addEventListener('click', () => document.getElementById('history-modal').classList.add('hidden'));
-        document.getElementById('clear-history-button').addEventListener('click', () => { winnerHistory=[]; document.getElementById('history-modal').classList.add('hidden'); });
-
-        window.addEventListener('resize', resize);
-        
-        // DYNAMIC DEFAULTS
-        if(els.nameInput && !els.nameInput.value) { els.nameInput.value = 'Alice\nBob\nCharlie\nDave\nEve\nFrank\nGrace\nHeidi'; }
-
-        setTimeout(() => { updateNames(); resize(); }, 100);
-    }
-</script>
-
-
-    
-
-
-    <!-- Header UI Listeners -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const menuToggle = document.getElementById('menu-toggle');
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (menuToggle && mobileMenu) {
-                menuToggle.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    mobileMenu.classList.toggle('hidden');
-                    mobileMenu.classList.toggle('flex');
-                });
-            }
-
-            const toolsBtn = document.getElementById('tools-dropdown-btn');
-            const toolsMega = document.getElementById('tools-mega-menu');
-            if (toolsBtn && toolsMega) {
-                toolsBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const isOpen = toolsMega.classList.contains('active');
-                    if (isOpen) {
-                        toolsMega.classList.remove('active');
-                        toolsBtn.setAttribute('aria-expanded', 'false');
-                    } else {
-                        toolsMega.classList.add('active');
-                        toolsBtn.setAttribute('aria-expanded', 'true');
-                    }
-                });
-                document.addEventListener('click', (e) => {
-                    if (!toolsMega.contains(e.target) && !toolsBtn.contains(e.target)) {
-                        toolsMega.classList.remove('active');
-                        toolsBtn.setAttribute('aria-expanded', 'false');
-                    }
-                });
-            }
-        });
-    </script>
-
-
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
-</body></html>
+<script defer src="/assets/js/site-shell.bundle.min.js?v=790c03d7"></script>
+</body>
+</html>

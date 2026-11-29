@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Fantasy Draft Order Wheel – Random Pick Order Generator</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/fantasy-draft">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fantasy Draft Order Wheel – Random Pick Order Generator">
     <meta property="og:description" content="Set your fantasy football, basketball or baseball draft order fairly. Add your managers, spin for each slot and keep the results on record.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/fantasy-draft">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/fantasy-draft_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/fantasy-draft-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Fantasy Draft Order Wheel – Random Pick Order Generator">
     <meta name="twitter:description" content="Set your fantasy football, basketball or baseball draft order fairly. Add your managers, spin for each slot and keep the results on record.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/fantasy-draft_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/fantasy-draft-og.jpg">
 
     <!-- Schema.org JSON-LD for Fantasy Draft Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Fantasy Draft Wheel ensure fairness?",
+              "name": "Which teams are loaded on the Fantasy Draft wheel at the start?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "Ten sample fantasy squad names appear by default: Gridiron Gurus, Touchdown Titans, Blitz Brigade, Endzone Express, Redzone Raiders, Hail Mary Heroes, Pigskin Prowlers, Sack Attack Squad, Playbook Pros, and Gridiron Giants. Replace them with your own managers or import a league CSV."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "What is the most exciting way to draw a 12-team fantasy draft order?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Run the Reverse Survivor reveal: spin to assign pick 12 first, click Remove Winner, and work backward until the final two managers face off in a fifty-fifty final spin for the first overall pick."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How does Kentucky Derby style draft order work on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Spin to reveal who chooses their draft slot first rather than locking them into pick one. That manager picks any open draft slot they prefer, gets removed from the wheel, and the next spin picks from the remaining spots."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we create weighted lottery odds for last-place teams?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Ensure Remove Duplicates is off in Settings and add numbered entries like Team A - Ticket 1 and Team A - Ticket 2 so worse records hold proportionally larger slice coverage, removing all remaining tickets for a team once drawn."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I record the final draft order for my league chat?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every spin using Remove Winner logs sequentially inside the Results tab, giving you a clean timestamped record you can read off or paste into ESPN, Yahoo, or Sleeper."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can league members verify that the commissioner did not rig the wheel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Share your screen in Fullscreen mode during the draw so everyone watches the slowdown, and share our live 10,000-spin randomness audit link to demonstrate uniform crypto.getRandomValues fairness."
               }
             }
           ]
@@ -273,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1044,122 +694,35 @@ Gridiron Giants</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    It is the single most important day of the fantasy sports calendar. Before the sleepers are identified, before the waiver wire battles begin, and long before the championship trophy is hoisted, there is one event that sets the stage for everything: <strong>Draft Day</strong>. But before you can draft, you have to answer the question that haunts every commissioner: <em>How do we determine the draft order?</em>
-                </p>
-
-                <p>
-                    In fantasy football, baseball, or basketball, the draft order is mathematically critical. Securing a top-three pick often guarantees access to "league-winning" superstars—the Christian McCaffreys or Nikola Jokics of the world. Conversely, getting stuck with the dreaded middle picks can leave a manager feeling disadvantaged before the season even starts. Because the stakes are so high, the method used to determine the order must be unimpeachable.
-                </p>
-
-                
-
-                <p>
-                    Gone are the days of drawing names out of a dusty baseball cap or relying on convoluted email threads. Modern leagues demand transparency, excitement, and verifiable fairness. This is where <strong>Wheel of Names</strong> has become the gold standard for commissioners. It turns a boring administrative task into a live, high-energy event that kickstarts the season's trash talk.
-                </p>
-
-                <h2>The Value of the #1 Pick (and Why Fairness Matters)</h2>
-
-                <p>
-                    Why is there so much tension around the draft order? Statistically, early picks carry significantly higher value. In a standard "snake draft" (where the order reverses in even rounds), the person with the 1st overall pick also picks 24th (in a 12-team league). The person picking 12th gets the 13th pick immediately after, but they miss out on the elite tier of talent.
-                </p>
-                
-                <p>
-                    Because this advantage is real, any suspicion of bias can destroy a league. If a commissioner simply "assigns" picks or uses a randomizer that happens behind closed doors, accusations of rigging will fly the moment a manager lands a bad spot.
-                </p>
-                
-                
-
-                <p>
-                    A visual, animated <strong>Random Wheel</strong> solves this problem instantly. It provides what we call "Visual Proof of Randomness." Everyone watches the wheel spin. Everyone sees the deceleration. Everyone sees the result land. There is no algorithm hidden in a black box; there is just the wheel, the pointer, and fate.
-                </p>
-
-                <h2>How to Host a "Draft Order Selection Ceremony"</h2>
-
-                <p>
-                    Don't just send a text message with the results. Make the draft order determination an event in itself. Here is the step-by-step guide to hosting a legendary selection ceremony using Wheel of Names:
-                </p>
-
-                <h3>1. The "Live Stream" Setup</h3>
-                <p>
-                    Most leagues are now spread out geographically. Use Discord, Zoom, or Google Meet to screen-share the wheel. Schedule a specific time (e.g., "Draft Lottery Night") and demand attendance. The anticipation of watching the wheel spin live is half the fun.
-                </p>
-
-                <h3>2. Inputting the League</h3>
-                <p>
-                    Go to <strong>wheelofnames-usa.com</strong> and enter the names of all league members in the text box. If you have a 12-team league, ensure you have 12 distinct entries. Double-check spelling to avoid any "technicality" complaints later!
-                </p>
-
-                <h3>3. Determining the Stakes</h3>
-                <p>
-                    There are two ways to run the spin, and you must announce the rules <em>before</em> you click the button:
-                </p>
-                <ul>
-                    <li><strong>The "Countdown" Method:</strong> You spin to determine the 1st pick first. The winner gets the #1 spot and is removed from the wheel. You then spin for the #2 pick, and so on. This keeps the tension high for the specific top spots.</li>
-                    <li><strong>The "Survivor" Method:</strong> You spin to see who gets the <em>last</em> pick (12th spot). That person is removed, and the next spin determines 11th. This builds to a climactic final spin between two managers battling for the #1 overall pick. This method is often more dramatic for viewers.</li>
-                </ul>
-
-                <h3>4. The "Derby" Style (Kentucky Derby Style)</h3>
-                <p>
-                    This is a pro-level move for experienced leagues. Instead of the wheel determining the <em>slot</em> (e.g., "Bob gets pick #3"), the wheel determines the <strong>right to choose</strong>.
-                </p>
-                <p>
-                    <strong>How it works:</strong>
-                    <br>If the wheel lands on Sarah, she doesn't automatically get the #1 pick. She gets to <em>choose</em> which draft slot she wants. She might prefer pick #3 or #4 to avoid the pressure of the first pick. The wheel spins again, and the next person picks from the remaining open slots. This adds a layer of strategy before the draft even begins.
-                </p>
-
-                <h2>Why Not Just Use Standings?</h2>
-
-                <p>
-                    Many leagues use "Reverse Standings" from the previous year (the worst team picks first). While this promotes parity in "Dynasty" leagues (where you keep players forever), it is often boring for "Redraft" leagues (where you start fresh every year).
-                </p>
-                <p>
-                    Using the previous year's standings punishes managers who played well but didn't win, sticking them with late draft picks year after year. A complete randomization via the <strong>Wheel of Names</strong> ensures that every season is a fresh start with equal opportunity. It prevents "tanking" (losing on purpose to get a better pick) because losing guarantees nothing when the wheel decides your fate.
-                </p>
-
-                <h2>Advanced League Ideas using the Wheel</h2>
-
-                <p>
-                    The wheel isn't just for the draft order. Creative commissioners use it to spice up the league in other ways:
-                </p>
-
-                <h3>The "Punishment" Wheel</h3>
-                <p>
-                    For the team that finishes last in the league, a spin of the "Punishment Wheel" can determine their fate. Options might include "Buy the keg for next year's draft," "Wear a rival jersey," or "Take the SATs again." (Always ensure punishments are fun and consensual!).
-                </p>
-
-                <h3>Division Realignment</h3>
-                <p>
-                    If your league uses divisions, don't keep them static. Every year, put all 12 names on the wheel. The first 4 names form the "North Division," the next 4 form the "South," and so on. This shakes up rivalries and ensures you aren't stuck playing the same tough opponents every year.
-                </p>
-
-                
-
-                <h3>Tie-Breakers</h3>
-                <p>
-                    While points-for is the standard tie-breaker, some casual leagues prefer chaos. If two teams are perfectly tied for a playoff spot (rare, but it happens), a live wheel spin is the most dramatic way to settle the score.
-                </p>
-
-                <h2>Technical Tips for the Commissioner</h2>
-                
-                <p>
-                    To ensure your Draft Lottery goes off without a hitch:
-                </p>
-                <ul>
-                    <li><strong>Test Your Audio:</strong> The clicking sound of the wheel is crucial for building suspense. Make sure your "Share Audio" setting is enabled on Zoom/Discord so the league can hear the tick-tick-tick.</li>
-                    <li><strong>Record the Session:</strong> There is always one person who can't make the live stream. Record the screen share so you have irrefutable proof of the results for anyone who questions them later.</li>
-                    <li><strong>Use "Remove Winner":</strong> Make sure you know where the "Remove" button is on the winner popup. You don't want to accidentally leave the #1 pick winner on the wheel and have them win the #2 pick as well!</li>
-                </ul>
-
-                <h2>Conclusion: Start the Season Right</h2>
-
-                <p>
-                    Fantasy sports are about community, competition, and fun. The administrative side—rules, settings, and draft orders—can be dry and contentious if handled poorly. By using a tool like <strong>Wheel of Names</strong>, you transform a potential argument into a highlight of the season.
-                </p>
-                <p>
-                    When the wheel is spinning, the trash talk stops, the breath is held, and for a few seconds, every manager believes they are about to land the pick that will lead them to glory. Good luck, Commissioner. Spin wisely.
-                </p>
-            </div>
+    <p>Every fantasy league commissioner knows that draft-slot announcements trigger more group-chat scrutiny than midseason trades. In a twelve-team snake draft, landing near the top guarantees a shot at elite cornerstone players before the talent tier drops, whereas drawing sixth or ninth demands an entirely different roster build. Drawing names secretly out of a baseball cap invites good-natured conspiracy theories the moment the commissioner happens to pull a top-three spot. Running the draw live on a visual wheel settles pick priority in the open with zero room for doubt. Out of the box, the wheel starts with ten sample franchise names—<strong>Gridiron Gurus</strong>, <strong>Touchdown Titans</strong>, <strong>Blitz Brigade</strong>, <strong>Endzone Express</strong>, <strong>Redzone Raiders</strong>, <strong>Hail Mary Heroes</strong>, <strong>Pigskin Prowlers</strong>, <strong>Sack Attack Squad</strong>, <strong>Playbook Pros</strong>, and <strong>Gridiron Giants</strong>—ready to customize for eight-, ten-, twelve-, or fourteen-manager leagues.</p>
+    <h2>Three formats for revealing your league draft order</h2>
+    <p>Announce your chosen format in the league chat before touching the spin button so every manager understands the stakes of each turn:</p>
+    <ol>
+        <li><strong>Forward countdown (First Pick to Last).</strong> Enter every manager's team name, spin to award the first overall draft slot, click <strong>Remove Winner</strong>, and spin again for pick two, three, and down the board. Fast, clean, and ideal for impatient chats.</li>
+        <li><strong>Reverse Survivor reveal (Bottom Slot upward).</strong> Spin to reveal who gets stuck drafting tenth or twelfth first, remove that manager, and climb upward toward the top three picks. Because the last two surviving managers duel on a thrilling 50/50 finale for the top selection, live watch parties get huge mileage out of reverse order.</li>
+        <li><strong>Kentucky Derby selection-priority draft.</strong> Instead of locking the winner into a fixed draft number, spin to hand out <strong>the right to pick your draft slot</strong>. The first drawn manager might pick fourth overall to balance snake-round turnbacks, leaving remaining slots open for each subsequent winner until every spot is claimed.</li>
+    </ol>
+    <h2>Running a memorable live draft lottery on Discord or Zoom</h2>
+    <p>Most modern fantasy leagues span multiple cities, making screen-sharing essential on lottery night. Launch <strong>Fullscreen</strong> mode before sharing your Discord, Zoom, or Google Meet window so chat members see only the giant wheel canvas. Inside Settings, select <strong>Snare Drumroll</strong> for dramatic tension and dial <strong>Spin Duration</strong> up to eight or ten seconds so every near-miss past the pointer sparks real-time trash talk. After all picks are drawn via <strong>Remove Winner</strong>, open the <strong>Results</strong> tab to copy the exact draw order directly into your ESPN, Yahoo, Sleeper, or Fantrax commissioner settings.</p>
+    <h2>Weighted lottery odds for anti-tanking keeper leagues</h2>
+    <p>Keeper and dynasty leagues often blend non-playoff lottery odds with complete randomization so struggling clubs cannot guarantee the top rookie pick by intentionally tanking. You can mirror weighted lottery balls right inside the Entries panel: switch off <strong>Remove Duplicates</strong> in Settings, then list the last-place team four times, the ninth-place team three times, eighth-place twice, and playoff non-qualifiers once. Because clicking Remove Winner after a multi-entry pick clears matching entries carefully—or better yet, label lottery tickets `Sharks Ticket A`, `Sharks Ticket B` and drop the manager manually once selected—every extra ticket increases slice odds cleanly in proportion.</p>
+    <h2>Other league commissioner jobs the wheel handles cleanly</h2>
+    <ul>
+        <li><strong>Annual division realignment.</strong> Load all twelve franchises, click <strong>Shuffle</strong>, and deal the first four spins into North, next four into South, and final four into West so rivalries rotate cleanly.</li>
+        <li><strong>Supplemental auction or FAAB nomination ties.</strong> Settle early-season tie-breakers or schedule quirks visibly during your preseason call.</li>
+        <li><strong>Consensual last-place sacko challenges.</strong> Put fun, harmless post-season dares on a separate wheel (`Host Next Year's Draft`, `Wear the Rival Jersey`, `Open-Mic Comedy Set`) with every manager agreeing to the list before Week 1 kicks off.</li>
+        <li><strong>Salary-cap auction nomination sequence.</strong> Even in auction leagues where every manager bids on players, drawing the initial player-nomination rotation randomly prevents the same assertive voice from immediately draining league budgets on early decoys.</li>
+    </ul>
+    <p>Don't forget to click <strong>Share Wheel</strong> once all manager names are typed cleanly so your co-commissioner keeps an identical backup list handy if a laptop disconnects midway through draft-lottery night.</p>
+    <h2>Cryptographic proof when league skeptics question the draw</h2>
+    <p>Each spin calculates its stopping position through the browser's `crypto.getRandomValues` cryptographic API rather than predictable math clocks, meaning no hidden server sequence or alphabetical bias touches the order. Skeptical managers can test ten thousand automated spins on our live <a href="/randomness-audit" class="text-indigo-600 hover:underline font-medium">randomness audit certificate page</a>. Building leagues across multiple sports? Check out our <a href="/tools/nfl-picker-wheel" class="text-indigo-600 hover:underline font-medium">NFL team picker</a>, <a href="/tools/nba-picker-wheel" class="text-indigo-600 hover:underline font-medium">NBA team picker</a>, <a href="/tools/mlb-picker-wheel" class="text-indigo-600 hover:underline font-medium">MLB team picker</a>, or deal league divisions evenly with the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline font-medium">team picker wheel</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Fantasy_football_(gridiron)" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Fantasy football (gridiron)</a> — Overview of snake drafts, auction formats, and league management rules</li>
+        <li><a href="https://en.wikipedia.org/wiki/Draft_(sports)" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Draft (sports)</a> — Mechanics of draft order allocation, reverse-order rules, and weighted draft lotteries</li>
+        <li><a href="https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Cryptographically secure pseudorandom number generator</a> — Why browser cryptographic entropy ensures transparent, tamper-free commissioner lotteries</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1224,31 +787,56 @@ Gridiron Giants</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Fantasy Draft Wheel ensure fairness?</span>
+                            <span>Which teams are loaded on the Fantasy Draft wheel at the start?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            Ten sample fantasy squad names appear by default: Gridiron Gurus, Touchdown Titans, Blitz Brigade, Endzone Express, Redzone Raiders, Hail Mary Heroes, Pigskin Prowlers, Sack Attack Squad, Playbook Pros, and Gridiron Giants. Replace them with your own managers or import a league CSV.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>What is the most exciting way to draw a 12-team fantasy draft order?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Run the Reverse Survivor reveal: spin to assign pick 12 first, click Remove Winner, and work backward until the final two managers face off in a fifty-fifty final spin for the first overall pick.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How does Kentucky Derby style draft order work on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Spin to reveal who chooses their draft slot first rather than locking them into pick one. That manager picks any open draft slot they prefer, gets removed from the wheel, and the next spin picks from the remaining spots.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can we create weighted lottery odds for last-place teams?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Ensure Remove Duplicates is off in Settings and add numbered entries like Team A - Ticket 1 and Team A - Ticket 2 so worse records hold proportionally larger slice coverage, removing all remaining tickets for a team once drawn.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How can I record the final draft order for my league chat?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Every spin using Remove Winner logs sequentially inside the Results tab, giving you a clean timestamped record you can read off or paste into ESPN, Yahoo, or Sleeper.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can league members verify that the commissioner did not rig the wheel?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Share your screen in Fullscreen mode during the draw so everyone watches the slowdown, and share our live 10,000-spin randomness audit link to demonstrate uniform crypto.getRandomValues fairness.
                         </div>
                     </div>
                 </div>
@@ -1275,6 +863,7 @@ Gridiron Giants</textarea>
                         <span class="block text-sm text-slate-600 mt-1">Split people into fair teams with a spin.</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/why-csprng-matters-for-fair-wheels" class="text-indigo-600 hover:underline">Why CSPRNG Matters for Fair Picker Wheels (Deep Dive)</a> &middot; <a href="/blog/random-team-generator-methods-compared" class="text-indigo-600 hover:underline">Random Team Generator Methods Compared for Fair Groups</a></p>
             </div>
             <!-- related:end -->
 
@@ -1415,6 +1004,7 @@ Gridiron Giants</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1699,5 +1289,5 @@ Gridiron Giants</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

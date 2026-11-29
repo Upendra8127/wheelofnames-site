@@ -2,33 +2,103 @@
   "title": "Random Team Generator Wheel – Fair Group & Team Picker",
   "description": "Split people into fair teams with a spin. Learn the deal method for equal team sizes, plus tips for balancing skill in classes, sports and work groups.",
   "blocks": [
-    {"p": "Picking teams is one of those jobs where every method comes with a complaint attached. Captains choosing in turn leaves the last pick feeling unwanted, friends clump together, and whoever does the picking is accused of bias. A spinning wheel removes human judgement from the step that causes the friction. It opens with six example team names, from Team Red Titans to Team Crimson Storm, and you can replace them with your own."},
-    {"h2": "The deal method: equal teams every time"},
-    {"p": "The obvious way to use a team wheel is to put the team names on it and spin once for each person. The catch is that pure chance can leave one team with six players and another with two. A more reliable method is to put the people on the wheel instead. Spin, remove the winner, and deal the names out like cards: the first person drawn joins Team 1, the second joins Team 2, the third Team 3, then back to Team 1 for the fourth. Twelve people split into three teams of exactly four, and every person had the same chance of being drawn at every step. With eleven people the teams come out at four, four and three, which is as even as it can be."},
-    {"p": "Because the remove button takes a drawn name off the list, you simply keep spinning until the wheel is empty. The results tab keeps the order of the draws, so you can read the teams straight from it."},
-    {"h2": "Numbered slots for fixed team sizes"},
-    {"p": "If team sizes are fixed but uneven, label each place individually: Red 1, Red 2, Red 3, Blue 1, Blue 2 and so on. Each place is a separate entry, so removing a drawn one does not touch the others. Spin once per person, read the team from the label and carry on until every place is filled. Avoid typing the same team name several times for this purpose, because removing a winner takes out every entry with that name."},
-    {"h2": "Balancing skill without losing fairness"},
-    {"ul": [
-      "**Tiered draw.** Sort players into strong, average and developing tiers, then run the wheel separately for each tier, dealing each tier across the teams. Every team gets a similar mix, and chance decides who lands where within a tier.",
-      "**Captains plus wheel.** Choose two captains by spin, then spin the rest onto teams so nobody is picked last.",
-      "**Mix-up rounds.** In a long event, re-spin the teams between rounds so people work with different partners.",
-      "**Splitting friends.** If two people must be kept apart, swap one of them after the draw and announce that rule before you start."
-    ]},
-    {"h2": "Where team wheels earn their keep"},
-    {"ul": [
-      "**Classrooms.** Group projects, lab partners and discussion circles. Random groups mix students who would not choose each other, and our [classroom selection guide](/blog/classroom-random-selection-guide) has more routines.",
-      "**Sports and PE.** Pick-up games, relay teams and scrimmages go faster when the split is quick and nobody can argue with it.",
-      "**Workplaces.** Hackathon groups, trivia nights and workshop breakout rooms. For a speaking order in daily meetings, see the [team stand-ups wheel](/tools/team-standups).",
-      "**Game nights and parties.** Charades, trivia and tournaments. The built-in tournament bracket mode can run a knockout between the teams afterwards."
-    ]},
-    {"p": "For pairs, spin and match names in the order they are drawn. If you only need one person rather than a whole team, the [classroom picker](/tools/classroom-picker) is a closer fit, and the [number picker wheel](/tools/number-picker-wheel) covers number-based draws. The wheel uses the browser's secure random generator, so the split is never influenced by earlier spins."}
+    {
+      "p": "Splitting a crowd into squads usually starts the same predictable argument. Picking captains turns the tail end of the line into a popularity contest, self-selected groups cluster best friends together, and manual assignments from a teacher or organizer invite side-eye the moment one roster looks stronger. Handing team assignment to a live spinning wheel takes the human thumb off the scale. By default, the dial loads six color-coded squad names—**Team Red Titans**, **Team Blue Comets**, **Team Golden Hawks**, **Team Emerald Vipers**, **Team Silver Phantoms**, and **Team Crimson Storm**—giving you instant labels before you customize your roster."
+    },
+    {
+      "h2": "Why the round-robin deal beats spinning team names"
+    },
+    {
+      "p": "New organizers often type four team names onto the wheel and spin once for each player. While mathematically unbiased, pure independent draws routinely deal six people onto Blue and only two onto Red, forcing awkward reshuffles afterwards. You get balanced rosters on the first pass by reversing the workflow and putting **the participants' names** onto the wheel instead."
+    },
+    {
+      "p": "Spin once, click **Remove Winner** in the announcement banner, and assign that person to Team A. Spin again, remove the winner, and send them to Team B, continuing in rotation like dealing playing cards around a table. Twelve players split into three squads of four automatically, and thirteen players settle into five, four, and four—as balanced as arithmetic allows. Because every pick removes that person from the pool, nobody gets drawn twice, and the **Results** tab keeps a numbered log so you can read off full lineups straight down the column."
+    },
+    {
+      "h2": "Handling fixed uneven slots without breaking removal"
+    },
+    {
+      "p": "Sometimes a tournament or workshop requires exact but unequal team counts—say three four-person stations and one three-person wild-card squad. Instead of entering `Station A` four times (where clicking Remove Winner can clear matching duplicates or invite confusion), label each seat individually: `Station A-1`, `Station A-2`, `Station A-3`, `Station A-4`, `Station B-1`, and so forth. Turn on **Remove Duplicates** only when cleaning imported rosters, not when keeping numbered seats distinct."
+    },
+    {
+      "p": "Read through your player roster alphabetically, spin once per player, and remove each drawn seat token. Every unique seat label disappears cleanly after its turn, leaving the remaining seats in true uniform proportion until the entire room is seated."
+    },
+    {
+      "h2": "Balancing skill levels while keeping chance in charge"
+    },
+    {
+      "p": "Pure unseeded draws work wonderfully for icebreakers, trivia, and casual board games, yet competitive pickup basketball or coding hackathons fall flat if every veteran lands on the same side. Combine simple seeding with random wheel spins to protect competitiveness without sacrificing fairness:"
+    },
+    {
+      "ul": [
+        "**Tiered bucket draws.** Group players privately into experienced, intermediate, and newcomer tiers before the session. Paste only the experienced tier into the Entries box, deal them around the squads via Remove Winner, clear the list, and repeat for each remaining tier. Every squad ends up with equal experience while luck decides specific teammates.",
+        "**Simultaneous Multi-Wheel seeding.** Switch to **Multi-Wheel** mode with two or three wheels side by side—one for offensive leads, one for defenders, or one per skill bracket—so captains watch balanced pairings emerge on one screen.",
+        "**Captain lottery first, random fill second.** If a league wants designated captains, spin the wheel to pick the captains themselves rather than appointing the loudest volunteers, then deal remaining players evenly.",
+        "**Pre-announced social swaps.** Whenever two siblings, carpool buddies, or project partners need to stay together or apart, state that swap rule aloud before the first spin. Announcing the guardrail upfront keeps post-draw adjustments transparent."
+      ]
+    },
+    {
+      "h2": "Practical setups for schools, sports, and workplaces"
+    },
+    {
+      "ul": [
+        "**Classroom projects and lab partners.** Random groupings break up social cliques and encourage quieter students to collaborate across the room. Teachers can save class rosters with **Share Wheel** links or paste straight from Google Sheets via **Import Roster**; see our [classroom random selection guide](/blog/classroom-random-selection-guide) for rotation habits.",
+        "**Scrimmages and intramural leagues.** Coaches and recreation directors put a tablet courtside in **Fullscreen** mode with the **Voice Announcer** turned on so players hear their assignments over gym noise without gathering around a clipboard.",
+        "**Agile sprints and hackathon pods.** Engineering managers mix frontend, backend, and design disciplines evenly by running tiered draws for sprint hack days or pair-programming rotations. For daily meeting turn order once teams are set, switch over to the [team stand-ups wheel](/tools/team-standups).",
+        "**Party tournaments and pub trivia.** Once teams are dealt, click **Tournament Bracket** at the top of the stage to generate an immediate head-to-head knockout bracket using your freshly named squads."
+      ]
+    },
+    {
+      "h2": "Verifiable draw mechanics for skeptical players"
+    },
+    {
+      "p": "Every spin computes its stopping angle directly inside the browser using `crypto.getRandomValues`, the standard cryptographic random interface, combined with unbiased list shuffling when you click **Shuffle**—conceptually matching the uniform sampling of a [Fisher-Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle). Earlier picks have zero memory or tilt over later picks, and you can inspect live statistical tests on our [randomness audit page](/randomness-audit) or read our [PRNG vs CSPRNG explainer](/blog/prng-vs-csprng-randomness-guide)."
+    },
+    {
+      "p": "Need to call on just one student instead of splitting groups? Open the [classroom name picker](/tools/classroom-picker), set up seasonal league slots with the [fantasy draft order wheel](/tools/fantasy-draft), or use the general [picker wheel](/tools/picker-wheel) for quick multi-option choices."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Fisher–Yates shuffle",
+      "url": "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle",
+      "note": "Algorithmic standard for generating unbiased random permutations without favoring any position"
+    },
+    {
+      "label": "Wikipedia: Scrum (software development)",
+      "url": "https://en.wikipedia.org/wiki/Scrum_(software_development)",
+      "note": "Cross-functional team organization and agile sprint collaboration practices"
+    },
+    {
+      "label": "Wikipedia: Pair programming",
+      "url": "https://en.wikipedia.org/wiki/Pair_programming",
+      "note": "Rotating driver-navigator partnerships suited to random two-person pairings"
+    }
   ],
   "faq": [
-    {"q": "How do I split a group into equal teams?", "a": "Put the people on the wheel, spin and remove each drawn name, then deal the names to the teams in rotation: first to Team 1, second to Team 2 and so on. Teams end up equal in size, or one apart if the group does not divide evenly."},
-    {"q": "Why not just list the team names and spin for each person?", "a": "That works, but chance alone can produce lopsided teams. Dealing names out in rotation guarantees even sizes while keeping the draw random."},
-    {"q": "Can I give teams their own names?", "a": "Yes. The six defaults, Team Red Titans, Team Blue Comets, Team Golden Hawks, Team Emerald Vipers, Team Silver Phantoms and Team Crimson Storm, are only examples. Type your own names or pick a theme for the event."},
-    {"q": "How do I keep friends or siblings on different teams?", "a": "Draw as normal, then swap one of the pair with someone on another team before play starts. Tell everyone the swap rule in advance so it does not feel like favouritism."},
-    {"q": "Is the split really random?", "a": "Yes. Every name has the same chance at each step because the winning position comes from the browser's cryptographically secure random generator, and earlier draws never influence later ones."}
+    {
+      "q": "What is the best way to make equal-sized teams on the wheel?",
+      "a": "Enter the players' names rather than team names, spin once per player, click Remove Winner after each draw, and deal players to Team 1, Team 2, Team 3, and back to Team 1 in order. Every team ends up equal in size or within one player."
+    },
+    {
+      "q": "Why does spinning team names often produce uneven squads?",
+      "a": "Because each spin is completely independent, pure luck can land on the same team multiple times in a row while skipping another. Dealing player names off the wheel in rotation guarantees even team sizes."
+    },
+    {
+      "q": "Can I replace the six default Titan and Comet team names?",
+      "a": "Yes. Team Red Titans, Team Blue Comets, Team Golden Hawks, Team Emerald Vipers, Team Silver Phantoms, and Team Crimson Storm are starter placeholders. Type your own names or paste a spreadsheet list using Import Roster."
+    },
+    {
+      "q": "How do I balance skill levels so one team is not stacked?",
+      "a": "Split players into experienced, intermediate, and beginner tiers first, then spin and deal each tier separately across your teams. Every squad receives an equal share of veteran and developing players while random spins still assign partners."
+    },
+    {
+      "q": "Can I separate or pair specific people without ruining fairness?",
+      "a": "Announce any separation rule—such as splitting siblings or co-captains—before spinning. Complete the random draw normally, then make the single predetermined swap with the next equivalent tier pick."
+    },
+    {
+      "q": "Can the wheel create a knockout schedule once teams are formed?",
+      "a": "Yes. Paste your final team names into the Entries box and switch to the Tournament Bracket mode tab above the wheel to run a live head-to-head elimination bracket."
+    }
   ]
 }

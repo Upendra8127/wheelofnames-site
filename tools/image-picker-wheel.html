@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Image Prompt Wheel – Spin for a Photo or Scene Idea</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/image-picker-wheel">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Image Prompt Wheel – Spin for a Photo or Scene Idea">
     <meta property="og:description" content="Spin for a random scene, photo subject or drawing reference. Preloaded with 8 landscapes; type your own captions or file names and set a custom wheel background.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/image-picker-wheel">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/image-picker-wheel_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/image-picker-wheel-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Image Prompt Wheel – Spin for a Photo or Scene Idea">
     <meta name="twitter:description" content="Spin for a random scene, photo subject or drawing reference. Preloaded with 8 landscapes; type your own captions or file names and set a custom wheel background.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/image-picker-wheel_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/image-picker-wheel-og.jpg">
 
     <!-- Schema.org JSON-LD for Image Picker Wheel -->
     <script type="application/ld+json">
@@ -246,42 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Can the wheel show actual photos on its slices?",
+              "name": "Can the wheel display photo thumbnails directly inside each slice?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Each slice carries a text label. Name your pictures, spin the wheel to choose a name, then open that file. You can set an image as the wheel's background from the customization panel."
+                "text": "No. Slices render clean text labels (captions, scene prompts, or filenames) so the wheel stays legible and fast on any device. After a spin lands, open the matching image file from your device or cloud folder."
               }
             },
             {
               "@type": "Question",
-              "name": "What does the wheel start with?",
+              "name": "What 8 scene prompts come preloaded on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Eight scenic labels: Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn and Miami Neon Beach. Replace them with your own."
+                "text": "The default list includes Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn, and Miami Neon Beach."
               }
             },
             {
               "@type": "Question",
-              "name": "How can I load a long list of file names?",
+              "name": "How do I upload a custom background image onto the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Import a TXT, CSV or TSV file from your device, or bring the list in from a Google Sheet using the import dialog. A folder listing saved as a text file works well."
+                "text": "Open Settings, click Wheel Colors & Custom BG, upload an image via Upload Image, and toggle Use Image Background on. Your photo stays strictly inside your browser session."
               }
             },
             {
               "@type": "Question",
-              "name": "Is it okay to use the spun images commercially?",
+              "name": "How can I import a long folder list of 100+ photo filenames?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "That depends on each picture's licence, not on the wheel. Use only images you own or that are licensed for your purpose."
+                "text": "Click Import Roster in the Entries tab to upload a TXT, CSV, or TSV file saved from your folder, or pull a column directly from a published Google Sheet."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I use it for a classroom drawing prompt?",
+              "name": "Can I combine a random scene with a random camera angle or lighting style?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Spin once for the subject and once more on the color wheel for a palette, then give students a fixed time to draw."
+                "text": "Yes. Switch to Multi-Wheel mode above the wheel canvas to place subjects on Wheel 1 and lighting or lens constraints on Wheel 2, then click Spin All Wheels together."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does spinning an image prompt grant permission to publish that photo online?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Random selection has no effect on copyright ownership. Only publish photos you shot yourself, public-domain works, or images whose Creative Commons or commercial license permits your use."
               }
             }
           ]
@@ -289,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -348,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -628,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1058,27 +692,36 @@ Miami Neon Beach</textarea>
             </div>
 
             <div class="prose max-w-none">
-    <p>People often search for a random image generator when what they really want is a starting point: something to photograph, draw, caption or write about. This wheel is built for that job. It spins a list of text labels, and each label stands for a picture or a scene you can go and find, shoot or imagine. It opens with eight American landscapes, from the Golden Gate Vista to Aspen Autumn.</p>
-    <p>To be clear about what it does: the wheel selects a label, not a photo file. If you want an actual image to appear, use the wheel to pick the caption and then open the matching file from your own folder. You can also upload a picture as the wheel's background from the customization panel, which is a nice touch for a branded giveaway or class event.</p>
-    <h2>Ways to use an image prompt wheel</h2>
-    <ul>
-        <li><strong>Photography challenges.</strong> Spin a subject and spend an hour photographing your own version of it. A prompt like Pacific Coast Surf or Miami Neon Beach pushes you toward scenes you would not normally shoot.</li>
-        <li><strong>Drawing and painting references.</strong> Art teachers can hand out a spun scene as the week's study subject. Because the result is random, nobody can say the assignment was unfair.</li>
-        <li><strong>Speaking practice for language learners.</strong> Spin a scene and ask learners to describe it in the target language, covering weather, colors, objects and mood.</li>
-        <li><strong>Creative writing.</strong> Use the spun scene as the setting for a 200-word story or a short poem.</li>
-        <li><strong>Caption games.</strong> Put the names of photos from a shared folder on the wheel, spin, then have everyone write a caption for the winning file.</li>
-        <li><strong>Wallpaper and design decisions.</strong> Stuck choosing between ten hero images? Name them on the wheel and let the spin break the tie.</li>
-    </ul>
-    <h2>Setting up your own image list</h2>
+    <p>Visual artists, photographers, and teachers frequently search for a random image generator when what they actually need is an unedited starting prompt: a subject to shoot on an afternoon walk, a landscape composition to sketch, or a fair tiebreaker among finalized portfolio shots. This image prompt wheel starts with eight North American scenic prompts—<strong>Golden Gate Vista</strong>, <strong>Yosemite Peaks</strong>, <strong>NYC Skyline</strong>, <strong>Grand Canyon Sunset</strong>, <strong>Pacific Coast Surf</strong>, <strong>Yellowstone Geyser</strong>, <strong>Aspen Autumn</strong>, and <strong>Miami Neon Beach</strong>—giving every entry an identical slice before you swap in your own photo list.</p>
+    <h2>Understanding Slice Labels vs. Background Image Uploads</h2>
+    <p>Before loading a massive folder of photos, it helps to know exactly how the wheel handles visuals. Each slice displays a <strong>text label</strong> (such as a descriptive caption, asset ID, or filename like <strong>IMG_4082_Harbor_Fog.jpg</strong>) rather than rendering individual photo thumbnails inside the wedges. That keeps spins butter-smooth at high frame rates even on phones and older school Chromebooks. When the wheel lands on a caption, open the matching file locally from your camera roll, Lightroom catalog, or shared drive.</p>
+    <p>You can still customize the wheel face with real photography. Open <strong>Settings</strong> and click <strong>Wheel Colors &amp; Custom BG</strong> to upload any JPG or PNG from your device and switch on <strong>Use Image Background</strong>. Putting a class photo, a darkroom texture, or an event banner behind the semi-transparent wheel hub gives presentations and live photo critiques a polished, tailored look without uploading your image to an external server.</p>
+    <h2>Creative, Editorial, and Teaching Workflows</h2>
+    <h3>Photography Scavenger Hunts and Compositional Constraints</h3>
+    <p>Carrying a camera around familiar streets often leads to shooting the exact same angles every weekend. Switch to <strong>Multi-Wheel</strong> mode to pair two synchronized wheels: load Wheel 1 with local subjects (Reflections, Storefront Shadows, Concrete Geometry, Street Signage, Botanical Close-Up) and Wheel 2 with formal compositional constraints such as the <a href="https://en.wikipedia.org/wiki/Rule_of_thirds" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Rule of Thirds</a>, Low Worm's-Eye Angle, Leading Lines, or Backlit Silhouette. Spinning both wheels together turns a routine walk into a structured assignment.</p>
+    <h3>Plein-Air Reference Studies and Thumbnailing</h3>
+    <p>Art instructors use this spinner to standardize weekly value and landscape studies. Export the names of twenty reference photos from a royalty-free class folder into a plain text list, click <strong>Import Roster</strong> to upload the TXT or CSV file locally, and spin once at the start of lab. Combining a spun landscape with two shades spun on the <a href="/tools/color-picker-wheel" class="text-indigo-600 hover:underline font-medium">color picker wheel</a> forces students to solve atmospheric perspective and color harmony rather than copying default gradients.</p>
+    <h3>World-Language Speaking and Creative Writing Starters</h3>
+    <p>In ESL and foreign-language classrooms, visual scene prompts relieve students from having to invent a topic on the spot. Spin a setting—say <strong>Aspen Autumn</strong> or <strong>Grand Canyon Sunset</strong>—and ask the learner to spend forty-five seconds describing foreground objects, weather cues, colors, and sensory details in the target language. Creative writers can take the same winning scene straight into a five-hundred-word opening chapter or pair it with character twists from the <a href="/tools/writing-prompts" class="text-indigo-600 hover:underline font-medium">writing prompts wheel</a>.</p>
+    <h3>Breaking Portfolio and Thumbnail Selection Ties</h3>
+    <p>Designers and video creators frequently stall when four candidate hero banners or cover shots perform similarly in rough drafts. Put the four filenames onto the wheel, switch to <strong>Tournament Bracket</strong> mode for head-to-head matchups, or apply light weighting such as <strong>Sunset_Wide_Crop * 2</strong> when one candidate already aligns slightly better with your layout grid.</p>
+    <h2>Preparing a Clean Folder List Without Broken Naming</h2>
     <ol>
-        <li>Collect the pictures in one folder and give each a short, descriptive name, such as Harbour at dusk or Snowy cabin.</li>
-        <li>Type or paste those names into the entries box, one per line. For a long list, import a TXT, CSV or TSV file instead.</li>
-        <li>Spin, then open the file with the matching name. Remove the winner if you want to work through the whole folder.</li>
-        <li>Optionally, upload a background image for the wheel in the customization panel so the spinner matches your event.</li>
+        <li><strong>Rename cryptically numbered files first:</strong> Replace camera defaults like DSC00914 with short, scannable labels (such as Rooftop_Dusk_01) so anyone watching a projector knows immediately which picture won.</li>
+        <li><strong>Export your directory listing to TXT or CSV:</strong> Paste filenames one per line or load the spreadsheet directly through <strong>Import Roster</strong> (File Upload or Google Sheets link).</li>
+        <li><strong>Watch trailing weight syntax:</strong> If your filenames end with numbers after spaces and colons or asterisks, keep an underscore or hyphen instead (e.g., Harbor_02 rather than Harbor : 2) so the parser treats the number as part of the filename instead of a weight multiplier.</li>
+        <li><strong>Clear completed shoots with Remove:</strong> Click <strong>Remove</strong> after opening each photo so multi-round critiques cover your entire folder evenly.</li>
     </ol>
-    <h2>Copyright and attribution</h2>
-    <p>A random pick does not change who owns a picture. If you use spun images in a handout, a social post or a giveaway, make sure you have the right to use each file. Photos you took yourself, public-domain images and pictures under licences that allow reuse (with the credit those licences ask for) are the safe choices. Images simply copied from a search engine are not. For promotions run on social platforms, our <a href="/blog/fair-online-giveaways-compliance-guide" class="text-indigo-600 hover:underline">giveaway compliance guide</a> covers the rules.</p>
-    <p>Looking for related tools? The <a href="/tools/color-picker-wheel" class="text-indigo-600 hover:underline">color picker wheel</a> helps choose a palette, the <a href="/tools/art-challenges" class="text-indigo-600 hover:underline">art challenges wheel</a> supplies drawing exercises and the <a href="/tools/writing-prompts" class="text-indigo-600 hover:underline">writing prompts wheel</a> offers story starters.</p>
+    <h2>Copyright, Creative Commons Attribution, and Fair Use</h2>
+    <p>Choosing a prompt or filename at random never confers copyright clearance over the underlying photograph. Whenever a spun image will appear in a slide deck, newsletter, classroom handout, or commercial giveaway, confirm that you hold rights to publish it. Photographs you captured yourself, public-domain works (CC0), and properly credited open-license media—such as works under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Creative Commons Attribution 4.0</a> requiring author name, source link, and license notice—keep projects safe. Unverified pictures saved from general search results often carry commercial restrictions, and educational reuse still needs evaluation under the four statutory factors summarized in the <a href="https://www.copyright.gov/fair-use/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">U.S. Copyright Office Fair Use Index</a>.</p>
+    <h2>Related Creative &amp; Visual Wheels</h2>
+    <p>Build fuller studio prompts by pairing this tool with the <a href="/tools/color-picker-wheel" class="text-indigo-600 hover:underline font-medium">color picker wheel</a> for palette constraints, the <a href="/tools/art-challenges" class="text-indigo-600 hover:underline font-medium">art challenges wheel</a> for drawing exercises, the <a href="/tools/travel-destination" class="text-indigo-600 hover:underline font-medium">travel destination wheel</a> for scouting real shooting locations, or our <a href="/blog/fair-online-giveaways-compliance-guide" class="text-indigo-600 hover:underline font-medium">fair online giveaways compliance guide</a> whenever photo contests award prizes.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> — Standard open-licensing terms detailing attribution requirements when reusing third-party photographs.</li>
+        <li><a href="https://www.copyright.gov/fair-use/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">U.S. Copyright Office: Fair Use Index</a> — Official federal guidance explaining the four factors governing fair use in educational and creative works.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Rule_of_thirds" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Rule of Thirds</a> — Compositional guideline commonly used in photography prompt wheels and framing exercises.</li>
+    </ul>
 </div>
             
         
@@ -1144,47 +787,56 @@ Miami Neon Beach</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can the wheel show actual photos on its slices?</span>
+                            <span>Can the wheel display photo thumbnails directly inside each slice?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            No. Each slice carries a text label. Name your pictures, spin the wheel to choose a name, then open that file. You can set an image as the wheel's background from the customization panel.
+                            No. Slices render clean text labels (captions, scene prompts, or filenames) so the wheel stays legible and fast on any device. After a spin lands, open the matching image file from your device or cloud folder.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>What does the wheel start with?</span>
+                            <span>What 8 scene prompts come preloaded on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Eight scenic labels: Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn and Miami Neon Beach. Replace them with your own.
+                            The default list includes Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn, and Miami Neon Beach.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How can I load a long list of file names?</span>
+                            <span>How do I upload a custom background image onto the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Import a TXT, CSV or TSV file from your device, or bring the list in from a Google Sheet using the import dialog. A folder listing saved as a text file works well.
+                            Open Settings, click Wheel Colors &amp; Custom BG, upload an image via Upload Image, and toggle Use Image Background on. Your photo stays strictly inside your browser session.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Is it okay to use the spun images commercially?</span>
+                            <span>How can I import a long folder list of 100+ photo filenames?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            That depends on each picture's licence, not on the wheel. Use only images you own or that are licensed for your purpose.
+                            Click Import Roster in the Entries tab to upload a TXT, CSV, or TSV file saved from your folder, or pull a column directly from a published Google Sheet.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I use it for a classroom drawing prompt?</span>
+                            <span>Can I combine a random scene with a random camera angle or lighting style?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes. Spin once for the subject and once more on the color wheel for a palette, then give students a fixed time to draw.
+                            Yes. Switch to Multi-Wheel mode above the wheel canvas to place subjects on Wheel 1 and lighting or lens constraints on Wheel 2, then click Spin All Wheels together.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Does spinning an image prompt grant permission to publish that photo online?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            No. Random selection has no effect on copyright ownership. Only publish photos you shot yourself, public-domain works, or images whose Creative Commons or commercial license permits your use.
                         </div>
                     </div>
                 </div>
@@ -1194,23 +846,24 @@ Miami Neon Beach</textarea>
             <div class="mt-10">
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">More wheels you might like</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="/tools/flag-quiz-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Flag Quiz Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin a random country flag for geography quizzes, classroom warm-ups and trivia nights.</span>
+                    </a>
                     <a href="/tools/color-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Color Generator Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin a random color for art challenges, crafts, interior design and kids' games.</span>
                     </a>
-                    <a href="/tools/art-challenges" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Art Challenge Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin for a drawing prompt or creative exercise to beat creative block.</span>
+                    <a href="/tools/instagram-comment-picker" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Instagram Giveaway Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Pick an Instagram giveaway winner from your entry list with a transparent spin.</span>
                     </a>
-                    <a href="/tools/writing-prompts" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Writing Prompt Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Overcome writer's block.</span>
-                    </a>
-                    <a href="/tools/travel-destination" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Travel Destination Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Where should you travel next?</span>
+                    <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Picker Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/how-to-pick-instagram-youtube-giveaway-winner" class="text-indigo-600 hover:underline">How to Pick an Instagram &amp; YouTube Giveaway Winner Fairly</a> &middot; <a href="/blog/fair-online-giveaways-compliance-guide" class="text-indigo-600 hover:underline">How to Run a Fair, Transparent, and Legal Online Giveaway</a></p>
             </div>
             <!-- related:end -->
 
@@ -1351,6 +1004,7 @@ Miami Neon Beach</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1635,5 +1289,5 @@ Miami Neon Beach</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

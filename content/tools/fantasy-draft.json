@@ -1,0 +1,97 @@
+{
+  "title": "Fantasy Draft Order Wheel – Random Pick Order Generator",
+  "description": "Set your fantasy football, basketball or baseball draft order fairly. Add your managers, spin for each slot and keep the results on record.",
+  "blocks": [
+    {
+      "p": "Every fantasy league commissioner knows that draft-slot announcements trigger more group-chat scrutiny than midseason trades. In a twelve-team snake draft, landing near the top guarantees a shot at elite cornerstone players before the talent tier drops, whereas drawing sixth or ninth demands an entirely different roster build. Drawing names secretly out of a baseball cap invites good-natured conspiracy theories the moment the commissioner happens to pull a top-three spot. Running the draw live on a visual wheel settles pick priority in the open with zero room for doubt. Out of the box, the wheel starts with ten sample franchise names—**Gridiron Gurus**, **Touchdown Titans**, **Blitz Brigade**, **Endzone Express**, **Redzone Raiders**, **Hail Mary Heroes**, **Pigskin Prowlers**, **Sack Attack Squad**, **Playbook Pros**, and **Gridiron Giants**—ready to customize for eight-, ten-, twelve-, or fourteen-manager leagues."
+    },
+    {
+      "h2": "Three formats for revealing your league draft order"
+    },
+    {
+      "p": "Announce your chosen format in the league chat before touching the spin button so every manager understands the stakes of each turn:"
+    },
+    {
+      "ol": [
+        "**Forward countdown (First Pick to Last).** Enter every manager's team name, spin to award the first overall draft slot, click **Remove Winner**, and spin again for pick two, three, and down the board. Fast, clean, and ideal for impatient chats.",
+        "**Reverse Survivor reveal (Bottom Slot upward).** Spin to reveal who gets stuck drafting tenth or twelfth first, remove that manager, and climb upward toward the top three picks. Because the last two surviving managers duel on a thrilling 50/50 finale for the top selection, live watch parties get huge mileage out of reverse order.",
+        "**Kentucky Derby selection-priority draft.** Instead of locking the winner into a fixed draft number, spin to hand out **the right to pick your draft slot**. The first drawn manager might pick fourth overall to balance snake-round turnbacks, leaving remaining slots open for each subsequent winner until every spot is claimed."
+      ]
+    },
+    {
+      "h2": "Running a memorable live draft lottery on Discord or Zoom"
+    },
+    {
+      "p": "Most modern fantasy leagues span multiple cities, making screen-sharing essential on lottery night. Launch **Fullscreen** mode before sharing your Discord, Zoom, or Google Meet window so chat members see only the giant wheel canvas. Inside Settings, select **Snare Drumroll** for dramatic tension and dial **Spin Duration** up to eight or ten seconds so every near-miss past the pointer sparks real-time trash talk. After all picks are drawn via **Remove Winner**, open the **Results** tab to copy the exact draw order directly into your ESPN, Yahoo, Sleeper, or Fantrax commissioner settings."
+    },
+    {
+      "h2": "Weighted lottery odds for anti-tanking keeper leagues"
+    },
+    {
+      "p": "Keeper and dynasty leagues often blend non-playoff lottery odds with complete randomization so struggling clubs cannot guarantee the top rookie pick by intentionally tanking. You can mirror weighted lottery balls right inside the Entries panel: switch off **Remove Duplicates** in Settings, then list the last-place team four times, the ninth-place team three times, eighth-place twice, and playoff non-qualifiers once. Because clicking Remove Winner after a multi-entry pick clears matching entries carefully—or better yet, label lottery tickets `Sharks Ticket A`, `Sharks Ticket B` and drop the manager manually once selected—every extra ticket increases slice odds cleanly in proportion."
+    },
+    {
+      "h2": "Other league commissioner jobs the wheel handles cleanly"
+    },
+    {
+      "ul": [
+        "**Annual division realignment.** Load all twelve franchises, click **Shuffle**, and deal the first four spins into North, next four into South, and final four into West so rivalries rotate cleanly.",
+        "**Supplemental auction or FAAB nomination ties.** Settle early-season tie-breakers or schedule quirks visibly during your preseason call.",
+        "**Consensual last-place sacko challenges.** Put fun, harmless post-season dares on a separate wheel (`Host Next Year's Draft`, `Wear the Rival Jersey`, `Open-Mic Comedy Set`) with every manager agreeing to the list before Week 1 kicks off.",
+        "**Salary-cap auction nomination sequence.** Even in auction leagues where every manager bids on players, drawing the initial player-nomination rotation randomly prevents the same assertive voice from immediately draining league budgets on early decoys."
+      ]
+    },
+    {
+      "p": "Don't forget to click **Share Wheel** once all manager names are typed cleanly so your co-commissioner keeps an identical backup list handy if a laptop disconnects midway through draft-lottery night."
+    },
+    {
+      "h2": "Cryptographic proof when league skeptics question the draw"
+    },
+    {
+      "p": "Each spin calculates its stopping position through the browser's `crypto.getRandomValues` cryptographic API rather than predictable math clocks, meaning no hidden server sequence or alphabetical bias touches the order. Skeptical managers can test ten thousand automated spins on our live [randomness audit certificate page](/randomness-audit). Building leagues across multiple sports? Check out our [NFL team picker](/tools/nfl-picker-wheel), [NBA team picker](/tools/nba-picker-wheel), [MLB team picker](/tools/mlb-picker-wheel), or deal league divisions evenly with the [team picker wheel](/tools/team-picker-wheel)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Fantasy football (gridiron)",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_football_(gridiron)",
+      "note": "Overview of snake drafts, auction formats, and league management rules"
+    },
+    {
+      "label": "Wikipedia: Draft (sports)",
+      "url": "https://en.wikipedia.org/wiki/Draft_(sports)",
+      "note": "Mechanics of draft order allocation, reverse-order rules, and weighted draft lotteries"
+    },
+    {
+      "label": "Wikipedia: Cryptographically secure pseudorandom number generator",
+      "url": "https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator",
+      "note": "Why browser cryptographic entropy ensures transparent, tamper-free commissioner lotteries"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which teams are loaded on the Fantasy Draft wheel at the start?",
+      "a": "Ten sample fantasy squad names appear by default: Gridiron Gurus, Touchdown Titans, Blitz Brigade, Endzone Express, Redzone Raiders, Hail Mary Heroes, Pigskin Prowlers, Sack Attack Squad, Playbook Pros, and Gridiron Giants. Replace them with your own managers or import a league CSV."
+    },
+    {
+      "q": "What is the most exciting way to draw a 12-team fantasy draft order?",
+      "a": "Run the Reverse Survivor reveal: spin to assign pick 12 first, click Remove Winner, and work backward until the final two managers face off in a fifty-fifty final spin for the first overall pick."
+    },
+    {
+      "q": "How does Kentucky Derby style draft order work on the wheel?",
+      "a": "Spin to reveal who chooses their draft slot first rather than locking them into pick one. That manager picks any open draft slot they prefer, gets removed from the wheel, and the next spin picks from the remaining spots."
+    },
+    {
+      "q": "Can we create weighted lottery odds for last-place teams?",
+      "a": "Yes. Ensure Remove Duplicates is off in Settings and add numbered entries like Team A - Ticket 1 and Team A - Ticket 2 so worse records hold proportionally larger slice coverage, removing all remaining tickets for a team once drawn."
+    },
+    {
+      "q": "How can I record the final draft order for my league chat?",
+      "a": "Every spin using Remove Winner logs sequentially inside the Results tab, giving you a clean timestamped record you can read off or paste into ESPN, Yahoo, or Sleeper."
+    },
+    {
+      "q": "Can league members verify that the commissioner did not rig the wheel?",
+      "a": "Yes. Share your screen in Fullscreen mode during the draw so everyone watches the slowdown, and share our live 10,000-spin randomness audit link to demonstrate uniform crypto.getRandomValues fairness."
+    }
+  ]
+}

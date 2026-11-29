@@ -3,28 +3,92 @@
   "title": "Number Picker Wheel – Random Number Generator Spinner",
   "description": "Spin a random number for raffles, classroom turns and games. Starts at 1 to 20; edit the list for any range, or use multi-wheel to build bigger numbers.",
   "blocks": [
-    {"p": "A number wheel is the simplest random tool there is, and one of the most useful. It opens with the numbers 1 to 20, one slice each, so every number has the same 1-in-20 chance. Change the list to any range or any set of numbers, such as raffle tickets 101 to 160 or only the odd numbers up to 15."},
-    {"h2": "Raffles, classrooms and games"},
-    {"ul": [
-      "**Raffle and door-prize draws.** Enter the ticket numbers that were actually sold and spin. Remove each winning number as it is drawn so a ticket can only win once, and keep the results tab open to read the order back to the room.",
-      "**Calling on students.** Number the class list and spin to pick who answers. Students stay attentive longer when any number might come up next.",
-      "**Board and party games.** A wheel of 1 to 6 replaces a lost die. A wheel of 1 to 12 is not the same as two dice, though: with two dice a total of 7 comes up six times as often as a total of 2, while on the wheel every number is equally likely. For a faithful two-dice roll, use two six-number wheels and add the results.",
-      "**Choosing an order.** Spin a number for each player to decide who goes first, second and third, removing each result so nobody shares a turn.",
-      "**Maths practice.** Spin two or three numbers and ask students to add them, multiply them or find the largest factor."
-    ]},
-    {"h2": "Getting numbers beyond twenty"},
-    {"p": "A wheel with a hundred slices is hard to read, and one with a thousand is hopeless. The multi-wheel mode solves this by spinning two to four wheels together. Set up three wheels of 0 to 9 and read them left to right as hundreds, tens and ones to get any number from 000 to 999. Each digit is chosen independently with equal odds, so every three-digit number has the same 1-in-1,000 chance."},
-    {"p": "As a rule of thumb, a single wheel works well up to about thirty slices. Past that, the digit method gives you the same fairness with labels you can actually read."},
-    {"h2": "A note on randomness and luck"},
-    {"p": "Random numbers have no memory. If 7 came up on the last spin it is neither more nor less likely on the next one, which is exactly what the gambler's fallacy gets wrong. The wheel takes its stopping angle from the browser's cryptographically secure generator (crypto.getRandomValues), the same class of generator used to create security keys, so the streaks you notice are ordinary chance."},
-    {"p": "One boundary is worth stating. This is a convenient tool for friendly draws, not a certified lottery system. If your raffle is regulated, for instance because tickets are sold for money, check the rules that apply to you before relying on any online wheel. Our [giveaway compliance guide](/blog/fair-online-giveaways-compliance-guide) covers the basics, and our [PRNG versus CSPRNG guide](/blog/prng-vs-csprng-randomness-guide) explains what makes a generator trustworthy."},
-    {"p": "For binary choices there is a [yes or no wheel](/tools/yes-no-picker-wheel), and for splitting a group the [team picker wheel](/tools/team-picker-wheel) does the job."}
+    {
+      "p": "Whenever a group needs a random number—whether calling on seat twelve in a lecture hall, pulling door-prize ticket 147, or settling a White Elephant gift order—a silent text box leaves bystanders wondering whether someone clicked twice until a friendly number appeared. A visual spinner solves that social friction. This number picker wheel opens with the integers **1 through 20** as twenty identical slices, giving every value an exact **5 percent (1-in-20)** probability on every turn while remaining open to any custom range you paste."
+    },
+    {
+      "h2": "Why Single Wheels Work Best Up to 30—and Multi-Wheel Handles 100 to 9,999"
+    },
+    {
+      "p": "Putting twenty or thirty numbers onto one circle keeps every digit sharp across phones and classroom projectors. Cramming 100 or 500 tiny slivers onto a single wheel, however, squeezes text into unreadable hairlines. That is precisely what **Multi-Wheel Mode** solves. Click **Multi-Wheel** above the canvas, configure two synchronized wheels holding digits **0 through 9**, and spin both simultaneously to read a two-digit number from **00 to 99** left to right. Add a third **0–9** wheel for **000 to 999**, or four wheels for **0000 to 9999**."
+    },
+    {
+      "p": "Because every digit wheel draws independently at an exact 1-in-10 rate, every two-digit result holds a clean **1-in-100 (1 percent)** chance and every three-digit outcome holds a **1-in-1,000 (0.1 percent)** chance. Need **1 through 100** instead of **00 through 99**? Simply designate **00** as **100** ahead of the spin. Need a bounded range like **1 to 75** for Bingo or a **1 to 64** bracket? Spin two 0–9 wheels (or a **0–7** tens wheel paired with **0–9** ones) and treat any number outside **1–75** as a clean re-spin—a classic statistical technique called **rejection sampling** that keeps every valid integer strictly uniform."
+    },
+    {
+      "h2": "Why a 1–12 Wheel Never Matches Rolling Two Six-Sided Dice"
+    },
+    {
+      "p": "Board gamers often replace missing dice with a number wheel, yet a subtle probability trap catches casual hosts: putting **1 through 12** (or **2 through 12**) on one wheel gives every sum identical flat odds, whereas rolling two six-sided dice (**2d6**) produces a peaked triangular distribution. With two real dice, there are thirty-six ordered pairs: **7** appears in **6 out of 36 rolls (16.67 percent)**, whereas **2** and **12** appear in only **1 out of 36 rolls (2.78 percent)**, and **1** is impossible. In Settlers of Catan or Monopoly, a flat 2–12 wheel destroys resource balance. Instead, switch to **Multi-Wheel** mode with two separate **1 through 6** wheels and sum the two numbers—preserving genuine 2d6 probabilities."
+    },
+    {
+      "h2": "Practical Uses for Classrooms, Raffles, and Math Drills"
+    },
+    {
+      "ul": [
+        "**Door-prize and club raffles:** Enter strictly the ticket numbers actually sold (for example **101 through 165**), click **Remove** after each winner so one stub never wins twice, and keep the **Results** tab open for public audit.",
+        "**White Elephant gift exchange order:** Load numbers **1 through N** matching the guest count, spin once per attendee, and lock the turn sequence—our [White Elephant gift exchange rules](/blog/white-elephant-gift-exchange-rules) explain steal caps and turn fairness.",
+        "**Zero-bias student cold-calling:** Map your gradebook row numbers onto the wheel so students prepare answers whenever any number might surface next.",
+        "**Mental-math and probability labs:** Spin two wheels simultaneously and ask students to compute products, greatest common divisors, or fractions—or test empirical convergence against expected frequencies using our [live 10,000-spin randomness audit](/randomness-audit)."
+      ]
+    },
+    {
+      "h2": "Independent Spins, Cryptographic Entropy, and Legal Boundaries"
+    },
+    {
+      "p": "Human intuition chronically expects random numbers to balance themselves out in the short run—a cognitive trap known as the [gambler's fallacy](https://en.wikipedia.org/wiki/Gambler%27s_fallacy). If **7** lands twice in three spins, **7** still carries the exact same 1-in-20 probability on spin four because earlier outcomes have zero memory. Rather than relying on simple time-seeded pseudo-random formulas, this wheel draws stopping angles from the browser's [Crypto.getRandomValues](https://developer.mozilla.org/docs/Web/API/Crypto/getRandomValues) interface, aligned with modern deterministic random bit standards described in [NIST SP 800-90A](https://csrc.nist.gov/publications/detail/sp/800-90a/rev-1/final)."
+    },
+    {
+      "p": "One formatting safeguard for numeric lists: enter plain numbers like **42** or **Ticket 108** cleanly, and avoid trailing weight markers such as **10 * 2** or **10: 2** unless you intentionally want number 10 to occupy twice the slice area. Finally, remember that while a recorded browser spin serves classrooms, parties, and free giveaways well, paid cash raffles and regulated gaming fall under state and charitable gaming laws—review our [fair online giveaways compliance guide](/blog/fair-online-giveaways-compliance-guide) before charging for tickets."
+    },
+    {
+      "h2": "Related Numeric, Fairness & Decision Tools"
+    },
+    {
+      "p": "Verify empirical slice distribution yourself on the [live randomness audit](/randomness-audit), switch to binary coin-style calls on the [yes or no wheel](/tools/yes-no-picker-wheel), form balanced groups on the [team picker wheel](/tools/team-picker-wheel), run live chat draws on the [streamer giveaways wheel](/tools/streamer-giveaways), or dive deeper into entropy math in our [PRNG versus CSPRNG guide](/blog/prng-vs-csprng-randomness-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN Web Docs: Crypto.getRandomValues()",
+      "url": "https://developer.mozilla.org/docs/Web/API/Crypto/getRandomValues",
+      "note": "Web Cryptography API specification providing cryptographically strong random values directly inside modern browsers."
+    },
+    {
+      "label": "NIST SP 800-90A Rev. 1",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-90a/rev-1/final",
+      "note": "National Institute of Standards and Technology specification for cryptographic deterministic random bit generation."
+    },
+    {
+      "label": "Wikipedia: Gambler's Fallacy",
+      "url": "https://en.wikipedia.org/wiki/Gambler%27s_fallacy",
+      "note": "Overview of why independent random trials have no memory and why streaks naturally occur."
+    }
   ],
   "faq": [
-    {"q": "What numbers are on the wheel by default?", "a": "The numbers 1 to 20, one slice each. Edit the list to use any set of numbers you like, including skipped values and tickets that start at 101."},
-    {"q": "How do I pick a random number from 1 to 100?", "a": "Use two wheels in multi-wheel mode, one for tens (0 to 9) and one for ones (0 to 9), and read them together. Treat 00 as 100 and every number from 1 to 100 has an equal chance."},
-    {"q": "Can the same number come up twice?", "a": "Yes. Each spin is independent, so repeats are possible and perfectly normal. To prevent repeats, remove the winning number after each spin."},
-    {"q": "Is it safe to use for a raffle?", "a": "It is fine for informal draws such as classroom prizes and club raffles. Screen-recording the spin makes the draw easy to show afterwards. For regulated or high-value lotteries, follow the legal requirements for your location instead of relying on a web tool."},
-    {"q": "Does the wheel favour any number?", "a": "No. All slices are the same size and the result is drawn with the browser's secure random generator, so each number has the same chance on every spin."}
+    {
+      "q": "What numbers are loaded on the wheel initially?",
+      "a": "The wheel begins with integers 1 through 20, giving each number an equal 5 percent slice. You can replace the box with any custom list, skipped ranges, or ticket numbers starting at 101."
+    },
+    {
+      "q": "How do I spin a random number from 1 to 100 without tiny unreadable slices?",
+      "a": "Click Multi-Wheel mode above the wheel canvas, load two separate 0 through 9 wheels, and read the winning digits left to right—treating 00 as 100 so every integer from 1 to 100 holds an exact 1-in-100 chance."
+    },
+    {
+      "q": "Why shouldn't I use a 1–12 wheel for two-dice board games?",
+      "a": "A 1–12 wheel gives every total equal odds and includes 1, whereas real two-dice rolls peak sharply at 7 (six times likelier than 2 or 12). Use Multi-Wheel with two 1–6 wheels and add their totals instead."
+    },
+    {
+      "q": "How do I keep a raffle ticket number from winning twice?",
+      "a": "Click Remove inside the winner modal after drawing each prize. The eliminated ticket drops off the wheel immediately while remaining numbers preserve equal probability."
+    },
+    {
+      "q": "Why did the same number land twice in four spins?",
+      "a": "Independent cryptographic spins have zero memory of prior results. Over twenty numbers, seeing a repeat within five spins happens roughly forty percent of the time—an ordinary mathematical signature of true randomness."
+    },
+    {
+      "q": "Can I use this number spinner for paid raffles or charitable lotteries?",
+      "a": "It is designed for informal classroom draws, party games, and free promotional giveaways. Paid ticket raffles frequently require permits, bonded equipment, or charitable registration under local law, so verify jurisdiction rules first."
+    }
   ]
 }

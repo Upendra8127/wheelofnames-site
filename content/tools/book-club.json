@@ -1,0 +1,97 @@
+{
+  "title": "Book Club Picker Wheel – Random Book Selection Spinner",
+  "description": "Can't decide what book to read next? Spin the free Book Club picker wheel to fairly pick your group's next novel, classic, or bestseller without debate.",
+  "blocks": [
+    {
+      "p": "Most reading groups form for lively conversation over coffee or wine, yet selecting the next title often turns into the trickiest part of the evening. One member champions translated literary fiction, another pushes brisk crime mysteries, and someone else lobbies politely for historical biographies. Traditional majority hands-up voting quietly favors safe middle-ground picks while sidelining adventurous suggestions from quieter readers. Dropping nominations onto a spinning wheel settles the monthly read in thirty seconds and puts every suggestion on equal footing. Right out of the gate, the wheel loads eight popular categories—**Sci-Fi Epic**, **Mystery Thriller**, **Historical Fiction**, **Memoir & Biography**, **Psychological Drama**, **Fantasy World**, **True Crime**, and **Dystopian Classic**—so you can spin a monthly theme right away or swap in specific titles."
+    },
+    {
+      "h2": "Why majority voting drains enthusiasm from reading groups"
+    },
+    {
+      "p": "Consensus polls look democratic on paper, yet small groups under twelve people frequently run into social friction. Vocal regulars steer nominations, indecisive voters fall into **overchoice** when handed a fifteen-title reading spreadsheet, and compromises tend toward familiar bestsellers nobody dislikes—yet nobody truly feels excited to champion. A transparent wheel breaks that gridlock by honoring every single pitch equally. Even an unconventional graphic novel, essay collection, or indie translation holds the same probability as a chart-topping thriller."
+    },
+    {
+      "h2": "Four proven selection formats for monthly book clubs"
+    },
+    {
+      "ol": [
+        "**One-pitch-per-member blind wheel.** Have every attendee nominate one title in the Entries box formatted cleanly as `Title – Author (320p)`. Including page count right on the slice helps everyone see pacing expectations before the spin, and clicking **Shuffle** mixes the order ahead of the reveal.",
+        "**Two-step genre roulette via Multi-Wheel.** Keep the eight starter genres on Wheel 1, switch to **Multi-Wheel** mode, and load era or format modifiers on Wheel 2 (`Under 300 Pages`, `Published Before 1980`, `Debut Author`, `Translated Fiction`, `Available on Audio`). Spin both simultaneously to narrow down next month's shortlist before pitching titles.",
+        "**Annual curator rotation.** Put members' names instead of book titles on the dial. Spin once a month and click **Remove Winner** so that month's winner chooses the book unchallenged until all twelve members have had a turn curating.",
+        "**Year-end runner-up redemption.** Collect all the titles that missed out in earlier months into a master backlog list via **Import Roster** and dedicate December's meeting to spinning a second-chance winner from past contenders."
+      ]
+    },
+    {
+      "h2": "A sixty-second checklist before locking the wheel"
+    },
+    {
+      "p": "Before tapping the SPIN button at the close of tonight's meeting, run three quick logistics checks so the winning book never stalls the group next week:"
+    },
+    {
+      "ul": [
+        "**Public library and format check.** Confirm that local library systems carry enough print, ebook, and audiobook holds without a four-month waiting queue, and verify that affordable paperback copies are still in print.",
+        "**Page-count guardrail.** Agree upfront on a ceiling—say 450 pages during busy autumn months—so nobody gets blindsided by a 900-page doorstopper right before finals or holiday travel.",
+        "**Open content boundaries.** Give every reader a no-questions-asked pre-spin pass to flag topics they prefer not to read, swapping that nominee out before the dial turns rather than debating after a winner lands."
+      ]
+    },
+    {
+      "h2": "Turning disliked picks into your liveliest discussions"
+    },
+    {
+      "p": "Occasionally the pointer lands on an oddball premise that leaves half the living room skeptical. Paradoxically, **divisive books often spark far better club nights than polite five-star crowd-pleasers**. When everyone adores a novel equally, conversation wraps up in twenty minutes of nodding; when half the group loved the unreliable narrator and the other half wanted to throw the paperback across the room, you get ninety minutes of passionate character analysis."
+    },
+    {
+      "p": "For summer reading festivals, switch into **Tournament Bracket** mode to seed eight or sixteen club favorites into a playful head-to-head knockout bracket. You can also load open-ended discussion prompts (`Favorite Minor Character`, `Ending Rewrite`, `Best Opening Line`, `Casting the Film Adaptation`, `Biggest Unanswered Question`) whenever table talk slows down, or combine two dials in **Multi-Wheel** mode to match a discussion prompt with the member who answers first."
+    },
+    {
+      "p": "Consistent clubs also benefit from tracking past winners: check the **Results** tab at the end of a nomination spin to record the final pick in your reading calendar before closing the browser window."
+    },
+    {
+      "p": "Use **Share Wheel** to post your active reading shortlist in your group's text thread or Goodreads forum, and turn on **Crystal Chime Bell** in Settings for a fitting end-of-meeting chime. Exploring adjacent creative picks? Try the [movie night wheel](/tools/movie-night) for adaptation watch parties, spark creative writing offshoots on the [writing prompts wheel](/tools/writing-prompts), borrow group rotation ideas from the [classroom picker](/tools/classroom-picker), or browse our article on [decision fatigue and choice overload](/blog/psychology-of-decision-fatigue)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Book discussion club",
+      "url": "https://en.wikipedia.org/wiki/Book_discussion_club",
+      "note": "History, structure, and collaborative reading practices of community book clubs"
+    },
+    {
+      "label": "Wikipedia: List of genres",
+      "url": "https://en.wikipedia.org/wiki/List_of_genres",
+      "note": "Taxonomy of literary and nonfiction categories for building themed reading wheels"
+    },
+    {
+      "label": "Wikipedia: Overchoice",
+      "url": "https://en.wikipedia.org/wiki/Overchoice",
+      "note": "Why narrowing long candidate lists restores satisfaction in group decisions"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What genres are preloaded on the Book Club picker wheel?",
+      "a": "The starter wheel includes eight reading categories: Sci-Fi Epic, Mystery Thriller, Historical Fiction, Memoir & Biography, Psychological Drama, Fantasy World, True Crime, and Dystopian Classic."
+    },
+    {
+      "q": "How should we format specific book nominations on the wheel?",
+      "a": "Enter one title per line inside the Entries box—for example, Piranesi – Susanna Clarke (272p). Including author and approximate page length keeps every slice informative without cluttering the wheel."
+    },
+    {
+      "q": "How do we make sure every member gets to pick a book across the year?",
+      "a": "Put members' names on the wheel instead of book titles, spin once each meeting to choose that month's curator, and click Remove Winner so nobody hosts twice before everyone has had a turn."
+    },
+    {
+      "q": "Can we spin both a genre and a reading challenge at the same time?",
+      "a": "Yes. Click Multi-Wheel at the top of the stage to display two wheels side by side—one loaded with genres and a second loaded with modifiers like Under 300 Pages or Audiobook Pick."
+    },
+    {
+      "q": "What if a winning book turns out to have a six-month library waitlist?",
+      "a": "Run a quick availability and paperback check before spinning and pull hard-to-find titles beforehand. If something slips past, click Remove Winner on the unavailable title and spin once more from the remaining shortlist."
+    },
+    {
+      "q": "How do we share the club's nomination wheel with remote Zoom members?",
+      "a": "Click Share Wheel under the Entries box to copy a direct link preloaded with your club's shortlist, or open Fullscreen mode while sharing your browser window on video."
+    }
+  ]
+}

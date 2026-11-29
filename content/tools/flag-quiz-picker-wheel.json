@@ -2,27 +2,99 @@
   "title": "Flag Quiz Wheel – Spin a Random Flag to Guess",
   "description": "Spin a random country flag for geography quizzes, classroom warm-ups and trivia nights. 12 flags preloaded; add more and test the look-alikes.",
   "blocks": [
-    {"p": "Flags are one of the quickest ways to make geography feel like a game. This wheel spins a list of country names with their flag emoji, so each result is both a question and an answer. Show the flag and ask the class to name the country, or hide the name and see who can find it on a map."},
-    {"p": "It opens with twelve well-known flags, including the United States, United Kingdom, Canada, Japan, France, Germany and Brazil. Because an entry is just text, you can add as many countries as you like."},
-    {"h2": "Quiz formats that work"},
-    {"ul": [
-      "**Name that flag.** Spin, reveal the flag and give each team ten seconds to write the country. Score a point for each correct answer, and double if they also name the capital.",
-      "**Flag to continent.** An easier round for younger students: spin a flag and ask which continent the country is on.",
-      "**Hot seat.** One student spins and describes the flag's colors and shapes without saying the country's name, while the others guess.",
-      "**Flag design workshop.** Spin three flags and ask what the designs have in common, such as how many use red, white and blue or how many carry a cross.",
-      "**Trivia-night round.** Prepare twenty flags, spin for the order and score the answers on a sheet."
-    ]},
-    {"h2": "Look-alike flags make the best hard rounds"},
-    {"p": "Once the obvious flags are mastered, move on to the look-alikes. Indonesia and Monaco are both red above white and differ mainly in their proportions. Ireland and Côte d'Ivoire use the same three colors in opposite order. Romania and Chad are both blue, yellow and red vertical stripes that differ only slightly in shade, and Andorra adds a coat of arms to the same pattern. Add a handful of these pairs to the list for a round that separates keen geographers from casual players. The study of flags even has its own name, vexillology, if you want a word for the whiteboard."},
-    {"h2": "A practical note about flag emoji"},
-    {"p": "The flags on this wheel are emoji, and how they look depends on the device. Phones, Macs and many Linux systems draw them as colorful flags, but many Windows computers show two-letter country codes such as US or JP instead, because the system emoji font does not include flag artwork. If you teach from a Windows laptop or projector, test the wheel before the lesson. If it shows letters, use the country names alone and show the flag images from a separate slide."},
-    {"p": "For more geography wheels, see the [country picker wheel](/tools/country-picker-wheel) and the [state picker wheel](/tools/state-picker-wheel). Teachers can find set-up ideas in our [guide to random selection in class](/blog/classroom-random-selection-guide)."}
+    {
+      "p": "World flags pack centuries of heraldry, maritime signaling, and independence history into tiny geometric rectangles—making them ideal fuel for geography bell-ringers and trivia rounds. This flag quiz wheel opens with twelve recognizable starter slices pairing country names and flag emoji: **United States**, **United Kingdom**, **Canada**, **Japan**, **France**, **Germany**, **Brazil**, **Australia**, **Italy**, **Spain**, **Mexico**, and **South Korea**. Because entries are editable text lines, you can expand the pool to regional alliances, tricky look-alikes, or an entire continent in seconds."
+    },
+    {
+      "h2": "Classroom Quiz Formats and Group Play Structures"
+    },
+    {
+      "ul": [
+        "**Project-and-hide sprint:** If you want students to guess from the visual flag alone before seeing the answer, load only the flag emoji onto the wheel while keeping an offline answer sheet at your desk, or spin with the country+flag list hidden from view and announce the region as a clue.",
+        "**Double-or-nothing capital bonus:** Award one point for naming the sovereign nation and a second point for identifying its seat of government—especially rewarding on traps like **Australia** (Canberra, not Sydney) or **Brazil** (Brasília, not Rio de Janeiro).",
+        "**Hot-seat verbal clues:** One student stands facing away from the board while teammates spin a flag and describe its field division, cantons, and symbols without saying any country name or famous food.",
+        "**Vexillology design lab:** Spin three flags consecutively and challenge students to classify shared motifs—vertical tricolors, Nordic crosses, Pan-African colors, or Southern Cross star fields—to see how geography shapes flag families.",
+        "**Head-to-head knockout bracket:** Switch to **Tournament Bracket** mode with sixteen flags when running a classroom review game where two teams race to buzz in first on each matchup."
+      ]
+    },
+    {
+      "h2": "Look-Alike Flag Traps That Separate Serious Quiz Players"
+    },
+    {
+      "p": "Once students master obvious emblems like Japan's crimson sun disc or Canada's maple leaf, [vexillology](https://en.wikipedia.org/wiki/Vexillology) becomes genuinely challenging through near-identical designs. Adding a curated gauntlet of look-alike pairs forces careful attention to aspect ratios, color order, and subtle charges:"
+    },
+    {
+      "ul": [
+        "**Indonesia vs. Monaco:** Both display a horizontal bicolor of red over white. Indonesia officially uses a wider **2:3** ratio with bright scarlet, whereas Monaco mandates a taller **4:5** proportion and slightly darker crimson.",
+        "**Romania vs. Chad:** Both flags feature vertical blue, yellow, and red stripes in the exact same order. Chad's blue stripe uses a noticeably deeper navy indigo, while Romania uses brighter cobalt—a distinction tough enough to stump seasoned pub trivia teams.",
+        "**Ireland vs. Côte d'Ivoire:** Both pair green, white, and orange vertical bands, only mirrored left-to-right. Ireland places green at the hoist; Côte d'Ivoire puts orange at the hoist.",
+        "**Australia vs. New Zealand:** Both keep the British Blue Ensign with the Union Jack in the upper-left canton, yet New Zealand places four red five-pointed stars outlined in white for the Southern Cross, whereas Australia displays white stars including a large seven-pointed Commonwealth Star below the canton.",
+        "**Poland vs. Indonesia/Monaco:** Poland flips the horizontal bicolor to white on top and crimson below, making quick visual orientation key under a five-second countdown."
+      ]
+    },
+    {
+      "h2": "Why Some Desktops Show Two-Letter Country Codes Instead of Flags"
+    },
+    {
+      "p": "Flag emoji are not single picture files; under the Unicode standard they are constructed from pairs of [Regional Indicator Symbols](https://en.wikipedia.org/wiki/Regional_indicator_symbol)—for example, combining **U** and **S** indicator code points produces the United States flag, while **J** and **P** render Japan's flag. Phones, macOS laptops, and most Linux distributions bundle colorful artwork for those pairs. Historically, however, default emoji fonts on Windows desktop computers omit national flag glyphs and display two-letter ISO codes like **US**, **FR**, or **BR** instead."
+    },
+    {
+      "p": "If you project lessons from a Windows PC, open the wheel in your classroom browser before class starts. Should you see two-letter abbreviations rather than colored flags, either test another browser/device with flag-emoji font support, load country names only onto the wheel while showing flag graphics from slides, or upload a world-map backdrop via **Wheel Colors & Custom BG** for visual context."
+    },
+    {
+      "h2": "Difficulty Weighting and Non-Repeating Rounds"
+    },
+    {
+      "p": "To ensure every flag gets quizzed once per session without backtracking, click **Remove** inside the winner popup after scoring each round. Want missed flags from Monday's exit ticket to reappear more often on Friday? Append a multiplier after tough countries—for instance **Moldova 🇲🇩 * 2**—to double their slice width during review sessions, or trim the spin timer down to two seconds for rapid-fire lightning rounds."
+    },
+    {
+      "h2": "More Geography & Classroom Wheels"
+    },
+    {
+      "p": "Run map-location drills on the [random country picker wheel](/tools/country-picker-wheel), focus domestic lessons with the [US state picker wheel](/tools/state-picker-wheel), call on volunteers fairly with the [classroom student picker](/tools/classroom-picker), or assign point values with the [number picker wheel](/tools/number-picker-wheel). Teachers can explore structured participation techniques in our [classroom random selection guide](/blog/classroom-random-selection-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Vexillology",
+      "url": "https://en.wikipedia.org/wiki/Vexillology",
+      "note": "Introduction to the scholarly study of flag history, symbolism, ratios, and classification."
+    },
+    {
+      "label": "Wikipedia: Regional Indicator Symbol",
+      "url": "https://en.wikipedia.org/wiki/Regional_indicator_symbol",
+      "note": "Technical explanation of how paired Unicode letters encode national flag emoji and why rendering varies across operating systems."
+    },
+    {
+      "label": "Wikipedia: Gallery of Sovereign State Flags",
+      "url": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+      "note": "Visual reference of sovereign national flags useful for verifying look-alike proportions and colors."
+    }
   ],
   "faq": [
-    {"q": "Which flags are on the wheel by default?", "a": "Twelve country entries with flag emoji, including the United States, United Kingdom, Canada, Japan, France, Germany and Brazil. Add any countries you like."},
-    {"q": "Why do I see letters instead of flags?", "a": "Some systems, notably many Windows computers, do not draw flag emoji and show two-letter country codes instead. The wheel still works; use the country names or display flag images separately."},
-    {"q": "How do I make the quiz harder?", "a": "Add look-alike pairs such as Indonesia and Monaco, or Ireland and Côte d'Ivoire, and ask for the capital city as well as the country."},
-    {"q": "Can I make sure a flag is not repeated?", "a": "Yes. Remove each flag after it is spun and the remaining flags keep equal odds."},
-    {"q": "Can students play in teams?", "a": "Yes. Project the wheel, let a different team spin each round and keep score on a board. The wheel only supplies the flag, so keep the answer key with you."}
+    {
+      "q": "Which 12 flags are preloaded when the page opens?",
+      "a": "The starter list includes United States, United Kingdom, Canada, Japan, France, Germany, Brazil, Australia, Italy, Spain, Mexico, and South Korea, each paired with its flag emoji."
+    },
+    {
+      "q": "Why does my Windows computer display US or JP instead of flag graphics?",
+      "a": "Many Windows system fonts exclude color glyphs for Unicode Regional Indicator flag pairs and fall back to two-letter ISO country codes. Test on your presentation machine beforehand, or spin country names while displaying high-resolution flag slides separately."
+    },
+    {
+      "q": "How can I hide the country names so players guess purely from the flag?",
+      "a": "Edit the Entries box to leave only the flag emoji on each line (removing the country name text) on a device that renders flag artwork, and keep an answer key open separately to verify guesses."
+    },
+    {
+      "q": "What are the best look-alike flags to add for a hard trivia round?",
+      "a": "Try pairing Indonesia with Monaco, Romania with Chad, Ireland with Côte d'Ivoire, Australia with New Zealand, and Mali with Guinea. Ask players to explain the exact ratio or color difference for bonus points."
+    },
+    {
+      "q": "How do I prevent the same flag from coming up twice in one class period?",
+      "a": "Click Remove in the winner popup right after each spin so that country leaves the wheel. Remaining slices automatically resize equally until the entire quiz set is completed."
+    },
+    {
+      "q": "Can I import a custom 50-country flag list from Google Sheets?",
+      "a": "Yes. Use Import Roster in the Entries tab to paste a published Google Sheet URL or upload a CSV/TXT file with one country or flag emoji per line."
+    }
   ]
 }

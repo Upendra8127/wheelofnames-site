@@ -2,25 +2,102 @@
   "title": "NBA Team Picker Wheel – Spin a Random NBA Team",
   "description": "Spin a random NBA team for 2K career mode, fantasy drafts, pick'em pools and debates. Starts with 12 teams; add all 30 and weight the odds with duplicate names.",
   "blocks": [
-    {"p": "Basketball arguments are endless and usually unresolvable, which is exactly when a random pick helps. The NBA wheel starts with twelve well-known franchises, from the Boston Celtics to the Denver Nuggets, and every one has the same chance of landing under the pointer. Use it when a group cannot agree whose team to watch, which club to take in a video game, or who gets which team in an office pool."},
-    {"h2": "Ways to put an NBA team wheel to work"},
-    {"ul": [
-      "**NBA 2K career and franchise modes.** Spin a team and commit to running it for a few seasons. A random franchise forces you to learn rosters and play styles you would normally skip.",
-      "**Fantasy and pick'em contests.** Give every participant a random team to track for a season, with points for regular-season wins, so the draw decides who starts with a strong club.",
-      "**Picking a team to follow.** Fans new to the league, or kids whose local team is hard to watch, can adopt whichever club the wheel chooses and follow it through the year.",
-      "**Debate and trivia nights.** Spin a team and give everyone one minute to name its best-ever player, its home arena and the year of its last title."
-    ]},
-    {"h2": "A mock draft lottery with weighted slices"},
-    {"p": "Under the format introduced in 2019, the three teams with the worst records each have a 14 percent chance of winning the first pick in the draft lottery. You can imitate the idea without any maths. Enter each lottery team once, then repeat the names of the worst teams so they occupy more slices, for example three slices for each of the worst three records and one for everyone else. It is a rough, readable imitation rather than the league's real ping-pong ball procedure, but it makes a good classroom demonstration of weighted probability."},
-    {"h2": "Setting up the full league"},
-    {"p": "The NBA has 30 teams in two conferences, Eastern and Western, each split into three divisions of five. To load every team, paste the 30 names one per line or import a file. For a quick, readable spin during a watch party, build a 15-team wheel for one conference and save the other for later."},
-    {"p": "The pointer position comes from the browser's cryptographically secure random generator, so no team is favoured and a team that just came up is no less likely to come up again. This is an independent fan tool, not affiliated with the NBA or its teams. Football fans have the [NFL team wheel](/tools/nfl-picker-wheel) and baseball fans the [MLB team wheel](/tools/mlb-picker-wheel). For draft-order decisions among friends, the [fantasy draft wheel](/tools/fantasy-draft) is the better fit."}
+    {
+      "p": "Basketball conversations turn into gridlock fast—everyone in the group chat already has strong opinions about which contender owns the best backcourt or who deserves a rebuild in NBA 2K. Handing the selection over to an impartial spin clears the argument immediately. This NBA wheel launches with twelve marquee franchises—**Boston Celtics**, **LA Lakers**, **Golden State Warriors**, **Chicago Bulls**, **Miami Heat**, **Denver Nuggets**, **Milwaukee Bucks**, **New York Knicks**, **Dallas Mavericks**, **Philadelphia 76ers**, **Phoenix Suns**, and **Oklahoma City Thunder**—each holding an identical slice."
+    },
+    {
+      "h2": "Organizing All 30 Franchises by Conference and Division"
+    },
+    {
+      "p": "Across the [National Basketball Association](https://en.wikipedia.org/wiki/National_Basketball_Association), **30 teams** divide evenly into the **Eastern Conference** and **Western Conference**, each housing three five-team divisions (Atlantic, Central, and Southeast in the East; Northwest, Pacific, and Southwest in the West). Following an **82-game regular season**, the top six finishers per conference lock in playoff berths while seeds seven through ten clash in the Play-In Tournament, as tracked in the [official NBA standings](https://www.nba.com/standings)."
+    },
+    {
+      "p": "You can paste all thirty franchises line by line into the **Entries** panel or load them from a spreadsheet via **Import Roster**. Whenever thirty full city-and-mascot names feel cramped on a mobile screen, shorten entries to franchise nicknames (such as **Nuggets**, **Timberwolves**, **Pacers**, **Spurs**) or split your sessions into a 15-team Eastern Conference wheel and a 15-team Western Conference wheel."
+    },
+    {
+      "h2": "Replicating Weighted NBA Draft Lottery Odds on the Wheel"
+    },
+    {
+      "p": "Under the reformed [NBA Draft Lottery](https://en.wikipedia.org/wiki/NBA_draft_lottery) introduced for the 2019 draft to curb aggressive tanking, the three clubs finishing with the worst regular-season records share identical **14.0 percent** odds of claiming the top overall pick (down from the old 25 percent edge), and the lottery draws the top four selections instead of only the top three. Real league drawings draw numbered ping-pong balls from 1,001 four-ball combinations, assigning 140 combinations each to seeds one through three, followed by 125 for seed four, 105 for seed five, 90 for seed six, 75 for seed seven, 60 for seed eight, 45 for seed nine, 30 for seed ten, 20 for seed eleven, 15 for seed twelve, 10 for seed thirteen, and 5 for seed fourteen."
+    },
+    {
+      "p": "This wheel's inline multiplier syntax lets fantasy leagues and math teachers build a remarkably faithful visual simulation in seconds. Type **Bottom Team A * 14**, **Bottom Team B * 14**, **Bottom Team C * 14**, **Seed 4 * 13**, **Seed 5 * 11**, down to **Seed 14 * 1**, and the canvas automatically sizes every slice proportional to its lottery weight. Spin for picks one through four—clicking **Remove** on each winner so the same club cannot draw twice—to mirror the tension of lottery night."
+    },
+    {
+      "h2": "Basketball Modes, League Pools, and Trivia Setups"
+    },
+    {
+      "h3": "NBA 2K MyNBA Rebuild Challenges with Multi-Wheel"
+    },
+    {
+      "p": "Taking a perennial powerhouse to five straight banners quickly grows stale. Load all thirty NBA teams onto Wheel 1 in **Multi-Wheel** mode, then configure Wheel 2 with front-office house rules (**Draft Picks Only**, **No Trades Above 85 OVR**, **All-Defense Identity**, **Small-Ball Under 6-Foot-9**, or **Two-Year Championship Clock**). Clicking **Spin All Wheels** pairs a random franchise with a concrete roster constraint."
+    },
+    {
+      "h3": "Fantasy Basketball Draft Order and Watch-Party Pools"
+    },
+    {
+      "p": "Replace franchise names with your fantasy managers' names and spin once per draft slot in **Fullscreen** mode during a league video call. Because clicking **Remove** eliminates each drawn manager without resetting remaining odds, a twelve-team snake draft order settles cleanly in under two minutes, and the downloadable **Certificate** PNG settles who earned the first pick."
+    },
+    {
+      "h3": "Barbershop Trivia and Playoff Bracket Simulations"
+    },
+    {
+      "p": "Hosting a hoops trivia night? Spin a club and challenge teams to name its current home arena, all-time leading scorer, and the year of its most recent Finals appearance within sixty seconds. Or switch to **Tournament Bracket** mode with sixteen franchises to seed a spontaneous head-to-head knockout bracket for debate nights."
+    },
+    {
+      "h2": "Cryptographic Fairness and League Disclaimer"
+    },
+    {
+      "p": "Every winning slice is chosen client-side using the browser's cryptographically secure random generator, meaning championship pedigree, market size, and recent spins exert zero hidden influence unless you explicitly add weight multipliers. This website is an independent fan utility and has no affiliation, endorsement, or partnership with the National Basketball Association or any member franchise."
+    },
+    {
+      "h2": "Related Sports & Draft Decision Wheels"
+    },
+    {
+      "p": "Organize your league draft smoothly with the [fantasy draft order wheel](/tools/fantasy-draft), switch over to football or baseball using the [NFL team picker wheel](/tools/nfl-picker-wheel) and [MLB team picker wheel](/tools/mlb-picker-wheel), divide pickup court runs evenly with the [team picker wheel](/tools/team-picker-wheel), or inspect how browser randomness works in our [PRNG versus CSPRNG randomness guide](/blog/prng-vs-csprng-randomness-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "NBA Official Standings",
+      "url": "https://www.nba.com/standings",
+      "note": "Official conference and division standings tracking the 30 NBA franchises across the 82-game season."
+    },
+    {
+      "label": "Wikipedia: NBA Draft Lottery",
+      "url": "https://en.wikipedia.org/wiki/NBA_draft_lottery",
+      "note": "Detailed probability tables documenting the 2019 flattened 14 percent odds reform and combination counts."
+    },
+    {
+      "label": "Wikipedia: National Basketball Association",
+      "url": "https://en.wikipedia.org/wiki/National_Basketball_Association",
+      "note": "Reference overview of NBA conference alignment, six five-team divisions, and Play-In Tournament format."
+    }
   ],
   "faq": [
-    {"q": "Which NBA teams does the wheel start with?", "a": "Twelve popular franchises, including the Boston Celtics, LA Lakers, Golden State Warriors, Chicago Bulls, Miami Heat, Denver Nuggets and Milwaukee Bucks. Edit the list to include any teams you want."},
-    {"q": "How many teams are in the NBA?", "a": "Thirty, grouped into the Eastern and Western conferences with three five-team divisions each. Paste all thirty into the entries box to spin the whole league."},
-    {"q": "Can I give better teams a bigger chance?", "a": "Yes. Type a team's name more than once and it takes more slices. Two entries give it double the chance of a team listed once."},
-    {"q": "How do I stop the same team coming up twice?", "a": "Remove the winner after each spin. The remaining teams keep equal odds, which is handy when you are handing out one team per person in a group."},
-    {"q": "Is the wheel affiliated with the NBA?", "a": "No, it is an independent tool. Team names appear only so you can identify the entries."}
+    {
+      "q": "Which 12 NBA teams are on the wheel when the page loads?",
+      "a": "It opens with Boston Celtics, LA Lakers, Golden State Warriors, Chicago Bulls, Miami Heat, Denver Nuggets, Milwaukee Bucks, New York Knicks, Dallas Mavericks, Philadelphia 76ers, Phoenix Suns, and Oklahoma City Thunder."
+    },
+    {
+      "q": "How do I put all 30 NBA teams on the spinner?",
+      "a": "Paste all thirty team names into the Entries box one per line, or upload a CSV/TXT roster via Import Roster. Using team nicknames without cities helps labels stay larger on mobile displays."
+    },
+    {
+      "q": "How can I create weighted NBA draft lottery odds?",
+      "a": "Add a weight multiplier such as Rockets * 14 or Hornets (14x) on each lottery entry. The wheel widens every slice proportionally so bottom-seed teams draw more often, just like lottery combinations."
+    },
+    {
+      "q": "How do I ensure each participant gets a unique team in an office pool?",
+      "a": "Click Remove inside the winner popup immediately after each spin. That team disappears from the active list while remaining franchises keep equal odds for the next player."
+    },
+    {
+      "q": "Can I combine a random NBA team with a random 2K challenge rule?",
+      "a": "Yes. Switch to Multi-Wheel mode above the wheel, put NBA teams on Wheel 1 and custom rebuild restrictions on Wheel 2, then press Spin All Wheels together."
+    },
+    {
+      "q": "Is this tool affiliated with the NBA?",
+      "a": "No. It is an independent fan-created tool with no affiliation to or endorsement from the NBA or any individual team."
+    }
   ]
 }

@@ -2,33 +2,109 @@
   "title": "Random Letter Generator Wheel – Pick a Letter A to Z",
   "description": "Spin a random letter from A to Z for Scattergories, Name Place Animal Thing, spelling practice and writing games. Edit the list to drop hard letters.",
   "blocks": [
-    {"p": "Whoever picks the letter in a word game usually chooses one they already have words for, and everyone else at the table notices. This wheel takes that decision away from the people playing. It loads all 26 letters, A to Z, as equal slices, so the spin decides the letter and nobody has to defend it."},
-    {"p": "Every line in the entries list becomes one slice, which makes the wheel easy to reshape for the game in front of you. Delete letters, repeat letters, or swap the alphabet for something else entirely, such as the digraphs TH, SH and CH for a phonics lesson."},
-    {"h2": "Games and activities that run on a random letter"},
-    {"ul": [
-      "**Scattergories and category games.** The commercial game uses a twenty-sided die that leaves out Q, U, V, X, Y and Z because they make rounds close to unplayable. Delete those six lines from the list and you have the same pool of twenty letters, decided by a spin instead of a roll.",
-      "**Name, Place, Animal, Thing.** Spin once, then everyone writes a name, a place, an animal and a thing that begin with that letter. The first person finished calls stop. Five or six spins make a full game, and the winner history tab keeps track of which letters have been used.",
-      "**Spelling and phonics practice.** Teachers can spin a letter of the day and ask pupils to find words that start with it, end with it or hide it in the middle. For younger classes, trim the list to the letters already taught so every spin is answerable.",
-      "**Writing constraints.** Spin a letter, then write six sentences that each begin with it, or a paragraph that avoids it completely. Avoiding a letter is a real literary exercise: the 1939 novel Gadsby runs to about 50,000 words without using the letter E.",
-      "**Road trips and waiting rooms.** Spin a letter and be the first to spot it at the start of a sign, a number plate or a menu item."
-    ]},
-    {"h2": "Making the odds fit the game"},
-    {"p": "With 26 equal slices each letter has a 1-in-26 chance, about 3.8 percent. That is perfectly fair, but English is not evenly spread: E, T and A turn up in far more words than J, Q or Z. If a round keeps landing on a letter nobody can use, there are two quick fixes. Remove the awkward letters, or type common letters twice so they take two slices and come up roughly twice as often."},
-    {"p": "You can also turn the wheel into a shuffled deck. After each spin, remove the winning letter so it cannot repeat until every remaining letter has had a turn. When the list runs out, paste the alphabet back in and begin another cycle."},
-    {"h2": "Tips for classrooms and party hosts"},
-    {"ul": [
-      "Use the fullscreen button when projecting so the back row can read the result.",
-      "Let a different person press spin each round. People accept an outcome more readily when they had a hand in producing it.",
-      "Drag the spin-time slider anywhere from 1 to 30 seconds: short for rapid-fire rounds, long when you want some suspense.",
-      "Other languages work too. The entries are plain text, so you can type any alphabet your device can display."
-    ]},
-    {"p": "If the letter is only one ingredient, pair it with the [writing prompts wheel](/tools/writing-prompts) for story starters or the [improv prompts wheel](/tools/improv-prompts) for performance games. Teachers planning a whole lesson around random selection will find more ideas in our [classroom random selection guide](/blog/classroom-random-selection-guide)."}
+    {
+      "p": "Asking a player at the table to pick a starting letter for a word game almost guarantees quiet strategy—whoever picks tends to blurt out **S**, **M**, or **B** because three answers are already sitting on the tip of their tongue. Putting the alphabet on a spinning wheel eliminates that table bias instantly. This letter picker wheel preloads all **26 uppercase letters from A through Z** as identical slices, giving every character an exact **1-in-26 (roughly 3.85%)** probability before you tailor the pool to your game."
+    },
+    {
+      "h2": "Adapting the 26-Letter Pool for Classic Word Games"
+    },
+    {
+      "h3": "Matching the Official 20-Letter Scattergories Die"
+    },
+    {
+      "p": "If you have ever played [Scattergories](https://en.wikipedia.org/wiki/Scattergories) without the official polyhedral die—or lost it under the sofa—you might notice that rolling **Q**, **X**, or **Z** stalls a party dead in its tracks. The physical commercial game uses a twenty-sided icosahedron die that deliberately excludes six stubborn letters: **Q, U, V, X, Y, and Z**. Deleting those six lines from the **Entries** panel reproduces the authentic twenty-letter pool at an exact **5%** chance per letter, keeping timed ninety-second category rounds fast and playable."
+    },
+    {
+      "h3": "Name, Place, Animal, Thing and Stop the Bus"
+    },
+    {
+      "p": "In pen-and-paper classics like Name, Place, Animal, Thing, everyone draws four or five columns on scrap paper and spins once per round. When you land on a letter, click **Remove** right after announcing it so the same initial never shows up twice across a six-round match. Keep the **Results** tab visible on a tablet in the middle of the table so latecomers can double-check which letters are already retired."
+    },
+    {
+      "h3": "Phonics Blends, Digraphs, and Early-Reading Warm-Ups"
+    },
+    {
+      "p": "Early-elementary educators rarely need all twenty-six letters on day one. Clear the default list and populate only the graphemes taught so far—for instance **M, S, T, A, P, N**—or swap single letters for consonant digraphs and vowel teams like **SH, CH, TH, WH, PH, OA, EA, AI**. Project the wheel in **Fullscreen** mode, turn on the **Voice Announcer** or **Crystal Chime Bell** sound effect, and let each table group spin to collect words containing that target sound."
+    },
+    {
+      "h2": "Uniform Alphabet Odds vs. Real English Letter Frequency"
+    },
+    {
+      "p": "An unweighted twenty-six-slice wheel treats every character identically, yet natural English prose is wildly skewed. According to linguistic [letter frequency](https://en.wikipedia.org/wiki/Letter_frequency) analyses, **E** appears in well over twelve percent of ordinary English text—followed closely by **T**, **A**, **O**, **I**, and **N**—whereas **J**, **Q**, **X**, and **Z** each fall below half a percent. Word board games account for this imbalance physically: standard English [Scrabble tile distributions](https://en.wikipedia.org/wiki/Scrabble_letter_distributions) pack twelve **E** tiles and nine **A** tiles into a 100-tile bag while restricting **Q** and **Z** to a single tile apiece."
+    },
+    {
+      "p": "You can mirror natural frequency right inside this wheel using inline slice weights. Entering **E * 4**, **T * 3**, **A * 3**, and **O * 3** expands common vowels and consonants proportionally while keeping rare letters like **K** or **V** as exciting long shots. Conversely, competitive trivia hosts can invert the difficulty by removing easy vowels and doubling **J * 2**, **K * 2**, and **W * 2**."
+    },
+    {
+      "h2": "Creative Writing Constraints and Constrained Literature"
+    },
+    {
+      "ul": [
+        "**Lipogram sprints (banning the spun letter):** Spin once and write a coherent 100-word scene without using that letter once. This technique echoes Ernest Vincent Wright's 1939 novel [Gadsby](https://en.wikipedia.org/wiki/Gadsby_(novel)), an astonishing ~50,000-word lipogram written completely without the letter E.",
+        "**Tautogram headlines:** Spin a consonant and draft a five-word newspaper headline or tongue-twister where every single word begins with the winning character.",
+        "**Multi-Wheel word-building combos:** Activate **Multi-Wheel** mode with Wheel 1 holding starting consonants, Wheel 2 holding middle vowels, and Wheel 3 holding a word length (**4 Letters**, **6 Letters**, **8+ Letters**) for vocabulary races.",
+        "**Road-trip dashboard bingo:** Spin a letter at each highway rest stop and award points to the first passenger to spot a road sign, town name, or business starting with it."
+      ]
+    },
+    {
+      "h2": "Customizing Spin Pacing and Multilingual Alphabets"
+    },
+    {
+      "p": "Because every line in **Entries** handles full Unicode text, you can paste Spanish **Ñ** and accented vowels, French cedillas, German **ß**, Greek letters, Cyrillic characters, or Devanagari syllables directly into the box. When running rapid classroom flashcards, slide **Spin Duration** down to **1 or 2 seconds** under Settings; for dramatic party tiebreakers, stretch the spin out to **10 seconds** or enable **Slow Spin Mode**."
+    },
+    {
+      "h2": "Related Word, Classroom & Prompt Wheels"
+    },
+    {
+      "p": "Pair spun letters with story catalysts on the [writing prompts wheel](/tools/writing-prompts), fast physical warm-ups on the [improv prompts wheel](/tools/improv-prompts), student turn-calling on the [classroom picker](/tools/classroom-picker), or dice-style scoring via the [number picker wheel](/tools/number-picker-wheel). Teachers can also adapt our routines from the [classroom random selection guide](/blog/classroom-random-selection-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Scattergories",
+      "url": "https://en.wikipedia.org/wiki/Scattergories",
+      "note": "Documents the twenty-letter die subset that omits Q, U, V, X, Y, and Z for playable category rounds."
+    },
+    {
+      "label": "Wikipedia: Scrabble Letter Distributions",
+      "url": "https://en.wikipedia.org/wiki/Scrabble_letter_distributions",
+      "note": "Reference counts showing how English word games weight common vowels and consonants over rare letters."
+    },
+    {
+      "label": "Wikipedia: Letter Frequency",
+      "url": "https://en.wikipedia.org/wiki/Letter_frequency",
+      "note": "Statistical breakdown of English letter frequencies across corpora and word-initial positions."
+    },
+    {
+      "label": "Wikipedia: Gadsby (1939 Novel)",
+      "url": "https://en.wikipedia.org/wiki/Gadsby_(novel)",
+      "note": "Historical example of a full-length English lipogram written completely without the letter E."
+    }
   ],
   "faq": [
-    {"q": "Does the wheel include every letter of the alphabet?", "a": "Yes. It opens with all 26 English letters, A to Z. You can delete, repeat or rename any of them from the entries panel and the wheel redraws straight away."},
-    {"q": "How do I leave out hard letters like Q, X and Z?", "a": "Open the entries list and delete those lines. Classic Scattergories also drops U, V and Y, so removing Q, U, V, X, Y and Z reproduces its twenty-letter set."},
-    {"q": "Is every letter equally likely to come up?", "a": "With the default list, yes. The stopping angle comes from the browser's cryptographically secure generator (crypto.getRandomValues), so no letter is favoured and earlier spins have no influence on the next one."},
-    {"q": "How do I stop a letter repeating during a game?", "a": "Remove each winning letter after its round. When the list is empty, paste the alphabet in again to start a new cycle."},
-    {"q": "Can I use letters from another alphabet?", "a": "Yes. Type or paste any characters your device can display, for example Spanish letters with accents, Greek, Cyrillic or Devanagari, one per line."}
+    {
+      "q": "Does the letter wheel start with all 26 letters of the alphabet?",
+      "a": "Yes. It opens with A through Z as 26 equal slices, giving every letter a 1-in-26 chance until you edit, weight, or delete entries."
+    },
+    {
+      "q": "Which letters should I remove to recreate Scattergories rules?",
+      "a": "Delete Q, U, V, X, Y, and Z from the Entries box. That leaves the exact twenty playable letters found on a standard Scattergories die."
+    },
+    {
+      "q": "Can I weight common letters like E, T, and A so they appear more often?",
+      "a": "Yes. Add a weight suffix such as E * 3 or A (2x) on those lines, and the wheel widens their slices proportionally without cluttering the editor."
+    },
+    {
+      "q": "How do I avoid rolling the same letter twice during a multi-round party game?",
+      "a": "Click Remove inside the winner modal after each round finishes. The remaining letters expand to fill the wheel equally, and you can paste the full A-Z list back in once a cycle completes."
+    },
+    {
+      "q": "Can teachers enter phonics digraphs, sight words, or non-English alphabets?",
+      "a": "Yes. Any Unicode characters work line by line, including blends like SH and CH, accented characters like Ñ or É, Greek symbols, Cyrillic, or Devanagari scripts."
+    },
+    {
+      "q": "How does the wheel ensure random fairness on every spin?",
+      "a": "Each spin computes a fresh target angle using the browser's cryptographically secure window.crypto.getRandomValues() generator, so previous letters never influence upcoming spins."
+    }
   ]
 }

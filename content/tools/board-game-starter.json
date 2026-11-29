@@ -1,0 +1,107 @@
+{
+  "title": "Who Goes First Wheel – Fair Board Game Turn Decider",
+  "description": "Stop arguing about who starts! Spin the Who Goes First picker wheel to fairly and randomly choose the starting player for any board game or card match.",
+  "blocks": [
+    {
+      "p": "Every tabletop session hits the same small traffic jam once the cardboard tiles are sorted and snacks hit the table: **who takes the opening turn?** Rulebooks love playful tie-breakers—the youngest player, whoever most recently visited an island, the person wearing the darkest shirt, or the player with the longest surname. Cute the first evening, those gimmicks quickly hand the exact same friend the opening seat week after week. This spinner settles turn order neutrally out of the box with six ready-to-spin labels—**Player 1 First** through **Player 6 First**—so you can spin immediately or swap in real names in ten seconds."
+    },
+    {
+      "h2": "Why first-player advantage matters more than casual players think"
+    },
+    {
+      "p": "Game designers work hard to balance turn order, yet going first still confers measurable tactical leverage across dozens of classic and modern tabletop titles. In tournament chess, statistical databases consistently show White—moving first—scoring roughly **52 to 56 percent** of decisive points over Black. In gateway Eurogames like Catan (where first placement locks down prime intersection hexes before opponents touch the board) or competitive card drafters, opening momentum shapes the opening economy for the entire table."
+    },
+    {
+      "p": "Leaving starting priority to static trivia rules tilts win percentages permanently toward one seat. Spinning a browser wheel powered by `crypto.getRandomValues` gives every seat at the table identical long-run probability, removing house-rule bias and saving ten minutes of hunting for an unchipped six-sided die."
+    },
+    {
+      "h2": "Why spinning beats cocked dice and multi-way Rock-Paper-Scissors"
+    },
+    {
+      "ul": [
+        "**No scattered components.** Rolling six-sided dice across a freshly set game board knocks over wooden cubes, flips hidden cards, or stalls on cocked dice leaning against resource trays—plus frequent three-way ties require roll-offs.",
+        "**Clean scaling past two players.** Rock-paper-scissors resolves cleanly for a duel, yet turns chaotic with five or six people throwing mixed signs.",
+        "**Visible shared deceleration.** Unlike a quick die drop, watching the pointer slow down past everyone's name builds five seconds of collective anticipation that turns setup into an icebreaker."
+      ]
+    },
+    {
+      "h2": "Three tabletop workflows for every game night"
+    },
+    {
+      "ol": [
+        "**Quick clockwise starter.** Keep the preloaded **Player 1 First** through **Player 6 First** labels (delete extras for three-, four-, or five-player matches), assign seat numbers clockwise around the table, spin once, and hand the winner the start-player marker.",
+        "**Full non-clockwise turn draft.** For games where every turn seat carries distinct compensation or snake-draft seating matters, replace the placeholders with players' actual names. Spin for seat one, click **Remove Winner**, spin for seat two, and continue until the full turn order sits cleanly in the **Results** tab.",
+        "**Head-to-head knockout brackets.** Running a quick Crokinole, chess blitz, or party-duel tournament? Click **Tournament Bracket** above the wheel to auto-seed every player at the table into an elimination bracket."
+      ]
+    },
+    {
+      "h2": "Creative ways board game groups expand the wheel"
+    },
+    {
+      "p": "Once players' names or game titles are typed in, the dial doubles as an impartial tabletop referee all evening:"
+    },
+    {
+      "ul": [
+        "**Shelf-indecision tie-breaker.** Load six candidate boxes when everyone arrives indecisive (`Ticket to Ride`, `Wingspan`, `Azul`, `Codenames`, `Cascadia`, `7 Wonders`) and let one spin pick tonight's main event.",
+        "**Asymmetric faction and character assignment.** Veterans often default to the same comfortable player powers in games like Cosmic Encounter, Root, or Scythe. Put available factions on the wheel and assign each player their faction randomly—or run **Multi-Wheel** mode with players on Wheel 1 and factions on Wheel 2.",
+        "**Randomized team shuffling.** For partnership games like Spades, Bridge, or Codenames, spin teams freshly between rounds or jump straight to the [team picker wheel](/tools/team-picker-wheel) so couples and regular partners mix up naturally.",
+        "**Clean rule-ambiguity coin flip.** When a tricky edge case stalls gameplay and the FAQ pdf is twenty pages long, agree to play by a quick ruling spin now and look up the official errata after scoring."
+      ]
+    },
+    {
+      "h2": "Table-ready sound and display tips"
+    },
+    {
+      "p": "Place a phone flat beside the board or cast a laptop tab onto the living-room TV in **Fullscreen** mode. In Settings, **Woodblock Mechanical** gives a crisp tabletop click as wedges pass the peg, while pushing **Spin Duration** up to eight seconds dials up late-night drama. Click **Share Wheel** to bookmark your regular Friday group's saved roster so next week's setup takes one tap."
+    },
+    {
+      "p": "If expansion packs add a fifth or sixth seat to your usual four-player table, use the **Add Entry** inline bar to drop late arrivals onto the dial right before spinning—and press **Ctrl+Enter** from across the sofa when you want quick back-to-back spins between mini-games."
+    },
+    {
+      "p": "Hosting a larger social evening? Pair turn selection with icebreakers on the [truth or dare wheel](/tools/truth-or-dare), roll numeric tiebreakers on the [number picker wheel](/tools/number-picker-wheel), or review gift-swapping rules in our [white elephant exchange guide](/blog/white-elephant-gift-exchange-rules)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Tabletop game",
+      "url": "https://en.wikipedia.org/wiki/Tabletop_game",
+      "note": "Overview of board, card, tile, and turn-based tabletop game mechanics"
+    },
+    {
+      "label": "Wikipedia: First-move advantage in chess",
+      "url": "https://en.wikipedia.org/wiki/First-move_advantage_in_chess",
+      "note": "Empirical evidence on how moving first shifts win probabilities in turn-based play"
+    },
+    {
+      "label": "Wikipedia: Catan",
+      "url": "https://en.wikipedia.org/wiki/Catan",
+      "note": "Classic resource-placement turn order dynamics where opening seat order shapes board position"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What entries are preloaded on the Who Goes First wheel?",
+      "a": "The dial starts with six numbered seats: Player 1 First, Player 2 First, Player 3 First, Player 4 First, Player 5 First, and Player 6 First. You can assign numbers around the table immediately or swap in real player names."
+    },
+    {
+      "q": "How do I pick a full turn order instead of just one starting player?",
+      "a": "Enter every player's name on a separate line, spin for the first seat, and click Remove Winner on the announcement card. Repeat until the last name remains; the Results tab shows the complete turn order from start to finish."
+    },
+    {
+      "q": "Can I adjust the wheel for two, three, or four players?",
+      "a": "Yes. Edit the Entries panel to keep only the exact number of seats or names at the table. The wheel recalculates equal slice angles instantaneously on every edit."
+    },
+    {
+      "q": "Why use a wheel instead of rolling dice to decide who starts?",
+      "a": "Dice frequently tie among four or more players, scatter pieces on the board, or spark disputes over cocked rolls. One wheel spin resolves cleanly with zero ties and lets the whole table watch the slowdown."
+    },
+    {
+      "q": "Can we also use it to choose which board game to play?",
+      "a": "Yes. Type four to eight games from your shelf into the Entries box—or switch to Multi-Wheel mode to pick the game and the starting player in one simultaneous spin."
+    },
+    {
+      "q": "How do I save our regular weekly board game group list?",
+      "a": "Type your group's names once and click Share Wheel to generate a bookmarkable link containing that exact roster, so anyone at the table can reopen it next game night."
+    }
+  ]
+}

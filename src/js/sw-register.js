@@ -7,7 +7,7 @@
 
     if (typeof window === 'undefined') return;
 
-    const CURRENT_APP_VERSION = '3.0.1';
+    const CURRENT_APP_VERSION = '3.1.0';
 
     // 1. Proactive Client-Side Version Check & Stale Cache Purge
     try {

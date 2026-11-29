@@ -1,0 +1,118 @@
+{
+  "title": "Random Travel Destination Wheel – Where to Go Next",
+  "description": "Where should you travel next? Spin for vacation spots, weekend getaways and road trip ideas, then add your own destinations.",
+  "blocks": [
+    {
+      "p": "Every friend group has a shared chat full of flight deals and bucket-list Reels that never turn into actual boarding passes because nobody wants to cast the deciding vote. The Random Travel Destination Wheel gets trips past the daydream stage. It launches with nine bucket-list favorites — **Maui, Hawaii**, **Tokyo, Japan**, **Paris, France**, **Banff, Canada**, **Rome, Italy**, **Reykjavik, Iceland**, **Grand Canyon, USA**, **Barcelona, Spain**, and **Sydney, Australia** — ready to spin as inspiration or swap out for regional road trips within driving distance."
+    },
+    {
+      "h2": "Pre-Screen Destinations Before You Spin"
+    },
+    {
+      "p": "Spinning a globe blindfolded makes a dramatic video, yet real trips fail when the winning city hits hurricane season or needs a visa you cannot obtain in two weeks. Build a realistic shortlist first so every single slice on the wheel is a destination you can genuinely book:"
+    },
+    {
+      "ol": [
+        "**Set one hard budget ceiling and trip length.** Put a three-day weekend drive like Asheville or Santa Fe on a separate list from ten-day long-haul flights like Tokyo or Sydney.",
+        "**Filter by seasonal weather and local crowds.** Check shoulder-season timing so you do not land in Reykjavik during midwinter road closures or Rome during peak August heatwaves unless that is your goal.",
+        "**Check passport validity and travel advisories early.** Before adding international cities, confirm everyone in your group holds a valid passport with sufficient blank months and review current U.S. Department of State travel advisories and entry requirements.",
+        "**Require group buy-in on every slice.** When traveling with a partner or friends, let each traveler add three places they are genuinely excited to fund. That guarantees zero sulking when the wheel locks in the destination."
+      ]
+    },
+    {
+      "h2": "Creative Ways to Use Multi-Wheel and Brackets for Trip Planning"
+    },
+    {
+      "h3": "Multi-Wheel Itinerary Generator"
+    },
+    {
+      "p": "Click **Multi-Wheel** at the top of the stage when you want more than just a city name. Configure Wheel 1 with shortlisted cities, Wheel 2 with trip styles (Food Crawl, National Park Hikes, Museum Hopper, Beach Lounge), and Wheel 3 with travel months. Once you land on a destination, repurpose a fresh wheel inside **Multi-Wheel** mode during the trip itself to settle daily neighborhood walks, lunch stops, or day-trip excursions without reading forty reviews on the sidewalk."
+    },
+    {
+      "h3": "Family Vacation Tournament Bracket"
+    },
+    {
+      "p": "When parents want mountains, kids want theme parks, and grandparents want coastal views, switch to **Tournament Bracket**. Load eight to sixteen candidate spots into the Entries box so the bracket pairs them into head-to-head rounds. Families can spin or debate each matchup over Sunday dinner, advancing winners until one undisputed destination claims the calendar."
+    },
+    {
+      "h3": "Weighted Wheels for Flight-Deal Hunting"
+    },
+    {
+      "p": "Tracking airline fare drops? Give budget-friendly routes better odds without ruling out your splurge picks by adding weights directly in the Entries text box — for example, \"Banff, Canada * 2\" or \"Grand Canyon, USA (3x)\" — so closer or cheaper trips occupy wider slices while dream spots still stay on the board."
+    },
+    {
+      "h2": "From Weekend Road Trips to Gap-Year Itineraries"
+    },
+    {
+      "ul": [
+        "**Spontaneous Saturday micro-adventures:** Replace international cities with state parks, coastal towns, or roadside diners within a two-hour drive radius and spin at 8:00 AM with a packed cooler.",
+        "**Annual friend-group reunion:** Import a shared Google Sheets destination wishlist via **Import Roster** during a video call, click **Fullscreen**, and use **Slow Spin Mode** for maximum group suspense.",
+        "**Solo travelers overcoming analysis paralysis:** When flexible remote work lets you fly anywhere for a month, narrowing twenty tabs down to a clean eight-slice wheel defeats [decision fatigue](/blog/psychology-of-decision-fatigue) fast."
+      ]
+    },
+    {
+      "h2": "Three Ready-to-Paste Destination Wheels by Trip Length"
+    },
+    {
+      "p": "Swap out the nine international defaults whenever your calendar only fits a short break or regional loop:"
+    },
+    {
+      "ul": [
+        "**48-Hour Regional Getaway Wheel:** Pick six towns or parks under three hours from home — coastal lighthouse towns, wine-country valleys, mountain cabin lakes, historic downtowns, hot-spring villages, or regional state parks.",
+        "**Five-Day Outdoor National Park Wheel:** Load iconic parks aligned with the season — Acadia, Zion, Olympic, Great Smoky Mountains, Yosemite, or Rocky Mountain — alongside **Grand Canyon, USA** and **Banff, Canada**.",
+        "**Ten-Day Rail and Culture Wheel:** Pair walkable hubs with easy train connections like Lisbon, Kyoto, Vienna, Prague, Florence, or **Barcelona, Spain** so you spend vacation hours exploring neighborhoods rather than sitting in airport lines."
+      ]
+    },
+    {
+      "h3": "The Three-Question Sanity Check After Landing"
+    },
+    {
+      "p": "Before pulling out a credit card for the winning slice, run a quick five-minute check on round-trip airfare spikes, major local holidays that close museums or triple hotel rates, and accessibility needs for every traveler in your party. Pair that sanity check with a focused fifteen-minute post-spin research sprint: verify direct flight or train connections, check whether neighborhoods stay walkable after dark, and confirm how far key sights sit from airport hubs. If a surprise festival doubles lodging prices or visa processing windows run tight, click **Remove** and take one clean replacement spin immediately so momentum stays high."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Random Country Generator Wheel](/tools/country-picker-wheel) — Zoom out to any country across the globe for geography inspiration or bucket-list planning.",
+        "[US State Picker Wheel](/tools/state-picker-wheel) — Plan a fifty-state road trip, national park tour, or domestic weekend getaway.",
+        "[Random Outfit Wheel](/tools/outfit-planner) — Test a smart, compact carry-on capsule wardrobe once your destination is locked in.",
+        "[Date Night Idea Wheel](/tools/date-picker-wheel) — Turn local staycations and weekend evenings into memorable mini-getaways."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "U.S. Department of State — Travel Advisories",
+      "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html/",
+      "note": "Official safety advisory levels, local risk indicators, and entry requirement updates before booking international trips."
+    },
+    {
+      "label": "Wikipedia — Overtourism",
+      "url": "https://en.wikipedia.org/wiki/Overtourism",
+      "note": "Context on seasonal crowding and why shoulder-season or secondary destinations often deliver better trips."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which travel spots are preloaded on the wheel?",
+      "a": "Nine iconic destinations start on the wheel: Maui, Hawaii; Tokyo, Japan; Paris, France; Banff, Canada; Rome, Italy; Reykjavik, Iceland; Grand Canyon, USA; Barcelona, Spain; and Sydney, Australia."
+    },
+    {
+      "q": "Can I use this wheel for nearby weekend road trips instead of flights?",
+      "a": "Yes. Click Clear in the Entries panel and type towns, national parks, beaches, or campgrounds within driving distance, one destination per line."
+    },
+    {
+      "q": "How do groups make sure everyone agrees on the winning destination?",
+      "a": "Pre-screen every entry for budget, travel dates, and passport requirements before spinning, and consider using Tournament Bracket mode so the whole group narrows finalists down together."
+    },
+    {
+      "q": "Can I save or share a custom vacation shortlist with friends?",
+      "a": "Yes. Once your shortlist is entered, click Share Wheel to copy a direct link you can paste into your group trip chat, or import a shared Google Sheet with Import Roster."
+    },
+    {
+      "q": "How do I track places we have already visited?",
+      "a": "After finishing a trip, click Remove on that city or delete it from your saved list so each spin steadily works through your travel bucket list."
+    }
+  ]
+}

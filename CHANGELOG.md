@@ -37,6 +37,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.1.0] - 2026-11-29
+
+### Added
+- **GDPR / CCPA Consent Banner & Consent Mode v2 (`src/js/consent.js`)**: Zero-dependency banner, cookie preference persistence, footer Cookie Settings modal reopen button, and `gtag('consent', 'default'/'update')` hooks.
+- **Lazy Navigation & Mega-Menu Hydrator (`src/js/nav-menu.js`)**: Dynamic on-demand DOM hydration stripping ~30 KB of duplicated navigation HTML per page while keeping single-toggle behavior unified.
+- **5 Authoritative Resource Pages**: `/for-teachers`, `/for-streamers`, `/how-it-works`, `/embed-guide`, and `/changelog`.
+- **16 Long-Form Guides & 35 Expanded Tool Articles**: Upgraded all 35 tool guides (1,193–1,475 words) and 16 blog guides (2,037–2,481 words) with tables of contents, WebP/OG visuals, external references, FAQs, and 89%–100% sentence uniqueness.
+- **Automated Bundler & Asset Generator (`scripts/build-bundle.js`, `scripts/generate-assets.js`)**: Produces deferred hashed bundles (`app.bundle.min.js`, `site-shell.bundle.min.js`, `embed.bundle.min.js`), PWA PNG icons, WebP hero/author visuals, and bespoke 1200x630 JPG OG cards for all 70 pages.
+
+### Security & Performance
+- Replaced remaining `Math.random()` shuffles/picks in `wheel-engine.js`, `tournament.js`, `multi-wheel.js`, `app.js`, and `embed.html` with `crypto.getRandomValues()`.
+- Escaped dynamic user strings in winner modals, toast notifications, and tournament brackets via `escapeHtml`.
+- Consolidated CSS into `src/css/site.css` (Poppins 400/700/900) + isolated `assets/css/fonts-mono.css`, enabled immutable `.js/.css` cache headers and `FileETag MTime Size` in `.htaccess`, and bumped PWA Service Worker cache to `v3.1.0`.
+
 ## [2.3.0] - 2026-09-21
 
 ### Added

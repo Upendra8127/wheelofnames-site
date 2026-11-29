@@ -8,7 +8,9 @@
         "number-picker-wheel"
       ],
       "guides": [
-        "psychology-of-decision-fatigue"
+        "psychology-of-decision-fatigue",
+        "why-csprng-matters-for-fair-wheels",
+        "decision-fatigue-at-work-randomizers"
       ]
     },
     "yes-no-picker-wheel": {
@@ -19,7 +21,9 @@
         "number-picker-wheel"
       ],
       "guides": [
-        "psychology-of-decision-fatigue"
+        "psychology-of-decision-fatigue",
+        "prng-vs-csprng-randomness-guide",
+        "decision-fatigue-at-work-randomizers"
       ]
     },
     "number-picker-wheel": {
@@ -30,20 +34,21 @@
         "yes-no-picker-wheel"
       ],
       "guides": [
-        "white-elephant-gift-exchange-rules",
         "prng-vs-csprng-randomness-guide",
-        "fair-online-giveaways-compliance-guide"
+        "why-csprng-matters-for-fair-wheels",
+        "white-elephant-gift-exchange-rules"
       ]
     },
     "letter-picker-wheel": {
       "related": [
         "writing-prompts",
         "improv-prompts",
-        "number-picker-wheel",
-        "truth-or-dare"
+        "classroom-picker",
+        "number-picker-wheel"
       ],
       "guides": [
-        "classroom-random-selection-guide"
+        "alphabet-letter-wheel-games-for-kids",
+        "classroom-games-using-random-name-picker"
       ]
     },
     "team-picker-wheel": {
@@ -54,289 +59,35 @@
         "picker-wheel"
       ],
       "guides": [
-        "classroom-random-selection-guide"
+        "random-team-generator-methods-compared",
+        "classroom-random-selection-guide",
+        "gamification-agile-team-standups"
       ]
     },
     "classroom-picker": {
       "related": [
         "team-picker-wheel",
         "letter-picker-wheel",
-        "flag-quiz-picker-wheel",
-        "country-picker-wheel"
+        "number-picker-wheel",
+        "writing-prompts"
       ],
       "guides": [
-        "classroom-random-selection-guide"
+        "classroom-random-selection-guide",
+        "classroom-games-using-random-name-picker",
+        "alphabet-letter-wheel-games-for-kids"
       ]
     },
     "team-standups": {
       "related": [
         "team-picker-wheel",
-        "classroom-picker",
         "coding-topics",
-        "picker-wheel"
-      ],
-      "guides": [
-        "gamification-agile-team-standups"
-      ]
-    },
-    "fantasy-draft": {
-      "related": [
-        "nfl-picker-wheel",
-        "nba-picker-wheel",
-        "mlb-picker-wheel",
-        "team-picker-wheel"
-      ],
-      "guides": []
-    },
-    "nfl-picker-wheel": {
-      "related": [
-        "nba-picker-wheel",
-        "mlb-picker-wheel",
-        "fantasy-draft",
-        "team-picker-wheel"
-      ],
-      "guides": []
-    },
-    "nba-picker-wheel": {
-      "related": [
-        "nfl-picker-wheel",
-        "mlb-picker-wheel",
-        "fantasy-draft",
-        "team-picker-wheel"
-      ],
-      "guides": []
-    },
-    "mlb-picker-wheel": {
-      "related": [
-        "nfl-picker-wheel",
-        "nba-picker-wheel",
-        "fantasy-draft",
-        "travel-destination"
-      ],
-      "guides": []
-    },
-    "country-picker-wheel": {
-      "related": [
-        "flag-quiz-picker-wheel",
-        "state-picker-wheel",
-        "travel-destination",
-        "classroom-picker"
-      ],
-      "guides": []
-    },
-    "flag-quiz-picker-wheel": {
-      "related": [
-        "country-picker-wheel",
-        "state-picker-wheel",
-        "classroom-picker",
-        "number-picker-wheel"
-      ],
-      "guides": [
-        "classroom-random-selection-guide"
-      ]
-    },
-    "state-picker-wheel": {
-      "related": [
-        "country-picker-wheel",
-        "flag-quiz-picker-wheel",
-        "travel-destination",
-        "classroom-picker"
-      ],
-      "guides": []
-    },
-    "travel-destination": {
-      "related": [
-        "country-picker-wheel",
-        "state-picker-wheel",
-        "dinner-decider",
+        "picker-wheel",
         "date-picker-wheel"
       ],
-      "guides": []
-    },
-    "dinner-decider": {
-      "related": [
-        "pizza-toppings",
-        "movie-night",
-        "date-picker-wheel",
-        "picker-wheel"
-      ],
       "guides": [
-        "psychology-of-decision-fatigue"
-      ]
-    },
-    "pizza-toppings": {
-      "related": [
-        "dinner-decider",
-        "movie-night",
-        "board-game-starter",
-        "truth-or-dare"
-      ],
-      "guides": []
-    },
-    "movie-night": {
-      "related": [
-        "dinner-decider",
-        "pizza-toppings",
-        "date-picker-wheel",
-        "book-club"
-      ],
-      "guides": []
-    },
-    "date-picker-wheel": {
-      "related": [
-        "dinner-decider",
-        "movie-night",
-        "travel-destination",
-        "outfit-planner"
-      ],
-      "guides": []
-    },
-    "outfit-planner": {
-      "related": [
-        "color-picker-wheel",
-        "date-picker-wheel",
-        "travel-destination",
-        "workout-roulette"
-      ],
-      "guides": [
-        "psychology-of-decision-fatigue"
-      ]
-    },
-    "color-picker-wheel": {
-      "related": [
-        "art-challenges",
-        "image-picker-wheel",
-        "outfit-planner",
-        "writing-prompts"
-      ],
-      "guides": []
-    },
-    "image-picker-wheel": {
-      "related": [
-        "color-picker-wheel",
-        "art-challenges",
-        "writing-prompts",
-        "travel-destination"
-      ],
-      "guides": []
-    },
-    "art-challenges": {
-      "related": [
-        "color-picker-wheel",
-        "image-picker-wheel",
-        "writing-prompts",
-        "improv-prompts"
-      ],
-      "guides": []
-    },
-    "writing-prompts": {
-      "related": [
-        "art-challenges",
-        "letter-picker-wheel",
-        "book-club",
-        "improv-prompts"
-      ],
-      "guides": []
-    },
-    "improv-prompts": {
-      "related": [
-        "truth-or-dare",
-        "writing-prompts",
-        "letter-picker-wheel",
-        "board-game-starter"
-      ],
-      "guides": []
-    },
-    "truth-or-dare": {
-      "related": [
-        "board-game-starter",
-        "improv-prompts",
-        "yes-no-picker-wheel",
-        "secret-santa"
-      ],
-      "guides": [
-        "white-elephant-gift-exchange-rules"
-      ]
-    },
-    "board-game-starter": {
-      "related": [
-        "truth-or-dare",
-        "team-picker-wheel",
-        "pizza-toppings",
-        "number-picker-wheel"
-      ],
-      "guides": [
-        "white-elephant-gift-exchange-rules"
-      ]
-    },
-    "book-club": {
-      "related": [
-        "writing-prompts",
-        "movie-night",
-        "classroom-picker",
-        "picker-wheel"
-      ],
-      "guides": []
-    },
-    "music-practice": {
-      "related": [
-        "workout-roulette",
-        "coding-topics",
-        "art-challenges",
-        "picker-wheel"
-      ],
-      "guides": []
-    },
-    "coding-topics": {
-      "related": [
-        "team-standups",
-        "music-practice",
-        "writing-prompts",
-        "picker-wheel"
-      ],
-      "guides": []
-    },
-    "workout-roulette": {
-      "related": [
-        "music-practice",
-        "chore-wheel",
-        "outfit-planner",
-        "picker-wheel"
-      ],
-      "guides": []
-    },
-    "chore-wheel": {
-      "related": [
-        "team-picker-wheel",
-        "picker-wheel",
-        "dinner-decider",
-        "workout-roulette"
-      ],
-      "guides": []
-    },
-    "secret-santa": {
-      "related": [
-        "team-picker-wheel",
-        "number-picker-wheel",
-        "picker-wheel",
-        "board-game-starter"
-      ],
-      "guides": [
-        "secret-santa-rules-and-name-drawing-guide",
-        "white-elephant-gift-exchange-rules",
-        "fair-online-giveaways-compliance-guide"
-      ]
-    },
-    "instagram-comment-picker": {
-      "related": [
-        "streamer-giveaways",
-        "number-picker-wheel",
-        "picker-wheel",
-        "secret-santa"
-      ],
-      "guides": [
-        "fair-online-giveaways-compliance-guide",
-        "prng-vs-csprng-randomness-guide"
+        "gamification-agile-team-standups",
+        "decision-fatigue-at-work-randomizers",
+        "random-team-generator-methods-compared"
       ]
     },
     "streamer-giveaways": {
@@ -347,22 +98,378 @@
         "picker-wheel"
       ],
       "guides": [
+        "twitch-streamer-wheel-engagement-ideas",
+        "fair-online-giveaways-compliance-guide",
+        "how-to-pick-instagram-youtube-giveaway-winner"
+      ]
+    },
+    "instagram-comment-picker": {
+      "related": [
+        "streamer-giveaways",
+        "number-picker-wheel",
+        "picker-wheel",
+        "secret-santa"
+      ],
+      "guides": [
+        "how-to-pick-instagram-youtube-giveaway-winner",
+        "fair-online-giveaways-compliance-guide",
+        "prng-vs-csprng-randomness-guide"
+      ]
+    },
+    "secret-santa": {
+      "related": [
+        "team-picker-wheel",
+        "number-picker-wheel",
+        "board-game-starter",
+        "picker-wheel"
+      ],
+      "guides": [
+        "secret-santa-rules-and-name-drawing-guide",
+        "white-elephant-gift-exchange-rules",
+        "family-chore-wheel-fair-task-system"
+      ]
+    },
+    "dinner-decider": {
+      "related": [
+        "pizza-toppings",
+        "movie-night",
+        "yes-no-picker-wheel",
+        "picker-wheel"
+      ],
+      "guides": [
+        "how-to-decide-what-to-eat-for-dinner",
+        "psychology-of-decision-fatigue",
+        "family-chore-wheel-fair-task-system"
+      ]
+    },
+    "pizza-toppings": {
+      "related": [
+        "dinner-decider",
+        "movie-night",
+        "board-game-starter",
+        "picker-wheel"
+      ],
+      "guides": [
+        "how-to-decide-what-to-eat-for-dinner",
+        "psychology-of-decision-fatigue"
+      ]
+    },
+    "movie-night": {
+      "related": [
+        "dinner-decider",
+        "pizza-toppings",
+        "book-club",
+        "date-picker-wheel"
+      ],
+      "guides": [
+        "how-to-decide-what-to-eat-for-dinner",
+        "psychology-of-decision-fatigue"
+      ]
+    },
+    "chore-wheel": {
+      "related": [
+        "team-picker-wheel",
+        "dinner-decider",
+        "workout-roulette",
+        "date-picker-wheel"
+      ],
+      "guides": [
+        "family-chore-wheel-fair-task-system",
+        "psychology-of-decision-fatigue"
+      ]
+    },
+    "workout-roulette": {
+      "related": [
+        "chore-wheel",
+        "music-practice",
+        "picker-wheel",
+        "number-picker-wheel"
+      ],
+      "guides": [
+        "family-chore-wheel-fair-task-system",
+        "psychology-of-decision-fatigue"
+      ]
+    },
+    "outfit-planner": {
+      "related": [
+        "color-picker-wheel",
+        "travel-destination",
+        "date-picker-wheel",
+        "picker-wheel"
+      ],
+      "guides": [
+        "psychology-of-decision-fatigue",
+        "decision-fatigue-at-work-randomizers"
+      ]
+    },
+    "color-picker-wheel": {
+      "related": [
+        "art-challenges",
+        "outfit-planner",
+        "image-picker-wheel",
+        "picker-wheel"
+      ],
+      "guides": [
+        "decision-fatigue-at-work-randomizers",
+        "alphabet-letter-wheel-games-for-kids"
+      ]
+    },
+    "art-challenges": {
+      "related": [
+        "color-picker-wheel",
+        "writing-prompts",
+        "improv-prompts",
+        "music-practice"
+      ],
+      "guides": [
+        "alphabet-letter-wheel-games-for-kids",
+        "classroom-games-using-random-name-picker"
+      ]
+    },
+    "writing-prompts": {
+      "related": [
+        "letter-picker-wheel",
+        "improv-prompts",
+        "art-challenges",
+        "book-club"
+      ],
+      "guides": [
+        "alphabet-letter-wheel-games-for-kids",
+        "classroom-games-using-random-name-picker"
+      ]
+    },
+    "improv-prompts": {
+      "related": [
+        "writing-prompts",
+        "truth-or-dare",
+        "art-challenges",
+        "board-game-starter"
+      ],
+      "guides": [
+        "classroom-games-using-random-name-picker",
+        "twitch-streamer-wheel-engagement-ideas"
+      ]
+    },
+    "truth-or-dare": {
+      "related": [
+        "board-game-starter",
+        "improv-prompts",
+        "yes-no-picker-wheel",
+        "secret-santa"
+      ],
+      "guides": [
+        "white-elephant-gift-exchange-rules",
+        "twitch-streamer-wheel-engagement-ideas"
+      ]
+    },
+    "board-game-starter": {
+      "related": [
+        "number-picker-wheel",
+        "team-picker-wheel",
+        "truth-or-dare",
+        "secret-santa"
+      ],
+      "guides": [
+        "white-elephant-gift-exchange-rules",
+        "secret-santa-rules-and-name-drawing-guide",
+        "random-team-generator-methods-compared"
+      ]
+    },
+    "book-club": {
+      "related": [
+        "writing-prompts",
+        "movie-night",
+        "date-picker-wheel",
+        "classroom-picker"
+      ],
+      "guides": [
+        "alphabet-letter-wheel-games-for-kids",
+        "classroom-random-selection-guide"
+      ]
+    },
+    "music-practice": {
+      "related": [
+        "workout-roulette",
+        "art-challenges",
+        "coding-topics",
+        "picker-wheel"
+      ],
+      "guides": [
+        "psychology-of-decision-fatigue",
+        "classroom-games-using-random-name-picker"
+      ]
+    },
+    "coding-topics": {
+      "related": [
+        "team-standups",
+        "picker-wheel",
+        "music-practice",
+        "writing-prompts"
+      ],
+      "guides": [
+        "gamification-agile-team-standups",
+        "decision-fatigue-at-work-randomizers"
+      ]
+    },
+    "date-picker-wheel": {
+      "related": [
+        "travel-destination",
+        "movie-night",
+        "dinner-decider",
+        "team-standups"
+      ],
+      "guides": [
+        "decision-fatigue-at-work-randomizers",
+        "how-to-decide-what-to-eat-for-dinner",
+        "family-chore-wheel-fair-task-system"
+      ]
+    },
+    "travel-destination": {
+      "related": [
+        "country-picker-wheel",
+        "state-picker-wheel",
+        "date-picker-wheel",
+        "outfit-planner"
+      ],
+      "guides": [
+        "psychology-of-decision-fatigue",
+        "how-to-decide-what-to-eat-for-dinner"
+      ]
+    },
+    "country-picker-wheel": {
+      "related": [
+        "flag-quiz-picker-wheel",
+        "state-picker-wheel",
+        "travel-destination",
+        "classroom-picker"
+      ],
+      "guides": [
+        "classroom-random-selection-guide",
+        "classroom-games-using-random-name-picker"
+      ]
+    },
+    "state-picker-wheel": {
+      "related": [
+        "country-picker-wheel",
+        "flag-quiz-picker-wheel",
+        "travel-destination",
+        "classroom-picker"
+      ],
+      "guides": [
+        "classroom-random-selection-guide",
+        "classroom-games-using-random-name-picker"
+      ]
+    },
+    "flag-quiz-picker-wheel": {
+      "related": [
+        "country-picker-wheel",
+        "state-picker-wheel",
+        "classroom-picker",
+        "image-picker-wheel"
+      ],
+      "guides": [
+        "classroom-random-selection-guide",
+        "classroom-games-using-random-name-picker"
+      ]
+    },
+    "image-picker-wheel": {
+      "related": [
+        "flag-quiz-picker-wheel",
+        "color-picker-wheel",
+        "instagram-comment-picker",
+        "picker-wheel"
+      ],
+      "guides": [
+        "how-to-pick-instagram-youtube-giveaway-winner",
         "fair-online-giveaways-compliance-guide"
+      ]
+    },
+    "fantasy-draft": {
+      "related": [
+        "nfl-picker-wheel",
+        "nba-picker-wheel",
+        "mlb-picker-wheel",
+        "team-picker-wheel"
+      ],
+      "guides": [
+        "why-csprng-matters-for-fair-wheels",
+        "random-team-generator-methods-compared"
+      ]
+    },
+    "nba-picker-wheel": {
+      "related": [
+        "nfl-picker-wheel",
+        "mlb-picker-wheel",
+        "fantasy-draft",
+        "team-picker-wheel"
+      ],
+      "guides": [
+        "why-csprng-matters-for-fair-wheels",
+        "random-team-generator-methods-compared",
+        "twitch-streamer-wheel-engagement-ideas"
+      ]
+    },
+    "nfl-picker-wheel": {
+      "related": [
+        "nba-picker-wheel",
+        "mlb-picker-wheel",
+        "fantasy-draft",
+        "team-picker-wheel"
+      ],
+      "guides": [
+        "why-csprng-matters-for-fair-wheels",
+        "twitch-streamer-wheel-engagement-ideas"
+      ]
+    },
+    "mlb-picker-wheel": {
+      "related": [
+        "nfl-picker-wheel",
+        "nba-picker-wheel",
+        "fantasy-draft",
+        "team-picker-wheel"
+      ],
+      "guides": [
+        "why-csprng-matters-for-fair-wheels",
+        "twitch-streamer-wheel-engagement-ideas"
       ]
     }
   },
   "blog": {
+    "alphabet-letter-wheel-games-for-kids": [
+      "letter-picker-wheel",
+      "classroom-picker",
+      "writing-prompts",
+      "/for-teachers"
+    ],
+    "classroom-games-using-random-name-picker": [
+      "classroom-picker",
+      "letter-picker-wheel",
+      "team-picker-wheel",
+      "/for-teachers"
+    ],
     "classroom-random-selection-guide": [
       "classroom-picker",
       "team-picker-wheel",
       "letter-picker-wheel",
-      "number-picker-wheel"
+      "/for-teachers"
+    ],
+    "decision-fatigue-at-work-randomizers": [
+      "team-standups",
+      "coding-topics",
+      "picker-wheel",
+      "yes-no-picker-wheel"
     ],
     "fair-online-giveaways-compliance-guide": [
       "instagram-comment-picker",
       "streamer-giveaways",
       "number-picker-wheel",
-      "secret-santa"
+      "/for-streamers"
+    ],
+    "family-chore-wheel-fair-task-system": [
+      "chore-wheel",
+      "dinner-decider",
+      "secret-santa",
+      "date-picker-wheel"
     ],
     "gamification-agile-team-standups": [
       "team-standups",
@@ -370,11 +477,23 @@
       "coding-topics",
       "picker-wheel"
     ],
+    "how-to-decide-what-to-eat-for-dinner": [
+      "dinner-decider",
+      "pizza-toppings",
+      "movie-night",
+      "picker-wheel"
+    ],
+    "how-to-pick-instagram-youtube-giveaway-winner": [
+      "instagram-comment-picker",
+      "streamer-giveaways",
+      "number-picker-wheel",
+      "/for-streamers"
+    ],
     "prng-vs-csprng-randomness-guide": [
       "picker-wheel",
       "number-picker-wheel",
-      "yes-no-picker-wheel",
-      "/randomness-audit"
+      "/randomness-audit",
+      "/how-it-works"
     ],
     "psychology-of-decision-fatigue": [
       "picker-wheel",
@@ -382,17 +501,35 @@
       "yes-no-picker-wheel",
       "outfit-planner"
     ],
+    "random-team-generator-methods-compared": [
+      "team-picker-wheel",
+      "classroom-picker",
+      "fantasy-draft",
+      "board-game-starter"
+    ],
     "secret-santa-rules-and-name-drawing-guide": [
       "secret-santa",
       "team-picker-wheel",
       "number-picker-wheel",
       "picker-wheel"
     ],
+    "twitch-streamer-wheel-engagement-ideas": [
+      "streamer-giveaways",
+      "instagram-comment-picker",
+      "truth-or-dare",
+      "/for-streamers"
+    ],
     "white-elephant-gift-exchange-rules": [
       "number-picker-wheel",
       "picker-wheel",
       "team-picker-wheel",
       "secret-santa"
+    ],
+    "why-csprng-matters-for-fair-wheels": [
+      "picker-wheel",
+      "number-picker-wheel",
+      "/how-it-works",
+      "/randomness-audit"
     ]
   }
 }

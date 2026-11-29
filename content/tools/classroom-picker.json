@@ -1,0 +1,109 @@
+{
+  "title": "Classroom Name Picker Wheel – Random Student Selector",
+  "description": "A free name picker for teachers. Paste your class list and spin to call on students fairly, then remove each name so everyone gets a turn.",
+  "blocks": [
+    {
+      "p": "Every educator recognizes the lopsided rhythm of unassisted class discussion: ask an open question and the same four confident hands shoot upward immediately, while twenty-five thoughtful students stay quiet in the back rows. Relying strictly on raised hands trains most of the room to wait passively until someone else volunteers. Digital random selection solves that habit without wooden popsicle sticks getting lost under desks. Right out of the box, this wheel starts with twelve sample student names—**Liam**, **Olivia**, **Noah**, **Emma**, **Oliver**, **Charlotte**, **James**, **Amelia**, **Lucas**, **Mia**, **Benjamin**, and **Evelyn**—and lets you paste an entire period roster in three seconds."
+    },
+    {
+      "h2": "Pedagogical habits that make random calling supportive"
+    },
+    {
+      "p": "Unprepared cold-calling can feel punitive if a student gets put on the spot with zero thinking buffer. Pairing a random wheel with thoughtful **active learning** routines keeps accountability high while lowering classroom anxiety:"
+    },
+    {
+      "ul": [
+        "**Protect three to five seconds of wait time.** Pioneering science-education research by **Mary Budd Rowe** showed that waiting just three full seconds after posing a question—before spinning or calling a name—dramatically raises response length, confidence, and analytical reasoning across the room.",
+        "**Rehearse first with Think-Pair-Share.** Give students forty seconds to test their reasoning with a desk partner before you spin the dial. Once selected, a nervous speaker reports on behalf of their pair rather than risking solo embarrassment.",
+        "**Offer structured rescue options.** Allow students a clear safety net such as `Phone a Classmate`, `Ask for a Clue`, or `Come Back in Two Minutes` so random selection feels like collaborative coaching rather than a gotcha trap.",
+        "**Turn on Crystal Chime or Voice Announcer.** Gentle audio cues in Settings signal transitions cleanly across noisy science labs or elementary classrooms without raising your voice."
+      ]
+    },
+    {
+      "h2": "Fast roster management across multiple class periods"
+    },
+    {
+      "p": "Busy middle- and high-school teachers rarely teach just one group of students. Use these quick studio controls to switch between five periods effortlessly:"
+    },
+    {
+      "ol": [
+        "**Paste or upload directly.** Copy a single column from Google Sheets, Excel, or your learning management roster and drop it into the Entries box—or upload a plain CSV, TSV, or TXT file via **Import Roster**.",
+        "**Strip accidental double entries.** Toggle **Remove Duplicates** on inside Settings whenever merging attendance exports so no student accidentally appears twice.",
+        "**Ensure every student gets one turn.** Click **Remove Winner** on the celebration modal each time a student answers. Over one lesson or one week, the wheel cycles through the entire roster evenly before anyone gets called twice, and the **Results** tab keeps an instant record of who spoke.",
+        "**Bookmark separate URLs per period.** Load Period 1, click **Share Wheel**, and bookmark the resulting link in a browser folder (`Period 1 Algebra`, `Period 3 Biology`, `Period 5 Homeroom`). Clicking a bookmark reloads that exact class roster in one second."
+      ]
+    },
+    {
+      "h2": "Five classroom routines beyond answering oral questions"
+    },
+    {
+      "ul": [
+        "**Fair group and partner generation.** Spin two names at a time for **Think-Pair-Share** desks, or jump to our dedicated [team picker wheel](/tools/team-picker-wheel) to deal evenly balanced lab groups.",
+        "**Presentation and Socratic seminar order.** Alphabetical order consistently puts the same surnames first on speech day. Spin live at the start of class so presentation sequencing feels fresh and fair.",
+        "**Rotating classroom helpers.** Assign line leaders, Chromebook cart monitors, whiteboard cleaners, and peer materials captains weekly without debate.",
+        "**Dual-wheel question + student pairings.** Switch to **Multi-Wheel** mode with student names on Wheel 1 and lesson review prompts (`Define the Term`, `Give an Example`, `Spot the Mistake`, `Summarize in Ten Words`) on Wheel 2.",
+        "**Positive reinforcement and brain breaks.** Build a separate reward wheel filled with five-minute stretch breaks, trivia bonuses, or homework-pass tickets earned when the class hits focus goals."
+      ]
+    },
+    {
+      "h2": "Browser privacy and projector best practices"
+    },
+    {
+      "p": "Because the wheel runs locally inside your browser without requiring student logins or uploading rosters to a cloud classroom database, entered student lists stay right on your device. When projecting in **Fullscreen** mode during hybrid video classes or recorded lessons, consider displaying first names with last initials (`Mia K.`, `Lucas R.`) for extra privacy. Every draw uses `crypto.getRandomValues` so no seating chart position or name length ever tilts selection odds."
+    },
+    {
+      "p": "During live instruction, use the **Ctrl+Enter** shortcut to trigger a spin directly from your wireless keyboard without walking back to the lectern, or turn **Spin Duration** down to two seconds for snappy vocabulary check-ins at the bell. When a student finishes answering thoughtfully, click **Remove Winner** silently while giving feedback so momentum stays focused on the lesson."
+    },
+    {
+      "p": "For deeper pedagogical tips and rotation templates, read our [teacher's guide to fair random selection](/blog/classroom-random-selection-guide). You can also pair class management with the [letter picker wheel](/tools/letter-picker-wheel) for phonics warm-ups, the [state picker wheel](/tools/state-picker-wheel) for US geography, or the [flag quiz wheel](/tools/flag-quiz-picker-wheel) for world trivia."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Active learning",
+      "url": "https://en.wikipedia.org/wiki/Active_learning",
+      "note": "Research backing student engagement through discussion, problem solving, and full-class participation"
+    },
+    {
+      "label": "Wikipedia: Think-pair-share",
+      "url": "https://en.wikipedia.org/wiki/Think-pair-share",
+      "note": "Collaborative rehearsal routine that lowers anxiety before random student calling"
+    },
+    {
+      "label": "Wikipedia: Mary Budd Rowe",
+      "url": "https://en.wikipedia.org/wiki/Mary_Budd_Rowe",
+      "note": "Educational researcher who established how extended wait time improves student answers"
+    },
+    {
+      "label": "Wikipedia: Classroom management",
+      "url": "https://en.wikipedia.org/wiki/Classroom_management",
+      "note": "Structured classroom routines for fair participation and smooth transitions"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What names appear on the Classroom Picker wheel by default?",
+      "a": "Twelve sample first names are preloaded so teachers can test a spin right away: Liam, Olivia, Noah, Emma, Oliver, Charlotte, James, Amelia, Lucas, Mia, Benjamin, and Evelyn."
+    },
+    {
+      "q": "How do I paste a full class list from Google Sheets or Excel?",
+      "a": "Select your student name column, copy it, click inside the Entries textarea (after clicking Clear), and paste—or click Import Roster to load a CSV, TSV, or TXT file directly."
+    },
+    {
+      "q": "How do I make sure every student gets called before anyone repeats?",
+      "a": "After the wheel lands on a student, click Remove Winner in the result popup. That student stays out of the rotation while the remaining classmates share equal odds until everyone has spoken."
+    },
+    {
+      "q": "Can I save different wheels for Period 1, Period 2, and Period 3?",
+      "a": "Yes. Load each class roster, click Share Wheel to generate a unique URL containing those names, and bookmark each period's link in a browser folder for instant one-click switching."
+    },
+    {
+      "q": "Does the wheel upload my students' names to a server?",
+      "a": "No. Your roster entries remain inside your browser session and are never stored in an external student-roster database, making it convenient for quick classroom projection."
+    },
+    {
+      "q": "How can I reduce nervousness when calling on shy students randomly?",
+      "a": "Pose the question first, wait three to five quiet seconds (or let pairs confer briefly), and then spin the wheel. Allowing a Phone-a-Friend option keeps expectations encouraging."
+    }
+  ]
+}

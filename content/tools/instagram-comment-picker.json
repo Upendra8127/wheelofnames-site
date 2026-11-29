@@ -2,32 +2,91 @@
   "title": "Instagram Giveaway Wheel – Pick a Random Winner Fairly",
   "description": "Pick an Instagram giveaway winner from your entry list with a transparent spin. Paste usernames, remove duplicates and record the draw.",
   "blocks": [
-    {"p": "Running a giveaway is easy. Proving that you picked the winner fairly is the hard part. Followers want to see that the draw was not rigged, and a visible spin goes further than a post saying 'we picked someone'. This wheel gives you a transparent way to draw a winner from the entries you have collected, with sound and confetti so the result lands as a moment rather than an announcement."},
-    {"p": "One thing to understand first: the wheel does not connect to Instagram and cannot read your comments. You collect the eligible usernames yourself, paste them into the entries box and spin. That keeps your account safe, because you never hand a third-party tool your login, but it also means the quality of the draw depends on the list you build."},
-    {"h2": "A fair giveaway workflow, step by step"},
-    {"ol": [
-      "**Write the rules before you launch.** State what counts as an entry, the closing date and time, how many winners there will be, how the winner will be contacted and how long they have to reply. Post the rules where entrants can see them.",
-      "**Collect entries after the deadline.** Copy the usernames of everyone who completed the required steps. Leave out entries that break your rules, such as comments missing a required tag.",
-      "**Decide the entry policy.** If people may enter several times, list their username once per valid entry. If not, switch on the option that removes duplicates so each person appears once.",
-      "**Spin on camera.** Screen-record the spin or go live while it happens, so viewers can see the full list, the spin and the result in one unbroken clip.",
-      "**Announce, contact and keep a backup.** Spin again for one or two runner-ups in case the first winner does not reply in time, and keep a note of the date, the number of entries and the result."
-    ]},
-    {"h2": "Rules and legal basics"},
-    {"p": "A giveaway is a promotion, and promotions come with rules. Instagram publishes its own promotion guidelines, which among other things require you to make clear that the promotion is not sponsored, endorsed or administered by Instagram. Separate laws apply depending on where you and your entrants live. Free-entry sweepstakes are treated differently from contests that require a purchase, and some US states ask for registration or bonding once the total prize value passes a set threshold. Read the current rules and, for valuable prizes, take legal advice. Our [giveaway compliance guide](/blog/fair-online-giveaways-compliance-guide) walks through the common pitfalls. This page is general information, not legal advice."},
-    {"h2": "Making the draw easy to trust"},
-    {"ul": [
-      "Show the list before spinning so entrants can find their own name.",
-      "Keep the default spin length of about five seconds instead of the shortest setting. A longer spin lets viewers watch the wheel slow down.",
-      "Read the winner's username aloud and keep the results tab visible so the outcome is on record.",
-      "Explain the randomness in your caption. The wheel uses the browser's secure random number generator, and our [explainer on PRNG versus CSPRNG](/blog/prng-vs-csprng-randomness-guide) is a good link for sceptical followers."
-    ]},
-    {"p": "If you run giveaways on a regular schedule, the [streamer giveaways wheel](/tools/streamer-giveaways) has a set-up tailored to live audiences."}
+    {
+      "p": "Running an Instagram giveaway takes minutes to announce, yet proving to hundreds of skeptical followers that your winner draw was genuinely unbiased is where many creators trip up. Posting a flat screenshot saying someone won invites accusations of picking a friend or skipping late entries. This giveaway wheel gives brands, small shops, and creators a transparent, screen-recordable draw across eight placeholder handles—from **@jessica_travels** to **@david_outdoors**—ready to be replaced by your real entrant roster."
+    },
+    {
+      "h2": "Why This Tool Never Requests Your Instagram Login"
+    },
+    {
+      "p": "A critical security boundary comes first: this wheel has **no connection to Instagram or Meta's API** and cannot automatically scrape post comments. Instead, you export or paste the verified eligible usernames yourself into the **Entries** panel and spin locally inside your browser. While manual entry takes an extra two minutes, it completely eliminates the security risk of handing your account credentials or OAuth tokens to unknown third-party scraper sites that can trigger automated spam flags or account lockouts."
+    },
+    {
+      "h2": "Six-Step Fair Giveaway Workflow From Launch to Proof"
+    },
+    {
+      "ol": [
+        "**Publish concrete official rules before posting:** Spell out geographic eligibility, minimum age, exact entry actions, prize retail value, entry cutoff date with timezone (for example, 11:59 PM EST), and the reply deadline before a runner-up is drawn.",
+        "**Freeze and audit entries after the cutoff:** Gather every comment submitted before the deadline. Strip out automated spam accounts, duplicate comments if capped at one per person, and entries missing a mandatory step.",
+        "**Configure duplicate and bonus-entry rules deliberately:** Open **Settings** and turn on **Remove Duplicates** when every participant gets exactly one ticket—our engine deduplicates case-insensitively, so **@User** and **@user** count once. If your rules award bonus entries for extra tags or Stories shares, leave **Remove Duplicates** off and list extra handles or append weights like **@alex_visuals * 3**.",
+        "**Show the roster and spin continuously on video:** Scroll briefly through the Entries count, switch to **Fullscreen** mode, set Spin Duration to **5–8 seconds** so deceleration stays clearly visible, and press **Ctrl+Enter** while screen-recording or broadcasting on Instagram Live.",
+        "**Draw runner-ups before closing the session:** Immediately click **Remove** on the primary winner and spin one or two backup handles in the same uncut clip, noting their priority order in case the first winner misses the claim window.",
+        "**Archive visual proof:** Open **Certificate** inside the winner popup to download a 1200x800 PNG summary, and keep the **Results** tab log alongside your saved screen recording."
+      ]
+    },
+    {
+      "h2": "Instagram Promotion Guidelines and Legal Safeguards"
+    },
+    {
+      "p": "Every social media giveaway operates under both platform terms and local promotional law. Under [Instagram's official Promotion Guidelines](https://help.instagram.com/179379842258600), organizers are solely responsible for lawful operation and must include two explicit disclosures in their post caption or linked rules: a complete release of Instagram by each entrant, and a clear acknowledgment that the promotion is in no way sponsored, endorsed, administered by, or associated with Instagram. Instagram also prohibits encouraging people to tag themselves or others inaccurately in photos where they do not appear."
+    },
+    {
+      "p": "Depending on jurisdiction and prize value, commercial giveaways must also navigate sweepstakes law and disclosure standards. In the United States, requiring a purchase alongside chance and a prize creates an illegal private lottery unless a free Alternative Method of Entry (AMOE) is offered, and high-value prize pools in certain states trigger bonding or registration filings. When influencers or brand partners promote products as part of a sweepstakes, review the [FTC Endorsement Guides FAQ](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) for clear sponsorship disclosures. Note that this guide provides operational best practices rather than formal legal counsel."
+    },
+    {
+      "h2": "Technical Fairness and Ways to Earn Audience Confidence"
+    },
+    {
+      "p": "Followers occasionally wonder whether a browser spinner favors names near the top of the textarea or remembers past spins. When you click **Shuffle** before spinning, the list reorders via an unbiased Fisher-Yates pass, and the final landing angle is computed using the Web Crypto API's [Crypto.getRandomValues](https://developer.mozilla.org/docs/Web/API/Crypto/getRandomValues) method rather than predictable clock seeds. Keep **Slow Spin Mode** off for large 200+ handle lists so deceleration remains snappy, enable the **Voice Announcer** on livestreams so viewers hear the handle spoken aloud, and link skeptics to your unedited screen recording."
+    },
+    {
+      "h2": "Related Giveaway & Randomness Tools"
+    },
+    {
+      "p": "Host real-time Twitch or YouTube raffles on the [streamer giveaways wheel](/tools/streamer-giveaways), run numbered ticket drawings with the [number picker wheel](/tools/number-picker-wheel), or settle multi-option tiebreakers with the [classic picker wheel](/tools/picker-wheel). You can also study contest legal pitfalls in our [fair online giveaways compliance guide](/blog/fair-online-giveaways-compliance-guide) and read how browser entropy works in our [PRNG versus CSPRNG randomness explainer](/blog/prng-vs-csprng-randomness-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Instagram Help Center: Promotion Guidelines",
+      "url": "https://help.instagram.com/179379842258600",
+      "note": "Official Meta policy detailing mandatory Instagram release language, non-endorsement disclaimers, and tagging prohibitions."
+    },
+    {
+      "label": "FTC Business Guidance: Endorsement Guides FAQ",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+      "note": "Federal guidance covering clear material-connection disclosures for social contests and influencer partnerships."
+    },
+    {
+      "label": "MDN Web Docs: Crypto.getRandomValues()",
+      "url": "https://developer.mozilla.org/docs/Web/API/Crypto/getRandomValues",
+      "note": "Browser cryptography specification backing the wheel's client-side random angle selection."
+    }
   ],
   "faq": [
-    {"q": "Can the wheel import comments directly from Instagram?", "a": "No. It has no connection to Instagram. Copy the eligible usernames yourself and paste them into the entries box, or import them from a CSV, TXT or TSV file."},
-    {"q": "How do I stop one person from winning more than once?", "a": "Remove the winner from the list after the spin. For several prizes, spin once per prize and remove each winner as you go."},
-    {"q": "What if someone entered several times?", "a": "Decide in your rules whether extra entries are allowed. If they are not, use the option that removes duplicates. If they are, list the username once for every valid entry."},
-    {"q": "Is a wheel spin accepted as a fair draw?", "a": "A visible, recorded spin is a clear and widely understood way to show fairness, but what is legally required depends on your location and the prize. The tool does not replace the legal rules for promotions, so check those before you launch."},
-    {"q": "Is this tool affiliated with Instagram?", "a": "No. It is an independent tool and is not sponsored, endorsed or administered by Instagram or Meta."}
+    {
+      "q": "Does this giveaway wheel pull comments directly from an Instagram post URL?",
+      "a": "No. It never connects to Instagram or asks for your password or OAuth login. Export or copy the eligible usernames yourself, paste them into the Entries box (or import a CSV/TXT/Google Sheet), and spin locally in your browser."
+    },
+    {
+      "q": "How does Remove Duplicates handle uppercase or repeated usernames?",
+      "a": "Turning on Remove Duplicates in Settings filters repeated handles case-insensitively and trims whitespace, so @Alex_Visuals and @alex_visuals combine into a single equal slice."
+    },
+    {
+      "q": "Can I award extra giveaway chances for bonus tag comments or shares?",
+      "a": "Yes. Keep Remove Duplicates switched off and either list an eligible handle once per valid entry or use weight notation such as @creative_sam * 3 to give that participant three proportional slices."
+    },
+    {
+      "q": "How should I pick multiple winners or backup winners in one draw?",
+      "a": "Spin for the grand prize while recording your screen, click Remove inside the winner modal so that account cannot win twice, and spin again immediately for second-place prizes or timed backup runners-up."
+    },
+    {
+      "q": "How can I prove to followers that the spin was unedited?",
+      "a": "Capture a single continuous screen recording showing the total entry count, the spin deceleration at 5 seconds or longer, and the winner modal, then share the video alongside the downloadable Certificate PNG in your Stories."
+    },
+    {
+      "q": "Is this tool endorsed by or affiliated with Instagram or Meta?",
+      "a": "No. This is an independent utility with no affiliation to Instagram or Meta, and organizers remain responsible for including Instagram's required non-sponsorship disclaimer in their official giveaway captions."
+    }
   ]
 }

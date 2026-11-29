@@ -2,27 +2,99 @@
   "title": "Random Country Generator Wheel – Spin to Pick a Country",
   "description": "Spin a random country for geography lessons, trivia nights, travel ideas and cooking challenges. Starts with 12 countries; paste in your own list of any size.",
   "blocks": [
-    {"p": "Picking a country at random is useful more often than you might expect. A geography teacher needs a fair way to choose the next region, a family wants a theme for Friday dinner, and a Model UN advisor has to hand out delegations. The wheel opens with twelve widely known countries so you can try it immediately, and the list is yours to replace."},
-    {"p": "The default twelve are a starting point, not a limit. Paste in the 193 UN member states for a full-world spin, or build a smaller list such as one continent, the G7, or just the countries your class has studied this term."},
-    {"h2": "Ways to use a random country wheel"},
-    {"ul": [
-      "**Geography warm-ups.** Spin a country and ask the class for its capital, one neighbour and one landmark. Students who struggle get a list of larger, familiar countries; confident students get a wheel full of small island states.",
-      "**Model UN and debate assignments.** Put the participating countries on the wheel and spin once per student. Random assignment ends the scramble for powerful delegations and teaches students to argue positions they did not choose.",
-      "**Cooking and culture nights.** Spin a country, then cook one of its dishes, play its music during dinner or learn three phrases of its language. Remove each country afterwards so the household works through the whole list.",
-      "**Language learning.** Spin and describe the country in your target language: where it is, what the weather is like, what people eat, one famous person.",
-      "**Travel daydreaming.** Spin, then spend ten minutes looking at flights, seasons and costs. It is a gentle way to find destinations you would never have typed into a search box."
-    ]},
-    {"h2": "Keeping a big list readable"},
-    {"p": "A wheel with 193 slices is accurate but cramped, because each name gets only a sliver of the circle. A practical workaround is to keep one list per continent (Africa, Asia, Europe, North America, South America and Oceania). Spin a small six-slice wheel to choose the continent, then paste that continent's countries into the entries list for the second spin. The result stays legible even from the back of a classroom."},
-    {"h2": "Fairness and accuracy"},
-    {"p": "The result is chosen with the browser's cryptographically secure random generator, so every country on the list has exactly the same chance. The wheel never leans toward large or famous nations. What it cannot do is check your list: country names, borders and flags change over time, so if the spin feeds a graded quiz, verify answers against a current atlas or the official UN member list."},
-    {"p": "For a flag-focused version, try the [flag quiz wheel](/tools/flag-quiz-picker-wheel), and for US-only geography use the [state picker wheel](/tools/state-picker-wheel). The [travel destination wheel](/tools/travel-destination) is a lighter option for holiday decisions."}
+    {
+      "p": "Selecting a nation at random crops up across classrooms, dinner tables, and debate clubs far more often than people expect. Social studies teachers need an impartial way to pick the next case study, home cooks want a fair prompt for international recipe nights, and Model United Nations advisors have to distribute committee delegations without triggering complaints over who landed major powers. This country picker wheel opens with twelve widely recognized nations—**United States**, **Canada**, **United Kingdom**, **Japan**, **Germany**, **France**, **Australia**, **Brazil**, **Italy**, **Spain**, **Mexico**, and **South Korea**—and updates instantaneously when you load your own roster."
+    },
+    {
+      "h2": "Scaling from 12 Starter Nations to All 193 UN Member States"
+    },
+    {
+      "p": "The starter twelve serve purely as an immediate sandbox. According to the [United Nations Member States roster](https://www.un.org/en/about-us/member-states), there are currently **193 UN member states**, alongside two permanent non-member observer states (the Holy See and the State of Palestine). Whether you want all 193 sovereign nations, a focused regional unit like ASEAN or the European Union, or the twenty countries covered in this semester's syllabus, you can paste one nation per line or click **Import Roster** to pull directly from a CSV, TXT, TSV file, or published Google Sheet."
+    },
+    {
+      "p": "Loading nearly two hundred countries onto a single circle creates a practical readability problem: every slice narrows to under two degrees, forcing small-font text truncation on phones and classroom projectors. A clean solution uses **two-stage selection** via **Multi-Wheel** mode. Put the six inhabited continents (**Africa**, **Asia**, **Europe**, **North America**, **South America**, and **Oceania**) on Wheel 1, spin for a region, and keep dedicated regional country lists ready to load for Wheel 2. Labels stay bold and legible from the back row while preserving genuine geographic variety."
+    },
+    {
+      "h2": "Classroom, Debate, and Cultural Workflows"
+    },
+    {
+      "h3": "Model UN and Debate Delegation Assignments"
+    },
+    {
+      "p": "Left to self-select, students routinely grab familiar countries with massive diplomatic footprints and leave smaller coastal or landlocked nations untouched. Loading your conference's exact committee matrix onto the wheel removes lobbying from the assignment phase. Spin once per delegate in Fullscreen mode, click **Remove** in the winner popup so no delegation is assigned twice, and review the **Results** tab afterward to verify every student received a unique seat."
+    },
+    {
+      "h3": "Tiered Geography Bell-Ringers and Capital Drills"
+    },
+    {
+      "p": "Teachers can calibrate difficulty in seconds by swapping lists or adjusting slice weights. For introductory classes, keep twenty high-profile nations and ask students to name the capital, official languages, and one bordering neighbor within thirty seconds. For AP Human Geography or Geography Bee prep, load microstates and tricky capitals—such as **Nauru**, **Andorra**, **Bhutan**, **Belize**, or **Suriname**—and weight recently missed nations using **Country * 2** so weak spots resurface twice as often during review weeks."
+    },
+    {
+      "h3": "International Cooking Nights and Language Immersion"
+    },
+    {
+      "p": "Routine takeout orders get predictable fast. Families and housemates can build a thirty-country supper wheel filled with cuisines whose staple ingredients are reachable at local grocery stores. Spin on Sunday afternoon so everyone has time to shop for spices, cook one signature dish, and queue up music from that region. Language learners can adapt the same spin into a two-minute speaking challenge: describe the winning country's climate, flagship landmark, and dining customs entirely in your target language."
+    },
+    {
+      "h3": "Travel Brainstorming Without Algorithmic Tunnel Vision"
+    },
+    {
+      "p": "Booking apps tend to feed you the same ten destinations other travelers already clicked. Filling a wheel with fifteen countries you have never researched—then spending ten minutes checking shoulder-season weather, visa rules, and rail connections for whichever country wins—surfaces underrated itineraries you would never have typed into a flight search bar."
+    },
+    {
+      "h2": "Accuracy Pitfalls to Check Before Graded Quizzes"
+    },
+    {
+      "p": "A random wheel selects labels strictly by browser cryptography; it does not maintain a live geopolitical database. Country names, recognized capitals, and official spellings evolve over time—for example **Eswatini** (formerly Swaziland), **North Macedonia**, **Cabo Verde**, and **Türkiye**. Furthermore, lists compiled from informal blogs sometimes mix sovereign states with constituent territories, crown dependencies, or partially recognized regions. Whenever a spin feeds a graded classroom exam or quiz bowl bracket, cross-check your input sheet against the [ISO 3166 Online Browsing Platform](https://www.iso.org/obp/ui) or the official UN roster beforehand."
+    },
+    {
+      "h2": "Related Geography & Classroom Tools"
+    },
+    {
+      "p": "Switch to visual emblem drills on the [flag quiz picker wheel](/tools/flag-quiz-picker-wheel), narrow domestic lessons with the [US state picker wheel](/tools/state-picker-wheel), plan concrete itineraries on the [travel destination wheel](/tools/travel-destination), or pick who answers first with the [classroom student picker](/tools/classroom-picker). Educators can also find cold-call participation routines in our [classroom random selection guide](/blog/classroom-random-selection-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "United Nations: Member States",
+      "url": "https://www.un.org/en/about-us/member-states",
+      "note": "Official directory of the 193 UN member states with admission dates and official short names."
+    },
+    {
+      "label": "ISO 3166 Online Browsing Platform (OBP)",
+      "url": "https://www.iso.org/obp/ui",
+      "note": "Authoritative international standard for officially recognized country names and two-letter codes."
+    },
+    {
+      "label": "Wikipedia: List of Sovereign States",
+      "url": "https://en.wikipedia.org/wiki/List_of_sovereign_states",
+      "note": "Reference summary distinguishing UN member states, observer states, and territories with varying recognition."
+    }
   ],
   "faq": [
-    {"q": "Which countries are on the wheel by default?", "a": "It starts with twelve well-known countries, including the United States, Canada, the United Kingdom, Japan, Germany, France, Australia and Brazil. Edit the list freely to add or remove any of them."},
-    {"q": "Can I load all the countries in the world?", "a": "Yes. Paste or import a list with one country per line. The United Nations has 193 member states, which makes a good full-world list, though the slices get narrow, so a projector or large screen helps."},
-    {"q": "How do I make sure a country is not picked twice?", "a": "Remove the winner after each spin and the remaining countries keep equal odds. A class can work through a whole term's worth of countries this way without repeats."},
-    {"q": "Is the wheel suitable for a graded quiz?", "a": "It is good for deciding who answers which country, but it holds no facts about the countries themselves. Prepare your own questions and answers and use the wheel only to choose."},
-    {"q": "Can students use it on their own devices?", "a": "Yes. It runs in any modern browser with no sign-up, so students can spin on a laptop, tablet or phone, and you can share or embed the wheel on a class page."}
+    {
+      "q": "Which 12 countries come preloaded on the wheel?",
+      "a": "The wheel begins with United States, Canada, United Kingdom, Japan, Germany, France, Australia, Brazil, Italy, Spain, Mexico, and South Korea. You can edit, clear, or replace the list at any point."
+    },
+    {
+      "q": "How can I load all 193 UN member states without typing them one by one?",
+      "a": "Click Import Roster in the Entries panel to upload a local CSV, TXT, or TSV list of countries, or paste a published Google Sheet link. Each line automatically renders as an equal-odds slice."
+    },
+    {
+      "q": "Why do slices get hard to read when I put the entire world on one wheel?",
+      "a": "Dividing 360 degrees across 193 nations leaves less than two degrees per slice, shrinking font sizes. Use Multi-Wheel or spin a six-continent wheel first, then load only that continent's nations for the second spin so labels stay readable on any screen."
+    },
+    {
+      "q": "How do I avoid assigning the same country to two students?",
+      "a": "Click Remove inside the winner modal immediately after each spin. That nation leaves the active roster while remaining countries keep strictly equal probability, letting an entire class draw unique assignments."
+    },
+    {
+      "q": "Does the wheel bias toward larger or higher-population countries?",
+      "a": "No. Land area, GDP, and population have zero effect unless you deliberately weight an entry with syntax like Brazil * 2. By default, small island nations hold identical odds to continental giants."
+    },
+    {
+      "q": "Can I share a pre-built regional country list with my students?",
+      "a": "Yes. Paste your regional list, click Share Wheel to copy a link containing your exact entries, or use Embed to place the configured wheel directly inside Canvas LMS, Google Classroom, or a course webpage."
+    }
   ]
 }

@@ -1,0 +1,132 @@
+{
+  "title": "Music Practice Wheel – Random Scales and Warm-Ups",
+  "description": "Make practice more varied. Spin for a random scale, arpeggio, tempo drill or warm-up exercise for any instrument.",
+  "blocks": [
+    {
+      "p": "Most musicians fall into the same comfortable routine the moment they open an instrument case: run a favorite C major warm-up, noodle through the opening bars of a familiar solo, and avoid the tricky spots that actually need work. The Music Practice Wheel breaks that autopilot. Out of the box it loads eight core training blocks — **Major Scales**, **Arpeggio Drills**, **Metronome Rhythm**, **Sight Reading Etude**, **Improv Jam Session**, **Chord Inversions**, **Repertoire Solo**, and **Ear Training Intervals** — turning your daily shed into an unpredictable, high-focus session."
+    },
+    {
+      "h2": "Why Randomized Drills Beat Repetitive Practice Blocks"
+    },
+    {
+      "p": "Motor-learning researchers describe a principle called contextual interference: practicing skills in a mixed, randomized sequence feels harder in the moment than repeating one pattern twenty times, yet it produces stronger long-term recall and smoother performance under pressure. When you drill only one scale or chord shape for half an hour, short-term muscle memory carries you along without forcing your brain to retrieve fingering and ear cues from scratch."
+    },
+    {
+      "p": "Spinning a practice wheel forces fresh mental retrieval on every segment. Jumping from an unannounced ear-training drill straight into a sight-reading etude mirrors what actually happens during recitals, studio dates, and band auditions, where you only get one cold pass."
+    },
+    {
+      "h2": "Building Multi-Wheel Key, Tempo, and Technique Combos"
+    },
+    {
+      "p": "Single-wheel spins cover broad session blocks, while **Multi-Wheel** mode turns the tool into a full practice matrix for guitarists, pianists, brass players, vocalists, and string students. Click the **Multi-Wheel** tab at the top of the stage to configure up to four synchronized wheels:"
+    },
+    {
+      "ul": [
+        "**Wheel 1 — Technical Focus:** Keep drills like Harmonic Minor Scales, Triplet Arpeggios, Dominant 7th Voicings, or Double-Stop Shifts.",
+        "**Wheel 2 — Key Center:** Enter all twelve pitch classes around the circle of fifths (C, G, D, A, E, B, F#, Db, Ab, Eb, Bb, F) so flat and sharp keys get equal attention.",
+        "**Wheel 3 — Tempo & Feel:** List targets such as 60 BPM Ballad, 88 BPM Swing, 112 BPM Straight, or 132 BPM Staccato to test clean articulation across speeds.",
+        "**Wheel 4 — Expression Twist:** Add dynamic constraints like Pianissimo Only, Swell Crescendo, or Transpose Up a Step for intermediate and advanced players."
+      ]
+    },
+    {
+      "h2": "A Structured 30-Minute Spin Session"
+    },
+    {
+      "ol": [
+        "**Warm up physically for three minutes first.** Loosen shoulders, wrists, breath support, or vocal cords gently before any timed drill begins.",
+        "**Weight weak skills in the Entries box.** If sight reading lags behind your repertoire, write \"Sight Reading Etude * 2\" or \"Chord Inversions (3x)\" so challenging slices appear twice or three times as often without dropping everything else.",
+        "**Turn on Voice Announcer (TTS) for hands-free flow.** Enable the speech toggle under **Settings** and press Ctrl+Enter with a foot pedal or quick tap so the browser speaks your next assignment without making you put down a violin, horn, or guitar.",
+        "**Set a strict micro-timer per spin.** Give each landed exercise five to eight focused minutes, then click **Remove** in the winner modal so completed drills clear off the wheel for the rest of the session.",
+        "**Log breakthroughs in a notebook.** Check the **Results** tab before packing up to jot down which keys felt sluggish so tomorrow's list targets them directly."
+      ]
+    },
+    {
+      "h2": "Classroom, Ensemble, and Private Studio Uses"
+    },
+    {
+      "h3": "Private Music Teachers"
+    },
+    {
+      "p": "Students who dread scale checkoffs respond well when the wheel picks the key instead of the teacher. Customize a student's exam list — say, four major scales and two melodic minors — save the custom link via **Share Wheel**, and email it to parents so home practice mirrors studio lessons."
+    },
+    {
+      "h3": "Band Rehearsals and Jazz Combos"
+    },
+    {
+      "p": "Load a wheel with section passages (Measure 24-40, Bridge Modulation, Intro Rubato, Coda Cut-Off) or twelve-bar blues keys, project it in **Fullscreen**, and spin during rehearsal warm-ups. Switching **Sound Theme** to **Snare Drumroll** or **Crystal Chime Bell** keeps group energy sharp without wasting minutes deciding what to run next."
+    },
+    {
+      "h3": "Vocalists and Songwriters"
+    },
+    {
+      "p": "Replace instrument drills with breath-control exercises, vowel-placement sirens, chorus rewrites, or rhythm-pocket loops. Mixing technical drills with creative prompts keeps daily practice sustainable across busy weeks when motivation dips, a pattern explored further in our [decision fatigue guide](/blog/psychology-of-decision-fatigue)."
+    },
+    {
+      "h2": "Custom Instrument Templates You Can Copy Into Entries"
+    },
+    {
+      "p": "Tailor the spinner to your exact instrument in thirty seconds by swapping generic lines for targeted technical habits:"
+    },
+    {
+      "ul": [
+        "**Piano and Keyboards:** Hands-separate Bach inventions, four-note seventh-chord voicings, Hanon velocity bursts, pedal phrasing control, and transposition drills across nearby keys.",
+        "**Acoustic and Electric Guitar:** CAGED neck-position arpeggios, alternate-picking metronome subdivisions, barre-chord clean transitions, hybrid fingerpicking patterns, and twelve-bar solo phrasing.",
+        "**Brass, Woodwinds, and Strings:** Long-tone intonation checks against a drone, lip slurs or double-stop bow control, tonguing articulation speeds, and clean dynamic swells from soft to forte.",
+        "**Drums and Percussion:** Rudiment sticking switches (paradiddles, flams, five-stroke rolls), limb-independence grooves, brush ballad sweeps, and four-bar timekeeping tests with the metronome dropping out."
+      ]
+    },
+    {
+      "p": "Finish each spun block by recording a rough sixty-second phone memo. Listening back immediately reveals rushed transitions or uneven tone far more honestly than memory does while playing, helping you decide which lines deserve a double-weight multiplier tomorrow. Dial **Spin Duration** down to two or three seconds in **Settings** so transitions between drills stay brisk while your instrument stays warm."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Workout Roulette Wheel](/tools/workout-roulette) — Apply the same randomized interval structure to physical conditioning and stamina.",
+        "[Random Art Challenge Wheel](/tools/art-challenges) — Break creative ruts with timed visual mediums and subject prompts.",
+        "[Coding Topics Wheel](/tools/coding-topics) — Rotate daily technical study blocks using deliberate, bite-sized drills.",
+        "[Classic Picker Wheel](/tools/picker-wheel) — Build a custom repertoire, setlist, or audition order spinner from scratch."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia — Varied Practice & Contextual Interference",
+      "url": "https://en.wikipedia.org/wiki/Varied_practice",
+      "note": "Explains why interleaved, randomized practice sequences strengthen long-term motor and musical skill retention."
+    },
+    {
+      "label": "Wikipedia — Practice (Deliberate Practice)",
+      "url": "https://en.wikipedia.org/wiki/Practice_(learning_method)",
+      "note": "Research overview of structured, feedback-driven practice versus mindless repetition."
+    },
+    {
+      "label": "Wikipedia — Circle of Fifths",
+      "url": "https://en.wikipedia.org/wiki/Circle_of_fifths",
+      "note": "Reference chart of all twelve major and minor key signatures for building Multi-Wheel key spinners."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What exercises are preloaded on the Music Practice Wheel?",
+      "a": "It opens with eight balanced practice blocks: Major Scales, Arpeggio Drills, Metronome Rhythm, Sight Reading Etude, Improv Jam Session, Chord Inversions, Repertoire Solo, and Ear Training Intervals."
+    },
+    {
+      "q": "Can I pair a random scale or technique with a random key signature?",
+      "a": "Yes. Switch to Multi-Wheel mode at the top of the wheel stage, put your technical drills on Wheel 1, enter all twelve keys on Wheel 2, and click Spin All Wheels together."
+    },
+    {
+      "q": "How can I practice weak areas more often than strong ones?",
+      "a": "Add a weight syntax directly on that line in the Entries box, such as Sight Reading Etude * 2 or Arpeggio Drills (3x), to enlarge that slice proportionally."
+    },
+    {
+      "q": "Can the wheel announce exercises aloud while I hold my instrument?",
+      "a": "Yes. Open the Settings tab and switch on Voice Announcer (TTS), choose a system voice, and press Ctrl+Enter to spin and hear the landed exercise read aloud."
+    },
+    {
+      "q": "Can music teachers send a student's assigned weekly wheel?",
+      "a": "Yes. Edit the Entries list with that student's assigned scales and pieces, click Share Wheel to copy the link, or click Embed to place it inside a studio portal."
+    }
+  ]
+}

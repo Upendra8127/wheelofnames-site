@@ -2,33 +2,113 @@
   "title": "Random Color Generator Wheel – Spin for a Color Name",
   "description": "Spin a random color for art challenges, crafts, interior design and kids' games. Ten colors preloaded; add shades or hex codes to build your own palette wheel.",
   "blocks": [
-    {"p": "Art teachers, crafters and designers all hit the same wall: too many good choices and no reason to prefer any of them. A random color wheel supplies the reason. It starts with ten named colors, from Ruby Red to Pure White, and each one has the same chance of landing under the pointer."},
-    {"p": "The entries are plain text, so the wheel can hold whatever your project needs. Swap the defaults for precise shades such as Burnt Sienna, for the color names on a paint chart, or for hex codes like #1E90FF so the result is something you can paste straight into software."},
-    {"h2": "Practical uses for a random color wheel"},
-    {"ul": [
-      "**Drawing and painting challenges.** Spin three times and limit yourself to those colors plus black and white. Restricting a palette is a classic way to break out of habitual color choices.",
-      "**Interior design.** Designers often work from the 60-30-10 guideline: roughly 60 percent of a room in a dominant color, 30 percent in a secondary one and 10 percent in an accent. Use the wheel to choose the accent when two good options are tied.",
-      "**Knitting, crochet and quilting.** Spin for the next stripe or block so a scrap-yarn project does not turn out as predictable as the last one.",
-      "**Kids' games.** Use it for color-matching games, scavenger hunts ('find something Ocean Blue') or deciding whose turn it is to choose the crayon.",
-      "**Design sprints and logo exploration.** Assign a random brand color to each of several rough sketches, then judge the sketches on layout rather than on everyone's favourite color."
-    ]},
-    {"h2": "Turning a color name into something usable"},
-    {"p": "Digital work needs exact values. Pure red is #FF0000, black is #000000 and white is #FFFFFF, and every color in between has its own six-digit code. If you want the wheel to hand you something you can drop into CSS or a design tool, type entries as a name plus a code, for example Teal #008080. Both parts then show on the slice and in the winner popup."},
-    {"p": "Keep in mind that a color looks different on every screen. The slice you see on a laptop will not match a printed swatch, or a phone in a dark room. Treat the wheel as a prompt and confirm the final shade in the medium you are actually working in."},
-    {"h2": "Ways to make the spin count"},
-    {"ul": [
-      "Delete colors you have already used so the wheel keeps pushing you toward new ones.",
-      "Spin twice and treat the second result as your accent.",
-      "Add neutrals such as grey, cream and beige if you want results that are easier to pair.",
-      "Run it with a group and ask each person to defend the combination they land on, which doubles as practice for design critique."
-    ]},
-    {"p": "More creative prompts are on the [art challenges wheel](/tools/art-challenges) and the [outfit planner wheel](/tools/outfit-planner). The [image picker wheel](/tools/image-picker-wheel) is handy for choosing a scene to paint those colors into."}
+    {
+      "p": "Every creative discipline runs into palette paralysis sooner or later. Whether an illustrator is staring at forty markers, a knitter is rummaging through leftover yarn skeins, or a home decorator cannot pick between two accent pillows, having too many viable shades slows work to a crawl. This color picker wheel breaks the deadlock by turning shade selection into an instant, equal-odds spin across ten preloaded hues: **Ruby Red**, **Ocean Blue**, **Emerald Green**, **Sunshine Gold**, **Tangerine Orange**, **Royal Purple**, **Bubblegum Pink**, **Charcoal Black**, **Teal Cyan**, and **Pure White**."
+    },
+    {
+      "p": "Because every line in the **Entries** box accepts plain text, you are never stuck with generic crayons. Replace the starter ten with historical pigment names such as Burnt Umber and Ultramarine, wall-paint sample codes from a hardware store fan deck, or exact web hex triplets like **Coral #FF7F50** so you can drop the winning value straight into CSS or Figma."
+    },
+    {
+      "h2": "Formatting Color Labels, Hex Codes, and Slice Weights"
+    },
+    {
+      "p": "Working designers often need machine-readable color values rather than poetic labels. Under the [W3C CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/) standard, sRGB colors map directly to six-digit hexadecimal notation where **#FF0000** represents pure red, **#000000** represents black, and **#FFFFFF** represents white. Entering labels such as **Slate Blue #6A5ACD** or **Warm Ivory #FDFBF7** displays both the readable name and the exact hex code on the slice face and inside the winner modal."
+    },
+    {
+      "p": "If your project calls for higher odds on certain neutrals or base tones, the wheel engine reads inline weight syntax directly from each line. Typing **Warm Linen * 3** or **Stone Grey (3x)** gives that slice three times the angular width of a standard entry, which raises its landing probability without cluttering your list with duplicate lines. One formatting nuance worth watching: use the hash symbol for hex values and avoid ending a shade name with a colon followed by digits, because a trailing colon-number pattern is interpreted as a slice weight multiplier rather than text."
+    },
+    {
+      "h2": "Practical Color Workflows Across Art, Interiors, and UI"
+    },
+    {
+      "h3": "Illustration and Limited-Palette Sketchbook Drills"
+    },
+    {
+      "p": "Experienced concept artists frequently restrict their palette to force stronger value relationships. Load twenty gouache tubes or digital swatches onto the wheel, click **Spin**, and click **Remove** after each draw until you have three colors. Treat those three hues plus white and a dark neutral as your entire painting kit for the afternoon. Pairing a restricted palette with a subject from the [random art challenges wheel](/tools/art-challenges) or a scene from the [image prompt wheel](/tools/image-picker-wheel) turns warm-up sketches into cohesive studies."
+    },
+    {
+      "h3": "Interior Decorating with the 60-30-10 Proportion Rule"
+    },
+    {
+      "p": "Interior stylists rely on the **60-30-10 guideline** to keep rooms balanced: roughly sixty percent of visual area goes to a dominant background color on walls and rugs, thirty percent goes to secondary furniture or curtains, and ten percent goes to bold accent objects such as cushions, throws, or artwork. Load only your shortlisted accent hues onto the wheel when two or three directions look equally good on paper. Once a color wins, tape physical paint chips to the wall and inspect them in daylight and warm evening lamps before buying gallons, because metamerism causes identical pigments to shift noticeably under different bulbs."
+    },
+    {
+      "h3": "Fiber Arts, Quilting, and Scrap-Yarn Sequencing"
+    },
+    {
+      "p": "Knitters, crocheters, and quilters often struggle to make scrappy stripe blankets look genuinely improvised; human hands naturally alternate warm and cool yarns too neatly. List every skein or fat-quarter fabric bundle in your basket, hit **Shuffle**, and let consecutive spins dictate the stripe order. Keep **Remove** turned off if you want organic back-to-back repeats, or remove depleted yarns as you finish them so the wheel mirrors your remaining stash."
+    },
+    {
+      "h3": "Digital UI Sprints and Accessibility Contrast Testing"
+    },
+    {
+      "p": "During wireframing workshops, stakeholders often reject strong layouts simply because they dislike a placeholder brand color. Assigning a random hex palette to each prototype strips away personal attachment during critique. Whenever a spun palette enters production UI, always check foreground-to-background luminance against the [W3C WCAG 2.2 Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) guideline, which specifies at least a **4.5:1** contrast ratio for normal body copy and **3:1** for large headings."
+    },
+    {
+      "h2": "Why Screens Never Match Ink, Paint, or Fabric"
+    },
+    {
+      "p": "A bright slice rendered on a backlit phone display uses additive RGB light, whereas house paint, fabric dye, and magazine ink rely on subtractive pigments and CMYK absorption. Fluorescent or ultra-saturated cyans and magentas that look electric on an OLED monitor often turn muted once printed onto matte cardstock. Even between two laptops, uncalibrated color profiles shift warmth and saturation. Treat the wheel's visual slice colors—which you can customize under **Wheel Colors & Custom BG** in Settings—as playful visual separators, and always verify final creative purchases against real swatches."
+    },
+    {
+      "h2": "Multi-Wheel Combos and Classroom Color Games"
+    },
+    {
+      "ul": [
+        "**Harmony builder with Multi-Wheel:** Switch to **Multi-Wheel** mode and load a base hue wheel alongside a mood-modifier wheel (Pastel, Earthy, High-Contrast Neon, Monochrome Tints) to generate structured design briefs in one click.",
+        "**Early-childhood scavenger hunts:** Project the wheel in Fullscreen mode, let a student press **Ctrl+Enter** to spin, and challenge the class to spot an object matching **Tangerine Orange** or **Teal Cyan** within fifteen seconds.",
+        "**Color-blind-friendly labeling:** Include descriptive text and hex values on every slice rather than relying solely on colored graphics so players with color vision deficiency can participate equally.",
+        "**Tied-vote tiebreakers:** When a creative team splits evenly between two seasonal palettes, run a best-of-three **Tournament Bracket** to resolve the final colorway cleanly."
+      ]
+    },
+    {
+      "h2": "Related Creative Wheels & Decision Guides"
+    },
+    {
+      "p": "Explore complementary tools for building complete visual briefs: generate drawing concepts on the [art challenges wheel](/tools/art-challenges), pick reference scenes on the [image prompt wheel](/tools/image-picker-wheel), assemble daily wardrobe combinations with the [outfit planner wheel](/tools/outfit-planner), or read our [guide to overcoming decision fatigue](/blog/psychology-of-decision-fatigue) when creative choices start draining momentum."
+    }
+  ],
+  "references": [
+    {
+      "label": "W3C CSS Color Module Level 4 Specification",
+      "url": "https://www.w3.org/TR/css-color-4/",
+      "note": "Official web standard defining CSS named colors, sRGB hex notation, and modern color spaces."
+    },
+    {
+      "label": "W3C WCAG 2.2 Understanding Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "note": "Accessibility standard setting 4.5:1 text and 3:1 large-text luminance contrast thresholds."
+    },
+    {
+      "label": "Wikipedia: Color Theory",
+      "url": "https://en.wikipedia.org/wiki/Color_theory",
+      "note": "Overview of additive RGB versus subtractive CMYK color mixing, harmonies, and visual contrast."
+    }
   ],
   "faq": [
-    {"q": "Does the wheel show hex codes?", "a": "Only if you add them. The default entries are color names. Type a name followed by a hex code, such as Coral #FF7F50, and both appear on the slice and in the winner popup."},
-    {"q": "How many colors are on the wheel by default?", "a": "Ten: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan and Pure White. You can edit, add or remove any of them."},
-    {"q": "Can I use it to pick a full palette?", "a": "Yes. Spin several times and remove each winner so colors do not repeat. Three to five spins give you a random palette to work from."},
-    {"q": "Are the colors truly random?", "a": "Each slice is the same size and the pointer position comes from the browser's secure random number generator, so every color has the same chance on every spin."},
-    {"q": "Will the colors match what I see in print?", "a": "Not necessarily. Screens, printers and paints all reproduce color differently. Use the wheel to choose a direction, then check a real swatch before you commit."}
+    {
+      "q": "How many colors are on the wheel by default?",
+      "a": "The wheel opens with ten named shades: Ruby Red, Ocean Blue, Emerald Green, Sunshine Gold, Tangerine Orange, Royal Purple, Bubblegum Pink, Charcoal Black, Teal Cyan, and Pure White. You can replace, add, or trim entries at any time in the Entries box."
+    },
+    {
+      "q": "Can I put CSS hex codes, RGB values, or Pantone names on the wheel?",
+      "a": "Yes. Each line accepts any plain-text label, so entries like Terracotta #E2725B or Cobalt rgb(0, 71, 171) display cleanly on the slices and inside the winner modal. Use # for hex values rather than ending a line with a colon and number so the weight parser leaves your color code untouched."
+    },
+    {
+      "q": "How do I weight neutral colors so they land more often than bright accents?",
+      "a": "Append a multiplier such as * 3 or (3x) after an entry—for example, Warm Beige * 3—and the wheel automatically widens that slice proportionally. You can still return to strict equal odds later by toggling Remove Duplicates in Settings or deleting the weight suffix."
+    },
+    {
+      "q": "How do I spin a non-repeating three-color palette?",
+      "a": "Spin once, click Remove in the winner popup so that shade drops off the wheel, and spin twice more. Every remaining hue retains equal probability, guaranteeing three distinct colors without manual sorting."
+    },
+    {
+      "q": "Why do slice colors on screen look different from my paint or printed cardstock?",
+      "a": "Computer monitors emit additive RGB light, while paints and printers use subtractive pigments that absorb light. Always confirm spun hex codes or color names against physical swatches under your room's actual lighting before committing to print or paint."
+    },
+    {
+      "q": "Can I customize the actual wheel slice palette and background artwork?",
+      "a": "Yes. Open Settings and click Wheel Colors & Custom BG to add or remove custom swatch colors via the native color picker, set a custom winner banner message, or upload a wheel background image."
+    }
   ]
 }

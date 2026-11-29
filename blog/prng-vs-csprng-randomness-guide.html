@@ -3,77 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRNG vs CSPRNG: How Digital Randomness Stays Fair</title>
-    <meta name="description" content="An engineering deep-dive into pseudo-random generation, hardware entropy pools (Web Crypto API), Chi-Square distribution proofs, and lottery integrity.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <title>PRNG vs CSPRNG: How Digital Wheel Randomness Stays Fair</title>
+    <meta name="description" content="Technical breakdown of Math.random() vs. Web Crypto CSPRNG, OS hardware entropy, modulo bias prevention, angular pointer math, and Chi-Square fairness tests.">
     <link rel="canonical" href="https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="theme-color" content="#1E90FF">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ff2040">
+
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide">
     <meta property="og:site_name" content="Wheel of Names">
-    <meta property="og:title" content="PRNG vs CSPRNG: How Digital Randomness Stays Fair">
-    <meta property="og:description" content="An engineering deep-dive into pseudo-random generation, hardware entropy pools (Web Crypto API), Chi-Square distribution proofs, and lottery integrity.">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta property="og:title" content="PRNG vs CSPRNG: How Digital Wheel Randomness Stays Fair">
+    <meta property="og:description" content="Technical breakdown of Math.random() vs. Web Crypto CSPRNG, OS hardware entropy, modulo bias prevention, angular pointer math, and Chi-Square fairness tests.">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/blog/prng-vs-csprng-randomness-guide-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PRNG vs CSPRNG: How Digital Randomness Stays Fair">
-    <meta name="twitter:description" content="An engineering deep-dive into pseudo-random generation, hardware entropy pools (Web Crypto API), Chi-Square distribution proofs, and lottery integrity.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:title" content="PRNG vs CSPRNG: How Digital Wheel Randomness Stays Fair">
+    <meta name="twitter:description" content="Technical breakdown of Math.random() vs. Web Crypto CSPRNG, OS hardware entropy, modulo bias prevention, angular pointer math, and Chi-Square fairness tests.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/blog/prng-vs-csprng-randomness-guide-og.jpg">
 
-    <!-- Google AdSense Verification -->
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
-
-    <!-- Fonts & Tailwind -->
-
-    <style>
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.85; color: #334155; font-size: 1.05rem; }
-        .prose h2 { font-size: 1.85rem; font-weight: 800; color: #0f172a; margin-top: 2.75rem; margin-bottom: 1.25rem; line-height: 1.3; }
-        .prose h3 { font-size: 1.4rem; font-weight: 700; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; line-height: 1.4; }
-        .prose ul, .prose ol { padding-left: 1.75rem; margin-bottom: 1.75rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; line-height: 1.75; }
-        .prose strong { color: #0f172a; font-weight: 700; }
-        .prose blockquote { border-left: 4px solid #ff2040; padding-left: 1.25rem; font-style: italic; color: #475569; margin: 1.75rem 0; background: #fff1f2; padding: 1rem 1.25rem; border-radius: 0 0.75rem 0.75rem 0; }
-        .prose code { background: #f1f5f9; color: #0f172a; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-size: 0.9em; font-family: monospace; }
-        .prose pre { background: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 1rem; overflow-x: auto; margin: 1.5rem 0; font-size: 0.88rem; }
-        .prose pre code { background: transparent; color: inherit; padding: 0; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <!-- Google Analytics with Default Consent Mode -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
 <header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-    <!-- Top Micro Announcement Bar -->
     <div class="bg-gradient-to-r from-rose-50/90 via-indigo-50/90 to-purple-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
         <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-slate-900 font-bold">100% Fair Random PRNG</span>
+            <span class="text-slate-900 font-bold">CSPRNG Fair Randomizer</span>
             <span class="text-slate-400">•</span>
-            <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
+            <span class="hidden sm:inline text-slate-600">Decision Science, Pedagogy &amp; Fairness Guides</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
             <span class="text-rose-600 font-black">Entries stay in your browser</span>
         </p>
     </div>
 
     <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
-        <!-- Logo -->
         <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] group-hover:shadow-[0_6px_20px_rgba(255,32,64,0.5)] group-hover:scale-105 transition-all duration-300 border border-white/40">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] border border-white/40">
                 <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 0 2px 4px rgba(0,0,0,0.25);">W</span>
             </div>
             <div class="flex flex-col font-sans justify-center">
@@ -85,50 +68,64 @@
             </div>
         </a>
 
-        <!-- Desktop Navigation -->
         <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
             <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
-                <a href="/tools" class="hover:text-[#ff2040] transition duration-200 text-slate-800 font-bold">Tools Directory</a>
-                <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-[#ff2040] font-black">Guides & Hub</a>
-                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About Us</a>
+                <div class="relative group py-6" id="tools-dropdown-container">
+                    <button id="tools-dropdown-btn" type="button" class="flex items-center gap-2 hover:text-[#ff2040] transition duration-200 text-slate-800 font-black cursor-pointer" aria-expanded="false" aria-haspopup="true">
+                        <span>Tools</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-50 text-[#ff2040] border border-rose-200 shadow-sm">35</span>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
+                </div>
+                <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-[#ff2040] font-black">Guides</a>
+                <a href="/for-teachers" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Educators</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
                 <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
                 <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
             </nav>
 
             <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
-                <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] hover:shadow-[0_6px_20px_rgba(255,32,64,0.45)] transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer">
+                <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] flex items-center gap-2 cursor-pointer">
                     <span>🎡</span> <span>Spin Wheel</span>
                 </a>
             </div>
         </div>
 
-        <!-- Mobile Menu Toggle -->
         <div class="flex lg:hidden items-center gap-2.5">
-            <button id="menu-toggle" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
+            <button id="menu-toggle" type="button" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
             </button>
         </div>
     </div>
 
-    <!-- Mobile Menu Drawer -->
     <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
         <div class="flex flex-col gap-4">
             <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black tracking-widest uppercase text-sm py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2">
                 <span>🎡</span> <span>Spin Main Wheel</span>
             </a>
             <div class="grid grid-cols-2 gap-2 pt-2">
-                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Home</a>
-                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Tools</a>
+                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Home</a>
+                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">All 35 Tools</a>
                 <a href="/blog" class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-black text-center text-[#ff2040]">Guides Hub</a>
-                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">About Us</a>
-                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">FAQ</a>
-                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center hover:bg-slate-100 text-slate-800">Contact</a>
+                <a href="/for-teachers" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Educators</a>
+                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">About Us</a>
+                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">FAQ</a>
+                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Contact</a>
+                <a href="/privacy-policy" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Privacy</a>
+            </div>
+            <div class="pt-3 border-t border-slate-100">
+                <div class="text-xs font-black uppercase tracking-widest text-[#ff2040] mb-3 flex items-center justify-between">
+                    <span>Explore All 35 Tools</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
+                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
 </header>
 
-<!-- Schema.org Article & BreadcrumbList -->
+<!-- Schema.org Article, Author Person, FAQPage & BreadcrumbList -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,34 +133,112 @@
     {
       "@type": "Article",
       "@id": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide#article",
-      "headline": "Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools, and Mathematical Fairness Explained",
-      "description": "An algorithmic breakdown of why Math.random() fails high-stakes audits, how Web Crypto API hardware entropy works, and the statistical proofs required for uniform distribution.",
-      "image": "https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png",
+      "headline": "PRNG vs. CSPRNG Explained: How Browser Randomness, Entropy Pools, and Chi-Square Audits Keep Spins Fair",
+      "description": "Technical breakdown of Math.random() vs. Web Crypto CSPRNG, OS hardware entropy, modulo bias prevention, angular pointer math, and Chi-Square fairness tests.",
+      "image": "https://wheelofnames-usa.com/assets/images/blog/prng-vs-csprng-randomness-guide-og.jpg",
       "author": {
         "@type": "Person",
+        "@id": "https://wheelofnames-usa.com/about-us#upendra-yadav",
         "name": "Upendra Yadav",
-        "jobTitle": "Lead Algorithm Engineer & Educational Software Architect",
-        "url": "https://wheelofnames-usa.com/about-us"
+        "jobTitle": "Founder & Full-Stack Developer",
+        "url": "https://wheelofnames-usa.com/about-us",
+        "image": "https://wheelofnames-usa.com/assets/images/author-upendra-yadav.jpg",
+        "sameAs": [
+          "https://github.com/Upendra8127"
+        ]
       },
       "publisher": {
         "@type": "Organization",
         "name": "Wheel of Names",
+        "url": "https://wheelofnames-usa.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://wheelofnames-usa.com/favicon.svg"
+          "url": "https://wheelofnames-usa.com/assets/icons/icon-512.png"
         }
       },
       "datePublished": "2026-09-17",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://wheelofnames-usa.com/about-us#upendra-yadav",
+      "name": "Upendra Yadav",
+      "jobTitle": "Founder & Full-Stack Developer",
+      "url": "https://wheelofnames-usa.com/about-us",
+      "image": "https://wheelofnames-usa.com/assets/images/author-upendra-yadav.jpg",
+      "sameAs": [
+        "https://github.com/Upendra8127"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wheelofnames-usa.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Guides Hub", "item": "https://wheelofnames-usa.com/blog" },
-        { "@type": "ListItem", "position": 3, "name": "PRNG vs CSPRNG Randomness Guide", "item": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wheelofnames-usa.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides Hub",
+          "item": "https://wheelofnames-usa.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PRNG vs CSPRNG Guide",
+          "item": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Math.random() fail strict fairness audits for public giveaways?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JavaScript's Math.random() uses fast linear PRNG algorithms such as xorshift128+ whose relatively small internal state is not designed to resist prediction. While fine for animations, public giveaways benefit from CSPRNG entropy via window.crypto.getRandomValues()."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can frame-rate lag or spinning duration change who wins on the wheel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Our wheel calculates the final rotation target from Web Crypto randomness before animation starts. Frame timing only affects how smoothly the Canvas renders frames toward that exact predetermined angular landing spot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a Chi-Square result below 24.322 prove in the 10,000-spin test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With 8 equal slices (7 degrees of freedom) at significance level α = 0.001, scoring below 24.322 indicates observed slice counts fall comfortably within expected random sampling variance, meaning the test finds no statistically significant bias."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do weighted entries stay mathematically proportional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you specify weights like Name * 3, the engine sums all slice weights W and assigns each slice an angular width equal to (weight / W) × 2π radians. A uniform random angle in [0, 2π) therefore hits that slice proportionally to its weight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I verify the wheel's CSPRNG fairness myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Visit our Live Randomness Audit page at /randomness-audit to execute 1,000 to 25,000 simulated spins directly inside your own browser and inspect the resulting slice distribution and Chi-Square score."
+          }
+        }
       ]
     }
   ]
@@ -171,161 +246,298 @@
 </script>
 
 <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full">
-    <!-- Breadcrumbs -->
-    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2">
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
         <a href="/" class="hover:text-rose-600 transition font-bold">Home</a>
         <span>/</span>
         <a href="/blog" class="hover:text-rose-600 transition font-bold">Guides</a>
         <span>/</span>
-        <span class="text-slate-900 font-semibold truncate">PRNG vs CSPRNG Randomness</span>
+        <span class="text-slate-900 font-semibold truncate">PRNG vs CSPRNG Guide</span>
     </nav>
 
-    <!-- Header Meta -->
-    <header class="mb-10 text-left border-b border-slate-200 pb-8">
-        <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-black uppercase tracking-wider">Computer Science & Algorithms</span>
-            <span class="text-xs text-slate-400 font-semibold">12 Min Read</span>
-            <span class="text-xs text-slate-400">• Updated September 2026</span>
+    <header class="mb-8 text-left border-b border-slate-200 pb-8">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black uppercase tracking-wider">Computer Science &amp; Math</span>
+            <span class="text-xs text-slate-500 font-semibold">14 Min Read</span>
+            <span class="text-xs text-slate-500">• Updated November 2026</span>
         </div>
-        <h1 class="text-3xl sm:text-4.5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
-            Demystifying Digital Randomness: PRNG vs CSPRNG, Entropy Pools, and Mathematical Fairness Explained
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+            PRNG vs. CSPRNG Explained: How Browser Randomness, Entropy Pools, and Chi-Square Audits Keep Spins Fair
         </h1>
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            Computers are deterministic execution machines. How can software generate genuine unpredictability, and why does standard JavaScript <code>Math.random()</code> present risks for competitive giveaways?
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-5">
+            Classical CPUs execute instructions deterministically, yet giveaways, classroom selections, and randomized brackets demand outcomes nobody can predict or steer. Here is how Web Crypto entropy, unbiased geometry, and 10,000-spin statistical tests prove fairness.
         </p>
-        <div class="mt-6 flex items-center gap-4 pt-4 border-t border-slate-100">
-            <div class="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-sm">UY</div>
-            <div>
-                <p class="text-sm font-bold text-slate-900"><a href="/about-us" class="hover:underline">Upendra Yadav</a></p>
-                <p class="text-xs text-slate-500">Lead Algorithm Engineer & Educational Software Architect</p>
+        <div class="flex items-center gap-3">
+            <img src="/assets/images/author-upendra-yadav.webp" alt="Upendra Yadav, Founder &amp; Full-Stack Developer" width="44" height="44" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" decoding="async">
+            <div class="text-xs">
+                <p class="font-bold text-slate-900">Upendra Yadav <span class="text-slate-400 font-normal">• Founder &amp; Full-Stack Developer</span></p>
+                <p class="text-slate-500"><a href="/about-us" class="text-indigo-600 hover:underline font-semibold">About the author</a> · <a href="/randomness-audit" class="text-emerald-700 hover:underline font-semibold">Verified CSPRNG Methodology</a></p>
             </div>
         </div>
     </header>
 
-    <!-- Article Body -->
-    <article class="prose max-w-none text-left">
-        <h2>The Core Problem: Deterministic Hardware</h2>
-        <p>
-            To understand digital randomness, one must confront a fundamental physical paradox: <strong>classical microprocessors are deterministic state machines</strong>. Given an identical internal register state and an identical sequence of clock cycles, a computer CPU will execute the identical instructions and yield the identical output with 100% mathematical certainty.
-        </p>
-        <p>
-            True physical randomness (such as atmospheric thermal noise or radioactive decay) does not exist inside standard silicon logic gates. Consequently, computer scientists have devised two distinct paradigms for simulating unpredictability:
-        </p>
-        <ol>
-            <li><strong>Pseudo-Random Number Generators (PRNG)</strong>: Algorithmic mathematical recurrence formulas designed for rapid calculations, animations, and game rendering.</li>
-            <li><strong>Cryptographically Secure Pseudo-Random Number Generators (CSPRNG)</strong>: High-entropy cryptographic primitives seeded by physical operating system environmental noise, designed for encryption keys, banking tokens, and fair verifiable lotteries.</li>
+    <figure class="mb-8">
+        <img src="/assets/images/blog/prng-vs-csprng-randomness-guide.webp" alt="PRNG vs. CSPRNG Explained: How Browser Randomness, Entropy Pools, and Chi-Square Audits Keep Spins Fair editorial illustration" width="960" height="504" class="w-full h-auto rounded-2xl border border-slate-200 shadow-sm object-cover" decoding="async">
+    </figure>
+
+    <nav id="toc" aria-label="Table of Contents" class="mb-8 p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs text-left">
+        <p class="text-xs font-black uppercase tracking-widest text-rose-600 mb-3">Table of Contents</p>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm list-decimal pl-5">
+            <li><a href="#why-deterministic-cpus-need-algorithms-to-simulate-chance" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Why Deterministic CPUs Need Algorithms to Simulate Chance</a></li>
+            <li><a href="#why-standard-math-random-falls-short-for-public-draws" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Why Standard Math.random() Falls Short for Public Draws</a></li>
+            <li><a href="#prng-vs-csprng-vs-trng-architecture-comparison" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">PRNG vs. CSPRNG vs. TRNG: Architecture Comparison</a></li>
+            <li><a href="#inside-window-crypto-getrandomvalues-and-hardware-entropy" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Inside window.crypto.getRandomValues() and Hardware Entropy</a></li>
+            <li><a href="#mapping-randomness-onto-canvas-physics-and-pointer-geometry" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Mapping Randomness Onto Canvas Physics and Pointer Geometry</a></li>
+            <li><a href="#verifying-uniformity-with-pearson-s-chi-square-test" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Verifying Uniformity With Pearson's Chi-Square (χ²) Test</a></li>
+            <li><a href="#evaluating-any-online-picker-wheel-for-real-fairness" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Evaluating Any Online Picker Wheel for Real Fairness</a></li>
         </ol>
+    </nav>
 
-        <h2>Why Standard <code>Math.random()</code> Is Inadequate for High-Stakes Draws</h2>
+    <article class="prose max-w-none text-left">
         <p>
-            Nearly all novice developers build decision wheels and sweepstakes pickers using JavaScript's native <code>Math.random()</code>. While suitable for simple visual oscillations, <code>Math.random()</code> is structurally unsafe for competitive draws, lotteries, or high-value giveaways:
+            Every developer who writes a random selector runs into an unavoidable truth about digital hardware: microprocessors are built to obey deterministic logic. Feed the same register state and the same instruction sequence into a CPU twice, and you get the exact same output twice. True physical indeterminacy—such as thermal electron noise or radioactive decay—does not happen inside standard JavaScript expressions on its own.
         </p>
+
+        <p>
+            Yet modern browsers power high-stakes raffles, <a href="/for-streamers" class="text-rose-600 font-bold hover:underline">streamer giveaways</a>, classroom selections, and tournament seedings every minute. To deliver genuine unpredictability on deterministic silicon, software relies on carefully layered number generators—and the choice between a basic Pseudo-Random Number Generator (PRNG) and a Cryptographically Secure Pseudo-Random Number Generator (CSPRNG) determines whether a draw is merely fast animation or mathematically defensible fairness.
+        </p>
+
+        <h2 id="why-deterministic-cpus-need-algorithms-to-simulate-chance">Why Deterministic CPUs Need Algorithms to Simulate Chance</h2>
+
+        <p>
+            Because ordinary application code cannot directly probe quantum physics on every function call, computer systems divide random generation into three tiers: True Random Number Generators (TRNGs) built into specialized hardware sensors, fast non-cryptographic PRNGs tuned for rendering and simulation, and CSPRNGs designed to withstand adversarial prediction.
+        </p>
+
+        <p>
+            A standard PRNG starts from an initial seed number and applies a fast arithmetic recurrence formula to emit a stream of values that look scattered to the human eye. That speed makes PRNGs indispensable for particle effects, procedural terrain, and Monte Carlo physics in video games. However, looking scattered is not the same as being unpredictable.
+        </p>
+
+        <h2 id="why-standard-math-random-falls-short-for-public-draws">Why Standard Math.random() Falls Short for Public Draws</h2>
+
+        <p>
+            Most hobby spinner wheels on the web reach straight for JavaScript's built-in Math.random() function. While convenient, the ECMAScript specification intentionally leaves Math.random()'s exact algorithm up to each browser engine and never guarantees cryptographic unpredictability.
+        </p>
+
+        <p>
+            In Google Chrome's V8 JavaScript engine—documented in the <a href="https://v8.dev/blog/math-random" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">V8 engineering write-up on Math.random()</a>—older generators were replaced in late 2015 with <strong>xorshift128+</strong>, a fast linear recurrence algorithm maintaining just 128 bits of internal state across two 64-bit unsigned integers. For animating falling confetti particles, xorshift128+ works beautifully. For competitive drawings, however, linear PRNGs expose clear structural limitations:
+        </p>
+
         <ul>
-            <li><strong>Predictable Internal State:</strong> In Google Chrome's V8 engine, <code>Math.random()</code> is powered by an algorithm named <strong>xorshift128+</strong>. While exceptionally fast, its internal state consists of only two 64-bit integers. Researchers have shown that an observer who records a handful of consecutive outputs can reconstruct the generator's state and predict every subsequent number.</li>
-            <li><strong>Non-Cryptographic Seeding:</strong> Most browser engines seed their PRNG upon process initialization using simple timestamp derivatives. If two clients execute near-identical thread schedules, subtle bias patterns emerge.</li>
-            <li><strong>Vulnerability to Exploit Scripts:</strong> In competitive community lotteries or esports giveaways, malicious participants can manipulate seed inputs or anticipate output clusters to secure unfair advantages.</li>
+            <li><strong>State reconstruction risk:</strong> Because algorithms like xorshift128+ follow linear bitwise shifts and XOR operations, security researchers have demonstrated that observing a small sequence of consecutive outputs allows an attacker using constraint solvers to recover the internal 128-bit state and predict upcoming values.</li>
+            <li><strong>No cryptographic mixing guarantee:</strong> Unlike standardized CSPRNGs, ordinary PRNGs are not required to resist backward or forward prediction if any internal state leaks across shared runtime contexts.</li>
+            <li><strong>Harder to defend publicly:</strong> When you run a public contest or classroom draw, citing an auditable cryptographic browser API builds far stronger credibility than relying on whatever non-cryptographic generator a given browser version ships.</li>
         </ul>
 
-        <h2>How Cryptographic Randomness Works (The CSPRNG Standard)</h2>
+        <h2 id="prng-vs-csprng-vs-trng-architecture-comparison">PRNG vs. CSPRNG vs. TRNG: Architecture Comparison</h2>
+
         <p>
-            To achieve true uncompromised fairness, modern web applications leverage the W3C <strong>Web Cryptography API</strong> (<code>window.crypto.getRandomValues</code>).
+            Understanding when to use each class of generator keeps performance smooth without sacrificing integrity where outcomes actually matter.
         </p>
+
+        <div class="overflow-x-auto my-6 not-prose"><table class="min-w-full text-xs sm:text-sm text-left border border-slate-200 rounded-xl overflow-hidden bg-white"><thead class="bg-slate-100 text-slate-800 font-black uppercase text-[11px] tracking-wider"><tr><th class="p-3 border-b text-left">Generator Class</th><th class="p-3 border-b text-left">Entropy &amp; Algorithm</th><th class="p-3 border-b text-left">Predictability Resistance</th><th class="p-3 border-b text-left">Best Practical Use Case</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="p-3 font-bold text-slate-900">Non-Cryptographic PRNG</td><td class="p-3 text-slate-600">Math.random() (e.g., xorshift128+ in V8)</td><td class="p-3 text-slate-600">Low — small linear state can be solved from consecutive outputs</td><td class="p-3 text-slate-600">Visual animations, confetti spread, procedural game graphics</td></tr>
+<tr><td class="p-3 font-bold text-slate-900">Cryptographic CSPRNG</td><td class="p-3 text-slate-600">window.crypto.getRandomValues() seeded by OS hardware noise</td><td class="p-3 text-slate-600">High — resistant to state recovery and forward/backward guessing</td><td class="p-3 text-slate-600">Giveaways, raffle wheels, Fisher-Yates shuffles, bracket seeding</td></tr>
+<tr><td class="p-3 font-bold text-slate-900">Hardware TRNG</td><td class="p-3 text-slate-600">Physical ring oscillators, thermal noise, photon timing</td><td class="p-3 text-slate-600">Highest — derived directly from non-deterministic physical chaos</td><td class="p-3 text-slate-600">Seeding OS kernel entropy pools and hardware security modules</td></tr></tbody></table></div>
+
+        <h2 id="inside-window-crypto-getrandomvalues-and-hardware-entropy">Inside window.crypto.getRandomValues() and Hardware Entropy</h2>
+
         <p>
-            Unlike <code>Math.random()</code>, a CSPRNG collects unpredictability from the operating system's <strong>entropy pool</strong>. This entropy pool gathers micro-variations from physical hardware:
+            To bring OS-grade unpredictability directly into client-side web apps, the W3C standardized the <a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Web Cryptography API</a>, exposed in browsers through <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Crypto.getRandomValues()</a>. Rather than maintaining a flimsy 128-bit arithmetic loop inside JavaScript memory, getRandomValues() calls down into the host operating system's cryptographic random subsystem (such as CryptGenRandom/BCryptGenRandom on Windows or /dev/urandom and getrandom on Linux/macOS).
         </p>
-        <ul>
-            <li>Minute microsecond timing jitters between keystrokes and pointer coordinates.</li>
-            <li>Thermal fluctuations in CPU voltage regulators.</li>
-            <li>Interrupt timing from hardware network interface cards (NICs) and spinning disk drive controllers.</li>
-        </ul>
+
         <p>
-            This physical chaos is continually hashed through NIST-approved cryptographic primitives (such as SHA-256 or ChaCha20) to produce cryptographically uniform 32-bit unsigned integers:
+            Modern operating systems continuously harvest subtle physical timing entropy—interrupt arrival jitter from network cards and NVMe controllers, pointer and keyboard micro-timings, and hardware CPU entropy instructions such as RDRAND where supported—and mix them through a <a href="https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">cryptographically secure generator</a> aligned with standards such as <a href="https://csrc.nist.gov/pubs/sp/800/90/a/r1/final" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">NIST SP 800-90A DRBGs</a> or ChaCha20-based stream ciphers.
         </p>
+
+        <h3>Mapping 32-Bit Entropy Cleanly Without Modulo Bias</h3>
+
+        <p>
+            A subtle bug sneaks into naive random pickers when developers apply the modulo operator (randomInt % N) directly onto a 32-bit integer. Unless N evenly divides 2^32 (4,294,967,296), the remainder slots 0 through (2^32 mod N) - 1 appear slightly more often than higher remainders—a classic skew known as <strong>modulo bias</strong>.
+        </p>
+
+        <p>
+            Inside our <a href="/tools/picker-wheel" class="text-rose-600 font-bold hover:underline">picker wheel</a> engine, getCryptoRandom() fills an unsigned 32-bit integer buffer and divides by exactly 4294967296 (2^32) to map uniformly onto the half-open interval [0, 1). Because 2^32 provides over four billion discrete steps across [0, 1), scaling into continuous rotational radians [0, 2π) avoids visible remainder clustering while gracefully falling back only in non-browser unit-test contexts:
+        </p>
+
         <pre><code>function getCryptoRandom() {
-    if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
-        const buffer = new Uint32Array(1);
-        window.crypto.getRandomValues(buffer);
-        // Divide by 2^32 to map precisely into [0, 1) interval
-        return buffer[0] / 4294967296;
-    }
-    // Safe graceful fallback for non-browser runtime environments
-    return Math.random();
+  if (typeof window !== 'undefined' &amp;&amp; window.crypto?.getRandomValues) {
+    const buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    // Divide by 2^32 so output spans [0, 1) uniformly
+    return buf[0] / 4294967296;
+  }
+  return Math.random();
 }</code></pre>
 
-        <h2>Validating Statistical Fairness: The Pearson Chi-Square Test</h2>
         <p>
-            How does an engineer prove that a decision wheel is mathematically unbiased? The gold standard in statistical validation is the <strong>Pearson Chi-Square (( chi^2 )) Goodness-of-Fit Test</strong>.
+            The same CSPRNG source powers our <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Fisher-Yates shuffle</a> (cryptoShuffle) whenever you click Shuffle on the Entries panel or seed matchups in Tournament Bracket mode. Every permutation of n entries receives identical 1 / n! selection probability instead of the biased sorting bug caused by naive array.sort(() =&gt; Math.random() - 0.5).
         </p>
+
+        <h3>Rejection Sampling vs. High-Resolution 32-Bit Scaling</h3>
+
         <p>
-            In a perfectly fair wheel with ( k ) slices, each slice has an expected probability:
+            Why does dividing a 32-bit unsigned integer by 2^32 (4,294,967,296) avoid practical skew on a visual wheel whereas naive integer modulo fails? When an app picks a discrete index out of N = 12 slices via rawUint32 % 12, the excess remainder 4,294,967,296 mod 12 = 4 maps 357,913,942 numbers to the first four slots versus 357,913,941 to the remaining eight. On a single 32-bit float divided by 2^32 and mapped onto continuous 2π radians, any boundary rounding sits below one part in four billion—far finer than pixel precision or humanly observable sample counts. For discrete integer draws requiring exact bit-level perfection across huge ranges, cryptographers use rejection sampling: discard any raw value above the largest multiple of N below 2^32 and draw again until the sample lands cleanly inside the divisible window.
         </p>
+
+        <h3>Three Classic Implementation Mistakes in Browser Pickers</h3>
+
+        <ul>
+            <li><strong>Broken comparator sorting:</strong> Writing list.sort(() =&gt; Math.random() - 0.5) violates comparator transitivity inside modern Timsort/MergeSort engines, systematically leaving elements near their starting positions instead of generating uniform permutations.</li>
+            <li><strong>Single-frame timestamp seeding:</strong> Custom PRNG scripts seeded solely with Date.now() can yield identical sequences if two tabs or automated scripts spin inside the same millisecond.</li>
+            <li><strong>Pointer orientation mismatch:</strong> HTML5 Canvas rotates clockwise starting at angle 0 (3 o'clock), whereas visual flappers usually hang at 12 o'clock (3π / 2 radians). Forgetting that 90-degree phase shift—or mishandling negative modulo wraparound—causes the winner modal to announce a neighbor slice instead of the slice resting directly under the needle.</li>
+        </ul>
+
+        <h2 id="mapping-randomness-onto-canvas-physics-and-pointer-geometry">Mapping Randomness Onto Canvas Physics and Pointer Geometry</h2>
+
+        <p>
+            Generating an unbiased floating-point number is only half the engineering puzzle. A visual wheel must look tactile—accelerating smoothly, ticking past perimeter pins with Web Audio synthesis, and slowing down under a 4th-order polynomial deceleration curve—without allowing frame-rate drops or animation timing to alter who wins.
+        </p>
+
+        <p>
+            Our wheel decouples visual easing from outcome randomness completely. Before the first animation frame renders, the engine draws two independent CSPRNG values: one picks how many whole turns occur (between 5 and 10 full revolutions so the spin feels lively), and the second selects an exact target offset inside [0, 2π). Each animation frame evaluates easeOut = 1 - (1 - progress)^4 (or exponent 2.8 in Slow Spin mode) purely to interpolate toward that predetermined angle.
+        </p>
+
+        <p>
+            When progress reaches 1, the engine resolves the winning slice geometrically beneath the top pointer at θ_pointer = 3π / 2 radians (270 degrees, or 12 o'clock on an HTML5 Canvas where 0 radians sits at 3 o'clock):
+        </p>
+
+        <pre><code>const twoPi = 2 * Math.PI;
+const normalized = ((currentRotation % twoPi) + twoPi) % twoPi;
+const pointerAngle = ((1.5 * Math.PI - normalized) + twoPi) % twoPi;
+
+// Each item holds proportional angular bounds [angleStart, angleEnd)
+const winner = items.find(
+  (item) =&gt; pointerAngle &gt;= item.angleStart &amp;&amp; pointerAngle &lt; item.angleEnd
+);</code></pre>
+
+        <p>
+            Notice why checking explicit angular intervals <a href="/how-it-works" class="text-rose-600 font-bold hover:underline">angleStart, angleEnd) beats naive division when weights are active. For standard unweighted entries, each of N items receives identical arc width 2π / N, yielding exact probability P = 1 / N. When weighted multipliers like Alice * 3 are entered, each arc scales strictly proportionally to weight_i / ∑weight, while the pointer check still resolves the exact boundary down to IEEE-754 double precision. You can inspect the complete architecture walkthrough on our [How It Works</a> page.
+        </p>
+
+        <h2 id="verifying-uniformity-with-pearson-s-chi-square-test">Verifying Uniformity With Pearson's Chi-Square (χ²) Test</h2>
+
+        <p>
+            Good code should never ask users to trust fairness blindly—it should verify distribution statistically on every build. In inferential statistics, <a href="https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Pearson's chi-squared test</a> measures whether observed category frequencies match an expected uniform probability model.
+        </p>
+
+        <p>
+            Consider a fair wheel divided into k equal slices spun N times. Under the null hypothesis of perfect uniformity, every slice i expects the exact same win count:
+        </p>
+
         <blockquote>
-            ( E_i = rac{N}{k} ) (where ( N ) is the total number of experimental trials).
+            Expected wins per slice: E_i = N / k. Pearson Chi-Square test statistic: χ² = ∑((O_i - E_i)² / E_i) summed across i = 1 to k, where O_i is the observed win count for slice i.
         </blockquote>
+
         <p>
-            The test statistic is formulated as:
-        </p>
-        <blockquote>
-            ( chi^2 = sum_{i=1}^{k} rac{(O_i - E_i)^2}{E_i} )
-        </blockquote>
-        <p>
-            Where ( O_i ) represents the observed count of wins for slice ( i ). If the resulting ( chi^2 ) value falls below the critical threshold for ( k - 1 ) degrees of freedom at a significance level of ( alpha = 0.001 ), the null hypothesis of uniform distribution cannot be rejected.
-        </p>
-        <p>
-            At Wheel of Names, our automated continuous integration test suite executes a <strong>10,000-spin Pearson Chi-Square test</strong> on every build to guarantee zero deviation from true mathematical uniformity before any code reaches production.
+            In our automated test suite (tests/fairness.test.js) and on the browser-based <a href="/randomness-audit" class="text-rose-600 font-bold hover:underline">Live 10,000-Spin Randomness Audit</a>, the standard audit configures k = 8 slices and N = 10,000 consecutive spins, making E_i = 10,000 / 8 = 1,250 expected wins per slice. With df = k - 1 = 7 degrees of freedom at a strict significance threshold α = 0.001, the critical cut-off value is χ² = 24.322.
         </p>
 
-        <h2>Angular Physics & Pointer Mapping</h2>
         <p>
-            Generating an unbiased float in ( [0, 1) ) is only half the engineering challenge; mapping that number onto a 2D HTML5 canvas wheel with kinetic deceleration requires rigorous geometry.
+            Real random draws naturally fluctuate around 1,250—one slice might land 1,228 times while another lands 1,271 times—so an honest generator typically scores a χ² statistic well below 15. Any persistent bias, faulty modular wraparound, or skewed pointer offset pushes χ² rapidly past 24.322 and trips our automated CI check before code ships.
         </p>
+
+        <pre><code>// Simplified 10,000-spin Chi-Square check matching tests/fairness.test.js
+const expected = trials / sliceCount; // 1250 for 8 slices
+let chiSquare = 0;
+for (let i = 0; i &lt; sliceCount; i++) {
+  const diff = observed[i] - expected;
+  chiSquare += (diff * diff) / expected;
+}
+const passesAudit = chiSquare &lt; 24.322; // df = 7, alpha = 0.001</code></pre>
+
+        <h2 id="evaluating-any-online-picker-wheel-for-real-fairness">Evaluating Any Online Picker Wheel for Real Fairness</h2>
+
         <p>
-            On our canvas, the wheel rotates clockwise under a top pointer positioned at angle ( 	heta_{pointer} = rac{3pi}{2} ) radians (270 degrees). If the wheel terminates at net rotational angle ( Theta ), the winning slice index ( S ) is determined by calculating the normalized modular arc:
+            Whether you are organizing a <a href="/blog/fair-online-giveaways-compliance-guide" class="text-rose-600 font-bold hover:underline">legal online giveaway</a>, assigning a <a href="/blog/secret-santa-rules-and-name-drawing-guide" class="text-rose-600 font-bold hover:underline">Secret Santa circle draw</a>, or letting <a href="/for-teachers" class="text-rose-600 font-bold hover:underline">classroom students</a> test probability theory firsthand, check three engineering hallmarks before trusting any web picker:
         </p>
-        <pre><code>// Arc width allocated per slice
-const sliceAngle = (2 * Math.PI) / totalSlices;
 
-// Normalize wheel angle to [0, 2*PI)
-const normalizedAngle = ((currentAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
-
-// Calculate relative angle directly beneath the top pointer
-const relativePointerAngle = ((1.5 * Math.PI - normalizedAngle) + (2 * Math.PI)) % (2 * Math.PI);
-
-// Precise index mapping
-const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
-
-        <h2>Summary: The Three Pillars of Trustworthy Randomness</h2>
-        <p>
-            Whenever evaluating an online selection utility or decision tool, inspect three technical dimensions:
-        </p>
         <ol>
-            <li><strong>Entropy Source:</strong> Does the platform invoke <code>crypto.getRandomValues()</code> rather than basic <code>Math.random()</code>?</li>
-            <li><strong>Zero-Server Architecture:</strong> Are numbers computed entirely within your local browser runtime, or sent to a remote server where results could be pre-selected or manipulated?</li>
-            <li><strong>Statistical Openness:</strong> Does the codebase feature public unit and statistical regression tests?</li>
+            <li><strong>Client-side Web Crypto execution:</strong> Open browser developer tools or inspect source code to confirm window.crypto.getRandomValues() drives winner selection rather than unseeded Math.random() loops.</li>
+            <li><strong>Local computation without opaque server verdicts:</strong> When spin physics and slice selection run directly inside your browser session, no remote server API can silently override results or log private rosters before returning a winner.</li>
+            <li><strong>Reproducible statistical verification:</strong> Prefer tools that publish live audit tools like our <a href="/randomness-audit" class="text-rose-600 font-bold hover:underline">10,000-spin fairness lab</a> alongside <a href="/tools/yes-no-picker-wheel" class="text-rose-600 font-bold hover:underline">Yes or No</a> and <a href="/tools/picker-wheel" class="text-rose-600 font-bold hover:underline">custom picker wheels</a>, allowing anyone to test empirical uniformity on their own machine.</li>
         </ol>
+
         <p>
-            By adhering strictly to client-side CSPRNG entropy and verified geometric angular mapping, Wheel of Names delivers a transparent, verifiable, and zero-compromise foundation for educators, developers, and organizers worldwide.
+            True fairness is not magic—it is transparent engineering. By combining OS hardware entropy via Web Crypto, bias-free modular angular resolution, and continuous Chi-Square testing, digital decision wheels earn real trust across classrooms, engineering standups, and live broadcasts alike.
         </p>
-    <!-- related:start -->
+        <h2 id="references">References &amp; Further Reading</h2>
+        <ul>
+            <li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">W3C — Web Cryptography API Specification</a> — Official web standard defining the browser Crypto interface and secure random generation.</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">MDN Web Docs — Crypto.getRandomValues()</a> — Developer documentation detailing typed array inputs, OS entropy sourcing, and secure context guarantees.</li>
+            <li><a href="https://v8.dev/blog/math-random" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">V8 Blog — There's Math.random(), and then there's Math.random()</a> — Engineering history of V8's shift from MWC1616 to xorshift128+ and why Math.random() is non-cryptographic.</li>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/90/a/r1/final" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">NIST SP 800-90A Rev. 1 — Deterministic Random Bit Generators</a> — Federal cryptographic guidelines for designing and validating secure pseudo-random generators.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Wikipedia — Pearson's Chi-Squared Test</a> — Mathematical formulation for goodness-of-fit testing against uniform discrete distributions.</li>
+        </ul>
+        <section class="mt-10 pt-8 border-t border-slate-200 not-prose">
+            <h2 class="text-2xl font-black text-slate-900 mb-5">Frequently Asked Questions</h2>
+            <div class="space-y-3">
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>Why does Math.random() fail strict fairness audits for public giveaways?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">JavaScript's Math.random() uses fast linear PRNG algorithms such as xorshift128+ whose relatively small internal state is not designed to resist prediction. While fine for animations, public giveaways benefit from CSPRNG entropy via window.crypto.getRandomValues().</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>Can frame-rate lag or spinning duration change who wins on the wheel?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">No. Our wheel calculates the final rotation target from Web Crypto randomness before animation starts. Frame timing only affects how smoothly the Canvas renders frames toward that exact predetermined angular landing spot.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>What does a Chi-Square result below 24.322 prove in the 10,000-spin test?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">With 8 equal slices (7 degrees of freedom) at significance level α = 0.001, scoring below 24.322 indicates observed slice counts fall comfortably within expected random sampling variance, meaning the test finds no statistically significant bias.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>How do weighted entries stay mathematically proportional?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">When you specify weights like Name * 3, the engine sums all slice weights W and assigns each slice an angular width equal to (weight / W) × 2π radians. A uniform random angle in [0, 2π) therefore hits that slice proportionally to its weight.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>How can I verify the wheel's CSPRNG fairness myself?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">Visit our Live Randomness Audit page at /randomness-audit to execute 1,000 to 25,000 simulated spins directly inside your own browser and inspect the resulting slice distribution and Chi-Square score.</p>
+        </details>
+            </div>
+        </section>
+
+                            <!-- related:start -->
         <h2>Try the Tools Mentioned in This Guide</h2>
         <ul>
             <li><a href="/tools/picker-wheel">Picker Wheel</a>: Spin the picker wheel to make a choice for you.</li>
             <li><a href="/tools/number-picker-wheel">Number Picker Wheel</a>: Spin a random number for raffles, classroom turns and games.</li>
-            <li><a href="/tools/yes-no-picker-wheel">Yes or No Wheel</a>: Spin the yes or no wheel for a quick answer to small decisions.</li>
             <li><a href="/randomness-audit">Live Randomness Audit</a>: Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit...</li>
+            <li><a href="/how-it-works">How It Works</a>: Technical deep-dive into Wheel of Names USA: Web Crypto API CSPRNG random angles, quartic easing curves, Web Audio synthesis,...</li>
         </ul>
         <!-- related:end -->
 
             </article>
 
-    <!-- Post Article CTA -->
-    <div class="mt-12 p-8 bg-blue-50 border border-blue-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
-            <h3 class="text-lg font-black text-slate-900">Experience Cryptographic Random Selection</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">Spin the main wheel backed by high-entropy Web Crypto client-side PRNG.</p>
+    <aside class="mt-10 p-6 sm:p-7 bg-white rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-5 text-left">
+        <img src="/assets/images/author-upendra-yadav.webp" alt="Upendra Yadav" width="72" height="72" loading="lazy" decoding="async" class="w-18 h-18 rounded-2xl object-cover border border-slate-200 shrink-0">
+        <div class="space-y-1.5">
+            <p class="text-xs font-black uppercase tracking-wider text-indigo-600">Written by</p>
+            <h3 class="text-base font-black text-slate-900">Upendra Yadav — Founder &amp; Software Developer</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Upendra Yadav builds <a href="/" class="text-rose-600 font-semibold hover:underline">wheelofnames-usa.com</a>, an open-source, browser-first randomization utility powered by HTML5 Canvas, Web Audio synthesis, and the Web Crypto API. Explore our <a href="/randomness-audit" class="text-indigo-600 font-semibold hover:underline">10,000-spin fairness audit</a> or connect on <a href="https://github.com/Upendra8127" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">GitHub</a>.
+            </p>
         </div>
-        <a href="/#wheel-container" class="px-6 py-3 bg-[#ff2040] hover:bg-[#e61c39] text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex-shrink-0">
-            Spin Main Wheel 🎡
+    </aside>
+
+    <!-- Post Article CTA -->
+    <div class="mt-10 p-8 bg-rose-50 border border-rose-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+            <h3 class="text-lg font-black text-slate-900">Spin the CSPRNG Number Wheel</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Put cryptographic browser randomness to work for raffles, turn orders, and classroom draws.</p>
+        </div>
+        <a href="/tools/number-picker-wheel" class="px-6 py-3 bg-[#ff2040] hover:bg-[#e61c39] text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex-shrink-0">
+            Open Number Wheel
         </a>
     </div>
 </main>
@@ -333,7 +545,6 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
 <footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-16 pb-12 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-indigo-900/40 text-left">
-            <!-- Brand Column -->
             <div class="flex flex-col gap-4">
                 <a href="/" class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2040] to-[#ff6b8b] flex items-center justify-center shadow-[0_0_20px_rgba(255,32,64,0.4)]">
@@ -345,34 +556,28 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
                     </div>
                 </a>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                    The premier free, client-side decision-making platform. High-entropy cryptographic random selection for educators, remote engineering teams, streamers, and organizers.
+                    Free, client-side random selection tools powered by the Web Crypto API. Built for teachers, remote engineering teams, streamers, and everyday group decisions.
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
-                    <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
-                    </div>
+                    <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Web Crypto CSPRNG)</span></div>
+                    <div class="flex items-center gap-2"><span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span></div>
                 </div>
             </div>
 
-            <!-- Guides Column -->
             <div class="flex flex-col gap-3">
                 <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-rose-400">📚</span> <span>Guides & Resources</span>
+                    <span class="text-rose-400">📚</span> <span>Guides &amp; Playbooks</span>
                 </h4>
                 <ul class="space-y-2 text-xs">
                     <li><a href="/blog/classroom-random-selection-guide" class="hover:text-[#ff4365] transition">Classroom Participation Guide</a></li>
                     <li><a href="/blog/prng-vs-csprng-randomness-guide" class="hover:text-[#ff4365] transition">PRNG vs CSPRNG Randomness</a></li>
-                    <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-[#ff4365] transition">Social Media Giveaway Rules</a></li>
-                    <li><a href="/blog/gamification-agile-team-standups" class="hover:text-[#ff4365] transition">Agile Scrum Standup Gamification</a></li>
-                    <li><a href="/blog/psychology-of-decision-fatigue" class="hover:text-[#ff4365] transition">Cognitive Decision Fatigue</a></li>
+                    <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-[#ff4365] transition">Online Giveaway Compliance</a></li>
+                    <li><a href="/for-teachers" class="hover:text-[#ff4365] transition">For Teachers &amp; Schools</a></li>
+                    <li><a href="/for-streamers" class="hover:text-[#ff4365] transition">For Twitch &amp; YouTube Streamers</a></li>
                     <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">Explore All Guides →</a></li>
                 </ul>
             </div>
 
-            <!-- Popular Wheels -->
             <div class="flex flex-col gap-3">
                 <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
                     <span class="text-emerald-400">🎡</span> <span>Popular Wheels</span>
@@ -382,25 +587,27 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
                     <li><a href="/tools/team-picker-wheel" class="hover:text-[#ff4365] transition">Random Team Generator</a></li>
                     <li><a href="/tools/yes-no-picker-wheel" class="hover:text-[#ff4365] transition">Yes or No Decision Wheel</a></li>
                     <li><a href="/tools/number-picker-wheel" class="hover:text-[#ff4365] transition">Random Number Generator</a></li>
-                    <li><a href="/tools/dinner-decider" class="hover:text-[#ff4365] transition">Dinner & Takeout Decider</a></li>
+                    <li><a href="/tools/dinner-decider" class="hover:text-[#ff4365] transition">Dinner &amp; Takeout Decider</a></li>
                     <li><a href="/tools/picker-wheel" class="hover:text-[#ff4365] transition">Universal Picker Wheel</a></li>
                     <li><a href="/tools" class="hover:text-[#ff4365] transition text-indigo-300 font-bold">Browse All 35 Wheels →</a></li>
                 </ul>
             </div>
 
-            <!-- Transparency & Company -->
             <div class="flex flex-col gap-3">
                 <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-blue-400">🛡️</span> <span>Company & Trust</span>
+                    <span class="text-blue-400">🛡️</span> <span>Company &amp; Trust</span>
                 </h4>
                 <ul class="space-y-2 text-xs">
-                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
-                    <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
-                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
+                    <li><a href="/how-it-works" class="hover:text-[#ff4365] transition">How It Works &amp; Architecture</a></li>
+                    <li><a href="/randomness-audit" class="hover:text-[#ff4365] transition text-emerald-400 font-bold">Live 10,000-Spin Fairness Audit</a></li>
+                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Upendra Yadav</a></li>
+                    <li><a href="/embed-guide" class="hover:text-[#ff4365] transition">Embed Wheel Tutorial</a></li>
+                    <li><a href="/changelog" class="hover:text-[#ff4365] transition">Changelog</a></li>
+                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
-                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms &amp; Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
-                    <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                 </ul>
             </div>
         </div>
@@ -412,7 +619,7 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span> System Operational
                 </span>
                 <span class="hidden sm:inline text-slate-600">•</span>
-                <span>Cryptographic PRNG Enabled</span>
+                <span>Cryptographic CSPRNG Enabled</span>
                 <span class="hidden sm:inline text-slate-600">•</span>
                 <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:text-indigo-300 transition font-bold">Back to Top ↑</a>
             </div>
@@ -420,14 +627,6 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
     </div>
 </footer>
 
-<script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    }
-</script>
+<script defer src="/assets/js/site-shell.bundle.min.js?v=790c03d7"></script>
 </body>
 </html>

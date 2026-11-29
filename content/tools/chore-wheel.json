@@ -1,0 +1,96 @@
+{
+  "title": "Random Chore Wheel – Fair Chore Picker for Families",
+  "description": "Spin the chore wheel to assign household tasks fairly to kids, roommates and family members. Edit the task list and remove chores as they get done.",
+  "blocks": [
+    {
+      "p": "Sharing a home rarely breaks down over grand disagreements; it frays over an overflowing kitchen sink at nine in the evening. Most conflicts around housework stem less from laziness than from the exhausting mental load of tracking who did what yesterday and nagging others to step in. Turning chore distribution over to a neutral spinning dial replaces recurring reminders with one shared moment of chance. By default, the wheel loads eight everyday tasks—**Wash Dishes**, **Take Out Trash**, **Vacuum Living Room**, **Wipe Counters**, **Mop Kitchen Floor**, **Clean Bathroom**, **Fold Laundry**, and **Water Houseplants**—ready for immediate family or roommate sessions."
+    },
+    {
+      "h2": "Why static fridge chore charts lose steam within weeks"
+    },
+    {
+      "p": "Printed magnetic grid charts look tidy on Sunday evening and collect dust by the following Wednesday. Fixed schedules crack the moment someone works late, catches a cold, or stays out of town, and doing the identical scrub routine every Tuesday breeds quiet resentment. A browser spinner sidesteps both pitfalls: assignments adapt instantly to whoever is actually home that evening, and shifting authority from a parent or neat-freak roommate to an impartial `crypto.getRandomValues` spin eliminates interpersonal pushback. Economists and mathematicians even study **chore division** as a formal fair-allocation problem—dividing undesirable obligations transparently—and gamifying the draw gives routine upkeep real momentum."
+    },
+    {
+      "h2": "Three practical ways to run chores on the wheel"
+    },
+    {
+      "ol": [
+        "**Task roulette for Saturday power hours.** Keep the eight starter household tasks (or paste your apartment's own weekly checklist), gather everyone in the kitchen, and have each person spin once to claim their twenty-minute mission. Click **Remove Winner** after every turn so no two people draw the exact same room and the **Results** tab serves as your live completion checklist.",
+        "**Name-based daily duty draws.** Replace the tasks with household members' names when a single daily job—clearing dinner dishes, walking the dog at night, or taking recycling to the curb—needs one volunteer. Remove each drawn name for the rest of the week so everyone carries equal turns before resetting on Sunday.",
+        "**Simultaneous pairing in Multi-Wheel mode.** Click **Multi-Wheel** above the dial to place household names on Wheel 1 and chores on Wheel 2. One spin announces both who is working and which task they drew, making evening resets wrap up twice as fast."
+      ]
+    },
+    {
+      "h2": "Balancing heavy work against five-minute resets"
+    },
+    {
+      "p": "Nobody enjoys seeing one roommate pull **Water Houseplants** while another draws **Clean Bathroom** three Saturdays running. Keep luck fair without turning small tasks into big headaches by grouping chores into comparable effort tiers:"
+    },
+    {
+      "ul": [
+        "**Tiered heavy vs light spins.** Run a separate quick spin for thirty-minute jobs (`Mop Kitchen Floor`, `Clean Bathroom`, `Vacuum Living Room`) before spinning quick ten-minute jobs (`Wipe Counters`, `Take Out Trash`, `Water Houseplants`). Each person spins once on each tier so total effort stays balanced.",
+        "**Age-tailored lists for children.** Younger kids ages four to six thrive on concrete, visible wins like sorting matching socks, putting picture books back on shelves, or wiping low dining chairs. Tweens and teenagers can handle loading dishwashers, sweeping entryways, stripping bedsheets, and folding laundry loads.",
+        "**Adding a single breather slice.** Drop one `Wildcard: Skip or Trade` entry onto an eight-item Saturday list to inject playful suspense—if someone lands on **Clean Bathroom** right after narrowly passing the skip wedge, everyone laughs instead of groaning."
+      ]
+    },
+    {
+      "h2": "Keeping roommate apartments peaceful without passive-aggressive notes"
+    },
+    {
+      "p": "Sticky notes taped over unwashed skillets rank among the fastest ways to sour a shared lease. Instead, schedule a ten-minute Sunday evening reset while dinner cooks: review the shared Entries list, display the wheel on a living-room screen in **Fullscreen** mode, turn on the **Voice Announcer** or **8-Bit Arcade** sound effects, and spin out the week's responsibilities. Click **Share Wheel** to save a direct URL for your apartment group chat so anyone can pull up the exact household list midweek."
+    },
+    {
+      "p": "For households tackling seasonal deep cleans or garage clear-outs, set **Spin Duration** to three seconds, pair a twenty-minute timer with **Remove Winner**, and agree on a shared reward once the **Results** tab hits zero remaining items—such as picking Friday's takeout without debating."
+    },
+    {
+      "p": "Remember to tailor frequency realistically as seasons shift: add `Rake Fallen Leaves` or `Sweep Patio` during autumn weekends, swap in `Check Smoke Detector Batteries` and `Wipe Fridge Shelves` once a month, and click **Shuffle** before spinning so tasks never settle into a predictable visual pattern on the canvas."
+    },
+    {
+      "p": "For households dividing bigger weekend projects, try the [team picker wheel](/tools/team-picker-wheel) to split into two-person cleanup squads, pair chore sprints with fast bodyweight intervals on the [workout roulette wheel](/tools/workout-roulette), choose dinner once the kitchen is spotless using the [dinner decider](/tools/dinner-decider), or settle miscellaneous household ties on the general [picker wheel](/tools/picker-wheel)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Chore division",
+      "url": "https://en.wikipedia.org/wiki/Chore_division",
+      "note": "Fair-division principles for distributing undesirable shared obligations transparently"
+    },
+    {
+      "label": "Wikipedia: Division of labour",
+      "url": "https://en.wikipedia.org/wiki/Division_of_labour",
+      "note": "How rotating or specialized task sharing improves household efficiency and fairness"
+    },
+    {
+      "label": "Wikipedia: Gamification",
+      "url": "https://en.wikipedia.org/wiki/Gamification",
+      "note": "Using game-like suspense, feedback loops, and micro-rewards to sustain everyday habits"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which household tasks come preloaded on the chore wheel?",
+      "a": "The starter list loads eight common chores: Wash Dishes, Take Out Trash, Vacuum Living Room, Wipe Counters, Mop Kitchen Floor, Clean Bathroom, Fold Laundry, and Water Houseplants. Edit or replace any item directly in the Entries panel."
+    },
+    {
+      "q": "How do I prevent one person from getting all the hardest chores?",
+      "a": "Separate chores by effort level—run one spin cycle for longer tasks like mopping and bathroom cleaning, then a second spin cycle for quick five-minute jobs like wiping counters and watering plants."
+    },
+    {
+      "q": "Can we assign both a person and a chore in a single click?",
+      "a": "Yes. Switch to Multi-Wheel mode above the canvas, enter family or roommate names on Wheel 1 and chores on Wheel 2, and spin both dials together."
+    },
+    {
+      "q": "How does the Remove Winner button help during family cleanups?",
+      "a": "Once a task or family member is drawn, clicking Remove Winner takes that entry off the wheel immediately so chores are never assigned twice and everyone sees remaining jobs shrink."
+    },
+    {
+      "q": "What is the best way to save our household's custom chore list?",
+      "a": "Click Share Wheel under the Entries textarea to copy a link encoded with your custom task list, then pin or bookmark that URL in your family or roommate chat."
+    },
+    {
+      "q": "Can we keep track of who completed chores during the week?",
+      "a": "Yes. Every spin result is recorded chronologically inside the Results tab during your browser session, making it easy to screenshot or read off assigned tasks."
+    }
+  ]
+}

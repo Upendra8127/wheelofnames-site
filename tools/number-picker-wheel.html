@@ -1,24 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <title>Number Picker Wheel – Random Number Generator Spinner</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/number-picker-wheel">
@@ -30,112 +18,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -149,18 +31,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Number Picker Wheel – Random Number Generator Spinner">
     <meta property="og:description" content="Spin a random number for raffles, classroom turns and games. Starts at 1 to 20; edit the list for any range, or use multi-wheel to build bigger numbers.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/number-picker-wheel">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/number-picker-wheel_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/number-picker-wheel-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Number Picker Wheel – Random Number Generator Spinner">
     <meta name="twitter:description" content="Spin a random number for raffles, classroom turns and games. Starts at 1 to 20; edit the list for any range, or use multi-wheel to build bigger numbers.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/number-picker-wheel_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/number-picker-wheel-og.jpg">
 
     <!-- Schema.org JSON-LD for Number Picker Wheel -->
     <script type="application/ld+json">
@@ -242,42 +124,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "What numbers are on the wheel by default?",
+              "name": "What numbers are loaded on the wheel initially?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The numbers 1 to 20, one slice each. Edit the list to use any set of numbers you like, including skipped values and tickets that start at 101."
+                "text": "The wheel begins with integers 1 through 20, giving each number an equal 5 percent slice. You can replace the box with any custom list, skipped ranges, or ticket numbers starting at 101."
               }
             },
             {
               "@type": "Question",
-              "name": "How do I pick a random number from 1 to 100?",
+              "name": "How do I spin a random number from 1 to 100 without tiny unreadable slices?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use two wheels in multi-wheel mode, one for tens (0 to 9) and one for ones (0 to 9), and read them together. Treat 00 as 100 and every number from 1 to 100 has an equal chance."
+                "text": "Click Multi-Wheel mode above the wheel canvas, load two separate 0 through 9 wheels, and read the winning digits left to right—treating 00 as 100 so every integer from 1 to 100 holds an exact 1-in-100 chance."
               }
             },
             {
               "@type": "Question",
-              "name": "Can the same number come up twice?",
+              "name": "Why shouldn't I use a 1–12 wheel for two-dice board games?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Each spin is independent, so repeats are possible and perfectly normal. To prevent repeats, remove the winning number after each spin."
+                "text": "A 1–12 wheel gives every total equal odds and includes 1, whereas real two-dice rolls peak sharply at 7 (six times likelier than 2 or 12). Use Multi-Wheel with two 1–6 wheels and add their totals instead."
               }
             },
             {
               "@type": "Question",
-              "name": "Is it safe to use for a raffle?",
+              "name": "How do I keep a raffle ticket number from winning twice?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It is fine for informal draws such as classroom prizes and club raffles. Screen-recording the spin makes the draw easy to show afterwards. For regulated or high-value lotteries, follow the legal requirements for your location instead of relying on a web tool."
+                "text": "Click Remove inside the winner modal after drawing each prize. The eliminated ticket drops off the wheel immediately while remaining numbers preserve equal probability."
               }
             },
             {
               "@type": "Question",
-              "name": "Does the wheel favour any number?",
+              "name": "Why did the same number land twice in four spins?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. All slices are the same size and the result is drawn with the browser's secure random generator, so each number has the same chance on every spin."
+                "text": "Independent cryptographic spins have zero memory of prior results. Over twenty numbers, seeing a repeat within five spins happens roughly forty percent of the time—an ordinary mathematical signature of true randomness."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use this number spinner for paid raffles or charitable lotteries?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is designed for informal classroom draws, party games, and free promotional giveaways. Paid ticket raffles frequently require permits, bonded equipment, or charitable registration under local law, so verify jurisdiction rules first."
               }
             }
           ]
@@ -285,20 +175,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -344,219 +229,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -624,43 +297,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1066,22 +703,30 @@
             </div>
 
             <div class="prose max-w-none">
-    <p>A number wheel is the simplest random tool there is, and one of the most useful. It opens with the numbers 1 to 20, one slice each, so every number has the same 1-in-20 chance. Change the list to any range or any set of numbers, such as raffle tickets 101 to 160 or only the odd numbers up to 15.</p>
-    <h2>Raffles, classrooms and games</h2>
+    <p>Whenever a group needs a random number—whether calling on seat twelve in a lecture hall, pulling door-prize ticket 147, or settling a White Elephant gift order—a silent text box leaves bystanders wondering whether someone clicked twice until a friendly number appeared. A visual spinner solves that social friction. This number picker wheel opens with the integers <strong>1 through 20</strong> as twenty identical slices, giving every value an exact <strong>5 percent (1-in-20)</strong> probability on every turn while remaining open to any custom range you paste.</p>
+    <h2>Why Single Wheels Work Best Up to 30—and Multi-Wheel Handles 100 to 9,999</h2>
+    <p>Putting twenty or thirty numbers onto one circle keeps every digit sharp across phones and classroom projectors. Cramming 100 or 500 tiny slivers onto a single wheel, however, squeezes text into unreadable hairlines. That is precisely what <strong>Multi-Wheel Mode</strong> solves. Click <strong>Multi-Wheel</strong> above the canvas, configure two synchronized wheels holding digits <strong>0 through 9</strong>, and spin both simultaneously to read a two-digit number from <strong>00 to 99</strong> left to right. Add a third <strong>0–9</strong> wheel for <strong>000 to 999</strong>, or four wheels for <strong>0000 to 9999</strong>.</p>
+    <p>Because every digit wheel draws independently at an exact 1-in-10 rate, every two-digit result holds a clean <strong>1-in-100 (1 percent)</strong> chance and every three-digit outcome holds a <strong>1-in-1,000 (0.1 percent)</strong> chance. Need <strong>1 through 100</strong> instead of <strong>00 through 99</strong>? Simply designate <strong>00</strong> as <strong>100</strong> ahead of the spin. Need a bounded range like <strong>1 to 75</strong> for Bingo or a <strong>1 to 64</strong> bracket? Spin two 0–9 wheels (or a <strong>0–7</strong> tens wheel paired with <strong>0–9</strong> ones) and treat any number outside <strong>1–75</strong> as a clean re-spin—a classic statistical technique called <strong>rejection sampling</strong> that keeps every valid integer strictly uniform.</p>
+    <h2>Why a 1–12 Wheel Never Matches Rolling Two Six-Sided Dice</h2>
+    <p>Board gamers often replace missing dice with a number wheel, yet a subtle probability trap catches casual hosts: putting <strong>1 through 12</strong> (or <strong>2 through 12</strong>) on one wheel gives every sum identical flat odds, whereas rolling two six-sided dice (<strong>2d6</strong>) produces a peaked triangular distribution. With two real dice, there are thirty-six ordered pairs: <strong>7</strong> appears in <strong>6 out of 36 rolls (16.67 percent)</strong>, whereas <strong>2</strong> and <strong>12</strong> appear in only <strong>1 out of 36 rolls (2.78 percent)</strong>, and <strong>1</strong> is impossible. In Settlers of Catan or Monopoly, a flat 2–12 wheel destroys resource balance. Instead, switch to <strong>Multi-Wheel</strong> mode with two separate <strong>1 through 6</strong> wheels and sum the two numbers—preserving genuine 2d6 probabilities.</p>
+    <h2>Practical Uses for Classrooms, Raffles, and Math Drills</h2>
     <ul>
-        <li><strong>Raffle and door-prize draws.</strong> Enter the ticket numbers that were actually sold and spin. Remove each winning number as it is drawn so a ticket can only win once, and keep the results tab open to read the order back to the room.</li>
-        <li><strong>Calling on students.</strong> Number the class list and spin to pick who answers. Students stay attentive longer when any number might come up next.</li>
-        <li><strong>Board and party games.</strong> A wheel of 1 to 6 replaces a lost die. A wheel of 1 to 12 is not the same as two dice, though: with two dice a total of 7 comes up six times as often as a total of 2, while on the wheel every number is equally likely. For a faithful two-dice roll, use two six-number wheels and add the results.</li>
-        <li><strong>Choosing an order.</strong> Spin a number for each player to decide who goes first, second and third, removing each result so nobody shares a turn.</li>
-        <li><strong>Maths practice.</strong> Spin two or three numbers and ask students to add them, multiply them or find the largest factor.</li>
+        <li><strong>Door-prize and club raffles:</strong> Enter strictly the ticket numbers actually sold (for example <strong>101 through 165</strong>), click <strong>Remove</strong> after each winner so one stub never wins twice, and keep the <strong>Results</strong> tab open for public audit.</li>
+        <li><strong>White Elephant gift exchange order:</strong> Load numbers <strong>1 through N</strong> matching the guest count, spin once per attendee, and lock the turn sequence—our <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline font-medium">White Elephant gift exchange rules</a> explain steal caps and turn fairness.</li>
+        <li><strong>Zero-bias student cold-calling:</strong> Map your gradebook row numbers onto the wheel so students prepare answers whenever any number might surface next.</li>
+        <li><strong>Mental-math and probability labs:</strong> Spin two wheels simultaneously and ask students to compute products, greatest common divisors, or fractions—or test empirical convergence against expected frequencies using our <a href="/randomness-audit" class="text-indigo-600 hover:underline font-medium">live 10,000-spin randomness audit</a>.</li>
     </ul>
-    <h2>Getting numbers beyond twenty</h2>
-    <p>A wheel with a hundred slices is hard to read, and one with a thousand is hopeless. The multi-wheel mode solves this by spinning two to four wheels together. Set up three wheels of 0 to 9 and read them left to right as hundreds, tens and ones to get any number from 000 to 999. Each digit is chosen independently with equal odds, so every three-digit number has the same 1-in-1,000 chance.</p>
-    <p>As a rule of thumb, a single wheel works well up to about thirty slices. Past that, the digit method gives you the same fairness with labels you can actually read.</p>
-    <h2>A note on randomness and luck</h2>
-    <p>Random numbers have no memory. If 7 came up on the last spin it is neither more nor less likely on the next one, which is exactly what the gambler's fallacy gets wrong. The wheel takes its stopping angle from the browser's cryptographically secure generator (crypto.getRandomValues), the same class of generator used to create security keys, so the streaks you notice are ordinary chance.</p>
-    <p>One boundary is worth stating. This is a convenient tool for friendly draws, not a certified lottery system. If your raffle is regulated, for instance because tickets are sold for money, check the rules that apply to you before relying on any online wheel. Our <a href="/blog/fair-online-giveaways-compliance-guide" class="text-indigo-600 hover:underline">giveaway compliance guide</a> covers the basics, and our <a href="/blog/prng-vs-csprng-randomness-guide" class="text-indigo-600 hover:underline">PRNG versus CSPRNG guide</a> explains what makes a generator trustworthy.</p>
-    <p>For binary choices there is a <a href="/tools/yes-no-picker-wheel" class="text-indigo-600 hover:underline">yes or no wheel</a>, and for splitting a group the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline">team picker wheel</a> does the job.</p>
+    <h2>Independent Spins, Cryptographic Entropy, and Legal Boundaries</h2>
+    <p>Human intuition chronically expects random numbers to balance themselves out in the short run—a cognitive trap known as the <a href="https://en.wikipedia.org/wiki/Gambler%27s_fallacy" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">gambler's fallacy</a>. If <strong>7</strong> lands twice in three spins, <strong>7</strong> still carries the exact same 1-in-20 probability on spin four because earlier outcomes have zero memory. Rather than relying on simple time-seeded pseudo-random formulas, this wheel draws stopping angles from the browser's <a href="https://developer.mozilla.org/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Crypto.getRandomValues</a> interface, aligned with modern deterministic random bit standards described in <a href="https://csrc.nist.gov/publications/detail/sp/800-90a/rev-1/final" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">NIST SP 800-90A</a>.</p>
+    <p>One formatting safeguard for numeric lists: enter plain numbers like <strong>42</strong> or <strong>Ticket 108</strong> cleanly, and avoid trailing weight markers such as <strong>10 * 2</strong> or <strong>10: 2</strong> unless you intentionally want number 10 to occupy twice the slice area. Finally, remember that while a recorded browser spin serves classrooms, parties, and free giveaways well, paid cash raffles and regulated gaming fall under state and charitable gaming laws—review our <a href="/blog/fair-online-giveaways-compliance-guide" class="text-indigo-600 hover:underline font-medium">fair online giveaways compliance guide</a> before charging for tickets.</p>
+    <h2>Related Numeric, Fairness &amp; Decision Tools</h2>
+    <p>Verify empirical slice distribution yourself on the <a href="/randomness-audit" class="text-indigo-600 hover:underline font-medium">live randomness audit</a>, switch to binary coin-style calls on the <a href="/tools/yes-no-picker-wheel" class="text-indigo-600 hover:underline font-medium">yes or no wheel</a>, form balanced groups on the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline font-medium">team picker wheel</a>, run live chat draws on the <a href="/tools/streamer-giveaways" class="text-indigo-600 hover:underline font-medium">streamer giveaways wheel</a>, or dive deeper into entropy math in our <a href="/blog/prng-vs-csprng-randomness-guide" class="text-indigo-600 hover:underline font-medium">PRNG versus CSPRNG guide</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://developer.mozilla.org/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">MDN Web Docs: Crypto.getRandomValues()</a> — Web Cryptography API specification providing cryptographically strong random values directly inside modern browsers.</li>
+        <li><a href="https://csrc.nist.gov/publications/detail/sp/800-90a/rev-1/final" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">NIST SP 800-90A Rev. 1</a> — National Institute of Standards and Technology specification for cryptographic deterministic random bit generation.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Gambler%27s_fallacy" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Gambler's Fallacy</a> — Overview of why independent random trials have no memory and why streaks naturally occur.</li>
+    </ul>
 </div>
 
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1146,47 +791,56 @@
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>What numbers are on the wheel by default?</span>
+                            <span>What numbers are loaded on the wheel initially?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            The numbers 1 to 20, one slice each. Edit the list to use any set of numbers you like, including skipped values and tickets that start at 101.
+                            The wheel begins with integers 1 through 20, giving each number an equal 5 percent slice. You can replace the box with any custom list, skipped ranges, or ticket numbers starting at 101.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How do I pick a random number from 1 to 100?</span>
+                            <span>How do I spin a random number from 1 to 100 without tiny unreadable slices?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Use two wheels in multi-wheel mode, one for tens (0 to 9) and one for ones (0 to 9), and read them together. Treat 00 as 100 and every number from 1 to 100 has an equal chance.
+                            Click Multi-Wheel mode above the wheel canvas, load two separate 0 through 9 wheels, and read the winning digits left to right—treating 00 as 100 so every integer from 1 to 100 holds an exact 1-in-100 chance.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can the same number come up twice?</span>
+                            <span>Why shouldn't I use a 1–12 wheel for two-dice board games?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes. Each spin is independent, so repeats are possible and perfectly normal. To prevent repeats, remove the winning number after each spin.
+                            A 1–12 wheel gives every total equal odds and includes 1, whereas real two-dice rolls peak sharply at 7 (six times likelier than 2 or 12). Use Multi-Wheel with two 1–6 wheels and add their totals instead.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Is it safe to use for a raffle?</span>
+                            <span>How do I keep a raffle ticket number from winning twice?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            It is fine for informal draws such as classroom prizes and club raffles. Screen-recording the spin makes the draw easy to show afterwards. For regulated or high-value lotteries, follow the legal requirements for your location instead of relying on a web tool.
+                            Click Remove inside the winner modal after drawing each prize. The eliminated ticket drops off the wheel immediately while remaining numbers preserve equal probability.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Does the wheel favour any number?</span>
+                            <span>Why did the same number land twice in four spins?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            No. All slices are the same size and the result is drawn with the browser's secure random generator, so each number has the same chance on every spin.
+                            Independent cryptographic spins have zero memory of prior results. Over twenty numbers, seeing a repeat within five spins happens roughly forty percent of the time—an ordinary mathematical signature of true randomness.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can I use this number spinner for paid raffles or charitable lotteries?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            It is designed for informal classroom draws, party games, and free promotional giveaways. Paid ticket raffles frequently require permits, bonded equipment, or charitable registration under local law, so verify jurisdiction rules first.
                         </div>
                     </div>
                 </div>
@@ -1213,7 +867,7 @@
                         <span class="block text-sm text-slate-600 mt-1">Spin the yes or no wheel for a quick answer to small decisions.</span>
                     </a>
                 </div>
-                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline">White Elephant Gift Exchange: Rules, Steals and How to Play</a> &middot; <a href="/blog/prng-vs-csprng-randomness-guide" class="text-indigo-600 hover:underline">PRNG vs CSPRNG: How Digital Randomness Stays Fair</a> &middot; <a href="/blog/fair-online-giveaways-compliance-guide" class="text-indigo-600 hover:underline">How to Run a Fair and Legal Online Giveaway</a></p>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/prng-vs-csprng-randomness-guide" class="text-indigo-600 hover:underline">PRNG vs CSPRNG: How Digital Wheel Randomness Stays Fair</a> &middot; <a href="/blog/why-csprng-matters-for-fair-wheels" class="text-indigo-600 hover:underline">Why CSPRNG Matters for Fair Picker Wheels (Deep Dive)</a> &middot; <a href="/blog/white-elephant-gift-exchange-rules" class="text-indigo-600 hover:underline">White Elephant Gift Exchange: Rules, Steals, and Turn Order</a></p>
             </div>
             <!-- related:end -->
 
@@ -1354,6 +1008,7 @@
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1638,5 +1293,5 @@
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

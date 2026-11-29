@@ -116,8 +116,17 @@ class TournamentBracket {
             return;
         }
 
-        // Shuffle participants for fair seeding
-        const shuffled = [...names].sort(() => Math.random() - 0.5);
+        // Shuffle participants for fair seeding using CSPRNG Fisher-Yates
+        const shuffled = [...names];
+        if (typeof window !== 'undefined' && typeof window.cryptoShuffle === 'function') {
+            window.cryptoShuffle(shuffled);
+        } else {
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const r = (typeof window !== 'undefined' && window.getCryptoRandom) ? window.getCryptoRandom() : Math.random();
+                const j = Math.floor(r * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+        }
         
         this.matches = [];
         for (let i = 0; i < shuffled.length; i += 2) {
@@ -225,21 +234,22 @@ class TournamentBracket {
                 ? 'font-bold text-emerald-600' 
                 : (isResolved ? 'text-slate-400 line-through' : 'font-semibold text-slate-800');
             
+            const esc = (typeof window !== 'undefined' && window.escapeHtml) ? window.escapeHtml : (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
             el.innerHTML = `
                 <div class="flex items-center gap-3 w-full sm:w-auto mb-2 sm:mb-0">
                     <span class="w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 font-mono text-xs font-bold flex items-center justify-center border border-indigo-200">
                         #${match.id}
                     </span>
                     <div class="flex items-center gap-2 text-sm flex-grow">
-                        <span class="${p1Class} truncate max-w-[120px] sm:max-w-[160px]">${match.p1}</span>
+                        <span class="${p1Class} truncate max-w-[120px] sm:max-w-[160px]">${esc(match.p1)}</span>
                         <span class="text-xs font-black text-slate-400 px-1">VS</span>
-                        <span class="${p2Class} truncate max-w-[120px] sm:max-w-[160px]">${match.p2}</span>
+                        <span class="${p2Class} truncate max-w-[120px] sm:max-w-[160px]">${esc(match.p2)}</span>
                     </div>
                 </div>
                 <div class="w-full sm:w-auto flex justify-end">
                     ${isResolved 
                         ? `<span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
-                            🏆 ${match.winner} (Winner)
+                            🏆 ${esc(match.winner)} (Winner)
                            </span>` 
                         : `<button class="spin-match-btn w-full sm:w-auto text-xs font-bold bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white px-4 py-2 rounded-lg shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <span>🎡</span> <span>Spin Match</span>
@@ -286,13 +296,14 @@ class TournamentBracket {
             const championName = this.matches[0].winner;
             const crown = document.createElement('div');
             crown.className = 'mt-4 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-50 border-2 border-amber-300 text-center shadow-lg';
+            const esc = (typeof window !== 'undefined' && window.escapeHtml) ? window.escapeHtml : (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
             crown.innerHTML = `
                 <div class="text-5xl mb-2 animate-bounce">👑</div>
                 <div class="text-xs font-black uppercase tracking-widest text-amber-800">
                     Grand Tournament Champion
                 </div>
                 <h3 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1 mb-2">
-                    ${championName}
+                    ${esc(championName)}
                 </h3>
                 <p class="text-xs text-slate-600 max-w-sm mx-auto mb-5">
                     Defeated all challengers through every tournament bracket elimination round!

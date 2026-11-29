@@ -3,62 +3,110 @@
   "description": "Spin a random MLB team for franchise-mode runs, fantasy drafts, ballpark road trips and pick'em pools. Starts with 12 teams; add all 30 in seconds.",
   "blocks": [
     {
-      "p": "Baseball is a game of patient decisions, and plenty of them are about which team. A new fan needs a club to follow, a video-game player wants a franchise with a story to tell, and an office pool needs a fair way to hand out teams. The wheel starts with twelve well-known clubs, including the Yankees, Dodgers and Red Sox, and gives each an equal slice."
+      "p": "Every baseball season brings moments where fans want chance rather than sentiment to call the shot. Video-game managers want an unfamiliar rebuilding franchise instead of defaulting to big-payroll juggernauts, fantasy commissioners need an indisputable draft order, and travelers chasing all thirty stadiums want a fun rule for picking next summer's road trip. This MLB team wheel launches with twelve storied clubs—**NY Yankees**, **LA Dodgers**, **Boston Red Sox**, **Chicago Cubs**, **Atlanta Braves**, **Houston Astros**, **SF Giants**, **St. Louis Cardinals**, **Philadelphia Phillies**, **San Diego Padres**, **Texas Rangers**, and **Baltimore Orioles**—each occupying an equal slice."
     },
     {
-      "h2": "Good uses for a baseball team wheel"
+      "h2": "Loading All 30 Major League Clubs Without Cluttered Text"
     },
     {
-      "ul": [
-        "**Franchise-mode challenges.** Spin a team in a baseball video game and play it through a full run, including the awkward rebuilding years. A random start is a good way to learn how a bullpen or a farm system really works.",
-        "**Ballpark road trips.** Fans who set out to see every major-league park can spin to choose the next one, then plan the trip around that team's home schedule.",
-        "**Fantasy drafts and pools.** Put managers' names on the wheel to settle draft order, or assign each person a team for a season-long contest based on wins.",
-        "**Following a new team.** Children and newcomers can adopt whichever team comes up and learn it through the long schedule. A season is lengthy enough to build a real attachment.",
-        "**Classroom maths.** Assign teams for a baseball statistics unit, where students track a club's wins, losses and batting averages."
-      ]
+      "p": "Across the full [Major League Baseball](https://en.wikipedia.org/wiki/Major_League_Baseball) landscape, **30 franchises** split evenly into two circuits—15 in the **American League (AL)** and 15 in the **National League (NL)**—further organized into six five-team geographic divisions (East, Central, and West in each league). Clubs grind through a **162-game regular season** before twelve qualifiers (six per league: three division champions plus three wild cards) enter the expanded [MLB Postseason bracket](https://www.mlb.com/postseason) adopted ahead of the 2022 campaign."
     },
     {
-      "h2": "Putting the whole league on the wheel"
+      "p": "Pasting all thirty club names into the **Entries** panel works smoothly on desktop displays, though thirty narrow wedges shrink text on compact smartphones. Two practical formatting habits keep every slice crisp: use concise club nicknames (such as **Guardians**, **Mariners**, **Diamondbacks**, **Brewers**) instead of full city-plus-mascot strings, or spin **one 15-team league** at a time. You can even set up **Multi-Wheel** mode with Wheel 1 selecting **American League** vs. **National League** (or East, Central, West) while Wheel 2 holds your five divisional contenders."
     },
     {
-      "p": "Major League Baseball has 30 clubs in two leagues, the American and the National, each divided into East, Central and West divisions of five teams. A full season runs 162 games per team, and since 2022 twelve clubs reach the postseason, six from each league. To spin the entire league, paste all 30 names one per line. For a cleaner display, load one league (15 teams) or one division (5 teams) at a time."
+      "h2": "Baseball Games, Video Rebuilds, and Season Pools"
     },
     {
-      "h2": "Playing fair"
+      "h3": "MLB The Show and OOTP Franchise Rebuilds"
     },
     {
-      "p": "Slices are equal and the winner comes from the browser's cryptographically secure random generator, so a team that has just come up is exactly as likely as any other to come up again. Take the winner off the list when you want to hand out one team per person. This is an independent fan tool with no affiliation to Major League Baseball or any club."
+      "p": "Picking the Yankees or Dodgers every save gets repetitive before May. Load all thirty clubs—or strictly the bottom twelve clubs from last year's [official MLB standings](https://www.mlb.com/standings)—and let one spin lock in your multi-year franchise file. Steering a small-market club through service-time decisions, Rule 5 roster crunches, and bullpen reclamation projects builds far sharper general-manager instincts than signing every top free agent."
     },
     {
-      "h2": "A simple season-long game for friends"
+      "h3": "Transparent Fantasy Baseball Draft Orders"
     },
     {
-      "p": "Spin in the spring so that every person owns a different club, then keep score from the published standings: one point for each win on a fixed date every month, plus a bonus if your team reaches the postseason. To keep interest alive around midseason, give each player a single re-spin they can use on a team that is out of contention, with the new team scoring from that day onward. The whole game needs nothing more than the wheel and a shared spreadsheet."
+      "p": "In head-to-head and rotisserie leagues, draft slot debates can sour Opening Day before the first pitch. Replace the default teams with your league managers' names, click **Shuffle**, and spin once per slot from pick twelve upward or pick one downward, clicking **Remove** after each reveal so nobody lands twice. Export the PNG **Certificate** for pick one and paste the **Results** tab log into your league chat so absent managers have clean verification."
     },
     {
-      "p": "Related wheels include the [NFL team wheel](/tools/nfl-picker-wheel), the [NBA team wheel](/tools/nba-picker-wheel) and the [fantasy draft wheel](/tools/fantasy-draft) for draft order. The [travel destination wheel](/tools/travel-destination) can help choose a city for that ballpark trip."
+      "h3": "The 30-Ballpark Road Trip Planner"
+    },
+    {
+      "p": "Collectors checking off all thirty major-league parks can maintain a custom wheel containing only the stadiums they have yet to visit. Spin in January right after full schedules stabilize, check homestand dates for the winning ballpark, and remove each park after attending a game—preserving a live visual countdown of remaining cities."
+    },
+    {
+      "h3": "Weighted Handicap Pools and Midseason All-Star Redraws"
+    },
+    {
+      "p": "Running a casual season-long wins pool among friends works best when everyone still cares in August. Assign each friend a random club in March via **Remove** after each spin, awarding one point per regular-season victory and five bonus points for reaching the Wild Card Series. To prevent one player from getting mathematically buried by Memorial Day, grant every participant one optional All-Star Break redraw—or build a custom weighted pool ahead of time using **Team * 2** multipliers on last-place clubs to balance win-total variance."
+    },
+    {
+      "h3": "Sabermetrics and Classroom Data Units"
+    },
+    {
+      "p": "Middle- and high-school math teachers frequently anchor statistics units in baseball box scores. Spin once per student (or lab pair) to assign an MLB franchise, then ask students to calculate team on-base percentage, run differential, and Pythagorean win expectation across a four-week stretch."
+    },
+    {
+      "h3": "Spring Training League Splits and Bracket Nights"
+    },
+    {
+      "p": "March baseball offers an underrated way to slim down crowded thirty-team displays: build one fifteen-club **Cactus League** wheel for Arizona spring training matchups and a separate fifteen-club **Grapefruit League** wheel for Florida clubs. You can also load sixteen contenders into **Tournament Bracket** mode ahead of October to simulate an off-day playoff bracket with friends, advancing winners game by game while saving the **Certificate** PNG for your group champion."
+    },
+    {
+      "h2": "Independent Fan Utility Notice"
+    },
+    {
+      "p": "Every spin determines its winning slice strictly through client-side browser cryptography (window.crypto.getRandomValues), never weighting historical champions or market size unless you enter multipliers yourself. This site is an independent fan utility with zero official affiliation, sponsorship, or endorsement from Major League Baseball or any member club."
+    },
+    {
+      "h2": "Related Sports & Draft Decision Tools"
+    },
+    {
+      "p": "Run draft draws cleanly with the [fantasy draft order wheel](/tools/fantasy-draft), switch sports with the [NFL team picker wheel](/tools/nfl-picker-wheel) and [NBA team picker wheel](/tools/nba-picker-wheel), split softball pickup rosters with the [team picker wheel](/tools/team-picker-wheel), or pick your next ballpark city using the [travel destination wheel](/tools/travel-destination)."
+    }
+  ],
+  "references": [
+    {
+      "label": "MLB Official Standings",
+      "url": "https://www.mlb.com/standings",
+      "note": "Current 30-team American and National League standings by East, Central, and West divisions."
+    },
+    {
+      "label": "MLB Postseason Official Hub",
+      "url": "https://www.mlb.com/postseason",
+      "note": "Official overview of the 12-team postseason bracket structure and series formats."
+    },
+    {
+      "label": "Wikipedia: Major League Baseball",
+      "url": "https://en.wikipedia.org/wiki/Major_League_Baseball",
+      "note": "Historical reference covering MLB league organization, 162-game schedule, and club geography."
     }
   ],
   "faq": [
     {
-      "q": "Which MLB teams are preloaded?",
-      "a": "Twelve popular clubs, among them the Yankees, Dodgers, Red Sox, Cubs, Braves, Astros, Giants and Cardinals. You can change the list at any time."
+      "q": "Which 12 MLB teams appear on the wheel by default?",
+      "a": "The starter list holds NY Yankees, LA Dodgers, Boston Red Sox, Chicago Cubs, Atlanta Braves, Houston Astros, SF Giants, St. Louis Cardinals, Philadelphia Phillies, San Diego Padres, Texas Rangers, and Baltimore Orioles."
     },
     {
-      "q": "How many teams are there in Major League Baseball?",
-      "a": "Thirty, split evenly between the American League and the National League, with three divisions of five teams in each league."
+      "q": "How do I load all 30 MLB teams onto the wheel quickly?",
+      "a": "Paste all 30 club names one per line into the Entries box, or use Import Roster to upload a TXT/CSV file or pull a column from a published Google Sheet."
     },
     {
-      "q": "Can I use it for fantasy baseball draft order?",
-      "a": "Yes. Enter the managers' names, spin once per draft slot and remove each name after it is drawn."
+      "q": "How can I keep a 30-team wheel readable on a phone screen?",
+      "a": "Use short club nicknames (such as Brewers or Mariners) rather than full city names, or spin a 15-team American League or National League list separately."
     },
     {
-      "q": "How do I assign one team per person?",
-      "a": "List the teams, spin once for each person and remove each winner so no team is handed out twice. The results tab records the pairings."
+      "q": "Can I use this tool to set my fantasy baseball draft order?",
+      "a": "Yes. Replace the MLB clubs with your league managers' names, click Shuffle, and spin once per draft pick while removing each drawn manager from the list."
     },
     {
-      "q": "Is this site connected to MLB?",
-      "a": "No. It is an independent fan tool and uses team names only to label the slices."
+      "q": "Can we simulate a knockout playoff bracket using the teams?",
+      "a": "Yes. Click Tournament Bracket above the wheel stage to seed your selected clubs into randomized head-to-head rounds rather than single spins."
+    },
+    {
+      "q": "Is this wheel officially connected to Major League Baseball?",
+      "a": "No. It is an independent fan-built randomizer tool and is not sponsored by, endorsed by, or affiliated with MLB or any baseball franchise."
     }
   ]
 }

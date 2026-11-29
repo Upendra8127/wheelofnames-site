@@ -1,25 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
     <link rel="canonical" href="https://wheelofnames-usa.com/randomness-audit">
-    <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <title>Live Randomness Audit – 10,000-Spin Fairness Test</title>
     <meta name="description" content="Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit certificate.">
     <meta name="keywords" content="randomness audit, wheel of names fairness, random picker test, chi-square test random wheel, csprng test online, provably fair wheel, random name picker audit, unbiased spinner">
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -29,18 +18,17 @@
     <meta property="og:site_name" content="Wheel of Names">
     <meta property="og:title" content="Live Randomness Audit – 10,000-Spin Fairness Test">
     <meta property="og:description" content="Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit certificate.">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/og/randomness-audit.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Live Randomness Audit – 10,000-Spin Fairness Test">
     <meta name="twitter:description" content="Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit certificate.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/og/randomness-audit.jpg">
 
-    <!-- Preconnect Fonts -->
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <!-- Schema.org TechArticle & WebPage Structured Data -->
     <script type="application/ld+json">
@@ -128,10 +116,16 @@
             #printable-certificate { position: absolute; left: 0; top: 0; width: 100%; }
         }
     </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
-    <style data-font-override>html{font-family:'Poppins',ui-sans-serif,system-ui,sans-serif}.font-mono{font-family:'JetBrains Mono',ui-monospace,monospace}</style>
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
+    <link rel="stylesheet" href="/assets/css/fonts-mono.css?v=0019c925">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -503,6 +497,7 @@ console.table(counts);</code></pre>
                     <li><a href="/about-us" class="hover:text-rose-400 transition">About Us</a></li>
                     <li><a href="/faq" class="hover:text-rose-400 transition">FAQ</a></li>
                     <li><a href="/privacy-policy" class="hover:text-rose-400 transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-rose-400 transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-rose-400 transition">Terms of Service</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-rose-400 transition">Sitemap XML</a></li>
                 </ul>
@@ -781,5 +776,6 @@ console.table(counts);</code></pre>
 })();
 </script>
 
+<script defer src="/assets/js/site-shell.bundle.min.js?v=790c03d7"></script>
 </body>
 </html>

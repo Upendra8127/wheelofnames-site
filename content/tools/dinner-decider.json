@@ -1,0 +1,100 @@
+{
+  "title": "Dinner Decider Wheel – What Should We Eat Tonight?",
+  "description": "Cannot agree on dinner? Spin the wheel to pick pizza, sushi, tacos, burgers or takeout, or add your own favourites to the list.",
+  "blocks": [
+    {
+      "p": "At six-thirty on a busy weeknight, nobody in the kitchen wants to debate restaurant menus for forty minutes while blood sugar drops. Asking what everyone feels like eating almost always loops back to polite shrugs followed by quiet vetoes of every concrete suggestion. Outsourcing supper to a neutral dial skips the circular polite standoff and gets food on the table faster. Right away, the wheel opens with nine crowd-pleasing favorites—**Artisan Pizza**, **Street Tacos**, **Smash Burgers**, **Fresh Sushi**, **Thai Red Curry**, **Italian Pasta**, **BBQ Pulled Pork**, **Chicken Tikka**, and **Chipotle Bowl**—and updates live whenever you add neighborhood spots or pantry meals."
+    },
+    {
+      "h2": "Why late-evening hunger collides with menu overload"
+    },
+    {
+      "p": "After eight hours of workplace messages, errands, and traffic, your brain hits **decision fatigue** right as delivery apps present eighty competing storefronts with hundreds of dishes each. When every dinner option sits in front of you simultaneously, fear of ordering an underwhelming meal slows choices to a crawl. Narrowing tonight's field down to five to nine genuinely acceptable dinners before spinning cuts out scrolling paralysis while leaving everyone satisfied with the winner."
+    },
+    {
+      "h2": "Four household dinner setups worth keeping bookmarked"
+    },
+    {
+      "ul": [
+        "**Neighborhood takeout shortlist.** Replace broad cuisines with your household's actual go-to spots—include travel time or delivery minimums right in the label (`Ramen Shop - 20 min`, `Taco Truck`, `Corner Thai`, `Brick Oven Pizza`) so every winning slice translates straight into an order.",
+        "**Weeknight fridge-clearing cook-at-home wheel.** Load realistic thirty-minute recipes you actually keep ingredients for (`Sheet-Pan Fajitas`, `Garlic Butter Pasta`, `Veggie Fried Rice`, `Black Bean Quesadillas`, `Breakfast Eggs & Toast`) so the dial steers you away from expensive impulse delivery.",
+        "**Budget vs splurge weighted odds.** Keep **Remove Duplicates** switched off inside Settings, then enter a home-cooked staple two or three times alongside one `Friday Takeout Splurge` line so takeout stays possible without dominating weeknights.",
+        "**Two-wheel dinner plus entertainment pairing.** Open **Multi-Wheel** mode at the top of the stage to put supper options on Wheel 1 and evening activities (`Watch a Movie`, `Board Game`, `Evening Walk`, `Cook Together`) on Wheel 2."
+      ]
+    },
+    {
+      "h2": "Fair veto rules and tournament brackets for hungry groups"
+    },
+    {
+      "p": "Sometimes the pointer slows down over **Fresh Sushi** and half the couch instantly realizes sushi sounds wrong tonight. That mild recoil is actually helpful—the dial just surfaced an unspoken preference faster than twenty minutes of guessing."
+    },
+    {
+      "ol": [
+        "**Agree on the One-Veto protocol before spinning.** Each person at the table gets a single veto per evening. If someone vetoes the first winner, click **Remove Winner** immediately so that dish leaves the dial and spin once more; the second winner stands with zero further debate.",
+        "**Elimination showdown for big friend groups.** Have four friends or roommates contribute two contenders each into the Entries box, then click **Tournament Bracket** mode to run quick head-to-head votes or sudden-death spins down to one undefeated supper champion.",
+        "**Sunday five-minute weekly menu builder.** Load ten favorite weeknight dinners on Sunday afternoon, spin five times while clicking **Remove Winner** after every match, and copy your Monday-through-Friday meal plan straight out of the **Results** tab before writing your grocery list."
+      ]
+    },
+    {
+      "h2": "Keeping dietary needs and shared favorites organized"
+    },
+    {
+      "p": "Mixed households—vegetarian plus omnivore, gluten-free, or spice-sensitive—work smoothly when you spin only places or recipes where every eater has a clear plate on the menu. Keep separate plain-text lists on your phone for `Quick 20-Min Weeknights`, `Date-Night Sit-Downs`, and `Late-Night Takeout` so uploading via **Import Roster** takes two taps. Once you build a clean, allergy-safe family dinner list, click **Share Wheel** to save a direct URL in your household group text so whoever gets home first can spin without retyping anything."
+    },
+    {
+      "h2": "Turning leftovers and pantry staples into zero-cost wins"
+    },
+    {
+      "p": "A surprisingly effective way to trim monthly grocery bills is creating a dedicated `Clean Out the Pantry` wheel whenever Thursday arrives with stray vegetables, half-used rice bags, and leftover roasted chicken. List quick rescue templates—**Frittata with Fridge Veggies**, **Loaded Baked Potatoes**, **Crispy Fried Rice**, **Quesadilla Clean-Out**, **Pantry Chickpea Curry**, and **Tomato Soup & Melts**—then let one fast spin settle supper using ingredients already paid for."
+    },
+    {
+      "p": "When friends visit for a weekend, turn **Voice Announcer** on in Settings alongside **Casino Reel** audio and cast the dial onto a kitchen tablet so everyone hears tonight's call together while pouring drinks. Keeping **Remove Duplicates** active whenever multiple guests paste suggestions prevents popular spots from accidentally hijacking extra slices unless the group deliberately agrees to weight them."
+    },
+    {
+      "p": "Want even more evening variety? Customize crust ideas on the [pizza toppings wheel](/tools/pizza-toppings), pick tonight's screen time on the [movie night wheel](/tools/movie-night), plan weekend outings with the [date picker wheel](/tools/date-picker-wheel), or explore how small random choices preserve willpower in our guide to [decision fatigue and choice overload](/blog/psychology-of-decision-fatigue)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Decision fatigue",
+      "url": "https://en.wikipedia.org/wiki/Decision_fatigue",
+      "note": "Psychological research explaining why end-of-day mental exhaustion makes routine food choices harder"
+    },
+    {
+      "label": "Wikipedia: Meal preparation",
+      "url": "https://en.wikipedia.org/wiki/Meal_preparation",
+      "note": "Benefits of batching and pre-planning weeknight menus ahead of busy evenings"
+    },
+    {
+      "label": "Wikipedia: Take-out",
+      "url": "https://en.wikipedia.org/wiki/Take-out",
+      "note": "History and everyday logistics of restaurant delivery and carryout dining"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What meals are preloaded on the Dinner Decider wheel?",
+      "a": "The starter list loads nine popular dinner choices: Artisan Pizza, Street Tacos, Smash Burgers, Fresh Sushi, Thai Red Curry, Italian Pasta, BBQ Pulled Pork, Chicken Tikka, and Chipotle Bowl."
+    },
+    {
+      "q": "What if someone really does not want the dish the wheel lands on?",
+      "a": "Use a pre-agreed One-Veto rule: allow one veto per dinner decision, click Remove Winner to take that rejected option off the dial, and spin once more from the remaining meals."
+    },
+    {
+      "q": "Can I save a custom list of our local restaurants and home recipes?",
+      "a": "Yes. Type or paste your own meals one per line in the Entries box, then click Share Wheel to generate a bookmarkable link loaded with your household's exact dinner list."
+    },
+    {
+      "q": "How can I use this wheel to plan five weekday meals at once?",
+      "a": "Enter ten to twelve weekday recipes, spin five times in a row while clicking Remove Winner after each selection, and read your full Monday-through-Friday schedule from the Results tab."
+    },
+    {
+      "q": "Can we favor home-cooked dinners over takeout on weekdays?",
+      "a": "Yes. Turn off Remove Duplicates in Settings and list home recipes twice while listing takeout once, giving cooking at home twice the slice coverage without removing the fun of a surprise takeout win."
+    },
+    {
+      "q": "Can a large group vote on dinner using the wheel?",
+      "a": "Yes. Let everyone add two restaurants to the Entries list, then switch to Tournament Bracket mode at the top of the screen for a quick multi-round knockout bracket."
+    }
+  ]
+}

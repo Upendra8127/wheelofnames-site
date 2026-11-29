@@ -2,37 +2,116 @@
   "title": "Picker Wheel – Free Random Decision Maker & Choice Spinner",
   "description": "Spin the picker wheel to make a choice for you. Add your own options, remove winners, change the spin time and use it free with no sign-up.",
   "blocks": [
-    {"p": "A picker wheel is a decision tool with one specific talent: it makes a choice when the options are roughly equal and you are tired of weighing them. Type your options, one per line, spin, and the wheel names a winner. It opens with eight weekend activities, from a coffee shop run to a weekend road trip, so you can see how it works before you add your own."},
-    {"h2": "When a picker wheel is the right tool"},
-    {"p": "It works best for low-stakes decisions where every option is acceptable and the cost of deliberating is bigger than the difference between them: where to eat, which film to watch, who goes first, what to tackle first on a to-do list. Psychologists call the mental drain of constant choosing decision fatigue. Our piece on the [psychology of decision fatigue](/blog/psychology-of-decision-fatigue) explains why handing small choices to a wheel can leave more energy for the ones that matter."},
-    {"h2": "How to build a good wheel"},
-    {"ol": [
-      "**Keep it to five to twelve options.** With fewer than five a coin or a die will do, and past about twelve the labels become hard to read.",
-      "**Only add options you would accept.** If an option would make you groan, leave it off. A wheel cannot undo a result you secretly refuse to follow.",
-      "**Make options specific.** The Thai place on Main Street decides more than the word dinner does. Concrete labels turn a result into a plan.",
-      "**Use duplicates as weights.** Type an option twice to give it two slices when you lean toward it but still want chance involved.",
-      "**Agree the rules first.** Decide before spinning that the result stands, or that each person gets one re-spin. Most disputes are about the rules, not the randomness."
-    ]},
-    {"h2": "A useful side effect: your gut reaction"},
-    {"p": "Pay attention to what you feel in the moment the wheel stops. Relief suggests it picked what you wanted. A pang of disappointment tells you your real preference, and you can simply choose that instead. Used this way, the wheel does not override your judgement, it brings it to the surface. If the disappointment shows up every time, the options on the list may not be the right ones."},
-    {"h2": "Picker wheel versus a coin, dice or a hat"},
-    {"p": "A coin handles two options and a die handles six, but real decisions rarely come in those sizes. A hat full of paper slips handles any number, though it takes time to prepare and leaves room for doubt about who wrote what. The wheel handles any list in seconds, lets everyone see the whole list, and keeps a results history so you can check what came up earlier. Each spin takes its stopping angle from the browser's cryptographically secure random number generator, which is why earlier spins have no bearing on the next."},
-    {"h2": "Handy settings"},
-    {"ul": [
-      "Shuffle the list to see the options in a different order, or sort it alphabetically to tidy a long list.",
-      "Set the spin time anywhere from 1 to 30 seconds, and press Ctrl+Enter as a keyboard shortcut to spin.",
-      "Turn on the voice announcer to have the result read aloud, which helps in a noisy room.",
-      "Use fullscreen on a projector or TV so the whole group can follow along."
-    ]},
-    {"h2": "When not to use it"},
-    {"p": "Do not hand genuinely high-stakes decisions about health, money, legal matters or relationships to a wheel. It cannot know your circumstances, and it should never replace professional advice. Use it to get unstuck on everyday choices and to save your attention for the decisions that deserve it."},
-    {"p": "Ready-made wheels for common situations include the [dinner decider](/tools/dinner-decider), the [movie night wheel](/tools/movie-night) and the [chore wheel](/tools/chore-wheel)."}
+    {
+      "p": "Every day piles up dozens of minor, reversible choices that drain far more focus than they deserve—which neighborhood restaurant to try, which chore gets tackled first on Saturday morning, or which brainstormed campaign idea goes into mockup testing. This flagship picker wheel solves that friction cleanly. It launches with eight weekend ideas—**Coffee Shop Run**, **Movie Marathon**, **Sunny Beach Day**, **Mountain Hiking**, **Board Game Night**, **Art Museum Visit**, **Cooking Workshop**, and **Weekend Road Trip**—ready for you to spin immediately or overwrite with any list of options."
+    },
+    {
+      "h2": "Why Outsourcing Small Decisions Works: Choice Overload and Gut Checks"
+    },
+    {
+      "p": "Psychologists have documented for decades that abundant, nearly tied options do not always make people happier. In research on [overchoice](https://en.wikipedia.org/wiki/Overchoice)—popularized by consumer choice experiments comparing six-option displays against twenty-four-option displays—excessive alternatives delay action and leave choosers second-guessing what they left behind. Coupled with [decision fatigue](https://en.wikipedia.org/wiki/Decision_fatigue), where sustained mental trade-offs erode self-control over the course of a workday, agonizing over low-stakes weekend plans steals clarity from work and relationships that genuinely need careful thought."
+    },
+    {
+      "p": "Even better, spinning a wheel triggers an immediate **gut-check reaction**. Notice the split second right as the flapper slows down onto a winning slice: if you feel relief, execute the plan without another thought. If your stomach sinks and you catch yourself wishing it had landed one wedge earlier, you just uncovered your true unspoken preference—skip the spin and go do the option you actually wanted."
+    },
+    {
+      "h2": "Five Design Rules for Effective Decision Lists"
+    },
+    {
+      "ol": [
+        "**Aim for 5 to 12 readable slices:** Under five entries, a coin or die handles the split effortlessly; beyond fifteen or twenty slices, text shrinks on mobile displays. For thirty-item brainstorms, cluster options into categories and run two quick rounds.",
+        "**Vet out dealbreakers beforehand:** Never paste an option you already know you will refuse. A single unwelcome wedge turns a fun ritual into second-guessing.",
+        "**Replace vague nouns with actionable commitments:** Writing Tacos from El Camino at 6 PM settles dinner far faster than writing Food, because clear labels leave zero ambiguity once confetti fires.",
+        "**Weight preferences cleanly with multipliers:** Lean slightly toward one choice? Type **Mountain Hiking * 2** or **Board Game Night (3x)** to widen its slice proportionally without typing duplicate lines—or turn on **Remove Duplicates** in Settings whenever group polls require strict one-person-one-vote parity.",
+        "**Lock the re-spin contract before hitting Ctrl+Enter:** Groups rarely argue over randomness; they argue over shifting rules mid-spin. State upfront whether the first spin is binding or whether everyone shares one collective re-spin."
+      ]
+    },
+    {
+      "h2": "Choosing the Right Wheel Mode for Your Situation"
+    },
+    {
+      "h3": "Single Wheel Mode for One Clear Winner"
+    },
+    {
+      "p": "Standard single-wheel mode handles 90 percent of daily picks: settling lunch spots, selecting reading-group presenters, picking chores, or rotating who hosts next month's trivia night. Clicking **Shuffle** runs an unbiased [Fisher-Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) backed by browser cryptography so list order never biases the visual rhythm of the wheel."
+    },
+    {
+      "h3": "Multi-Wheel Mode for Pairing 2 to 4 Independent Dimensions"
+    },
+    {
+      "p": "Some plans require combining separate variables—for example pairing a **Person** with a **Task**, a **Main Course** with a **Side Dish**, or a **Topic** with a **Time Limit**. Click **Multi-Wheel** above the canvas to run two to four synchronized spinners together, complete with quick-start templates or fully custom per-wheel lists."
+    },
+    {
+      "h3": "Tournament Bracket Mode for Knockout Showdowns"
+    },
+    {
+      "p": "When eight friends each champion a different movie or board game, one quick spin can feel anti-climactic. Switching to **Tournament Bracket** seeds your entries into randomized head-to-head brackets so the group advances winners round by round until a single champion survives."
+    },
+    {
+      "h2": "Power Controls Built Into the Studio Panel"
+    },
+    {
+      "ul": [
+        "**Google Sheets and CSV roster import:** Click **Import Roster** to drop in TXT, CSV, or TSV files locally—or sync a published Google Sheet URL—when working with dozens of team suggestions.",
+        "**Share Wheel links and LMS embeds:** Use **Share Wheel** to generate a URL encoding your custom choices for group chats, or grab the **Embed** iframe snippet for Notion, WordPress, or Canvas LMS.",
+        "**Custom audio themes and Voice Announcer:** Choose from six Web Audio profiles (Casino Reel, 8-Bit Arcade, Crystal Chime Bell, Snare Drumroll, Woodblock, or Mute), pace deceleration between **1 and 30 seconds**, and toggle text-to-speech announcements for crowded rooms.",
+        "**Custom slice colors and Certificate export:** Open **Wheel Colors & Custom BG** in Settings to tailor your palette or upload a backdrop image, and export a 1200x800 **Certificate** PNG whenever an office contest deserves playful proof."
+      ]
+    },
+    {
+      "h2": "Clear Boundaries: Decisions That Never Belong on a Wheel"
+    },
+    {
+      "p": "Randomizers excel at reversible, low-consequence forks where every slice is acceptable. Never delegate irreversible or high-stakes decisions—medical care, major financial investments, legal contracts, employment rulings, or personal safety—to a game of chance. Save your deliberate reasoning for high-impact calls and let the wheel absorb the everyday clutter."
+    },
+    {
+      "h2": "Specialized Wheels & Decision Science Reading"
+    },
+    {
+      "p": "Jump straight to pre-built lists tailored to common dilemmas: settle quick binary calls on the [yes or no wheel](/tools/yes-no-picker-wheel), resolve restaurant debates on the [dinner decider wheel](/tools/dinner-decider), rotate housework fairly with the [chore wheel](/tools/chore-wheel), split groups cleanly on the [team picker wheel](/tools/team-picker-wheel), or explore the cognitive research behind small-choice burnout in our [psychology of decision fatigue guide](/blog/psychology-of-decision-fatigue)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Overchoice",
+      "url": "https://en.wikipedia.org/wiki/Overchoice",
+      "note": "Review of choice overload studies demonstrating how narrowing options reduces paralysis and regret."
+    },
+    {
+      "label": "Wikipedia: Decision Fatigue",
+      "url": "https://en.wikipedia.org/wiki/Decision_fatigue",
+      "note": "Psychological overview of cognitive depletion across sequential daily decisions."
+    },
+    {
+      "label": "Wikipedia: Fisher-Yates Shuffle",
+      "url": "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle",
+      "note": "Algorithmic standard for producing unbiased random permutations without positional favoritism."
+    }
   ],
   "faq": [
-    {"q": "How do I add my own options to the picker wheel?", "a": "Click the entries box and type one option per line, or paste a list. The wheel updates as you type, and you can import a CSV, TXT or TSV file for long lists."},
-    {"q": "How many options can I put on the wheel?", "a": "The wheel is easiest to read with about five to twelve options, and longer lists still work with smaller labels. For a very large list, split it into groups and spin twice."},
-    {"q": "Is the picker wheel really random?", "a": "Yes. The winning position is generated with the browser's cryptographically secure random generator (crypto.getRandomValues), every slice is the same size by default and previous results never affect the next spin."},
-    {"q": "Can I make one option more likely to win?", "a": "Yes. Type that option more than once. Each copy takes its own slice, so the option has proportionally more chance."},
-    {"q": "Do I need an account to use it?", "a": "No. The wheel runs in your browser with no sign-up, and you can use it on a phone, tablet or computer."}
+    {
+      "q": "What 8 options come preloaded on the general picker wheel?",
+      "a": "The default list includes Coffee Shop Run, Movie Marathon, Sunny Beach Day, Mountain Hiking, Board Game Night, Art Museum Visit, Cooking Workshop, and Weekend Road Trip. Replace them anytime in the Entries textarea."
+    },
+    {
+      "q": "How many options should I put on one wheel for best readability?",
+      "a": "Between five and twelve options gives the cleanest balance of crisp typography and genuine variety. Larger lists of 30+ items still spin accurately, though short labels or multi-round bracket elimination improve legibility on mobile screens."
+    },
+    {
+      "q": "How do I give a preferred choice higher odds without breaking fairness?",
+      "a": "Add a weight syntax suffix such as Coffee Shop Run * 2 or Movie Marathon (3x) on its line. The wheel scales that slice's arc angle proportionally while keeping the cryptographic spin strictly unbiased."
+    },
+    {
+      "q": "When should I use Multi-Wheel or Tournament Bracket instead of Single Wheel?",
+      "a": "Use Single Wheel for one quick decision, Multi-Wheel when combining two to four independent factors (such as person plus chore), and Tournament Bracket when a group wants head-to-head knockout voting across multiple rounds."
+    },
+    {
+      "q": "Can I save and share my custom wheel entries with friends or students?",
+      "a": "Yes. Click Share Wheel to copy a link containing your exact entries list, or click Embed to copy an HTML iframe for websites, Notion pages, or learning portals—with no account registration needed."
+    },
+    {
+      "q": "Does the picker wheel remember previous winners or favor certain spots?",
+      "a": "No. Clicking Shuffle applies a cryptographic Fisher-Yates shuffle, and every spin draws an independent target angle via window.crypto.getRandomValues() so prior outcomes never affect future spins."
+    }
   ]
 }

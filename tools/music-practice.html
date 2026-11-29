@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Music Practice Wheel – Random Scales and Warm-Ups</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/music-practice">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Music Practice Wheel – Random Scales and Warm-Ups">
     <meta property="og:description" content="Make practice more varied. Spin for a random scale, arpeggio, tempo drill or warm-up exercise for any instrument.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/music-practice">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/music-practice_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/music-practice-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Music Practice Wheel – Random Scales and Warm-Ups">
     <meta name="twitter:description" content="Make practice more varied. Spin for a random scale, arpeggio, tempo drill or warm-up exercise for any instrument.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/music-practice_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/music-practice-og.jpg">
 
     <!-- Schema.org JSON-LD for Music Practice Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Music Practice Wheel ensure fairness?",
+              "name": "What exercises are preloaded on the Music Practice Wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "It opens with eight balanced practice blocks: Major Scales, Arpeggio Drills, Metronome Rhythm, Sight Reading Etude, Improv Jam Session, Chord Inversions, Repertoire Solo, and Ear Training Intervals."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "Can I pair a random scale or technique with a random key signature?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Yes. Switch to Multi-Wheel mode at the top of the wheel stage, put your technical drills on Wheel 1, enter all twelve keys on Wheel 2, and click Spin All Wheels together."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How can I practice weak areas more often than strong ones?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Add a weight syntax directly on that line in the Entries box, such as Sight Reading Etude * 2 or Arpeggio Drills (3x), to enlarge that slice proportionally."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the wheel announce exercises aloud while I hold my instrument?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Open the Settings tab and switch on Voice Announcer (TTS), choose a system voice, and press Ctrl+Enter to spin and hear the landed exercise read aloud."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can music teachers send a student's assigned weekly wheel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Edit the Entries list with that student's assigned scales and pieces, click Share Wheel to copy the link, or click Embed to place it inside a studio portal."
               }
             }
           ]
@@ -273,20 +168,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +222,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +290,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1042,146 +684,56 @@ Ear Training Intervals</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    Every musician, from the bedroom guitarist to the concert pianist, eventually faces the same formidable enemy: <strong>the practice rut</strong>. You pick up your instrument with the best intentions, but within five minutes, you find yourself playing the same three songs you already know perfectly. You noodle around on a blues scale you mastered years ago. You avoid that difficult passage in your new repertoire because it’s frustrating.
-                </p>
-
-                <p>
-                    This is the difference between "playing" and "practicing." Playing is fun, but it rarely leads to improvement. <strong>Deliberate practice</strong>—the kind that builds speed, accuracy, and musicality—requires structure, variety, and the discipline to tackle what is difficult rather than what is comfortable.
-                </p>
-
-                
-
-                <p>
-                    This is where the <strong>Wheel of Names</strong> becomes a powerful practice partner. By outsourcing your practice decisions to a randomizer, you remove the bias of playing only what is easy. You create a dynamic, unpredictable, and "gamified" session that covers all the bases—technique, theory, repertoire, and improvisation—without the mental fatigue of planning it yourself.
-                </p>
-
-                <h2>The "Balanced Diet" of Music Practice</h2>
-                
-                <p>
-                    Just as an athlete can’t only train their biceps and ignore their cardio, a musician cannot exist on repertoire alone. A healthy musical diet consists of several pillars. However, organizing these into a daily routine can feel like a chore.
-                </p>
-                <p>
-                    A digital wheel allows you to input these pillars once and let chance dictate the flow of your session. Here is how a "balanced diet" wheel might look:
-                </p>
-                <ul>
-                    <li><strong>Technique (The Vegetables):</strong> Scales, arpeggios, rudiments, Hanon exercises. These are essential for dexterity but are often the first things musicians skip.</li>
-                    <li><strong>Sight Reading (The Cardio):</strong> Reading brand new music on the spot. This is a "use it or lose it" skill that requires constant, short bursts of practice.</li>
-                    <li><strong>Repertoire (The Meat):</strong> The actual pieces or songs you are trying to learn for a performance or exam.</li>
-                    <li><strong>Improvisation/Ear Training (The Dessert):</strong> Playing along to backing tracks, transcribing a solo by ear, or composing.</li>
-                </ul>
-
-                <h2>How to Set Up Your Music Practice Wheel</h2>
-
-                <p>
-                    Setting up your wheel is simple, but the strategy lies in what you put on it. Here are three distinct ways to use <strong>Wheel of Names</strong> to revolutionize your practice sessions.
-                </p>
-
-                <h3>Strategy 1: The "Scale Roulette" (For Theory Mastery)</h3>
-                <p>
-                    Many musicians get stuck playing in "comfortable keys" like C Major, G Major, or A Minor. We tend to avoid keys with many sharps or flats (looking at you, F# Major).
-                </p>
-                <p>
-                    <strong>The Setup:</strong> Create a wheel populated with all 12 musical keys (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B).
-                </p>
-                <p>
-                    <strong>The Game:</strong> Spin the wheel. Whatever key lands, you must play your warm-up scales, arpeggios, or improvisations strictly in that key for the next 10 minutes. This forces you to confront your "blind spots" on the fretboard or keyboard. If you want to get advanced, add a second spin for the <strong>Mode</strong> (Ionian, Dorian, Phrygian, etc.).
-                </p>
-
-                <h3>Strategy 2: The "Trouble Spot" Sniper</h3>
-                <p>
-                    When learning a long piece of music, playing it from start to finish is actually an inefficient way to learn. You end up over-practicing the easy beginning and under-practicing the difficult middle section.
-                </p>
-                <p>
-                    <strong>The Setup:</strong> Break your piece into measures or sections (e.g., "Measures 1-8," "The Bridge," "Solo Section," "Outro"). Add these sections to the wheel.
-                </p>
-                <p>
-                    <strong>The Game:</strong> Spin the wheel. You must practice <em>only</em> that specific section slowly and deliberately for 5 minutes. Do not play anything else. This isolates the problem areas and fixes them much faster than mindless run-throughs.
-                </p>
-
-                
-
-                <h3>Strategy 3: The "Total Randomizer" (For General Maintenance)</h3>
-                <p>
-                    This is best for maintaining a large repertoire of songs you have already learned but don't want to forget.
-                </p>
-                <p>
-                    <strong>The Setup:</strong> List every song you know or want to keep in your fingers.
-                </p>
-                <p>
-                    <strong>The Game:</strong> Spin the wheel three times at the end of your practice session. You must perform those three songs immediately, as if you were on stage. No restarting. This simulates the pressure of live performance and tests your memory recall.
-                </p>
-
-                <h2>Instrument-Specific Ideas</h2>
-                <p>
-                    Here are some copy-paste lists you can use right now on <strong>Wheel of Names</strong> depending on your instrument:
-                </p>
-
-                <h3>🎹 For Pianists</h3>
-                <ul>
-                    <li>Hanon Exercise #1-10</li>
-                    <li>Major Scales (4 Octaves)</li>
-                    <li>Minor Scales (Harmonic)</li>
-                    <li>Bach Invention (Left Hand Only)</li>
-                    <li>Bach Invention (Right Hand Only)</li>
-                    <li>Sight Read a Hymn</li>
-                    <li>Chord Inversions</li>
-                </ul>
-
-                <h3>🎸 For Guitarists</h3>
-                <ul>
-                    <li>Spider Walk Exercises</li>
-                    <li>Alternate Picking (16th notes)</li>
-                    <li>Sweep Picking Arpeggios</li>
-                    <li>Barre Chords Endurance</li>
-                    <li>Improvise in A Minor Pentatonic</li>
-                    <li>Learn a new Lick by Ear</li>
-                    <li>Review Chord Theory</li>
-                </ul>
-
-                <h3>🥁 For Drummers</h3>
-                <ul>
-                    <li>Single Stroke Roll (Phone Timer: 2 mins)</li>
-                    <li>Double Stroke Roll</li>
-                    <li>Paradiddles</li>
-                    <li>Flam Taps</li>
-                    <li>Kick Drum Independence</li>
-                    <li>Jazz Swing Pattern</li>
-                    <li>Latin Groove (Bossa Nova)</li>
-                </ul>
-
-                <h2>Gamification: Making the Boring Stuff Fun</h2>
-                
-                <p>
-                    The human brain loves variability. In psychology, this is known as "variable reward schedules." It’s the same reason slot machines are addictive. By introducing an element of chance into your practice, you hack your brain's dopamine reward system.
-                </p>
-                <p>
-                    Suddenly, practicing scales isn't a chore you <em>have</em> to do; it's a result of the wheel that you are <em>challenged</em> to do. You can heighten this gamification by adding "Reward" or "Punishment" wedges to the wheel:
-                </p>
-                <ul>
-                    <li><strong>Reward:</strong> "Free Jam Session" (Play whatever you want for 10 mins).</li>
-                    <li><strong>Challenge:</strong> "Plank" (Hold a physical plank for 60 seconds—great for core stability which helps posture).</li>
-                    <li><strong>Hard Mode:</strong> "Eyes Closed" (Play the selected passage with your eyes closed to test muscle memory).</li>
-                </ul>
-
-                
-
-                <h2>Why It Works for Teachers</h2>
-                <p>
-                    If you are a music teacher, the Wheel of Names is a miracle worker for unmotivated students. During a lesson, asking a student "What do you want to play?" often yields a shrug. Telling them "Play your G Major scale" yields a groan.
-                </p>
-                <p>
-                    But saying, "Let's spin the Wheel of Destiny to see what fate chooses!" changes the energy entirely. Students feel like they are playing a game, not taking a test. It externalizes the authority—the teacher isn't being "mean" by asking for a hard scale; the <em>wheel</em> chose it.
-                </p>
-
-                <h2>Final Thoughts</h2>
-                <p>
-                    Music is an art, but mastery is a discipline. The hardest part of discipline is making decisions about what to do next. The <strong>Music Practice Randomizer</strong> removes that decision fatigue. It ensures you touch on all aspects of your musicianship, prevents you from getting stuck in comfortable ruts, and injects a sense of playfulness back into the grind of improvement.
-                </p>
-                <p>
-                    So, grab your instrument, load up the wheel, and let chance guide you to your next breakthrough.
-                </p>
-            </div>
+    <p>Most musicians fall into the same comfortable routine the moment they open an instrument case: run a favorite C major warm-up, noodle through the opening bars of a familiar solo, and avoid the tricky spots that actually need work. The Music Practice Wheel breaks that autopilot. Out of the box it loads eight core training blocks — <strong>Major Scales</strong>, <strong>Arpeggio Drills</strong>, <strong>Metronome Rhythm</strong>, <strong>Sight Reading Etude</strong>, <strong>Improv Jam Session</strong>, <strong>Chord Inversions</strong>, <strong>Repertoire Solo</strong>, and <strong>Ear Training Intervals</strong> — turning your daily shed into an unpredictable, high-focus session.</p>
+    <h2>Why Randomized Drills Beat Repetitive Practice Blocks</h2>
+    <p>Motor-learning researchers describe a principle called contextual interference: practicing skills in a mixed, randomized sequence feels harder in the moment than repeating one pattern twenty times, yet it produces stronger long-term recall and smoother performance under pressure. When you drill only one scale or chord shape for half an hour, short-term muscle memory carries you along without forcing your brain to retrieve fingering and ear cues from scratch.</p>
+    <p>Spinning a practice wheel forces fresh mental retrieval on every segment. Jumping from an unannounced ear-training drill straight into a sight-reading etude mirrors what actually happens during recitals, studio dates, and band auditions, where you only get one cold pass.</p>
+    <h2>Building Multi-Wheel Key, Tempo, and Technique Combos</h2>
+    <p>Single-wheel spins cover broad session blocks, while <strong>Multi-Wheel</strong> mode turns the tool into a full practice matrix for guitarists, pianists, brass players, vocalists, and string students. Click the <strong>Multi-Wheel</strong> tab at the top of the stage to configure up to four synchronized wheels:</p>
+    <ul>
+        <li><strong>Wheel 1 — Technical Focus:</strong> Keep drills like Harmonic Minor Scales, Triplet Arpeggios, Dominant 7th Voicings, or Double-Stop Shifts.</li>
+        <li><strong>Wheel 2 — Key Center:</strong> Enter all twelve pitch classes around the circle of fifths (C, G, D, A, E, B, F#, Db, Ab, Eb, Bb, F) so flat and sharp keys get equal attention.</li>
+        <li><strong>Wheel 3 — Tempo &amp; Feel:</strong> List targets such as 60 BPM Ballad, 88 BPM Swing, 112 BPM Straight, or 132 BPM Staccato to test clean articulation across speeds.</li>
+        <li><strong>Wheel 4 — Expression Twist:</strong> Add dynamic constraints like Pianissimo Only, Swell Crescendo, or Transpose Up a Step for intermediate and advanced players.</li>
+    </ul>
+    <h2>A Structured 30-Minute Spin Session</h2>
+    <ol>
+        <li><strong>Warm up physically for three minutes first.</strong> Loosen shoulders, wrists, breath support, or vocal cords gently before any timed drill begins.</li>
+        <li><strong>Weight weak skills in the Entries box.</strong> If sight reading lags behind your repertoire, write &quot;Sight Reading Etude * 2&quot; or &quot;Chord Inversions (3x)&quot; so challenging slices appear twice or three times as often without dropping everything else.</li>
+        <li><strong>Turn on Voice Announcer (TTS) for hands-free flow.</strong> Enable the speech toggle under <strong>Settings</strong> and press Ctrl+Enter with a foot pedal or quick tap so the browser speaks your next assignment without making you put down a violin, horn, or guitar.</li>
+        <li><strong>Set a strict micro-timer per spin.</strong> Give each landed exercise five to eight focused minutes, then click <strong>Remove</strong> in the winner modal so completed drills clear off the wheel for the rest of the session.</li>
+        <li><strong>Log breakthroughs in a notebook.</strong> Check the <strong>Results</strong> tab before packing up to jot down which keys felt sluggish so tomorrow's list targets them directly.</li>
+    </ol>
+    <h2>Classroom, Ensemble, and Private Studio Uses</h2>
+    <h3>Private Music Teachers</h3>
+    <p>Students who dread scale checkoffs respond well when the wheel picks the key instead of the teacher. Customize a student's exam list — say, four major scales and two melodic minors — save the custom link via <strong>Share Wheel</strong>, and email it to parents so home practice mirrors studio lessons.</p>
+    <h3>Band Rehearsals and Jazz Combos</h3>
+    <p>Load a wheel with section passages (Measure 24-40, Bridge Modulation, Intro Rubato, Coda Cut-Off) or twelve-bar blues keys, project it in <strong>Fullscreen</strong>, and spin during rehearsal warm-ups. Switching <strong>Sound Theme</strong> to <strong>Snare Drumroll</strong> or <strong>Crystal Chime Bell</strong> keeps group energy sharp without wasting minutes deciding what to run next.</p>
+    <h3>Vocalists and Songwriters</h3>
+    <p>Replace instrument drills with breath-control exercises, vowel-placement sirens, chorus rewrites, or rhythm-pocket loops. Mixing technical drills with creative prompts keeps daily practice sustainable across busy weeks when motivation dips, a pattern explored further in our <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">decision fatigue guide</a>.</p>
+    <h2>Custom Instrument Templates You Can Copy Into Entries</h2>
+    <p>Tailor the spinner to your exact instrument in thirty seconds by swapping generic lines for targeted technical habits:</p>
+    <ul>
+        <li><strong>Piano and Keyboards:</strong> Hands-separate Bach inventions, four-note seventh-chord voicings, Hanon velocity bursts, pedal phrasing control, and transposition drills across nearby keys.</li>
+        <li><strong>Acoustic and Electric Guitar:</strong> CAGED neck-position arpeggios, alternate-picking metronome subdivisions, barre-chord clean transitions, hybrid fingerpicking patterns, and twelve-bar solo phrasing.</li>
+        <li><strong>Brass, Woodwinds, and Strings:</strong> Long-tone intonation checks against a drone, lip slurs or double-stop bow control, tonguing articulation speeds, and clean dynamic swells from soft to forte.</li>
+        <li><strong>Drums and Percussion:</strong> Rudiment sticking switches (paradiddles, flams, five-stroke rolls), limb-independence grooves, brush ballad sweeps, and four-bar timekeeping tests with the metronome dropping out.</li>
+    </ul>
+    <p>Finish each spun block by recording a rough sixty-second phone memo. Listening back immediately reveals rushed transitions or uneven tone far more honestly than memory does while playing, helping you decide which lines deserve a double-weight multiplier tomorrow. Dial <strong>Spin Duration</strong> down to two or three seconds in <strong>Settings</strong> so transitions between drills stay brisk while your instrument stays warm.</p>
+    <h2>Related Tools</h2>
+    <ul>
+        <li><a href="/tools/workout-roulette" class="text-indigo-600 hover:underline font-medium">Workout Roulette Wheel</a> — Apply the same randomized interval structure to physical conditioning and stamina.</li>
+        <li><a href="/tools/art-challenges" class="text-indigo-600 hover:underline font-medium">Random Art Challenge Wheel</a> — Break creative ruts with timed visual mediums and subject prompts.</li>
+        <li><a href="/tools/coding-topics" class="text-indigo-600 hover:underline font-medium">Coding Topics Wheel</a> — Rotate daily technical study blocks using deliberate, bite-sized drills.</li>
+        <li><a href="/tools/picker-wheel" class="text-indigo-600 hover:underline font-medium">Classic Picker Wheel</a> — Build a custom repertoire, setlist, or audition order spinner from scratch.</li>
+    </ul>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Varied_practice" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Varied Practice &amp; Contextual Interference</a> — Explains why interleaved, randomized practice sequences strengthen long-term motor and musical skill retention.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Practice_(learning_method)" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Practice (Deliberate Practice)</a> — Research overview of structured, feedback-driven practice versus mindless repetition.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Circle_of_fifths" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Circle of Fifths</a> — Reference chart of all twelve major and minor key signatures for building Multi-Wheel key spinners.</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1246,31 +798,47 @@ Ear Training Intervals</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Music Practice Wheel ensure fairness?</span>
+                            <span>What exercises are preloaded on the Music Practice Wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            It opens with eight balanced practice blocks: Major Scales, Arpeggio Drills, Metronome Rhythm, Sight Reading Etude, Improv Jam Session, Chord Inversions, Repertoire Solo, and Ear Training Intervals.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>Can I pair a random scale or technique with a random key signature?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Yes. Switch to Multi-Wheel mode at the top of the wheel stage, put your technical drills on Wheel 1, enter all twelve keys on Wheel 2, and click Spin All Wheels together.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How can I practice weak areas more often than strong ones?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Add a weight syntax directly on that line in the Entries box, such as Sight Reading Etude * 2 or Arpeggio Drills (3x), to enlarge that slice proportionally.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can the wheel announce exercises aloud while I hold my instrument?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Open the Settings tab and switch on Voice Announcer (TTS), choose a system voice, and press Ctrl+Enter to spin and hear the landed exercise read aloud.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can music teachers send a student's assigned weekly wheel?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Edit the Entries list with that student's assigned scales and pieces, click Share Wheel to copy the link, or click Embed to place it inside a studio portal.
                         </div>
                     </div>
                 </div>
@@ -1284,19 +852,20 @@ Ear Training Intervals</textarea>
                         <span class="block font-bold text-slate-900">Workout Roulette Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Break workout monotony.</span>
                     </a>
-                    <a href="/tools/coding-topics" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Coding Project Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Stuck in tutorial hell?</span>
-                    </a>
                     <a href="/tools/art-challenges" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Art Challenge Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin for a drawing prompt or creative exercise to beat creative block.</span>
+                    </a>
+                    <a href="/tools/coding-topics" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Random Coding Project Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Stuck in tutorial hell?</span>
                     </a>
                     <a href="/tools/picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Picker Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin the picker wheel to make a choice for you.</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a> &middot; <a href="/blog/classroom-games-using-random-name-picker" class="text-indigo-600 hover:underline">10 Engaging Classroom Games Using a Random Name Picker</a></p>
             </div>
             <!-- related:end -->
 
@@ -1437,6 +1006,7 @@ Ear Training Intervals</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1721,5 +1291,5 @@ Ear Training Intervals</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

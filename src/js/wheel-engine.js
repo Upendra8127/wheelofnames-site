@@ -51,6 +51,18 @@ function getCryptoRandom() {
     return Math.random();
 }
 
+/**
+ * Unbiased Fisher-Yates array shuffle backed by getCryptoRandom().
+ */
+function cryptoShuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(getCryptoRandom() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
+    return arr;
+}
 
 /**
  * Safe HTML string escaping to prevent XSS in dynamic modals and DOM nodes.
@@ -63,6 +75,12 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+}
+
+if (typeof window !== 'undefined') {
+    window.getCryptoRandom = getCryptoRandom;
+    window.cryptoShuffle = cryptoShuffle;
+    window.escapeHtml = escapeHtml;
 }
 
 class WheelEngine {
@@ -1036,7 +1054,7 @@ class WheelEngine {
                         ${pickedWinners.map((w, idx) => `
                             <div class="flex items-center justify-center gap-3 bg-indigo-50 dark:bg-gray-700/60 p-2.5 rounded-xl border border-indigo-100 dark:border-gray-600">
                                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center shadow">#${idx+1}</span>
-                                <span class="text-xl sm:text-2xl font-black text-indigo-700 dark:text-indigo-300 break-words">${w}</span>
+                                <span class="text-xl sm:text-2xl font-black text-indigo-700 dark:text-indigo-300 break-words">${escapeHtml(w)}</span>
                             </div>
                         `).join('')}
                     </div>

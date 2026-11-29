@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Art Challenge Wheel – Drawing Prompt Generator</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/art-challenges">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Art Challenge Wheel – Drawing Prompt Generator">
     <meta property="og:description" content="Spin for a drawing prompt or creative exercise to beat creative block. A free random art challenge wheel for artists, students and teachers.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/art-challenges">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/art-challenges_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/art-challenges-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Art Challenge Wheel – Drawing Prompt Generator">
     <meta name="twitter:description" content="Spin for a drawing prompt or creative exercise to beat creative block. A free random art challenge wheel for artists, students and teachers.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/art-challenges_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/art-challenges-og.jpg">
 
     <!-- Schema.org JSON-LD for Art Challenges Wheel -->
     <script type="application/ld+json">
@@ -246,26 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Art Challenges Wheel ensure fairness?",
+              "name": "Which drawing prompts come loaded on the Art Challenges wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "The starter list includes eight prompts spanning traditional and concept disciplines: Charcoal Sketch, Watercolor Sunset, Palette Knife Oil, Monochrome Ink, Continuous Line, Cyberpunk Concept, Clay Sculpture, and Pastel Landscape."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "How can I combine subjects, mediums, and color limits in one spin?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Select Multi-Wheel at the top of the wheel canvas to open two to four wheels side by side. Assign one wheel to mediums, one to subjects, and another to lighting or palette constraints, then spin them together."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How do I run a 30-day sketchbook challenge without repeating prompts?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Paste thirty prompts into the Entries box or upload a TXT file with Import Roster. After completing each day's drawing, click Remove Winner so that prompt leaves the rotation while completed picks stay logged in Results."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can art teachers share a customized class prompt wheel with students?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once you enter your unit prompts in the Entries panel, click Share Wheel to copy a direct URL containing your custom list, or display the canvas in Fullscreen mode on a classroom projector."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are all art prompts chosen evenly without favoring earlier entries?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Each line gets an identical slice width and the winning angle comes from the browser's crypto.getRandomValues generator, ensuring uniform odds across every medium or prompt."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if I draw a medium I do not physically own right now?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Edit the Entries box before spinning to keep only materials on your desk, or adapt unfamiliar picks like Palette Knife Oil digitally using textured brushes and thick impasto shapes."
               }
             }
           ]
@@ -273,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -332,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -612,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1042,122 +692,40 @@ Pastel Landscape</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    There is nothing more intimidating to an artist than a blank canvas. You have your sketchbook open, your pencils sharpened, or your tablet stylus charged, but your mind is completely empty. This phenomenon, known as "creative block" or "blank canvas syndrome," affects everyone from hobbyist doodlers to professional concept artists. The desire to create is there, but the decision of <em>what</em> to create becomes a paralyzing hurdle.
-                </p>
-
-                <p>
-                    The problem is rarely a lack of skill; it is often an abundance of choice. When you can draw literally anything in the universe, narrowing it down to one single idea takes significant mental energy. This is where the <strong>Art Challenge Wheel</strong> becomes your most valuable studio tool. By outsourcing the decision-making process to a random generator like <strong>Wheel of Names</strong>, you bypass the "what should I draw?" phase and jump straight into the creative flow state.
-                </p>
-
-                
-
-                <h2>The Psychology of Constraints: Why Randomness Works</h2>
-                
-                <p>
-                    It might seem counterintuitive, but creativity thrives on restrictions. This concept is famously known as the "Paradox of Choice." When we have limitless options, we feel overwhelmed and anxious. However, when we are given a specific set of rules or constraints—like "draw a futuristic cat using only blue markers"—our brains immediately start solving the puzzle.
-                </p>
-                
-                <p>
-                    Using a random wheel introduces these necessary constraints. It acts as an external art director, giving you a brief that you must interpret. Because the prompt is generated randomly, it forces you to connect disparate ideas that you would never have combined on your own. This "forced association" is the core of lateral thinking and original character design.
-                </p>
-
-                <h2>How to Build Your Ultimate Art Prompt Generator</h2>
-                
-                <p>
-                    While you can just put a list of nouns on a wheel, the most effective art challenges come from combining multiple variables. We recommend opening 2 or 3 tabs of <strong>Wheel of Names</strong> to create a "Slot Machine" of inspiration. Here is how to set it up:
-                </p>
-
-                <h3>Wheel 1: The Subject (The "What")</h3>
-                <p>
-                    This is the core of your drawing. Populate this wheel with nouns, character archetypes, or environments.
-                </p>
-                <ul>
-                    <li><strong>Characters:</strong> Knight, Astronaut, Wizard, Detective, Alien, Robot, Samurai, Ghost.</li>
-                    <li><strong>Animals:</strong> Wolf, Octopus, Eagle, Bear, Insect, Dragon, Griffin.</li>
-                    <li><strong>Environments:</strong> Cyberpunk City, Haunted Forest, Underwater Ruins, Space Station, Desert Oasis.</li>
-                </ul>
-
-                <h3>Wheel 2: The Modifier (The "Twist")</h3>
-                <p>
-                    This is where the magic happens. A "Knight" is boring. But a "Steampunk Knight" or a "Zombie Knight" is a story waiting to be told.
-                </p>
-                <ul>
-                    <li><strong>Adjectives:</strong> Tiny, Giant, Melting, Glowing, Broken, Royal, Corrupted.</li>
-                    <li><strong>Themes:</strong> Steampunk, Post-Apocalyptic, Kawaii (Cute), Horror, Retro 80s, High Fantasy, Noir.</li>
-                </ul>
-
-                <h3>Wheel 3: The Constraint (The "Challenge")</h3>
-                <p>
-                    For advanced artists looking to improve specific skills, add a third wheel that dictates <em>how</em> you must execute the piece.
-                </p>
-                <ul>
-                    <li><strong>Color Palettes:</strong> Monochrome, Neon Only, Pastels, Warm Colors, Cool Colors, Black &amp; White.</li>
-                    <li><strong>Time Limits:</strong> 5 Minute Speed Paint, 30 Minute Sketch, 1 Hour Render.</li>
-                    <li><strong>Style Swap:</strong> Draw in the style of Picasso, Anime, Disney, Tim Burton, Pixel Art, or Realism.</li>
-                </ul>
-
-                
-
-                <h2>5 Creative Art Challenges to Try Today</h2>
-                
-                <p>
-                    Ready to spin? Here are five structured challenges you can run using the wheel to sharpen your skills and fill your sketchbook.
-                </p>
-
-                <h3>1. The "Chimera" Creature Design Challenge</h3>
-                <p>
-                    <strong>Setup:</strong> Create a wheel populated entirely with different animals (Lion, Eagle, Shark, Turtle, Rabbit, etc.).
-                    <br><strong>The Rules:</strong> Spin the wheel <strong>three times</strong>. You must now design a single creature that combines features from all three animals. This is a classic concept art drill used in game design to create monsters for RPGs.
-                    <br><strong>Example:</strong> Shark + Rabbit + Eagle = A flying, furry predator with fins and a beak.
-                </p>
-
-                <h3>2. The "Opposite Day" Challenge</h3>
-                <p>
-                    <strong>Setup:</strong> Create a wheel with contrasting adjectives (Cute, Scary, Weak, Strong, Holy, Evil).
-                    <br><strong>The Rules:</strong> Spin the wheel to get an adjective, then pick a subject that is the complete opposite of that adjective. Your goal is to make it work visually.
-                    <br><strong>Example:</strong> Adjective is "Scary." Subject is "Cupcake." Draw a terrifying, monster cupcake. Adjective is "Weak." Subject is "Dragon." Draw a frail, elderly dragon.
-                </p>
-
-                <h3>3. The 10-Minute Speed Drill</h3>
-                <p>
-                    <strong>Setup:</strong> Use a simple subject wheel.
-                    <br><strong>The Rules:</strong> Spin the wheel to get a subject (e.g., "Treehouse"). You have exactly 10 minutes to sketch it. No erasing, no perfectionism. The goal is to capture the silhouette and energy, not the details. Spin again immediately after the timer stops. Do this for one hour (6 sketches total). This is excellent for warming up your hand before a serious painting session.
-                </p>
-
-                
-
-                <h3>4. The "OC" (Original Character) Generator</h3>
-                <p>
-                    <strong>Setup:</strong> Fill your wheel with personality traits and professions.
-                    <br><strong>The Rules:</strong> Spin for a Profession (e.g., "Barista") and a Personality Trait (e.g., "Grumpy"). Draw that character. What does a Grumpy Barista look like? Maybe they have messy hair, bags under their eyes, and a "Don't Talk to Me" apron. This exercise teaches you to convey personality through posture and facial expressions.
-                </p>
-
-                <h3>5. The Art Style Swap</h3>
-                <p>
-                    <strong>Setup:</strong> List your favorite TV shows, movies, or famous artists on the wheel.
-                    <br><strong>The Rules:</strong> Draw yourself or your own original character, but you must draw them in the style selected by the wheel. If it lands on "The Simpsons," you turn yellow. If it lands on "Tim Burton," you get spindly limbs and big eyes. This forces you to analyze what makes different art styles unique.
-                </p>
-
-                <h2>For Art Teachers and Groups</h2>
-                
-                <p>
-                    The Wheel of Names is also a fantastic tool for the classroom or Discord art communities (like "Draw This in Your Style" challenges).
-                </p>
-                <ul>
-                    <li><strong>Collaborative Drawing:</strong> Spin the wheel to get a starting shape (e.g., "Triangle"). Student A draws a triangle. Spin again for a subject (e.g., "Face"). Student B must turn that triangle into a face. Pass the paper around!</li>
-                    <li><strong>Live Stream Requests:</strong> If you are an artist streaming on Twitch or YouTube, put viewer requests on the wheel. Instead of being overwhelmed by chat, spin the wheel to decide which viewer's request gets drawn next. It keeps the stream fair and exciting.</li>
-                </ul>
-
-                <h2>Final Thoughts</h2>
-
-                <p>
-                    Creativity is a muscle, and like any muscle, it needs exercise to grow strong. The hardest part of the workout is often just getting to the gym—or in this case, putting the pen to the paper.
-                </p>
-                <p>
-                    The Art Challenge Wheel removes the friction of starting. It gives you permission to experiment, to draw silly things, and to make mistakes without the pressure of creating a "masterpiece." So load up your wheel with your favorite prompts, give it a spin, and let the randomness guide your hand. You might just surprise yourself with what you create.
-                </p>
-            </div>
+    <p>Every illustrator recognizes the quiet stall that hits right after sharpening a pencil or opening a fresh digital canvas. Skill rarely causes that pause; unlimited choice does. When an entire visual universe sits on the table, picking a single direction burns studio momentum before the first mark lands. This spinner clears that threshold by giving you a clean creative assignment in seconds. The starter wheel loads eight varied mediums and concepts—<strong>Charcoal Sketch</strong>, <strong>Watercolor Sunset</strong>, <strong>Palette Knife Oil</strong>, <strong>Monochrome Ink</strong>, <strong>Continuous Line</strong>, <strong>Cyberpunk Concept</strong>, <strong>Clay Sculpture</strong>, and <strong>Pastel Landscape</strong>—so you can dive straight into an unfamiliar medium or swap in your own subjects.</p>
+    <h2>Why narrow constraints fuel divergent visual thinking</h2>
+    <p>Studio instructors rely on arbitrary limits for a practical reason: tight boundaries push artists past habitual muscle memory. Left completely unguided, most people default to comfortable three-quarter portraits, familiar color schemes, and safe silhouettes. An external prompt disrupts that autopilot and triggers <strong>divergent thinking</strong>—finding surprising visual bridges between tools, subjects, and lighting you would rarely pair deliberately.</p>
+    <p>When the pointer settles on <strong>Monochrome Ink</strong> or <strong>Clay Sculpture</strong>, your focus shifts immediately from wondering what to make to solving technical problems: how to control edge weight, balance negative space, or build rhythm across light and shadow.</p>
+    <h2>Building a multi-part brief with Multi-Wheel mode</h2>
+    <p>Single-word prompts sometimes feel too broad on their own. Instead of opening separate browser windows, switch to <strong>Multi-Wheel (2–4)</strong> at the top of the stage to spin an entire art director's brief in one motion. Configure two, three, or four synchronized dials:</p>
+    <ol>
+        <li><strong>Wheel 1 — Medium or Technique:</strong> Keep the starter mediums (`Charcoal Sketch`, `Watercolor Sunset`, `Monochrome Ink`, `Continuous Line`) or add gouache, graphite crosshatching, collage, and pixel sprites.</li>
+        <li><strong>Wheel 2 — Core Subject:</strong> List character archetypes, botanical specimens, vehicles, or architectural settings such as `Deep-Sea Diver`, `Greenhouse Interior`, `Clockwork Fox`, or `Stormy Lighthouse`.</li>
+        <li><strong>Wheel 3 — Mood or Lighting Twist:</strong> Add atmospheric cues like `Harsh Rim Light`, `Overgrown Ruins`, `Rain-Slicked Neon`, `Golden Hour Haze`, or `Tiny Miniature Scale`.</li>
+        <li><strong>Wheel 4 — Time Box or Palette Rule:</strong> Drop in practical execution constraints (`15-Minute Value Study`, `Two-Hue Split Palette`, `No Undo Allowed`, `Thumbnails Only`).</li>
+    </ol>
+    <p>One simultaneous spin can hand you <strong>Monochrome Ink + Greenhouse Interior + Rain-Slicked Neon + 15-Minute Value Study</strong>—a vivid thumbnail problem ready for immediate sketching.</p>
+    <h2>Five studio drills to sharpen illustration habits</h2>
+    <ul>
+        <li><strong>Continuous-line warm-up loops.</strong> Before a serious painting session, load five everyday objects alongside <strong>Continuous Line</strong>, set <strong>Spin Duration</strong> to three seconds, and spend five minutes drawing each winner without lifting your nib or stylus from the page.</li>
+        <li><strong>Three-animal chimera studies.</strong> Paste twenty distinct animal names into the Entries box and spin three times, clicking <strong>Remove Winner</strong> after each draw so no creature repeats. Design one believable fantasy species combining skeletal posture, texture, and locomotion from all three picks.</li>
+        <li><strong>Limited-palette color translations.</strong> Spin an artistic medium here while running a companion spin on our <a href="/tools/color-picker-wheel" class="text-indigo-600 hover:underline font-medium">color picker wheel</a> to force harmonious triad or muted earth-tone studies instead of reaching for default saturated hues.</li>
+        <li><strong>Monthly daily-drawing prep.</strong> Artists preparing for October ink streaks or thirty-day sketchbook sprints can import thirty prompts via <strong>Import Roster</strong>, remove each finished prompt after completion, and track completed pieces inside the <strong>Results</strong> log.</li>
+        <li><strong>Opposite-expectation character sheets.</strong> Pair contrasting traits like `Frail Dragon`, `Cheerful Necromancer`, or `Exhausted Superhero` on the dial and communicate the twist strictly through silhouette, posture, and prop choices.</li>
+    </ul>
+    <h2>Classroom critiques, Discord art nights, and portfolio sprints</h2>
+    <p>Art teachers, life-drawing facilitators, and online critique servers often struggle to pick prompt themes everyone buys into. Project the wheel in <strong>Fullscreen</strong> mode during studio warm-ups, or build a shared prompt list and click <strong>Share Wheel</strong> to drop a preloaded link directly into a student portal or community Discord channel. For live community events, <strong>Tournament Bracket</strong> mode turns finished challenge thumbnails into a lighthearted bracket showcase.</p>
+    <p>If a prompt feels intimidating—say <strong>Palette Knife Oil</strong> when you only have graphite pencils on your desk—focus on translating the core visual quality rather than abandoning the spin. Heavy, blocky value planes drawn with the side of a soft 4B pencil capture the same bold edge discipline without needing oil tubes or turpentine.</p>
+    <p>At the end of a month-long study sprint, inspect the <strong>Results</strong> log to review every prompt you tackled in chronological order and save your favorite four-wheel brief combinations using <strong>Share Wheel</strong> so future sketchbook warm-ups launch immediately.</p>
+    <p>Need additional spark across adjacent creative disciplines? Pair visual exercises with reference moods from the <a href="/tools/image-picker-wheel" class="text-indigo-600 hover:underline font-medium">image picker wheel</a>, story twists on the <a href="/tools/writing-prompts" class="text-indigo-600 hover:underline font-medium">writing prompts wheel</a>, or spontaneous character dynamics from the <a href="/tools/improv-prompts" class="text-indigo-600 hover:underline font-medium">improv prompts wheel</a>.</p>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Sketchbook" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Sketchbook</a> — Role of daily observational sketching, thumbnails, and iterative visual studies in artistic training</li>
+        <li><a href="https://en.wikipedia.org/wiki/Concept_art" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Concept art</a> — Iterative creature, prop, and environment ideation workflows used in animation and games</li>
+        <li><a href="https://en.wikipedia.org/wiki/Divergent_thinking" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Divergent thinking</a> — Cognitive mechanics of generating novel visual associations under structured constraints</li>
+        <li><a href="https://en.wikipedia.org/wiki/Jake_Parker#Inktober" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: Jake Parker (Inktober)</a> — Background on daily ink prompt challenges and disciplined sketchbook habits</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1222,31 +790,56 @@ Pastel Landscape</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Art Challenges Wheel ensure fairness?</span>
+                            <span>Which drawing prompts come loaded on the Art Challenges wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            The starter list includes eight prompts spanning traditional and concept disciplines: Charcoal Sketch, Watercolor Sunset, Palette Knife Oil, Monochrome Ink, Continuous Line, Cyberpunk Concept, Clay Sculpture, and Pastel Landscape.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>How can I combine subjects, mediums, and color limits in one spin?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Select Multi-Wheel at the top of the wheel canvas to open two to four wheels side by side. Assign one wheel to mediums, one to subjects, and another to lighting or palette constraints, then spin them together.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How do I run a 30-day sketchbook challenge without repeating prompts?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Paste thirty prompts into the Entries box or upload a TXT file with Import Roster. After completing each day's drawing, click Remove Winner so that prompt leaves the rotation while completed picks stay logged in Results.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can art teachers share a customized class prompt wheel with students?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Once you enter your unit prompts in the Entries panel, click Share Wheel to copy a direct URL containing your custom list, or display the canvas in Fullscreen mode on a classroom projector.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Are all art prompts chosen evenly without favoring earlier entries?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Each line gets an identical slice width and the winning angle comes from the browser's crypto.getRandomValues generator, ensuring uniform odds across every medium or prompt.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>What if I draw a medium I do not physically own right now?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Edit the Entries box before spinning to keep only materials on your desk, or adapt unfamiliar picks like Palette Knife Oil digitally using textured brushes and thick impasto shapes.
                         </div>
                     </div>
                 </div>
@@ -1260,10 +853,6 @@ Pastel Landscape</textarea>
                         <span class="block font-bold text-slate-900">Random Color Generator Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin a random color for art challenges, crafts, interior design and kids' games.</span>
                     </a>
-                    <a href="/tools/image-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Random Image Prompt Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Spin for a random scene, photo subject or drawing reference.</span>
-                    </a>
                     <a href="/tools/writing-prompts" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Random Writing Prompt Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Overcome writer's block.</span>
@@ -1272,7 +861,12 @@ Pastel Landscape</textarea>
                         <span class="block font-bold text-slate-900">Random Improv Prompt Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin for a spontaneous acting scenario, comedy setup or theater warm-up.</span>
                     </a>
+                    <a href="/tools/music-practice" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Music Practice Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Make practice more varied.</span>
+                    </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/alphabet-letter-wheel-games-for-kids" class="text-indigo-600 hover:underline">Alphabet Letter Wheel Games for Kids &amp; Phonics Play</a> &middot; <a href="/blog/classroom-games-using-random-name-picker" class="text-indigo-600 hover:underline">10 Engaging Classroom Games Using a Random Name Picker</a></p>
             </div>
             <!-- related:end -->
 
@@ -1413,6 +1007,7 @@ Pastel Landscape</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1697,5 +1292,5 @@ Pastel Landscape</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

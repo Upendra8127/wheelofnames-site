@@ -3,69 +3,100 @@
   "description": "Spin a random US state for geography class, road trips, license-plate games and trivia. Starts with 15 states; add all 50 to spin the whole country.",
   "blocks": [
     {
-      "p": "The fifty US states are a natural fit for a spinning wheel: familiar enough that everyone has a reaction, varied enough that each result starts a conversation. The wheel opens with fifteen states, from California and Texas to Ohio and Georgia, and you can extend it to all fifty by pasting in the rest."
+      "p": "Fifty US states share one national map, yet each carries its own geography, statehood story, climate, and cultural quirks. That makes a state wheel surprisingly practical for classrooms, trivia nights, family road trips, and travel bucket lists. Out of the box, the wheel loads fifteen widely recognized states: California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio, Georgia, North Carolina, Michigan, Washington, Colorado, Arizona, Virginia, and Massachusetts. You can spin right away with that starter set or paste all fifty into the entries box in a couple of seconds."
     },
     {
-      "h2": "Classroom and homeschool ideas"
+      "h2": "Loading all fifty states without crowding the dial"
+    },
+    {
+      "p": "Putting all fifty state names on a single circle works accurately, though each wedge narrows to just 7.2 degrees, which can look cramped on a phone screen or from the back row of a lecture room. When you want crisp readability during a live group session, divide the country using the four statistical regions maintained by the U.S. Census Bureau: **Northeast** (nine states), **Midwest** (twelve states), **South** (sixteen states), and **West** (thirteen states)."
+    },
+    {
+      "p": "The built-in **Multi-Wheel** mode makes regional draws effortless without juggling extra browser tabs. Put the four Census regions on your first wheel, or load two separate regional divisions side by side, and spin together. If you do want every state in a single rotation, paste a fifty-line text list using **Import Roster** and click **Fullscreen** so the dial fills a smartboard or television display cleanly. Keep **Remove Duplicates** toggled on in Settings whenever you merge lists from different spreadsheets so no state accidentally takes two wedges."
+    },
+    {
+      "h2": "Classroom geography, civics, and history routines"
+    },
+    {
+      "p": "Teachers and homeschooling parents use a random state draw to keep review sessions lively and avoid letting students gravitate toward the same coastal or home-region states every term."
     },
     {
       "ul": [
-        "**State of the week.** Spin on Monday, then spend the week on that state's capital, geography, history and one famous person or invention. Remove the state afterwards so the class covers all fifty without repeats.",
-        "**Capitals quiz.** Spin a state and ask for its capital. The answer is rarely the biggest city: Sacramento for California, Austin for Texas, Tallahassee for Florida, Albany for New York, Harrisburg for Pennsylvania and Springfield for Illinois all catch people out.",
-        "**Report assignments.** Give each student a random state for a research project instead of letting everyone choose the same few favourites.",
-        "**Map practice.** Spin, then have students find the state on a blank map and name its neighbours."
+        "**State-of-the-week deep dives.** Spin once every Monday morning and click **Remove Winner** on the pop-up card. Over a typical thirty-six-week academic year, a class works through more than two-thirds of the country with zero repeats, tracking each state's physical geography, major industries, and state constitution highlights.",
+        "**Capital city lightning rounds.** Spin a state and give table groups ten seconds to write its capital. Capitals that are smaller than a state's headline metropolis trip up even confident quiz bowls: **Sacramento** for California, **Austin** for Texas, **Tallahassee** for Florida, **Albany** for New York, **Harrisburg** for Pennsylvania, **Springfield** for Illinois, **Olympia** for Washington, and **Carson City** for Nevada.",
+        "**Admission timeline drills.** Spin two states and ask students which ratified the Constitution or entered the Union earlier. **Delaware** became the first state on December 7, 1787, while **Alaska** and **Hawaii** rounded out the fifty in 1959.",
+        "**Border and enclave puzzles.** Challenge learners to name every bordering state within thirty seconds. **Tennessee** and **Missouri** tie for the most land neighbors at eight apiece, **Maine** touches only **New Hampshire**, **Hawaii** is completely surrounded by ocean, and the **Four Corners** states (Colorado, Utah, Arizona, and New Mexico) meet at a single surveyed point.",
+        "**Blind research assignments.** Have each student spin once for a state report or poster board so nobody complains that someone else grabbed the easy or glamorous destination first."
       ]
     },
     {
-      "h2": "Road trips and family games"
+      "h2": "Road trips, trivia nights, and household games"
     },
     {
-      "ul": [
-        "**Next stop.** On a long drive, spin to choose which state's attraction or regional food to look up at the next break.",
-        "**License-plate challenge.** Spin a state at the start of the trip, then everyone hunts for a plate from it. First sighting earns a point.",
-        "**Bucket-list planning.** Add every state you have not visited and spin for the next getaway, removing each one after you have been."
-      ]
-    },
-    {
-      "h2": "Putting all fifty on the wheel"
-    },
-    {
-      "p": "There are fifty states, and Washington, D.C. is a federal district rather than a state, so leave it off unless you want it in. A few facts for the quizmaster: Delaware was the first state to ratify the Constitution, in 1787, and Alaska and Hawaii were the last two admitted, both in 1959. Alaska is the largest state by area and Rhode Island the smallest. Fifty slices are tight on a small screen, so when that happens spin one region at a time. The Census Bureau's four regions are the Northeast, Midwest, South and West."
-    },
-    {
-      "h2": "Three quick learning games"
+      "p": "Outside school hours, a state spinner turns idle travel time or rainy weekends into low-prep entertainment."
     },
     {
       "ol": [
-        "**Neighbour race.** Spin a state and give students 30 seconds to list every state that borders it. Tennessee and Missouri each touch eight others, Maine touches only New Hampshire, and Hawaii has no land neighbours at all, which makes for good trick questions.",
-        "**Two-state showdown.** Spin twice and compare the results: which is larger by area, which joined the union first, which has a coastline, which has more neighbours.",
-        "**Nickname match.** Spin a state and ask for its nickname or its state bird. Let students check their answers against an almanac so they learn to verify facts rather than guess."
+        "**Interstate license-plate bounty.** Spin a target state at the rest stop before merging back onto the highway. Everyone watches passing traffic for a plate from that state; the first spotter scores a point and spins the next target.",
+        "**Regional kitchen challenge.** Load all fifty states (or just the states whose signature dishes you have not cooked) and spin on Friday night to pick Saturday's dinner project—think New England clam chowder, Carolina vinegar barbecue, Michigan pasties, Louisiana gumbo, or New Mexico green chile stew.",
+        "**National parks and road-trip roulette.** Trim the entries box down to states within a single day's drive and spin for an unplanned weekend destination, then compare routes and historic markers along the way.",
+        "**Two-state bracket showdowns.** Switch to **Tournament Bracket** mode with sixteen or thirty-two states to run a knockout vote for the family's next summer vacation destination or trivia category."
       ]
     },
     {
-      "p": "Each spin uses the browser's cryptographically secure random generator, so large and small states have identical chances. Pair the wheel with the [country picker wheel](/tools/country-picker-wheel) for world geography, or the [travel destination wheel](/tools/travel-destination) for holiday planning."
+      "h2": "Federal districts, territories, and equal-odds math"
+    },
+    {
+      "p": "Because the United States has fifty constitutional states, **Washington, D.C.** (a federal district) and populated US territories such as **Puerto Rico**, **Guam**, the **U.S. Virgin Islands**, **American Samoa**, and the **Northern Mariana Islands** are omitted from the starter fifteen. If your civics unit or postal-code quiz covers all US jurisdictions, type them straight into the entries box alongside the states."
+    },
+    {
+      "p": "Regardless of whether a state spans Alaska's vast wilderness or Rhode Island's compact coastline, or holds California's population versus Wyoming's, every line in your entries list claims an identical angular sector on the canvas. Each spin pulls its stopping offset from the browser's `crypto.getRandomValues` interface rather than a simple math timer, which means big states never crowd out small ones and a state drawn two minutes ago retains the exact same probability if you leave it on the dial. You can test that uniformity yourself with our [10,000-spin randomness audit](/randomness-audit)."
+    },
+    {
+      "p": "Building a wider geography unit? Pair this spinner with the [country picker wheel](/tools/country-picker-wheel) for global capitals, test visual recognition with the [flag quiz wheel](/tools/flag-quiz-picker-wheel), shortlist vacation ideas on the [travel destination wheel](/tools/travel-destination), or pick up low-stress review ideas in our [classroom random selection guide](/blog/classroom-random-selection-guide)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: List of states and territories of the United States",
+      "url": "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States",
+      "note": "Official statehood dates, capitals, areas, and status of Washington, D.C. and US territories"
+    },
+    {
+      "label": "Wikipedia: List of regions of the United States",
+      "url": "https://en.wikipedia.org/wiki/List_of_regions_of_the_United_States",
+      "note": "Breakdown of the four U.S. Census Bureau regions and nine divisions for smaller spin groups"
+    },
+    {
+      "label": "Wikipedia: U.S. state",
+      "url": "https://en.wikipedia.org/wiki/U.S._state",
+      "note": "Constitutional background on state sovereignty, borders, and admission to the Union"
     }
   ],
   "faq": [
     {
-      "q": "Which states are on the wheel to start?",
-      "a": "It opens with fifteen states, including California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio and Georgia. You can edit the list or paste in all fifty."
+      "q": "Which fifteen states are preloaded on the wheel?",
+      "a": "The default list starts with California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio, Georgia, North Carolina, Michigan, Washington, Colorado, Arizona, Virginia, and Massachusetts. Replace, trim, or expand them directly in the Entries box."
     },
     {
-      "q": "Is Washington, D.C. a state?",
-      "a": "No, it is a federal district. It is not on the default list, but you can add it if you want it included."
+      "q": "How do I put all 50 US states on the wheel quickly?",
+      "a": "Copy a plain-text list of all fifty state names—one per line—and paste it into the Entries box or upload a TXT or CSV file with Import Roster. If fifty slices look too tight on mobile, split them into the four Census regions and spin one region at a time."
     },
     {
-      "q": "How do I spin through all fifty without repeats?",
-      "a": "Remove each winning state after its spin. After fifty rounds every state has come up exactly once."
+      "q": "Why are Washington, D.C. and Puerto Rico not on the starter wheel?",
+      "a": "Washington, D.C. is a federal district and Puerto Rico is an unincorporated US territory rather than one of the fifty states. You can type either or both into the Entries textarea whenever your lesson or trivia game covers all US jurisdictions."
     },
     {
-      "q": "Are small states as likely as large ones?",
-      "a": "Yes. Each slice is equal, so Rhode Island has precisely the same chance as Alaska."
+      "q": "How can a class work through every state without repeating any?",
+      "a": "After the wheel lands on a state, click Remove Winner in the result pop-up. That state is taken off the dial while the remaining states stay evenly weighted, and the Results tab records every state already covered."
     },
     {
-      "q": "Can I use the wheel for a state-capitals quiz?",
-      "a": "Yes. Spin to choose the state, then ask for the capital. The wheel only selects the state, so keep your own answer key handy."
+      "q": "Do larger or more populous states have a higher chance of winning?",
+      "a": "No. Every entry receives one equal slice by default, and the stopping angle comes from crypto.getRandomValues. Rhode Island and Texas carry identical odds unless you purposefully enter a state on multiple lines with Remove Duplicates turned off."
+    },
+    {
+      "q": "Can I use two wheels together for state and trivia categories?",
+      "a": "Yes. Switch to Multi-Wheel mode above the wheel canvas to run two to four wheels side by side—for example, a US state wheel beside a second wheel listing prompts like Capital, State Bird, Border States, or Admission Year."
     }
   ]
 }

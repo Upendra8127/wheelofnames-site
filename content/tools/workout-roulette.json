@@ -1,0 +1,124 @@
+{
+  "title": "Workout Roulette Wheel – Random Exercise Spinner",
+  "description": "Break workout monotony. Spin for a random bodyweight exercise, interval or fitness challenge that needs no equipment.",
+  "blocks": [
+    {
+      "p": "Repeating the exact same living-room circuit every Tuesday morning drains willpower fast, and scrolling through fitness videos mid-session wastes half your training window. Workout Roulette turns solo sessions, partner workouts, and PE warm-ups into an adaptive bodyweight circuit. It arrives preloaded with eight zero-equipment movements — **45s Core Plank**, **20 Push-Ups**, **15 Jump Squats**, **10 Burpees**, **25 Mountain Climbers**, **15 Lunges per Leg**, **30 Jumping Jacks**, and **20 Bicycle Crunches** — so you can press spin and start moving immediately."
+    },
+    {
+      "h2": "Turning Random Spins into Balanced Conditioning Circuits"
+    },
+    {
+      "p": "Randomness sparks motivation, yet poorly structured randomness can overload a single joint if you hit push-ups three rounds straight. Pairing the wheel's **Remove** workflow with smart movement categories keeps intensity high while protecting form:"
+    },
+    {
+      "ol": [
+        "**Spin a five-minute warm-up before your first round.** Loosen ankles, hips, shoulders, and thoracic spine with light marching, arm circles, and bodyweight squats before landing on explosive moves like 15 Jump Squats or 10 Burpees.",
+        "**Use Remove to build an unbroken EMOM or circuit.** Spin once per minute or work block, complete the landed movement, and click **Remove** in the winner modal so every muscle group in the eight-exercise pool gets worked before anything repeats.",
+        "**Rotate push, lower-body, core, and cardio evenly.** Notice the default list already spans upper push (20 Push-Ups), legs (15 Jump Squats, 15 Lunges per Leg), core stability (45s Core Plank, 20 Bicycle Crunches), and conditioning (10 Burpees, 25 Mountain Climbers, 30 Jumping Jacks)."
+      ]
+    },
+    {
+      "h2": "Scaling Reps and Impact for Any Fitness Level"
+    },
+    {
+      "p": "Never treat a preloaded rep count as mandatory if form breaks down or your knees feel tender. Customize lines in the **Entries** panel before you start so every slice matches your current conditioning:"
+    },
+    {
+      "ul": [
+        "**Low-impact joint-friendly swaps:** Replace Jump Squats and Burpees with 15 Chair Squats, 10 Step-Back Burpees without the jump, or 20 Glute Bridges to eliminate floor-impact shock.",
+        "**Beginner pacing adjustments:** Change 20 Push-Ups to 10 Incline Push-Ups against a sturdy countertop or wall, and trim 45s Core Plank down to 25s while keeping a braced neutral spine.",
+        "**Advanced equipment upgrades:** If you own kettlebells, pull-up bars, or resistance bands, add lines like 12 Kettlebell Swings, 8 Inverted Rows, or 30s Hollow Body Hold.",
+        "**Double-spin Multi-Wheel intensity:** Open **Multi-Wheel** mode with Exercises on Wheel 1 and Modifiers on Wheel 2 (for instance, \"Normal Pace\", \"3-Second Negative\", \"Half Rest\", or \"Add 5 Extra Reps\") for seasoned athletes."
+      ]
+    },
+    {
+      "h2": "Hands-Free Training with Voice Announcer and Shortcuts"
+    },
+    {
+      "p": "Nobody enjoys wiping sweaty palms to read a tiny phone screen mid-workout. Open **Settings**, enable **Voice Announcer (TTS)**, choose a clear system voice, and place your laptop or tablet across the mat in **Fullscreen** mode. Whenever a rest interval ends, press Ctrl+Enter on a keyboard (or tap the big center SPIN button) and listen as the speaker announces the next move aloud over your playlist."
+    },
+    {
+      "h2": "How Weekly Roulette Fits Health Guidelines"
+    },
+    {
+      "p": "According to the CDC's physical activity guidelines for adults, accumulating at least 150 minutes of moderate-intensity aerobic movement (or 75 minutes of vigorous activity) plus two days of full-body muscle-strengthening exercises each week delivers broad health benefits. Short ten- to twenty-minute roulette circuits fit easily into busy workdays and count meaningfully toward weekly totals while beating the monotony that causes routines to stall — a mental hurdle closely tied to our guide on [overcoming choice fatigue](/blog/psychology-of-decision-fatigue)."
+    },
+    {
+      "h3": "Safety and Form Reminder"
+    },
+    {
+      "p": "Always stop immediately if you feel sharp joint pain, dizziness, or chest discomfort, and consult a qualified healthcare professional before starting high-intensity intervals if you are returning from injury or managing a medical condition."
+    },
+    {
+      "h2": "Four Ready-to-Use Workout Lists for Home, Travel, and Partners"
+    },
+    {
+      "p": "Instead of spinning random exercises forever without a goal, paste one of these focused routines into the Entries box depending on your energy and space:"
+    },
+    {
+      "ul": [
+        "**10-Minute Desk-Break Mobility Reset:** Load 30s Cat-Cow Stretch, 15 Bodyweight Good Mornings, 12 Scapular Wall Slides, 30s World's Greatest Stretch, 20 Calf Raises, and 30s Deep Squat Hold for mid-afternoon posture relief.",
+        "**15-Minute Apartment-Friendly No-Jumping Set:** Combine 45s Core Plank, 20 Glute Bridges, 15 Reverse Lunges per Leg, 12 Slow Push-Ups, 20 Dead Bugs, and 30s Wall Sit so downstairs neighbors hear zero impact.",
+        "**20-Minute Core & Upper-Body Finisher:** Spin between 20 Bicycle Crunches, 15 Pike Push-Ups, 30s Side Plank per Side, 15 Diamond or Knee Push-Ups, 20 Bird-Dogs, and 25 Mountain Climbers.",
+        "**Partner I-Go-You-Go Multi-Wheel Duel:** Enable **Multi-Wheel** with Training Partners on Wheel 1 and Conditioning Drills on Wheel 2. Spin both together so the named partner completes the rep target while the other rests, then swap."
+      ]
+    },
+    {
+      "h3": "Choosing Work-to-Rest Ratios and Tracking Completed Volume"
+    },
+    {
+      "p": "Pair the spinner with any simple interval timer depending on your conditioning: beginners thrive on thirty seconds of controlled movement followed by thirty seconds of nasal breathing recovery, while seasoned athletes can push forty seconds of work with twenty seconds of transition rest. Before closing your browser tab, open the **Results** tab to tally total spins and record completed push-ups, squats, or planks inside your training log so random sessions still build measurable weekly consistency."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Music Practice Wheel](/tools/music-practice) — Apply structured, randomized interval rotations to daily instrument training.",
+        "[Random Chore Wheel](/tools/chore-wheel) — Gamify household tidying sprints using the same timed-round mindset.",
+        "[Random Outfit Wheel](/tools/outfit-planner) — Pick gym gear or post-workout casual layers in five seconds flat.",
+        "[Classic Picker Wheel](/tools/picker-wheel) — Customize stretch routines, recovery yoga flows, or walking routes."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "CDC — Adult Physical Activity Guidelines",
+      "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",
+      "note": "Official weekly aerobic and muscle-strengthening benchmarks for adults."
+    },
+    {
+      "label": "Wikipedia — Bodyweight Exercise",
+      "url": "https://en.wikipedia.org/wiki/Bodyweight_exercise",
+      "note": "Overview of resistance movements using body mass without gym equipment."
+    },
+    {
+      "label": "Wikipedia — High-Intensity Interval Training",
+      "url": "https://en.wikipedia.org/wiki/High-intensity_interval_training",
+      "note": "Background on alternating brief work intervals and recovery bouts."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which exercises come preloaded on the Workout Roulette Wheel?",
+      "a": "Eight equipment-free bodyweight moves start on the wheel: 45s Core Plank, 20 Push-Ups, 15 Jump Squats, 10 Burpees, 25 Mountain Climbers, 15 Lunges per Leg, 30 Jumping Jacks, and 20 Bicycle Crunches."
+    },
+    {
+      "q": "How do I prevent spinning the exact same muscle exercise back to back?",
+      "a": "Click Remove in the winner announcement popup as soon as a movement lands. That clears the completed exercise until you finish the rest of the circuit."
+    },
+    {
+      "q": "Can the wheel read out the next exercise so I do not touch my screen?",
+      "a": "Yes. Open the Settings tab and enable Voice Announcer (TTS). You can also adjust Voice Volume and test the speech voice before starting your warm-up."
+    },
+    {
+      "q": "Can I make this workout low-impact or beginner-friendly?",
+      "a": "Yes. Edit the Entries textarea to swap high-impact jumps for step-back squats, wall push-ups, glute bridges, or shorter plank timers before you spin."
+    },
+    {
+      "q": "Can I customize reps and equipment movements inside the wheel?",
+      "a": "Yes. Type any movement, dumbbell rep scheme, stretching hold, or rest break one per line, or import a full weekly training spreadsheet via Import Roster."
+    }
+  ]
+}

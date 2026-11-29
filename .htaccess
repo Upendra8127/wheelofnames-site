@@ -63,10 +63,11 @@ RewriteCond %1 !^index$ [NC]
 RewriteRule ^ %1 [R=301,L]
 
 # ----------------------------------------------------------------------
-# 6. INTERNAL REWRITE: Serve tools and blog directory index
+# 6. INTERNAL REWRITE: Serve tools, blog and guides routes cleanly
 # ----------------------------------------------------------------------
 RewriteRule ^tools/?$ tools/index.html [L,QSA]
 RewriteRule ^blog/?$ blog/index.html [L,QSA]
+RewriteRule ^guides/?$ /blog [R=301,L,NC]
 
 # ----------------------------------------------------------------------
 # 7. INTERNAL REWRITE: Extensionless URLs to .html files
@@ -109,10 +110,11 @@ RewriteRule ^(.*)$ $1.html [L,QSA]
     Header unset X-Frame-Options
     Header set Content-Security-Policy "frame-ancestors *"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set X-DNS-Prefetch-Control "on"
 
-    # Disable ETags to prevent stale 304 validation locks
-    Header unset ETag
-    FileETag None
+    # Enable lightweight ETags for conditional 304 revalidation on HTML documents
+    FileETag MTime Size
 
     # ACTIVE CACHE MANAGEMENT: HTML & Web Pages
     # Clean standard revalidation for high Core Web Vitals and seamless search indexing
@@ -125,15 +127,17 @@ RewriteRule ^(.*)$ $1.html [L,QSA]
         Header set X-Robots-Tag "noindex, follow"
     </FilesMatch>
 
-    # PERFORMANCE CACHING: JavaScript & CSS
-    # Instant cache revalidation so new code releases reflect immediately without stale locks
+    # PERFORMANCE CACHING: Versioned JavaScript & CSS (?v=<hash>)
+    # Immutable 1-year browser caching backed by content-hash query strings
     <FilesMatch "\.(js|css)$">
-        Header set Cache-Control "public, max-age=0, must-revalidate"
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 
     # SERVICE WORKER & MANIFEST: ZERO CACHE LOCK
     # Service Worker must NEVER be cached by browser HTTP cache
     <FilesMatch "^(sw|service-worker)\.js$">
+        Header unset ETag
+        FileETag None
         Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
         Header set Pragma "no-cache"
         Header set Expires "0"
@@ -141,6 +145,8 @@ RewriteRule ^(.*)$ $1.html [L,QSA]
     </FilesMatch>
 
     <FilesMatch "manifest\.json$">
+        Header unset ETag
+        FileETag None
         Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
         Header set Pragma "no-cache"
         Header set Expires "0"

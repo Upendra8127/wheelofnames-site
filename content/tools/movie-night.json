@@ -1,0 +1,122 @@
+{
+  "title": "Movie Night Wheel – Pick a Random Movie to Watch",
+  "description": "End the scrolling paralysis. Spin to choose a movie by genre, from your streaming queue or from a personal watchlist.",
+  "blocks": [
+    {
+      "p": "Half an hour of browsing streaming menus has ruined more Friday evenings than bad films ever have. When every service offers thousands of titles and nobody at home wants to be blamed for picking a dud, the group ends up rewatching the same comfort sitcom instead of starting a film. The Movie Night Wheel cuts through that stalemate. It loads ten crowd-pleasing classics out of the box — **The Matrix**, **Inception**, **The Dark Knight**, **Interstellar**, **Pulp Fiction**, **Gladiator**, **Jurassic Park**, **Forrest Gump**, **Spirited Away**, and **Back to the Future** — so you can spin straight away or replace the list with films from your own queue."
+    },
+    {
+      "h2": "Why Streaming Queues Stall Before You Press Play"
+    },
+    {
+      "p": "Choice overload hits hardest when options share similar appeal and carry low risk, which describes almost every household film debate. Psychologists refer to this mental friction as overchoice: adding more trailers and recommendation carousels actually lowers confidence in any single selection. Our guide on the [psychology of decision fatigue](/blog/psychology-of-decision-fatigue) explains why removing trivial negotiations protects your patience at the end of a long week."
+    },
+    {
+      "p": "Social politeness makes the deadlock worse. One viewer suggests a thriller, another hesitates because they are tired, and nobody wants to overrule the room. Handing the final call to a spinning wheel backed by the browser's cryptographically secure random number generator shifts the burden onto neutral math. Because every slice occupies an equal arc by default, no partner, roommate, or sibling gets accused of hijacking the remote."
+    },
+    {
+      "h2": "Four Practical Formats for Picking Tonight's Film"
+    },
+    {
+      "h3": "The Three-Nominee Household Draft"
+    },
+    {
+      "p": "Instead of pasting thirty titles onto the canvas, ask each person watching to nominate two or three films they genuinely want to finish tonight. Six to nine nominees keep slice labels crisp and ensure every candidate already passes the room's baseline taste test. Click **Shuffle** once to scramble the visual order, then spin with a five-second duration so everyone enjoys the suspense."
+    },
+    {
+      "h3": "Head-to-Head Movie Marathon Brackets"
+    },
+    {
+      "p": "Planning a Halloween horror night, an eighties nostalgia marathon, or an Oscar catch-up weekend? Switch from **Random Wheel** to **Tournament Bracket** above the canvas. The bracket engine randomly seeds your watchlist into paired matchups, letting your group spin each duel until one champion emerges. You can use the **Re-Seed** button anytime before round one starts if two sequels collide too early."
+    },
+    {
+      "h3": "Multi-Wheel Pairing for Theme Nights"
+    },
+    {
+      "p": "Toggle **Multi-Wheel** when choosing the film is only half the evening. Load your movie candidates onto Wheel 1, add snack pairings or takeout ideas onto Wheel 2, and put a seating perk or intermission game onto Wheel 3. Pressing **Spin All Wheels** coordinates the full night in a single click."
+    },
+    {
+      "h3": "Weighted Odds for New Releases"
+    },
+    {
+      "p": "When one film expires from a streaming service tomorrow or someone earned a birthday pick, you do not have to abandon randomness completely. Type a multiplier after any entry line, such as \"Spirited Away * 2\" or \"Interstellar (3x)\", to give that film two or three times the slice width while keeping the rest of the list in contention."
+    },
+    {
+      "h2": "Step-by-Step Setup for Families, Couples, and Watch Parties"
+    },
+    {
+      "ol": [
+        "**Check streaming availability before adding.** Nothing deflates a celebratory confetti burst faster than discovering the winner costs extra to rent or left your subscription catalog last week. Verify each candidate is ready to play first.",
+        "**Screen by runtime and age rating.** On weeknights, filter out three-hour epics if viewers need to sleep by eleven. For mixed-age family rooms, check content descriptors on official rating guides before adding PG-13 or R titles.",
+        "**Agree on a single veto rule up front.** Give the household one shared veto before the first spin. If the veto gets used, click **Remove** in the winner modal so the rejected title drops off the wheel and spin immediately for a firm replacement.",
+        "**Cast or go fullscreen on the TV.** Tap the **Fullscreen** button in the quick-action bar so the whole sofa can read the wheel clearly without squinting at a phone.",
+        "**Track watched titles over time.** Use the **Results** tab during a weekend marathon, or export and share your remaining watchlist with **Share Wheel** so next Friday picks up right where you left off."
+      ]
+    },
+    {
+      "h2": "Curating Better Lists with Spreadsheet Imports"
+    },
+    {
+      "p": "Serious film clubs and Letterboxd devotees often maintain dozens of unwatched recommendations in spreadsheets. Rather than typing titles one by one, click **Import Roster** to paste a shared Google Sheets link or drop in a CSV or TXT file directly from your device. Every line loads straight into the browser editor, and switching on **Remove Duplicates** cleans up accidental repeats when two friends submit the same director."
+    },
+    {
+      "p": "For double features or solo watchlists spanning multiple decades, separate massive backlogs into focused themes: rainy-day comedies under 100 minutes, foreign-language dramas, or animated features. Smaller curated wheels produce noticeably happier outcomes than dumping two hundred unvetted titles onto a single circle."
+    },
+    {
+      "h3": "Adapting Watchlists for Solo Viewers vs. Crowded Living Rooms"
+    },
+    {
+      "p": "Solo viewers can safely keep slow-burn mysteries, niche indie documentaries, or three-hour international epics on the wheel because only one schedule matters. Large watch parties of five or more friends benefit from high-energy crowd-pleasers — snappy pacing, quotable comedy, or big-screen spectacle like Jurassic Park and Back to the Future — while keeping total runtime under two hours so conversation and snack breaks still fit naturally into the evening."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Dinner Decider Wheel](/tools/dinner-decider) — Settle takeout or home-cooked meal plans before the opening credits roll.",
+        "[Random Pizza Topping Wheel](/tools/pizza-toppings) — Let chance build custom pizza orders to match your movie marathon.",
+        "[Date Night Idea Wheel](/tools/date-picker-wheel) — Rotate cinema nights with outdoor picnics, arcades, and museum outings.",
+        "[Book Club Picker Wheel](/tools/book-club) — Choose your next page-to-screen novel or monthly reading group selection."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia — Overchoice",
+      "url": "https://en.wikipedia.org/wiki/Overchoice",
+      "note": "Overview of choice overload research explaining why large entertainment catalogs stall decisions."
+    },
+    {
+      "label": "Wikipedia — The Paradox of Choice",
+      "url": "https://en.wikipedia.org/wiki/The_Paradox_of_Choice",
+      "note": "Summary of Barry Schwartz's work on why abundant options often reduce viewer satisfaction."
+    },
+    {
+      "label": "FilmRatings.com — MPA Film Rating System",
+      "url": "https://www.filmratings.com/",
+      "note": "Official Classification and Rating Administration database for checking G, PG, PG-13, and R content descriptors before family movie night."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which films come preloaded on the Movie Night Wheel?",
+      "a": "Ten popular movies load automatically: The Matrix, Inception, The Dark Knight, Interstellar, Pulp Fiction, Gladiator, Jurassic Park, Forrest Gump, Spirited Away, and Back to the Future. You can edit, clear, or replace them in the Entries box anytime."
+    },
+    {
+      "q": "How do we import a big watchlist from Google Sheets or a CSV file?",
+      "a": "Click Import Roster under the Entries panel. You can paste a published or view-only Google Sheets URL or upload a local CSV, TSV, or TXT watchlist file directly in your browser."
+    },
+    {
+      "q": "Can we avoid picking the same genre or movie two weeks in a row?",
+      "a": "Yes. After a movie wins, click Remove in the winner popup so it stays off the wheel, then use Share Wheel to save the updated link for next week."
+    },
+    {
+      "q": "How can two people use the wheel without feeling stuck with a bad draw?",
+      "a": "Use the three-nominee rule: each person submits three films they want to watch, and both viewers agree to one shared veto before spinning. That ensures every slice has real support."
+    },
+    {
+      "q": "Does Tournament Bracket mode work for selecting a movie?",
+      "a": "Yes. Switch to Tournament Bracket above the wheel to pair your watchlist into single-elimination head-to-head rounds until one final movie wins the night."
+    }
+  ]
+}

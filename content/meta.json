@@ -1,7 +1,4 @@
 {
-  "index.html": {
-    "description": "Free random name picker and decision wheel. Enter names, spin and pick a fair winner, with sound, confetti and bracket mode. No sign-up needed."
-  },
   "randomness-audit.html": {
     "title": "Live Randomness Audit – 10,000-Spin Fairness Test",
     "description": "Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit certificate."
@@ -77,30 +74,5 @@
   "tools/writing-prompts.html": {
     "title": "Random Writing Prompt Wheel – Story Starters",
     "description": "Overcome writer's block. Spin for a story idea, character concept or plot twist and start writing."
-  },
-  "blog/classroom-random-selection-guide.html": {
-    "title": "Fair Random Selection in the Classroom: A Teacher's Guide",
-    "description": "How random name selection reduces cold-calling anxiety and builds participation, with practical routines for K-12 and university classrooms."
-  },
-  "blog/fair-online-giveaways-compliance-guide.html": {
-    "title": "How to Run a Fair and Legal Online Giveaway"
-  },
-  "blog/gamification-agile-team-standups.html": {
-    "title": "Gamifying Agile Standups with a Decision Wheel"
-  },
-  "blog/index.html": {
-    "description": "Guides on fair random selection, how digital randomness works, giveaway compliance and decision science from the Wheel of Names team."
-  },
-  "blog/prng-vs-csprng-randomness-guide.html": {
-    "title": "PRNG vs CSPRNG: How Digital Randomness Stays Fair"
-  },
-  "blog/psychology-of-decision-fatigue.html": {
-    "title": "The Psychology of Decision Fatigue and Choice Overload"
-  },
-  "es/index.html": {
-    "description": "Rueda de nombres gratis para sorteos, clases y decisiones. Ruleta aleatoria con sonido, confeti y modo torneo. Sin registro."
-  },
-  "privacy-policy.html": {
-    "description": "Learn how Wheel of Names handles your data. Wheel entries stay in your browser, and we explain the analytics and advertising cookies we use."
   }
 }

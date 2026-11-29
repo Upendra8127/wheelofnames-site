@@ -1,0 +1,117 @@
+{
+  "title": "Standup Order Wheel – Random Speaker Picker for Teams",
+  "description": "Make daily standups faster. Spin to set a random speaking order for your agile or scrum team and keep every voice in play.",
+  "blocks": [
+    {
+      "p": "When a daily standup always opens alphabetically or walks clockwise around the same Zoom grid, half the team mentally checks out until the teammate right before them finishes speaking. The Standup Order Wheel fixes that predictability in two seconds. It starts with six sample team roles — **Alex (Frontend)**, **Marcus (Backend)**, **Sarah (Product)**, **Casey (Design)**, **Morgan (QA Lead)**, and **David (DevOps)** — and lets any Scrum Master, tech lead, or engineering squad spin a fresh speaking sequence every morning."
+    },
+    {
+      "h2": "Why Unpredictable Order Improves Daily Scrum Focus"
+    },
+    {
+      "p": "According to the official Scrum Guide, the Daily Scrum is a strict fifteen-minute event focused on inspecting progress toward the Sprint Goal and adjusting the day's plan. Yet routine meetings often drag past twenty minutes when speakers improvise updates at the last second or repeat blockers already mentioned earlier because nobody listened to the opening speakers."
+    },
+    {
+      "p": "Randomizing who speaks next transforms passive waiting into active listening. Because anyone might land under the pointer on the next spin, developers stay tuned in to dependencies, handoffs, and PR review requests from the very first update. For deeper ideas on keeping sprint rituals energetic without turning them into micromanaged status reports, explore our guide on [gamifying agile team standups](/blog/gamification-agile-team-standups)."
+    },
+    {
+      "h2": "Three Proven Standup Routines Using the Wheel"
+    },
+    {
+      "h3": "1. The Spin-and-Remove Cascade"
+    },
+    {
+      "p": "Share your browser tab in **Fullscreen** mode as everyone joins the call. Click **SPIN!** (or press Ctrl+Enter), let the landed speaker share their brief update, and click **Remove** right in the winner popup so their slice vanishes before the next turn. A six-person engineering pod clears the whole wheel in under ten minutes, and nobody gets accidentally skipped."
+    },
+    {
+      "h3": "2. Rapid Pre-Roll Speaking Lineup"
+    },
+    {
+      "p": "For teams that prefer knowing their turn order upfront without pausing between speakers, shorten **Spin Duration** to one or two seconds under **Settings** and turn off **Confetti Explosion** so the cadence stays brisk. Spin rapidly through the roster at 9:00 AM, read the full speaking lineup off the **Results** tab, and hand the floor directly from person to person."
+    },
+    {
+      "h3": "3. Multi-Wheel Speaker Plus Retro or Icebreaker Pairing"
+    },
+    {
+      "p": "On Fridays or sprint retrospectives, switch to **Multi-Wheel** mode. Load your engineers onto Wheel 1 and lightweight conversation prompts onto Wheel 2 — such as \"Biggest time-saver this sprint\", \"One flaky test to squash\", or \"Shout-out to a teammate\". Spinning both together surfaces blockers and wins that traditional status templates often miss."
+    },
+    {
+      "h2": "Handling Remote Teams, Time Zones, and PTO"
+    },
+    {
+      "ul": [
+        "**Save your permanent team URL.** Type your squad members with role tags like \"Priya (iOS)\" or \"Jordan (Data)\", click **Share Wheel**, and drop that bookmark into your Slack or Microsoft Teams channel header so anyone can host if the Scrum Master is out.",
+        "**Trim out-of-office folks in seconds.** Before spinning, delete anyone on vacation or sick leave directly in the **Entries** textarea, or reload the bookmarked URL tomorrow so the full roster snaps right back.",
+        "**Rotate standup facilitation fairly.** Spin once before updates begin to name today's note-taker or ticket-board driver, removing the silent habit where the same teammate always gets stuck updating Jira.",
+        "**Combine with Multi-Team Pods.** Engineering orgs with fifteen or more members can import department lists from a Google Sheet via **Import Roster** or split into smaller feature squads using a random team generator."
+      ]
+    },
+    {
+      "h2": "Keeping Standups Respectful and Timeboxed"
+    },
+    {
+      "p": "Gamifying speaker sequence should shorten meetings, never lengthen them. Keep **Spin Duration** between two and five seconds during daily standups so the animation energizes the room without eating into coding hours. If two teammates start unpacking a deep architecture problem during an update, park that conversation for an immediate post-standup breakout and spin straight to the next teammate."
+    },
+    {
+      "h2": "Adapting the Wheel for Hybrid Rooms and Other Agile Rituals"
+    },
+    {
+      "p": "Hybrid squads where four engineers share a conference room while three dial in remotely often drift into two separate conversations. Putting everyone onto one shared wheel equalizes floor time: remote engineers get called just as naturally as folks sitting beside the whiteboard, and switching on **Voice Announcer (TTS)** gives audio cues when someone joins late from another tab."
+    },
+    {
+      "ul": [
+        "**Sprint Demo Order:** Load feature demos instead of names on Friday afternoons so big-ticket launches do not hog the entire meeting while small polish tickets get bumped to next sprint.",
+        "**Post-Standup Parking-Lot Triage:** When three technical debates emerge during updates, paste those topics into **Tournament Bracket** mode afterwards to rank which issue gets solved immediately after the call.",
+        "**Rotating Oncall or PR Triage Champions:** Copy your core backend and infrastructure list into a weekly wheel to assign bug-triage rotation transparently without favoritism."
+      ]
+    },
+    {
+      "p": "For large multi-squad status syncs, import team lead names directly from a Google Sheet via **Import Roster** so onboarding a new hire takes one spreadsheet update rather than editing bookmarks across five browsers. Encourage speakers to keep each turn under sixty seconds by highlighting three essentials — progress toward the sprint goal, today's top focus, and any blocker needing teammate input — and hit **Clear Results** in the Results tab whenever an emergency double-check call restarts mid-day."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Random Team Generator Wheel](/tools/team-picker-wheel) — Split engineering teams into hackathon pods, code-review pairs, or bug-bash squads.",
+        "[Coding Topics Wheel](/tools/coding-topics) — Pick lunch-and-learn tech talk themes or Friday skill-sharing topics.",
+        "[Classroom Name Picker Wheel](/tools/classroom-picker) — Great for university study groups, bootcamps, and seminar turn-taking.",
+        "[Classic Picker Wheel](/tools/picker-wheel) — Settle sprint retrospective formats, team lunch spots, or office trivia tie-breakers."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "The Scrum Guide — Daily Scrum",
+      "url": "https://scrumguides.org/scrum-guide.html",
+      "note": "Official definition of the 15-minute Daily Scrum timebox and adaptive planning focus for agile teams."
+    },
+    {
+      "label": "Wikipedia — Stand-up Meeting",
+      "url": "https://en.wikipedia.org/wiki/Stand-up_meeting",
+      "note": "Background on daily stand-up meeting origins, pacing goals, and common anti-patterns."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which sample team members come loaded on the Standup Order Wheel?",
+      "a": "Six sample roles appear initially: Alex (Frontend), Marcus (Backend), Sarah (Product), Casey (Design), Morgan (QA Lead), and David (DevOps). Replace them with your real team names in the Entries box."
+    },
+    {
+      "q": "How do I make sure everyone speaks once during a single standup?",
+      "a": "After each person finishes or gets called, click Remove in the winner popup. Their slice is removed immediately so only remaining teammates stay on the wheel."
+    },
+    {
+      "q": "Can I keep the spin fast so it does not slow down our 15-minute standup?",
+      "a": "Yes. Open Settings, slide Spin Duration down to 1 or 2 seconds, and optionally turn off Confetti Explosion and Applause Fanfare for rapid daily transitions."
+    },
+    {
+      "q": "Can our distributed team bookmark a permanent link with our names?",
+      "a": "Yes. Enter your squad list, click Share Wheel under the Entries box, and pin the generated URL in your team's Slack channel or calendar invite."
+    },
+    {
+      "q": "Is this tool only for software engineering Scrum teams?",
+      "a": "Not at all. Design studios, marketing teams, customer support shifts, and student project groups all use it to randomize daily check-in order fairly."
+    }
+  ]
+}

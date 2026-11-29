@@ -3,33 +3,110 @@
   "title": "Random Image Prompt Wheel – Spin for a Photo or Scene Idea",
   "description": "Spin for a random scene, photo subject or drawing reference. Preloaded with 8 landscapes; type your own captions or file names and set a custom wheel background.",
   "blocks": [
-    {"p": "People often search for a random image generator when what they really want is a starting point: something to photograph, draw, caption or write about. This wheel is built for that job. It spins a list of text labels, and each label stands for a picture or a scene you can go and find, shoot or imagine. It opens with eight American landscapes, from the Golden Gate Vista to Aspen Autumn."},
-    {"p": "To be clear about what it does: the wheel selects a label, not a photo file. If you want an actual image to appear, use the wheel to pick the caption and then open the matching file from your own folder. You can also upload a picture as the wheel's background from the customization panel, which is a nice touch for a branded giveaway or class event."},
-    {"h2": "Ways to use an image prompt wheel"},
-    {"ul": [
-      "**Photography challenges.** Spin a subject and spend an hour photographing your own version of it. A prompt like Pacific Coast Surf or Miami Neon Beach pushes you toward scenes you would not normally shoot.",
-      "**Drawing and painting references.** Art teachers can hand out a spun scene as the week's study subject. Because the result is random, nobody can say the assignment was unfair.",
-      "**Speaking practice for language learners.** Spin a scene and ask learners to describe it in the target language, covering weather, colors, objects and mood.",
-      "**Creative writing.** Use the spun scene as the setting for a 200-word story or a short poem.",
-      "**Caption games.** Put the names of photos from a shared folder on the wheel, spin, then have everyone write a caption for the winning file.",
-      "**Wallpaper and design decisions.** Stuck choosing between ten hero images? Name them on the wheel and let the spin break the tie."
-    ]},
-    {"h2": "Setting up your own image list"},
-    {"ol": [
-      "Collect the pictures in one folder and give each a short, descriptive name, such as Harbour at dusk or Snowy cabin.",
-      "Type or paste those names into the entries box, one per line. For a long list, import a TXT, CSV or TSV file instead.",
-      "Spin, then open the file with the matching name. Remove the winner if you want to work through the whole folder.",
-      "Optionally, upload a background image for the wheel in the customization panel so the spinner matches your event."
-    ]},
-    {"h2": "Copyright and attribution"},
-    {"p": "A random pick does not change who owns a picture. If you use spun images in a handout, a social post or a giveaway, make sure you have the right to use each file. Photos you took yourself, public-domain images and pictures under licences that allow reuse (with the credit those licences ask for) are the safe choices. Images simply copied from a search engine are not. For promotions run on social platforms, our [giveaway compliance guide](/blog/fair-online-giveaways-compliance-guide) covers the rules."},
-    {"p": "Looking for related tools? The [color picker wheel](/tools/color-picker-wheel) helps choose a palette, the [art challenges wheel](/tools/art-challenges) supplies drawing exercises and the [writing prompts wheel](/tools/writing-prompts) offers story starters."}
+    {
+      "p": "Visual artists, photographers, and teachers frequently search for a random image generator when what they actually need is an unedited starting prompt: a subject to shoot on an afternoon walk, a landscape composition to sketch, or a fair tiebreaker among finalized portfolio shots. This image prompt wheel starts with eight North American scenic prompts—**Golden Gate Vista**, **Yosemite Peaks**, **NYC Skyline**, **Grand Canyon Sunset**, **Pacific Coast Surf**, **Yellowstone Geyser**, **Aspen Autumn**, and **Miami Neon Beach**—giving every entry an identical slice before you swap in your own photo list."
+    },
+    {
+      "h2": "Understanding Slice Labels vs. Background Image Uploads"
+    },
+    {
+      "p": "Before loading a massive folder of photos, it helps to know exactly how the wheel handles visuals. Each slice displays a **text label** (such as a descriptive caption, asset ID, or filename like **IMG_4082_Harbor_Fog.jpg**) rather than rendering individual photo thumbnails inside the wedges. That keeps spins butter-smooth at high frame rates even on phones and older school Chromebooks. When the wheel lands on a caption, open the matching file locally from your camera roll, Lightroom catalog, or shared drive."
+    },
+    {
+      "p": "You can still customize the wheel face with real photography. Open **Settings** and click **Wheel Colors & Custom BG** to upload any JPG or PNG from your device and switch on **Use Image Background**. Putting a class photo, a darkroom texture, or an event banner behind the semi-transparent wheel hub gives presentations and live photo critiques a polished, tailored look without uploading your image to an external server."
+    },
+    {
+      "h2": "Creative, Editorial, and Teaching Workflows"
+    },
+    {
+      "h3": "Photography Scavenger Hunts and Compositional Constraints"
+    },
+    {
+      "p": "Carrying a camera around familiar streets often leads to shooting the exact same angles every weekend. Switch to **Multi-Wheel** mode to pair two synchronized wheels: load Wheel 1 with local subjects (Reflections, Storefront Shadows, Concrete Geometry, Street Signage, Botanical Close-Up) and Wheel 2 with formal compositional constraints such as the [Rule of Thirds](https://en.wikipedia.org/wiki/Rule_of_thirds), Low Worm's-Eye Angle, Leading Lines, or Backlit Silhouette. Spinning both wheels together turns a routine walk into a structured assignment."
+    },
+    {
+      "h3": "Plein-Air Reference Studies and Thumbnailing"
+    },
+    {
+      "p": "Art instructors use this spinner to standardize weekly value and landscape studies. Export the names of twenty reference photos from a royalty-free class folder into a plain text list, click **Import Roster** to upload the TXT or CSV file locally, and spin once at the start of lab. Combining a spun landscape with two shades spun on the [color picker wheel](/tools/color-picker-wheel) forces students to solve atmospheric perspective and color harmony rather than copying default gradients."
+    },
+    {
+      "h3": "World-Language Speaking and Creative Writing Starters"
+    },
+    {
+      "p": "In ESL and foreign-language classrooms, visual scene prompts relieve students from having to invent a topic on the spot. Spin a setting—say **Aspen Autumn** or **Grand Canyon Sunset**—and ask the learner to spend forty-five seconds describing foreground objects, weather cues, colors, and sensory details in the target language. Creative writers can take the same winning scene straight into a five-hundred-word opening chapter or pair it with character twists from the [writing prompts wheel](/tools/writing-prompts)."
+    },
+    {
+      "h3": "Breaking Portfolio and Thumbnail Selection Ties"
+    },
+    {
+      "p": "Designers and video creators frequently stall when four candidate hero banners or cover shots perform similarly in rough drafts. Put the four filenames onto the wheel, switch to **Tournament Bracket** mode for head-to-head matchups, or apply light weighting such as **Sunset_Wide_Crop * 2** when one candidate already aligns slightly better with your layout grid."
+    },
+    {
+      "h2": "Preparing a Clean Folder List Without Broken Naming"
+    },
+    {
+      "ol": [
+        "**Rename cryptically numbered files first:** Replace camera defaults like DSC00914 with short, scannable labels (such as Rooftop_Dusk_01) so anyone watching a projector knows immediately which picture won.",
+        "**Export your directory listing to TXT or CSV:** Paste filenames one per line or load the spreadsheet directly through **Import Roster** (File Upload or Google Sheets link).",
+        "**Watch trailing weight syntax:** If your filenames end with numbers after spaces and colons or asterisks, keep an underscore or hyphen instead (e.g., Harbor_02 rather than Harbor : 2) so the parser treats the number as part of the filename instead of a weight multiplier.",
+        "**Clear completed shoots with Remove:** Click **Remove** after opening each photo so multi-round critiques cover your entire folder evenly."
+      ]
+    },
+    {
+      "h2": "Copyright, Creative Commons Attribution, and Fair Use"
+    },
+    {
+      "p": "Choosing a prompt or filename at random never confers copyright clearance over the underlying photograph. Whenever a spun image will appear in a slide deck, newsletter, classroom handout, or commercial giveaway, confirm that you hold rights to publish it. Photographs you captured yourself, public-domain works (CC0), and properly credited open-license media—such as works under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) requiring author name, source link, and license notice—keep projects safe. Unverified pictures saved from general search results often carry commercial restrictions, and educational reuse still needs evaluation under the four statutory factors summarized in the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/)."
+    },
+    {
+      "h2": "Related Creative & Visual Wheels"
+    },
+    {
+      "p": "Build fuller studio prompts by pairing this tool with the [color picker wheel](/tools/color-picker-wheel) for palette constraints, the [art challenges wheel](/tools/art-challenges) for drawing exercises, the [travel destination wheel](/tools/travel-destination) for scouting real shooting locations, or our [fair online giveaways compliance guide](/blog/fair-online-giveaways-compliance-guide) whenever photo contests award prizes."
+    }
+  ],
+  "references": [
+    {
+      "label": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Standard open-licensing terms detailing attribution requirements when reusing third-party photographs."
+    },
+    {
+      "label": "U.S. Copyright Office: Fair Use Index",
+      "url": "https://www.copyright.gov/fair-use/",
+      "note": "Official federal guidance explaining the four factors governing fair use in educational and creative works."
+    },
+    {
+      "label": "Wikipedia: Rule of Thirds",
+      "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
+      "note": "Compositional guideline commonly used in photography prompt wheels and framing exercises."
+    }
   ],
   "faq": [
-    {"q": "Can the wheel show actual photos on its slices?", "a": "No. Each slice carries a text label. Name your pictures, spin the wheel to choose a name, then open that file. You can set an image as the wheel's background from the customization panel."},
-    {"q": "What does the wheel start with?", "a": "Eight scenic labels: Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn and Miami Neon Beach. Replace them with your own."},
-    {"q": "How can I load a long list of file names?", "a": "Import a TXT, CSV or TSV file from your device, or bring the list in from a Google Sheet using the import dialog. A folder listing saved as a text file works well."},
-    {"q": "Is it okay to use the spun images commercially?", "a": "That depends on each picture's licence, not on the wheel. Use only images you own or that are licensed for your purpose."},
-    {"q": "Can I use it for a classroom drawing prompt?", "a": "Yes. Spin once for the subject and once more on the color wheel for a palette, then give students a fixed time to draw."}
+    {
+      "q": "Can the wheel display photo thumbnails directly inside each slice?",
+      "a": "No. Slices render clean text labels (captions, scene prompts, or filenames) so the wheel stays legible and fast on any device. After a spin lands, open the matching image file from your device or cloud folder."
+    },
+    {
+      "q": "What 8 scene prompts come preloaded on the wheel?",
+      "a": "The default list includes Golden Gate Vista, Yosemite Peaks, NYC Skyline, Grand Canyon Sunset, Pacific Coast Surf, Yellowstone Geyser, Aspen Autumn, and Miami Neon Beach."
+    },
+    {
+      "q": "How do I upload a custom background image onto the wheel?",
+      "a": "Open Settings, click Wheel Colors & Custom BG, upload an image via Upload Image, and toggle Use Image Background on. Your photo stays strictly inside your browser session."
+    },
+    {
+      "q": "How can I import a long folder list of 100+ photo filenames?",
+      "a": "Click Import Roster in the Entries tab to upload a TXT, CSV, or TSV file saved from your folder, or pull a column directly from a published Google Sheet."
+    },
+    {
+      "q": "Can I combine a random scene with a random camera angle or lighting style?",
+      "a": "Yes. Switch to Multi-Wheel mode above the wheel canvas to place subjects on Wheel 1 and lighting or lens constraints on Wheel 2, then click Spin All Wheels together."
+    },
+    {
+      "q": "Does spinning an image prompt grant permission to publish that photo online?",
+      "a": "No. Random selection has no effect on copyright ownership. Only publish photos you shot yourself, public-domain works, or images whose Creative Commons or commercial license permits your use."
+    }
   ]
 }

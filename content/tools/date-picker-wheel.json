@@ -3,33 +3,105 @@
   "title": "Date Night Idea Wheel – Random Date Ideas for Couples",
   "description": "Cannot decide what to do tonight? Spin a random date night idea. Eight ideas preloaded; add your own, set a budget and take turns choosing.",
   "blocks": [
-    {"p": "The hardest part of a date night is usually not the evening itself but the 'what do you want to do?' loop that comes first. When both people defer to each other, nothing gets booked and the night ends up on the sofa. This wheel breaks the loop. It opens with eight ideas, from a candlelit dinner to a drive-in movie, and a spin commits you to one of them."},
-    {"p": "If you were after a random calendar date instead, this wheel can do that too: type the dates you are choosing between, such as Friday 6th or Sunday 8th, as the entries and spin."},
-    {"h2": "How couples can use it without it feeling forced"},
-    {"ul": [
-      "**Build the list together.** Each person adds five ideas they would genuinely enjoy. Every slice is then acceptable to both of you, and the spin only decides the order.",
-      "**Set a budget tier.** Keep separate wheels for free ideas, under-$30 ideas and special-occasion ideas, or label slices with a price. Spin the tier that fits the week.",
-      "**Agree on a veto.** Give each person one veto per month. A vetoed result is removed and the wheel is spun again, which keeps things fair without trapping anyone in an evening they dread.",
-      "**Split the planning.** The person who did not spin handles the details: booking, transport, what to wear. Spinning together and planning separately shares the effort.",
-      "**Retire completed ideas.** Remove each idea once you have done it, and add new ones when the list gets short. Before long you will have worked through the whole list."
-    ]},
-    {"h2": "Idea starters for your own list"},
-    {"ul": [
-      "At home: cook a recipe neither of you has made, build a blanket-fort movie night or play a two-player board game.",
-      "Outdoors: a sunset picnic, a hike to a viewpoint or stargazing with a thermos of something hot.",
-      "Out and about: mini golf, an art museum, live comedy, a drive-in screening or a farmers' market breakfast.",
-      "Long-distance: watch the same film on a video call, cook the same recipe at the same time or play an online co-op game.",
-      "Double dates: ask the other couple to add three ideas each, then spin together."
-    ]},
-    {"h2": "First dates and safety"},
-    {"p": "For a first date, choose public, easy-to-leave places such as a coffee shop, a daytime walk or a casual lunch, and tell a friend where you will be. A wheel is a fun way to pick among those options, but it should never push you into a situation that feels unsafe. If a result does not feel right, spin again."},
-    {"p": "Related tools: the [dinner decider wheel](/tools/dinner-decider) for choosing where to eat, the [movie night wheel](/tools/movie-night) for the film and the [outfit planner wheel](/tools/outfit-planner) for the question of what to wear."}
+    {
+      "p": "Most date nights stall before anyone even checks for coats. One partner asks what sounds fun, the other answers that anything is fine, and twenty minutes later both people have scrolled past three menus and defaulted back to the couch. Behavioral researchers refer to the mental drain of repeated low-stakes choices as [decision fatigue](https://en.wikipedia.org/wiki/Decision_fatigue)—when willpower wears thin by Friday evening, deferring to inertia feels easier than picking a restaurant. This date night wheel breaks that stalemate in seconds across eight preloaded activities: **Candlelit Dinner**, **Mini Golf & Arcade**, **Sunset Picnic**, **Cook New Recipe**, **Art Museum Tour**, **Drive-In Movie**, **Coffee & Books**, and **Live Comedy Club**."
+    },
+    {
+      "h2": "Two Distinct Jobs: Date Night Ideas vs. Calendar Dates"
+    },
+    {
+      "p": "Visitors arrive on this page with two very different goals: couples hunting for evening inspiration, and organizers trying to pick a random calendar date for an anniversary trip, deadline, or study schedule. Both workflows fit cleanly into the same **Entries** box. Leave the default eight date activities intact for spontaneous weekend plans, or clear the box and type specific dates—such as **Friday, June 12**, **Saturday, June 20**, or ISO-style **2026-07-18**—when two friend groups are negotiating a calendar slot."
+    },
+    {
+      "p": "One important syntax tip if you include reservation times on your entries: write times cleanly as **7:30 PM** or **19:30** rather than ending a line with a space-separated colon and number like **Dinner : 7**. The wheel's weighting parser interprets trailing patterns such as **Name * 2**, **Name: 2**, or **Name (2x)** as slice-size multipliers, which is fantastic when you want **Sunset Picnic * 2** to appear twice as often, but surprising if triggered unintentionally by a loose number at the end of a date label."
+    },
+    {
+      "h2": "House Rules That Make Date Roulette Actually Fun"
+    },
+    {
+      "ol": [
+        "**Build the roster collaboratively first:** Ask each partner to type four or five activities they genuinely want to try. When every slice passes both people's baseline approval, the wheel decides timing rather than forcing a bad mismatch.",
+        "**Separate wheels by price bracket:** A spontaneous Tuesday evening has a different budget than a birthday milestone. Keep separate saved links via **Share Wheel** for zero-cost weeknight ideas, under-$35 casual outings, and special-occasion nights.",
+        "**Establish a monthly single-veto pact:** Agree beforehand that each person gets one veto per month. If a spun outcome clashes with exhaustion or rain, click **Remove**, spin again, and never keep score.",
+        "**Split spinning from logistics:** Whoever did not trigger the spin handles reservations, directions, and snacks. Separating chance from planning removes the hidden chore burden that usually lands on one partner.",
+        "**Retire finished dates to prevent ruts:** Click **Remove** after completing an outing so you work through the whole list over a season instead of landing on **Coffee & Books** three Saturdays in a row."
+      ]
+    },
+    {
+      "h2": "Curated Ideas by Setting and Relationship Stage"
+    },
+    {
+      "h3": "Zero-Budget Weeknight and At-Home Activities"
+    },
+    {
+      "p": "Great dates rarely require hefty tabs. Replace expensive outings with **Blind Chocolate or Tea Tasting**, **Two-Player Cooperative Board Game**, **Golden Hour Neighborhood Walk**, **Living-Room Blanket Fort Screening**, or **Pantry Mystery-Basket Cookoff** where each partner picks three ingredients for the other to cook."
+    },
+    {
+      "h3": "Multi-Wheel Combos for Dinner, Activity, and Budget"
+    },
+    {
+      "p": "Switch to **Multi-Wheel** mode when a whole evening needs assembling at once. Load Wheel 1 with dining styles, Wheel 2 with main activities, and Wheel 3 with budget caps (**Free**, **Under $25**, **Treat Night**). Clicking **Spin All Wheels** simultaneously builds an instant, complete itinerary—such as Tacos plus Mini Golf under $25—without opening five browser tabs."
+    },
+    {
+      "h3": "Long-Distance and Double-Date Setups"
+    },
+    {
+      "p": "Partners living in different cities can paste remote activities—such as synchronized movie playback, shared virtual gallery tours, online co-op puzzle games, or cooking the same recipe over video—and share screen while hitting **Ctrl+Enter**. For double dates, ask the second couple to drop entries into a shared Google Sheet and pull everything in via **Import Roster** so all four voices appear evenly."
+    },
+    {
+      "h2": "Early-Dating Safety and Weather Checkpoints"
+    },
+    {
+      "p": "If you are using the wheel for a first or second date with someone new, populate the list strictly with well-lit, public, easy-to-exit venues like coffee shops, daytime botanical gardens, museum lobbies, or casual lunch spots, and share your plans with a trusted friend. Check outdoor weather forecasts before locking in **Sunset Picnic** or **Drive-In Movie**—keep an indoor backup slice ready whenever rain or heat advisories are in the forecast. Randomness should take pressure off planning, never override comfort, boundaries, or personal safety."
+    },
+    {
+      "h2": "Related Evening & Decision Wheels"
+    },
+    {
+      "p": "Pair tonight's spin with the [dinner decider wheel](/tools/dinner-decider) to settle takeout disputes, browse film picks on the [movie night wheel](/tools/movie-night), choose what to wear on the [outfit planner wheel](/tools/outfit-planner), or map out longer getaways on the [travel destination wheel](/tools/travel-destination). You can also explore [why choice overload stalls everyday plans](/blog/psychology-of-decision-fatigue) in our decision science guide."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Decision Fatigue",
+      "url": "https://en.wikipedia.org/wiki/Decision_fatigue",
+      "note": "Summary of psychological research showing how accumulated choices reduce decision quality and prompt avoidance."
+    },
+    {
+      "label": "Wikipedia: Overchoice",
+      "url": "https://en.wikipedia.org/wiki/Overchoice",
+      "note": "Background on choice overload and why narrowing options improves satisfaction with the chosen outcome."
+    },
+    {
+      "label": "ISO 3166 & Date Formatting Standards Reference (ISO OBP)",
+      "url": "https://www.iso.org/obp/ui",
+      "note": "Official ISO standards portal documenting structured international representation conventions."
+    }
   ],
   "faq": [
-    {"q": "Does this wheel pick a calendar date?", "a": "It spins date-night ideas by default. If you want a calendar date, replace the entries with the dates you are choosing between and spin."},
-    {"q": "What ideas are on the wheel at the start?", "a": "Candlelit Dinner, Mini Golf & Arcade, Sunset Picnic, Cook New Recipe, Art Museum Tour, Drive-In Movie, Coffee & Books and Live Comedy Club. You can edit, add or delete any of them."},
-    {"q": "How do we keep it fair if one of us hates a result?", "a": "Agree on a veto rule in advance, such as one veto per person per month. A vetoed idea is removed and the wheel is spun again."},
-    {"q": "Can we use it for a long-distance relationship?", "a": "Yes. Fill the list with online ideas such as a shared movie, a virtual museum tour or cooking the same recipe, and spin it together on a video call."},
-    {"q": "Can I share the wheel with my partner?", "a": "Yes. Open it on a shared screen and take turns spinning, or use the share button to send the page to your partner."}
+    {
+      "q": "Does this wheel generate date-night activities or calendar dates?",
+      "a": "By default, it opens with eight date-night activities for couples. If you need a random calendar date for an event, deadline, or trip, clear the box and type your candidate dates (such as Saturday June 14 or 2026-07-04) one per line."
+    },
+    {
+      "q": "What are the 8 default ideas loaded on the wheel?",
+      "a": "The starter list holds Candlelit Dinner, Mini Golf & Arcade, Sunset Picnic, Cook New Recipe, Art Museum Tour, Drive-In Movie, Coffee & Books, and Live Comedy Club. Every entry can be edited, weighted, or deleted."
+    },
+    {
+      "q": "How do we avoid getting stuck with an idea one person is not up for?",
+      "a": "Only add activities both partners approve ahead of time, and agree on one veto per month before spinning. When a result gets vetoed, click Remove in the winner popup and spin once more."
+    },
+    {
+      "q": "Will adding a time like 7:30 PM accidentally weight my slice?",
+      "a": "Writing 7:30 PM with AM/PM at the end stays plain text. Only trailing weight patterns such as Label * 3, Label: 3, or Label (3x) adjust slice width, so avoid ending an entry with a bare colon and digit."
+    },
+    {
+      "q": "How can we combine dinner, activity, and budget in one spin?",
+      "a": "Click Multi-Wheel above the wheel canvas to place restaurants on Wheel 1, activities on Wheel 2, and price tiers on Wheel 3, then press Spin All Wheels to generate a complete night out."
+    },
+    {
+      "q": "Can I save our custom couple list to reuse next month?",
+      "a": "Yes. Click Share Wheel in the Entries panel to copy a URL that encodes your custom activity list directly in the link, allowing you and your partner to bookmark or text it to each other."
+    }
   ]
 }

@@ -1,147 +1,44 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
-    
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://wheelofnames-usa.com/">
     <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/">
     <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/">
     <link rel="alternate" hreflang="es" href="https://wheelofnames-usa.com/es">
     <link rel="alternate" hreflang="pt" href="https://wheelofnames-usa.com/pt">
     <meta name="google-site-verification" content="WHlXaXAHcFWt5Bkw_z3-KsL9Rn5BUGVhrn22MOZ7kWA">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wheel of Names – Free Random Name Picker &amp; Decision Wheel</title>
-    <meta name="description" content="Free random name picker and decision wheel. Enter names, spin and pick a fair winner, with sound, confetti and bracket mode. No sign-up needed.">
+    <title>Wheel of Names — Free Random Name Picker Wheel &amp; Spinner (2026)</title>
+    <meta name="description" content="Spin the free Wheel of Names random name picker to choose fair winners for classrooms, giveaways, and teams. Powered by Web Crypto CSPRNG with no sign-up.">
     <meta name="keywords" content="wheel of names, random name picker, picker wheel, spin the wheel, random wheel generator, decision wheel, name spinner, classroom name picker">
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wheelofnames-usa.com/">
     <meta property="og:site_name" content="Wheel of Names">
-    <meta property="og:title" content="Wheel of Names – Free Random Name Picker &amp; Decision Wheel">
-    <meta property="og:description" content="Free random name picker and decision wheel. Enter names, spin and pick a fair winner, with sound, confetti and bracket mode. No sign-up needed.">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta property="og:title" content="Wheel of Names — Free Random Name Picker Wheel &amp; Spinner (2026)">
+    <meta property="og:description" content="Spin the free Wheel of Names random name picker to choose fair winners for classrooms, giveaways, and teams. Powered by Web Crypto CSPRNG with no sign-up.">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wheel of Names – Free Random Name Picker &amp; Decision Wheel">
-    <meta name="twitter:description" content="Free random name picker and decision wheel. Enter names, spin and pick a fair winner, with sound, confetti and bracket mode. No sign-up needed.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
+    <meta name="twitter:title" content="Wheel of Names — Free Random Name Picker Wheel &amp; Spinner (2026)">
+    <meta name="twitter:description" content="Spin the free Wheel of Names random name picker to choose fair winners for classrooms, giveaways, and teams. Powered by Web Crypto CSPRNG with no sign-up.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/og/home.jpg">
     
     
     
 
     
     
-    <style>
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes pulse-success { 0% { transform: scale(1); } 50% { transform: scale(1.015); border-color: #10b981; } 100% { transform: scale(1); } }
-        .pulse-success { animation: pulse-success 0.35s ease-out; }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        .use-case-card:hover { transform: translateY(-4px); }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-    </style>
-
-
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-    
-
-    
-
-
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <!-- Comprehensive Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -284,6 +181,62 @@
                 "@type": "Answer",
                 "text": "Yes. The interface is fully responsive with high-DPI canvas retina rendering and touch-optimized controls for iOS and Android devices."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I verify that the wheel spin uses cryptographically secure randomness?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every angle, target slice, and shuffle permutation uses window.crypto.getRandomValues() seeded from your device's hardware entropy pool. You can run a live 10,000-spin Pearson Chi-Square statistical test directly in your browser on our Cryptographic Randomness Audit page."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I save my custom name lists or reuse wheels later?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Your active entries, sound theme, color palette, and spin duration are persisted locally in your browser's localStorage so refreshing the page preserves your setup, and you can copy shareable URLs or import .txt/.csv files in one click."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I import student rosters or prize lists from CSV or Excel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can paste column data straight from Google Sheets or Excel (one name per line), or import a .txt or .csv file into the Wheel Studio editor. Blank lines are ignored automatically and duplicate entries can be cleaned or kept."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I embed Wheel of Names on Google Sites, Canvas LMS, or my own blog?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click the Share & Embed button or copy our lightweight responsive iframe snippet pointing to /embed with your names pre-loaded in the URL hash or query parameter. Check our Embed Guide page for copy-ready HTML, WordPress, Notion, and Google Sites instructions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What sound effects and audio controls are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our synthesizer generates real-time pin-tick clicks per segment boundary plus celebratory fanfare tones using the native Web Audio API. You can switch between Arcade Synth, Woodblock Click, Digital Beep, or Silent Mode at any time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Wheel of Names support weighted slices or duplicate entries?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Because every line in the list gets one equal angular slice of 360/N degrees, adding an entrant multiple times increases their proportional probability (for example, 3 lines out of 10 equals a 30% win chance) while keeping each slice visually verifiable."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use Wheel of Names offline on smartboards or flights?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once loaded, our Service Worker caches the core HTML5 wheel canvas, bundles, fonts, and preset palettes locally as a Progressive Web App (PWA), allowing reliable offline spins on classroom interactive boards and laptops."
+              }
             }
           ]
         },
@@ -302,20 +255,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -363,219 +311,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Guides</a>
@@ -651,43 +387,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -729,6 +429,7 @@
                 <div id="wheel-container" class="w-full flex flex-col items-center justify-center">
                     <div class="wheel-stage-wrapper">
                         <canvas id="wheel-canvas"></canvas>
+                        <noscript><img src="/assets/images/wheel-hero-preview.webp" alt="Interactive Wheel of Names random picker preview" width="600" height="600" decoding="async" class="w-full h-full object-contain"></noscript>
                         <button id="spin-button" type="button" class="spin-button absolute z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-rose-600 via-rose-500 to-rose-400 text-white font-black text-xl sm:text-2xl shadow-2xl border-4 border-white flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 select-none" aria-label="Spin the wheel">
                             <span class="tracking-wider uppercase drop-shadow-md">SPIN</span>
                         </button>
@@ -1251,11 +952,11 @@
                 <!-- Feature 6 -->
                 <div class="bg-white  p-6 rounded-2xl border border-slate-200  shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-xl bg-blue-50  text-blue-600  flex items-center justify-center text-2xl mb-4">
-                        🌙
+                        📊
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900  mb-2">Dark &amp; Light Themes</h3>
+                    <h3 class="text-xl font-bold text-slate-900  mb-2">CSV Import &amp; Proportional Weighting</h3>
                     <p class="text-sm text-slate-600  leading-relaxed">
-                        Protect your eyesight during nighttime sessions with our native high-contrast dark theme. Toggle instantly with local storage persistence that remembers your visual preference.
+                        Paste lists straight from Excel or Google Sheets in one click, or duplicate a contestant's entry across multiple slices to grant transparent, visually verifiable bonus odds during raffles.
                     </p>
                 </div>
             </div>
@@ -2095,6 +1796,157 @@ Tailwind Design Systems" data-tool="Coding Topics">
                         Yes! All features, sound effects, presets, tournament modes, and history tools are 100% free with no account creation, subscription, or credit card required.
                     </div>
                 </div>
+
+                <!-- FAQ 9 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>How can I verify that the wheel spin uses cryptographically secure randomness?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        Every spin angle, target slice, and shuffle permutation uses <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">window.crypto.getRandomValues()</code> seeded from your device hardware entropy pool rather than predictable linear PRNG formulas. You can inspect our live 10,000-spin Pearson Chi-Square uniform distribution validator anytime on our <a href="/randomness-audit" class="text-rose-600 font-bold hover:underline">Cryptographic Randomness Audit</a> page.
+                    </div>
+                </div>
+
+                <!-- FAQ 10 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>Can I save my custom name lists or reuse wheels later?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        Yes. Your active entries, color palette selection, spin duration, and audio preferences are automatically persisted inside your browser's <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">localStorage</code>, so refreshing preserves your setup. You can also generate a shareable URL link to reopen the exact same list on another device.
+                    </div>
+                </div>
+
+                <!-- FAQ 11 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>Can I import student rosters or prize lists from CSV or Excel?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        Yes. Click <strong>Import</strong> in the Wheel Studio to upload a <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">.csv</code> or <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">.txt</code> roster directly from your computer, or copy and paste a column straight from Google Sheets or Excel. Empty lines are stripped automatically while keeping all processing inside your local browser tab.
+                    </div>
+                </div>
+
+                <!-- FAQ 12 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>How do I embed Wheel of Names on Google Sites, Canvas LMS, or my own blog?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        Our dedicated lightweight <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">/embed</code> route renders a clean distraction-free wheel inside any responsive <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">&lt;iframe&gt;</code>. Visit our <a href="/embed-guide" class="text-rose-600 font-bold hover:underline">Interactive Embed Guide</a> for step-by-step instructions and copy-ready snippets for WordPress, Notion, Canvas LMS, and Google Sites.
+                    </div>
+                </div>
+
+                <!-- FAQ 13 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>What sound effects and audio controls are supported?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        The wheel synthesizes real-time pin-tick clicks on every slice boundary plus celebratory harmonic chords using the browser-native Web Audio API without downloading heavy MP3 files. Switch between Arcade Synth, Woodblock Click, Digital Beep, or Silent Mode at any moment using the Sound selector.
+                    </div>
+                </div>
+
+                <!-- FAQ 14 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>Does Wheel of Names support weighted slices or duplicate entries?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        Yes. Because each line receives an identical angular slice of 360/N degrees, entering a name or ticket holder multiple times proportionally increases their odds—for example, adding a participant three times in a 10-line list assigns a transparent 30% win probability visible to everyone watching.
+                    </div>
+                </div>
+
+                <!-- FAQ 15 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle-btn w-full px-6 py-4 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition">
+                        <span>Can I use Wheel of Names offline on smartboards or flights?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-4 text-sm text-slate-600 leading-relaxed hidden">
+                        Yes. After your first visit, our Service Worker caches the core wheel engine, stylesheets, and fonts locally as a Progressive Web App (PWA), allowing classrooms and workshops to keep spinning even if Wi-Fi drops temporarily.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Editorial Section: Architecture, Cryptographic Math & Industry Playbooks -->
+        <section class="w-full py-16 bg-white border-t border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-left">
+                <div class="space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-black uppercase tracking-widest">
+                        Technical Architecture &amp; Fairness Standard
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                        How Client-Side CSPRNG Entropy &amp; Deceleration Physics Deliver Verifiably Fair Spins
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Most legacy web spinners rely on JavaScript's default <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm">Math.random()</code>, a non-cryptographic pseudo-random number generator whose state depends on browser-specific xorshift implementations. For casual coin flips, that shortcut rarely attracts scrutiny, yet for high-stakes student grading, social media prize raffles, or fantasy sports draft lotteries, participants expect mathematical rigor. On Wheel of Names, every rotational target angle, list permutation, and tie-breaker draws entropy directly from the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">W3C Web Cryptography API (<code class="text-sm">window.crypto.getRandomValues()</code>)</a>, aligned with uniform randomness guidance detailed in <a href="https://csrc.nist.gov/publications/detail/sp/800-90a/rev-1/final" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">NIST SP 800-90A deterministic random bit standards</a>.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Rather than hard-picking a winner index first and forcing a choppy visual animation afterward, our engine separates cryptographically sampled angular impulse from real-time <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm">requestAnimationFrame</code> deceleration curves. A random 32-bit unsigned integer normalized across <code>[0, 1)</code> maps uniformly across full <code>2*PI</code> radians plus multiple full revolutions, then resolves deterministically to whichever slice sits directly beneath the top pointer at rest (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm">P = 1 / N</code> per equal slice). Explore the full line-by-line methodology in <a href="/how-it-works" class="text-rose-600 font-bold hover:underline">How CSPRNG Wheel Physics Work</a> or run live <a href="https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Pearson's Chi-Square uniformity trials</a> on our <a href="/randomness-audit" class="text-rose-600 font-bold hover:underline">live audit laboratory</a>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-3">
+                        <h3 class="text-lg font-black text-slate-900">🎓 Built for Educators &amp; Equitable Classrooms</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Calling on raised hands favors outgoing students while quiet learners disengage. Research summarized by the <a href="https://www.apa.org/ed/precollege/topss/lessons/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">American Psychological Association</a> highlights how structured cold-calling paired with supportive wait time boosts retrieval practice across an entire classroom. Our <a href="/for-teachers" class="text-rose-600 font-bold hover:underline">Teachers &amp; Educators Playbook</a> details smartboard setup tips, "Remove Winner" rotation rounds, ESL <a href="/tools/letter-picker-wheel" class="text-rose-600 font-bold hover:underline">phonics letter wheels</a>, and FERPA-friendly local browser execution that keeps student names inside your classroom tab.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-3">
+                        <h3 class="text-lg font-black text-slate-900">🎮 Engineered for Streamers, Teams &amp; Hosts</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Whether you are picking subscribers on Twitch, moderating a 32-entrant <a href="/tools/instagram-comment-picker" class="text-rose-600 font-bold hover:underline">Instagram giveaway raffle</a> under FTC disclosure guidelines, running a morning engineering sprint on our <a href="/tools/team-standups" class="text-rose-600 font-bold hover:underline">Agile Standups wheel</a>, or drawing festive office pairs in our <a href="/tools/secret-santa" class="text-rose-600 font-bold hover:underline">Secret Santa generator</a>, transparent visual physics keeps participants confident in every result. Read dedicated OBS capture setup guides on <a href="/for-streamers" class="text-rose-600 font-bold hover:underline">Wheel of Names for Streamers</a> and track platform updates on our <a href="/changelog" class="text-rose-600 font-bold hover:underline">Release Changelog</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100/80 border-b border-slate-200 text-slate-900">
+                                <th class="py-3 px-4 font-black">Workflow Mode</th>
+                                <th class="py-3 px-4 font-black">Entropy Source</th>
+                                <th class="py-3 px-4 font-black">Elimination / Persistence</th>
+                                <th class="py-3 px-4 font-black">Best Matching Hub or Tool</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-600">
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">Single-Winner Spin</td>
+                                <td class="py-3 px-4">Web Crypto 32-bit float</td>
+                                <td class="py-3 px-4">One-click Hide/Remove winner + local log</td>
+                                <td class="py-3 px-4"><a href="/tools/picker-wheel" class="text-rose-600 font-bold hover:underline">Universal Picker Wheel</a></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">Head-to-Head Bracket</td>
+                                <td class="py-3 px-4">CSPRNG seeding + 2-slice duel</td>
+                                <td class="py-3 px-4">Single-elimination bracket tree advancement</td>
+                                <td class="py-3 px-4"><a href="/tools/fantasy-draft" class="text-rose-600 font-bold hover:underline">Fantasy Draft &amp; Tournament Wheel</a></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">Multi-Wheel Arena</td>
+                                <td class="py-3 px-4">Independent simultaneous CSPRNG spins</td>
+                                <td class="py-3 px-4">Up to 4 synchronized wheels for combo draws</td>
+                                <td class="py-3 px-4"><a href="/tools/team-picker-wheel" class="text-rose-600 font-bold hover:underline">Team Picker &amp; Multi-Wheel Studio</a></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">Embedded Iframe Widget</td>
+                                <td class="py-3 px-4">Browser CSPRNG in isolated route</td>
+                                <td class="py-3 px-4">URL <code class="text-xs">#names=</code> or <code class="text-xs">?names=</code> pre-population</td>
+                                <td class="py-3 px-4"><a href="/embed-guide" class="text-rose-600 font-bold hover:underline">Embed Widget Documentation</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -2210,13 +2062,70 @@ Tailwind Design Systems" data-tool="Coding Topics">
                         </a>
                     </article>
 
+                    <!-- Guide 6 -->
+                    <article class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-pink-50 text-pink-700 font-black">🎁 Creator Giveaways</span>
+                                <span>10 Min Read</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 group-hover:text-rose-600 transition leading-snug mb-3">
+                                <a href="/blog/how-to-pick-instagram-youtube-giveaway-winner">How to Pick a Fair Instagram &amp; YouTube Giveaway Winner Live</a>
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                Practical deduplication checks, FTC material disclosure rules, and verifiable wheel-spin recording workflows for creators.
+                            </p>
+                        </div>
+                        <a href="/blog/how-to-pick-instagram-youtube-giveaway-winner" class="text-xs font-black text-rose-600 hover:text-rose-800 flex items-center gap-1.5 transition">
+                            <span>Read Giveaway Workflow</span> <span>→</span>
+                        </a>
+                    </article>
+
+                    <!-- Guide 7 -->
+                    <article class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-700 font-black">🔐 Web Crypto</span>
+                                <span>11 Min Read</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 group-hover:text-rose-600 transition leading-snug mb-3">
+                                <a href="/blog/why-csprng-matters-for-fair-wheels">Why CSPRNG Hardware Entropy Matters for Fair Random Picker Wheels</a>
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                How modulo bias occurs in naive JavaScript loops and how 32-bit Web Crypto sampling eliminates slice favoritism.
+                            </p>
+                        </div>
+                        <a href="/blog/why-csprng-matters-for-fair-wheels" class="text-xs font-black text-rose-600 hover:text-rose-800 flex items-center gap-1.5 transition">
+                            <span>Read Security Proof</span> <span>→</span>
+                        </a>
+                    </article>
+
+                    <!-- Guide 8 -->
+                    <article class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 font-black">👥 Group Dynamics</span>
+                                <span>9 Min Read</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 group-hover:text-rose-600 transition leading-snug mb-3">
+                                <a href="/blog/random-team-generator-methods-compared">Random Team Generator Methods Compared: Fisher-Yates vs Wheel Draws</a>
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                Compare live public elimination spins against round-robin drafts and bracket seeding for schools, leagues, and workshops.
+                            </p>
+                        </div>
+                        <a href="/blog/random-team-generator-methods-compared" class="text-xs font-black text-rose-600 hover:text-rose-800 flex items-center gap-1.5 transition">
+                            <span>Compare Team Methods</span> <span>→</span>
+                        </a>
+                    </article>
+
                     <!-- Hub Card -->
                     <div class="bg-gradient-to-br from-slate-900 to-[#1e1145] rounded-3xl p-7 border border-slate-800 shadow-xl flex flex-col justify-between text-white">
                         <div>
                             <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-black uppercase tracking-wider inline-block mb-3 border border-rose-500/30">Knowledge Base</span>
-                            <h3 class="text-xl font-black text-white leading-snug mb-3">Explore All Guides, Whitepapers & Tools</h3>
+                            <h3 class="text-xl font-black text-white leading-snug mb-3">Explore All 16+ Guides, Playbooks &amp; Tools</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                                Access our complete archive of technical tutorials, classroom templates, and statistical fairness calculators.
+                                Access our complete archive of classroom templates, giveaway compliance checklists, and cryptographic fairness documentation.
                             </p>
                         </div>
                         <a href="/blog" class="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-[#ff2040] hover:bg-rose-600 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-rose-900/50">
@@ -2304,31 +2213,37 @@ Tailwind Design Systems" data-tool="Coding Topics">
             <!-- Column 4: Educational Guides & Research Whitepapers -->
             <div class="flex flex-col gap-3">
                 <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-amber-400">📚</span> <span>Guides & Science</span>
+                    <span class="text-amber-400">📚</span> <span>Guides &amp; Science</span>
                 </h4>
                 <ul class="space-y-2 text-xs">
-                    <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">📚 All Educational Guides →</a></li>
+                    <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">📚 All 16 Educational Guides →</a></li>
+                    <li><a href="/for-teachers" class="hover:text-[#ff4365] transition">Teachers &amp; Classroom Guide</a></li>
+                    <li><a href="/for-streamers" class="hover:text-[#ff4365] transition">Streamers &amp; Giveaway Guide</a></li>
+                    <li><a href="/how-it-works" class="hover:text-[#ff4365] transition">How CSPRNG Physics Work</a></li>
+                    <li><a href="/embed-guide" class="hover:text-[#ff4365] transition">Website &amp; LMS Embed Guide</a></li>
                     <li><a href="/blog/classroom-random-selection-guide" class="hover:text-[#ff4365] transition">Classroom Random Selection</a></li>
                     <li><a href="/blog/prng-vs-csprng-randomness-guide" class="hover:text-[#ff4365] transition">PRNG vs CSPRNG Cryptography</a></li>
                     <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-[#ff4365] transition">Online Giveaway Compliance</a></li>
-                    <li><a href="/blog/gamification-agile-team-standups" class="hover:text-[#ff4365] transition">Agile Scrum Gamification</a></li>
-                    <li><a href="/blog/psychology-of-decision-fatigue" class="hover:text-[#ff4365] transition">Cognitive Decision Fatigue</a></li>
+                    <li><a href="/blog/how-to-pick-instagram-youtube-giveaway-winner" class="hover:text-[#ff4365] transition">Instagram &amp; YouTube Giveaways</a></li>
+                    <li><a href="/blog/why-csprng-matters-for-fair-wheels" class="hover:text-[#ff4365] transition">Why CSPRNG Matters for Fairness</a></li>
                 </ul>
             </div>
 
             <!-- Column 5: Transparency, Policies & Company -->
             <div class="flex flex-col gap-3">
                 <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <span class="text-blue-400">🛡️</span> <span>Transparency & Trust</span>
+                    <span class="text-blue-400">🛡️</span> <span>Transparency &amp; Trust</span>
                 </h4>
                 <ul class="space-y-2 text-xs">
                     <li><a href="/randomness-audit" class="hover:text-[#ff4365] transition text-emerald-400 font-bold">🔬 Cryptographic Fairness Audit (Live)</a></li>
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Wheel of Names</a></li>
+                    <li><a href="/changelog" class="hover:text-[#ff4365] transition">Release Changelog</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
-                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
-                    <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms &amp; Conditions</a></li>
+                    <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer &amp; Fairness Standards</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
                 </ul>
             </div>
@@ -2666,12 +2581,5 @@ Tailwind Design Systems" data-tool="Coding Topics">
     </div>
 </div>
 
-<script src="/src/js/palettes.js?v=3.0.1"></script>
-<script src="/src/js/lists.js?v=3.0.1"></script>
-<script src="/src/js/wheel-engine.js?v=3.0.1"></script>
-<script src="/src/js/tournament.js?v=3.0.1"></script>
-<script src="/src/js/multi-wheel.js?v=3.0.1"></script>
-<script src="/src/js/reviews.js?v=3.0.1"></script>
-<script src="/src/js/app.js?v=3.0.1"></script>
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

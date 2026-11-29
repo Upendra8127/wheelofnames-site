@@ -1,0 +1,114 @@
+{
+  "title": "Streamer Giveaway Wheel – Pick Chat Winners Live",
+  "description": "Draw raffle winners for your Twitch or YouTube viewers. Paste your entries, go fullscreen and spin live on stream.",
+  "blocks": [
+    {
+      "p": "Live community giveaways only build loyalty when chat sees that every participant received a fair shot. Announcing a winner off-camera in Discord invites suspicion, whereas spinning a colorful wheel directly on broadcast turns the draw into high-tension entertainment for the whole channel. The Streamer Giveaway Wheel loads eight sample handles — **NeonGamer99**, **PixelQueen**, **ShadowSniper**, **TurboViewer**, **LootGoblin**, **CosmicSub**, **RetroVibe**, and **SuperChatHero** — and pairs them with broadcast-ready audio, confetti, and fullscreen presentation controls."
+    },
+    {
+      "h2": "Preparing Your Broadcast Scene for Live Draws"
+    },
+    {
+      "p": "Before going live with a community raffle, set up the visual and audio details so the spin looks intentional on Twitch, YouTube Live, or Kick:"
+    },
+    {
+      "ol": [
+        "**Capture cleanly with Fullscreen mode.** Click **Fullscreen** right beneath the canvas (or capture the browser window in OBS Studio) so chat sees only the spinning wheel, pointer, and winner popup rather than messy bookmarks or desktop clutter.",
+        "**Stretch Spin Duration for suspense.** Open **Settings** and drag the **Spin Duration** slider from the default five seconds up to 10 or 15 seconds, or toggle **Slow Spin Mode** when running a grand-prize draw so viewers can track the final slices sliding past the pointer.",
+        "**Pick an audio theme that fits your stream.** Choose **8-Bit Arcade Blip** for retro gaming channels, **Snare Drumroll** for dramatic championship finals, or **Casino Reel** for classic ticks, and balance **Sound Effects Volume** against your microphone in OBS.",
+        "**Enable Voice Announcer (TTS) for second-monitor streamers.** Turning on speech synthesis reads the winning handle aloud automatically, which pairs neatly with celebratory **Confetti Explosion** graphics while you react on facecam."
+      ]
+    },
+    {
+      "h2": "Importing Chat Entries and Managing Bonus Odds"
+    },
+    {
+      "p": "Typing fifty viewer handles manually during a stream stalls broadcast pacing. Export your eligible entrants from your chat bot, loyalty dashboard, or giveaway form into a CSV, TSV, or TXT file, then click **Import Roster** to drop the whole list onto the wheel locally without uploading viewer data to external servers. If you run signups through a Google Form, link the published sheet URL directly inside the Google Sheets import tab."
+    },
+    {
+      "h3": "Handling Duplicate Entries vs. Bonus Tickets"
+    },
+    {
+      "p": "Decide before the draw whether every chatter receives exactly one ticket or whether community loyalty grants extra entries. If your rules specify one entry per viewer, switch on **Remove Duplicates** under **Settings** so repeated chat copies are filtered down to unique names automatically. If you award bonus entries where allowed by law, enter line multipliers such as \"PixelQueen * 2\" or \"CosmicSub (3x)\" so the wheel scales that slice proportionally while staying visually readable."
+    },
+    {
+      "h3": "Multi-Prize Draws Without Repeat Winners"
+    },
+    {
+      "p": "Giving away three game keys or five merchandise bundles in one stream? After the first winner modal pops up, click **Remove** to eliminate that handle before spinning for the next prize. If you want an audit trail for Discord moderators afterwards, click **Certificate** in the modal to download a 1200x800 PNG **Official Certificate of Victory** or screenshot the timestamped **Results** tab."
+    },
+    {
+      "h2": "Managing Edge Cases Live on Air"
+    },
+    {
+      "p": "Smooth community giveaways depend as much on how you handle unexpected chat hiccups as on the spin itself. Setting clear backup protocols ahead of time keeps chat upbeat instead of argumentative:"
+    },
+    {
+      "ul": [
+        "**Announce an AFK claim timer before spinning.** State clearly on stream that the winner has sixty or ninety seconds to type in chat or whisper a moderator. If nobody responds before the timer hits zero, click **Remove** on the absent handle and spin live for a fresh winner.",
+        "**Screen out obvious bot or duplicate alt handles first.** Moderators can review exported CSV rosters quickly and turn on **Remove Duplicates** before loading the wheel on screen so legitimate viewers never feel crowded out by spam accounts.",
+        "**Customize colors and center branding.** Open **Wheel Colors & Custom BG** inside the Settings tab to match your channel brand colors, set a custom popup message like \"Congrats Stream Winner\", or upload a clean channel emblem as the wheel background image.",
+        "**Run viewer tournament showdowns cleanly.** Beyond straight raffles, switch to **Tournament Bracket** mode for community 1v1 customs or sub-goal hype brackets, and test **Sound Effects Volume** during a quick offline recording so ticks never overpower your commentary."
+      ]
+    },
+    {
+      "h2": "Legal Compliance and Platform Rules Every Creator Should Know"
+    },
+    {
+      "p": "Fun stream raffles still count as promotions under advertising and sweepstakes law. In the United States, combining a **prize**, **chance**, and **consideration** (such as requiring paid subscriptions, bits, gifted subs, or paid Super Chats as the only way to enter) can classify a giveaway as an illegal lottery depending on state law. Even if you use a random wheel for selection, always provide a free alternative method of entry if you open draws broadly, publish eligibility dates and age limits clearly, and never imply that Twitch or YouTube sponsors your event."
+    },
+    {
+      "p": "Under FTC Endorsement Guides, incentivized posts or hashtags shared in exchange for giveaway entries also require clear, unambiguous disclosure. For a deeper checklist covering state thresholds, platform disclaimers, and backup-winner timers, read our [fair online giveaways compliance guide](/blog/fair-online-giveaways-compliance-guide) and our [PRNG versus CSPRNG fairness explainer](/blog/prng-vs-csprng-randomness-guide)."
+    },
+    {
+      "h2": "Related Tools"
+    },
+    {
+      "ul": [
+        "[Instagram Comment Picker Wheel](/tools/instagram-comment-picker) — Run transparent social-media comment raffles alongside your live broadcast announcements.",
+        "[Number Picker Wheel](/tools/number-picker-wheel) — Draw numbered raffle tickets or use Multi-Wheel digits for draws spanning hundreds of chatters.",
+        "[Random Team Generator Wheel](/tools/team-picker-wheel) — Split viewers into balanced custom-lobby squads for community game nights.",
+        "[Classic Picker Wheel](/tools/picker-wheel) — Spin for sub-goal challenges, in-game loadouts, or viewer-choice stream games."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "FTC — Endorsement Guides: What People Are Asking",
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+      "note": "Official Federal Trade Commission guidance on clear disclosure when contests or giveaways incentivize social posts."
+    },
+    {
+      "label": "YouTube Help — Contest Policies and Guidelines",
+      "url": "https://support.google.com/youtube/answer/1620498",
+      "note": "Mandatory rules for YouTube creators covering free entry, official rules, and prohibiting fake metric manipulation."
+    },
+    {
+      "label": "Twitch Legal — Terms of Service",
+      "url": "https://www.twitch.tv/p/en/legal/terms-of-service/",
+      "note": "Platform terms governing broadcaster-run promotions, required non-sponsorship disclaimers, and legal compliance."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which sample usernames come loaded on the Streamer Giveaway Wheel?",
+      "a": "Eight gamer-style sample entries appear on load: NeonGamer99, PixelQueen, ShadowSniper, TurboViewer, LootGoblin, CosmicSub, RetroVibe, and SuperChatHero. Clear or replace them with your real chat entrants before spinning."
+    },
+    {
+      "q": "How do I put the wheel cleanly inside an OBS Studio broadcast?",
+      "a": "Click Fullscreen below the wheel canvas to launch distraction-free Zen Presenter mode, then capture that browser window in OBS Studio."
+    },
+    {
+      "q": "Can I import a long list of chat entrants quickly?",
+      "a": "Yes. Use Import Roster in the Entries tab to paste a view-only Google Sheet URL or upload a CSV, TSV, or TXT file exported from your stream bot."
+    },
+    {
+      "q": "How do I give subscribers bonus odds or enforce one entry per viewer?",
+      "a": "To enforce one entry per viewer, switch on Remove Duplicates in Settings. To award weighted bonus entries where legally permitted, add multipliers such as Username * 2 on that viewer's line."
+    },
+    {
+      "q": "Can I require paid Twitch subscriptions or YouTube memberships to enter?",
+      "a": "In many jurisdictions, requiring payment to enter a game of chance creates an illegal lottery. Check Twitch, YouTube, and local sweepstakes laws and offer a free entry route before launching a paid-perk raffle."
+    }
+  ]
+}

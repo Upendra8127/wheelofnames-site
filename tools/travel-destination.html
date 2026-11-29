@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>Random Travel Destination Wheel – Where to Go Next</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/travel-destination">
@@ -34,113 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        .prose blockquote { border-left: 4px solid #4f46e5; padding-left: 1rem; font-style: italic; color: #6b7280; margin-bottom: 1.5rem; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -154,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Random Travel Destination Wheel – Where to Go Next">
     <meta property="og:description" content="Where should you travel next? Spin for vacation spots, weekend getaways and road trip ideas, then add your own destinations.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/travel-destination">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/travel-destination_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/travel-destination-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Random Travel Destination Wheel – Where to Go Next">
     <meta name="twitter:description" content="Where should you travel next? Spin for vacation spots, weekend getaways and road trip ideas, then add your own destinations.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/travel-destination_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/travel-destination-og.jpg">
 
     <!-- Schema.org JSON-LD for Travel Destination Wheel -->
     <script type="application/ld+json">
@@ -247,26 +125,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the Travel Destination Wheel ensure fairness?",
+              "name": "Which travel spots are preloaded on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair."
+                "text": "Nine iconic destinations start on the wheel: Maui, Hawaii; Tokyo, Japan; Paris, France; Banff, Canada; Rome, Italy; Reykjavik, Iceland; Grand Canyon, USA; Barcelona, Spain; and Sydney, Australia."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I add my own custom options to this wheel?",
+              "name": "Can I use this wheel for nearby weekend road trips instead of flights?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits."
+                "text": "Yes. Click Clear in the Entries panel and type towns, national parks, beaches, or campgrounds within driving distance, one destination per line."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I eliminate winners so they don't get picked twice?",
+              "name": "How do groups make sure everyone agrees on the winning destination?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly."
+                "text": "Pre-screen every entry for budget, travel dates, and passport requirements before spinning, and consider using Tournament Bracket mode so the whole group narrows finalists down together."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I save or share a custom vacation shortlist with friends?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once your shortlist is entered, click Share Wheel to copy a direct link you can paste into your group trip chat, or import a shared Google Sheet with Import Roster."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I track places we have already visited?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "After finishing a trip, click Remove on that city or delete it from your saved list so each spin steadily works through your travel bucket list."
               }
             }
           ]
@@ -274,20 +168,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -333,219 +222,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -613,43 +290,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1044,141 +685,50 @@ Sydney, Australia</textarea>
             </div>
 
             <div class="prose max-w-none">
-                <p>
-                    We live in a golden age of travel. With thousands of flights departing daily, endless Airbnb listings, and Instagram feeds full of breathtaking landscapes, the world has never felt more accessible. Yet, this abundance of choice often leads to a modern problem: <strong>travel paralysis</strong>.
-                </p>
-
-                <p>
-                    You sit down to plan a vacation, and suddenly the questions pile up. <em>Should we go to the beach or the mountains? Is Europe too expensive this time of year? Should we revisit a favorite city or try something new?</em> Hours turn into days of scrolling through travel blogs and flight comparison sites, and often, the sheer stress of deciding results in booking nothing at all—or defaulting to the same safe, boring spot you went to last year.
-                </p>
-
-                
-
-
-        <div class="my-8 p-6 rounded-2xl bg-indigo-50/70  border border-indigo-100  text-center flex flex-col items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl mb-3 shadow">💡</div>
-            <h4 class="font-bold text-slate-900  text-base mb-1">Pro Tip for Travel Destination Wheel</h4>
-            <p class="text-sm text-slate-600  max-w-xl">Use our interactive wheel pre-configured with these custom choices. Click 'Launch Interactive Wheel' above or below to test different combinations with audio fanfare &amp; confetti!</p>
-        </div>
-    
-
-
-                <p>
-                    It’s time to inject some spontaneity back into your life. Enter <strong>Travel Destination Roulette</strong>. By using a random decision tool like <strong>Wheel of Names</strong>, you can outsource the stress of decision-making to fate. It’s a bold, exciting, and surprisingly liberating way to see the world.
-                </p>
-
-                <h2>The Psychology of Indecision: Why We Can't Choose</h2>
-
-                <p>
-                    Psychologist Barry Schwartz coined the term "The Paradox of Choice." His research suggests that while we assume having more options makes us freer and happier, it actually leads to anxiety, indecision, and dissatisfaction. When you have 50 potential vacation spots, choosing one means "losing" 49 others. This Fear Of Missing Out (FOMO) makes the final decision feel heavy and consequential.
-                </p>
-
-                <p>
-                    <strong>Randomness is the antidote to perfectionism.</strong> When you let a wheel decide, you remove the burden of finding the "perfect" trip. The decision is made <em>for</em> you, allowing your brain to switch from "stressful evaluation mode" to "excited planning mode." Instead of worrying if you made the right choice, you simply commit to the adventure.
-                </p>
-
-                <h2>How to Play Travel Roulette (The Right Way)</h2>
-
-                <p>
-                    Using a random wheel for travel doesn’t mean you have to be reckless. You shouldn't list countries that are unsafe or completely out of your budget. The key is <strong>curated randomness</strong>. Here is a step-by-step guide to setting up your travel wheel:
-                </p>
-
-                <h3>Step 1: Define Your Constraints</h3>
-                <p>
-                    Before you open the wheel, be honest about your limitations.
-                </p>
-                <ul>
-                    <li><strong>Budget:</strong> How much can you realistically spend?</li>
-                    <li><strong>Time:</strong> Do you have a weekend, a week, or a month?</li>
-                    <li><strong>Logistics:</strong> Do you have a valid passport? Do you need a visa? Can you drive?</li>
-                </ul>
-
-                <h3>Step 2: Build Your "Shortlist"</h3>
-                <p>
-                    This is the fun part. Brainstorm a list of 10–20 places you would genuinely be happy to visit. Do not put a place on the wheel if you would be disappointed to see it win.
-                </p>
-                <p>
-                    <em>Example List for a US Traveler:</em> New Orleans, Austin, Denver, Miami, Nashville, Chicago, Seattle, San Diego, Boston, Las Vegas.
-                </p>
-
-                <h3>Step 3: Load the Wheel</h3>
-                <p>
-                    Go to <a href="/" class="text-indigo-600 hover:underline">wheelofnames-usa.com</a> and paste your list into the input box.
-                </p>
-
-                
-
-                <h3>Step 4: The "No Take-backs" Rule</h3>
-                <p>
-                    This is the golden rule of Travel Roulette. <strong>You must commit to the spin.</strong> If you spin and then say, "Best two out of three," you defeat the purpose. The moment the wheel stops, that is your destination. Book the flight (or at least the hotel) within 24 hours to lock it in.
-                </p>
-
-                <h2>4 Creative Variations of Travel Roulette</h2>
-
-                <p>
-                    Depending on your adventurous spirit, you can customize the game in several ways:
-                </p>
-
-                <h3>1. The "Weekend Warrior" (Local Trips)</h3>
-                <p>
-                    You don't need a plane ticket to have an adventure. List every city, state park, or tourist town within a 3-hour driving radius of your home. Pack a bag on Friday morning, spin the wheel, and just <em>drive</em>. This is perfect for couples or families looking to break the routine without spending a fortune.
-                </p>
-
-                <h3>2. The "Global Nomad" (High Stakes)</h3>
-                <p>
-                    For the truly adventurous with a flexible budget. List major international hubs: <em>Tokyo, London, Paris, Bangkok, Rome, Sydney</em>. This version works best if you use "Skyscanner Anywhere" to find the cheapest flights first, then list the affordable destinations on the wheel to make the final pick.
-                </p>
-
-                <h3>3. The "Vibe" Check</h3>
-                <p>
-                    Instead of specific cities, list <strong>types</strong> of trips. Let the wheel decide the <em>theme</em>, and then you pick the specific location that fits the theme.
-                </p>
-                <ul>
-                    <li><strong>The Beach Bum:</strong> Relaxing by the ocean.</li>
-                    <li><strong>The Foodie:</strong> A city known for culinary excellence.</li>
-                    <li><strong>The Hiker:</strong> Mountains, trails, and camping.</li>
-                    <li><strong>The Culture Vulture:</strong> Museums, history, and art.</li>
-                    <li><strong>The Party Animal:</strong> Nightlife and social energy.</li>
-                </ul>
-
-                <h3>4. The "Airport Code" Game</h3>
-                <p>
-                    Go to your nearest airport's "Departures" board online. List the next 10 flights leaving after 5:00 PM on Friday. Spin the wheel to see which one you "take." (Note: You book the ticket normally; don't just show up at the airport without a ticket!).
-                </p>
-
-                <h2>Why This Approach Changes You</h2>
-
-                <p>
-                    Travel is supposed to change us, but we often insulate ourselves by planning every detail to match our existing preferences. When you let an algorithm decide your destination, you force yourself out of your comfort zone.
-                </p>
-                <p>
-                    Maybe the wheel picks <strong>Milwaukee</strong> instead of Miami. You might be skeptical at first. But because you are committed, you go. You discover the incredible brewery scene, the art museum, and the friendly locals. You have an amazing time <em>because</em> you had no expectations. You discover a hidden gem that you never would have clicked on in a travel brochure.
-                </p>
-                
-                <blockquote>
-                    "The best journeys answer questions that in the beginning you didn't even think to ask." – Jeff Johnson
-                </blockquote>
-
-                <h2>Practical Safety &amp; Preparation Tips</h2>
-
-                <p>
-                    While spontaneity is thrilling, safety is paramount. Before finalizing your wheel list, do a quick "Sanity Check":
-                </p>
-                <ul>
-                    <li><strong>Check Travel Advisories:</strong> Ensure the destinations are safe for tourists.</li>
-                    <li><strong>Weather Patterns:</strong> Don't put a Caribbean island on the wheel during hurricane season unless you are prepared for the risk.</li>
-                    <li><strong>Visa Requirements:</strong> If the wheel picks Vietnam, do you have time to get a visa? If not, keep the list to "Visa Free" or "Visa on Arrival" countries.</li>
-                </ul>
-
-                <h2>Conclusion</h2>
-
-                <p>
-                    The world is too big and life is too short to spend it agonizing over where to go next. Sometimes, the best way to find yourself is to let go of the map and let chance take the wheel.
-                </p>
-                <p>
-                    Load up your dream destinations, take a deep breath, and click <strong>SPIN</strong>. Your next great story is waiting for you.
-                </p>
-            </div>
+    <p>Every friend group has a shared chat full of flight deals and bucket-list Reels that never turn into actual boarding passes because nobody wants to cast the deciding vote. The Random Travel Destination Wheel gets trips past the daydream stage. It launches with nine bucket-list favorites — <strong>Maui, Hawaii</strong>, <strong>Tokyo, Japan</strong>, <strong>Paris, France</strong>, <strong>Banff, Canada</strong>, <strong>Rome, Italy</strong>, <strong>Reykjavik, Iceland</strong>, <strong>Grand Canyon, USA</strong>, <strong>Barcelona, Spain</strong>, and <strong>Sydney, Australia</strong> — ready to spin as inspiration or swap out for regional road trips within driving distance.</p>
+    <h2>Pre-Screen Destinations Before You Spin</h2>
+    <p>Spinning a globe blindfolded makes a dramatic video, yet real trips fail when the winning city hits hurricane season or needs a visa you cannot obtain in two weeks. Build a realistic shortlist first so every single slice on the wheel is a destination you can genuinely book:</p>
+    <ol>
+        <li><strong>Set one hard budget ceiling and trip length.</strong> Put a three-day weekend drive like Asheville or Santa Fe on a separate list from ten-day long-haul flights like Tokyo or Sydney.</li>
+        <li><strong>Filter by seasonal weather and local crowds.</strong> Check shoulder-season timing so you do not land in Reykjavik during midwinter road closures or Rome during peak August heatwaves unless that is your goal.</li>
+        <li><strong>Check passport validity and travel advisories early.</strong> Before adding international cities, confirm everyone in your group holds a valid passport with sufficient blank months and review current U.S. Department of State travel advisories and entry requirements.</li>
+        <li><strong>Require group buy-in on every slice.</strong> When traveling with a partner or friends, let each traveler add three places they are genuinely excited to fund. That guarantees zero sulking when the wheel locks in the destination.</li>
+    </ol>
+    <h2>Creative Ways to Use Multi-Wheel and Brackets for Trip Planning</h2>
+    <h3>Multi-Wheel Itinerary Generator</h3>
+    <p>Click <strong>Multi-Wheel</strong> at the top of the stage when you want more than just a city name. Configure Wheel 1 with shortlisted cities, Wheel 2 with trip styles (Food Crawl, National Park Hikes, Museum Hopper, Beach Lounge), and Wheel 3 with travel months. Once you land on a destination, repurpose a fresh wheel inside <strong>Multi-Wheel</strong> mode during the trip itself to settle daily neighborhood walks, lunch stops, or day-trip excursions without reading forty reviews on the sidewalk.</p>
+    <h3>Family Vacation Tournament Bracket</h3>
+    <p>When parents want mountains, kids want theme parks, and grandparents want coastal views, switch to <strong>Tournament Bracket</strong>. Load eight to sixteen candidate spots into the Entries box so the bracket pairs them into head-to-head rounds. Families can spin or debate each matchup over Sunday dinner, advancing winners until one undisputed destination claims the calendar.</p>
+    <h3>Weighted Wheels for Flight-Deal Hunting</h3>
+    <p>Tracking airline fare drops? Give budget-friendly routes better odds without ruling out your splurge picks by adding weights directly in the Entries text box — for example, &quot;Banff, Canada * 2&quot; or &quot;Grand Canyon, USA (3x)&quot; — so closer or cheaper trips occupy wider slices while dream spots still stay on the board.</p>
+    <h2>From Weekend Road Trips to Gap-Year Itineraries</h2>
+    <ul>
+        <li><strong>Spontaneous Saturday micro-adventures:</strong> Replace international cities with state parks, coastal towns, or roadside diners within a two-hour drive radius and spin at 8:00 AM with a packed cooler.</li>
+        <li><strong>Annual friend-group reunion:</strong> Import a shared Google Sheets destination wishlist via <strong>Import Roster</strong> during a video call, click <strong>Fullscreen</strong>, and use <strong>Slow Spin Mode</strong> for maximum group suspense.</li>
+        <li><strong>Solo travelers overcoming analysis paralysis:</strong> When flexible remote work lets you fly anywhere for a month, narrowing twenty tabs down to a clean eight-slice wheel defeats <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline font-medium">decision fatigue</a> fast.</li>
+    </ul>
+    <h2>Three Ready-to-Paste Destination Wheels by Trip Length</h2>
+    <p>Swap out the nine international defaults whenever your calendar only fits a short break or regional loop:</p>
+    <ul>
+        <li><strong>48-Hour Regional Getaway Wheel:</strong> Pick six towns or parks under three hours from home — coastal lighthouse towns, wine-country valleys, mountain cabin lakes, historic downtowns, hot-spring villages, or regional state parks.</li>
+        <li><strong>Five-Day Outdoor National Park Wheel:</strong> Load iconic parks aligned with the season — Acadia, Zion, Olympic, Great Smoky Mountains, Yosemite, or Rocky Mountain — alongside <strong>Grand Canyon, USA</strong> and <strong>Banff, Canada</strong>.</li>
+        <li><strong>Ten-Day Rail and Culture Wheel:</strong> Pair walkable hubs with easy train connections like Lisbon, Kyoto, Vienna, Prague, Florence, or <strong>Barcelona, Spain</strong> so you spend vacation hours exploring neighborhoods rather than sitting in airport lines.</li>
+    </ul>
+    <h3>The Three-Question Sanity Check After Landing</h3>
+    <p>Before pulling out a credit card for the winning slice, run a quick five-minute check on round-trip airfare spikes, major local holidays that close museums or triple hotel rates, and accessibility needs for every traveler in your party. Pair that sanity check with a focused fifteen-minute post-spin research sprint: verify direct flight or train connections, check whether neighborhoods stay walkable after dark, and confirm how far key sights sit from airport hubs. If a surprise festival doubles lodging prices or visa processing windows run tight, click <strong>Remove</strong> and take one clean replacement spin immediately so momentum stays high.</p>
+    <h2>Related Tools</h2>
+    <ul>
+        <li><a href="/tools/country-picker-wheel" class="text-indigo-600 hover:underline font-medium">Random Country Generator Wheel</a> — Zoom out to any country across the globe for geography inspiration or bucket-list planning.</li>
+        <li><a href="/tools/state-picker-wheel" class="text-indigo-600 hover:underline font-medium">US State Picker Wheel</a> — Plan a fifty-state road trip, national park tour, or domestic weekend getaway.</li>
+        <li><a href="/tools/outfit-planner" class="text-indigo-600 hover:underline font-medium">Random Outfit Wheel</a> — Test a smart, compact carry-on capsule wardrobe once your destination is locked in.</li>
+        <li><a href="/tools/date-picker-wheel" class="text-indigo-600 hover:underline font-medium">Date Night Idea Wheel</a> — Turn local staycations and weekend evenings into memorable mini-getaways.</li>
+    </ul>
+    <h2>References &amp; Further Reading</h2>
+    <ul>
+        <li><a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">U.S. Department of State — Travel Advisories</a> — Official safety advisory levels, local risk indicators, and entry requirement updates before booking international trips.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Overtourism" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia — Overtourism</a> — Context on seasonal crowding and why shoulder-season or secondary destinations often deliver better trips.</li>
+    </ul>
+</div>
             
         
             <!-- Step-by-Step Visual Instruction Cards with Actual Screenshots -->
@@ -1243,31 +793,47 @@ Sydney, Australia</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How does the Travel Destination Wheel ensure fairness?</span>
+                            <span>Which travel spots are preloaded on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Every option receives an identical geometric arc on the canvas (2π / N radians). The stopping angle is calculated using high-entropy client-side pseudo-random generation, making the outcome completely unbiased and mathematically fair.
+                            Nine iconic destinations start on the wheel: Maui, Hawaii; Tokyo, Japan; Paris, France; Banff, Canada; Rome, Italy; Reykjavik, Iceland; Grand Canyon, USA; Barcelona, Spain; and Sydney, Australia.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I add my own custom options to this wheel?</span>
+                            <span>Can I use this wheel for nearby weekend road trips instead of flights?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! Clicking 'Launch Interactive Wheel' opens the live editor with our preloaded list. You can add extra items, delete ones you don't want, shuffle them, or sort them alphabetically with zero limits.
+                            Yes. Click Clear in the Entries panel and type towns, national parks, beaches, or campgrounds within driving distance, one destination per line.
                         </div>
                     </div>
-
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I eliminate winners so they don't get picked twice?</span>
+                            <span>How do groups make sure everyone agrees on the winning destination?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes! When the celebratory winner popup appears, click the 'Remove' button. That specific choice will be eliminated immediately from the list so the remaining options can be spun fairly.
+                            Pre-screen every entry for budget, travel dates, and passport requirements before spinning, and consider using Tournament Bracket mode so the whole group narrows finalists down together.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Can I save or share a custom vacation shortlist with friends?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            Yes. Once your shortlist is entered, click Share Wheel to copy a direct link you can paste into your group trip chat, or import a shared Google Sheet with Import Roster.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>How do I track places we have already visited?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            After finishing a trip, click Remove on that city or delete it from your saved list so each spin steadily works through your travel bucket list.
                         </div>
                     </div>
                 </div>
@@ -1285,15 +851,16 @@ Sydney, Australia</textarea>
                         <span class="block font-bold text-slate-900">Random State Generator Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Spin a random US state for geography class, road trips, license-plate games and trivia.</span>
                     </a>
-                    <a href="/tools/dinner-decider" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
-                        <span class="block font-bold text-slate-900">Dinner Decider Wheel</span>
-                        <span class="block text-sm text-slate-600 mt-1">Cannot agree on dinner?</span>
-                    </a>
                     <a href="/tools/date-picker-wheel" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
                         <span class="block font-bold text-slate-900">Date Night Idea Wheel</span>
                         <span class="block text-sm text-slate-600 mt-1">Cannot decide what to do tonight?</span>
                     </a>
+                    <a href="/tools/outfit-planner" class="block rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm transition">
+                        <span class="block font-bold text-slate-900">Random Outfit Wheel</span>
+                        <span class="block text-sm text-slate-600 mt-1">Tired of staring at your closet?</span>
+                    </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/psychology-of-decision-fatigue" class="text-indigo-600 hover:underline">The Psychology of Decision Fatigue and Choice Overload</a> &middot; <a href="/blog/how-to-decide-what-to-eat-for-dinner" class="text-indigo-600 hover:underline">How to Decide What to Eat for Dinner Without Arguing</a></p>
             </div>
             <!-- related:end -->
 
@@ -1434,6 +1001,7 @@ Sydney, Australia</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1718,5 +1286,5 @@ Sydney, Australia</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>

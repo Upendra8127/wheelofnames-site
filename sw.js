@@ -4,7 +4,7 @@
 // Strategy: Network-First with Instant Claim & Automatic Old Cache Purge
 // ============================================================================
 
-const CACHE_NAME = 'wheelofnames-cache-v3.0.1';
+const CACHE_NAME = 'wheelofnames-cache-v3.1.0';
 
 // Minimal critical offline fallback assets
 const PRECACHE_ASSETS = [

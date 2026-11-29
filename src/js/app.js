@@ -594,7 +594,11 @@ function initApp() {
                     const mw = window.multiWheelManager;
                     const curW = mw.wheels[mw.activeWheelIndex];
                     if (curW) {
-                        curW.names.sort(() => Math.random() - 0.5);
+                        if (typeof window !== 'undefined' && typeof window.cryptoShuffle === 'function') {
+                            window.cryptoShuffle(curW.names);
+                        } else {
+                            curW.names.sort(() => Math.random() - 0.5);
+                        }
                         if (curW.engine) {
                             curW.engine.names = [...curW.names];
                             curW.engine.updateNames();
@@ -603,7 +607,11 @@ function initApp() {
                         mw.saveState();
                     }
                 } else if (engine) {
-                    engine.names.sort(() => Math.random() - 0.5); 
+                    if (typeof window !== 'undefined' && typeof window.cryptoShuffle === 'function') {
+                        window.cryptoShuffle(engine.names);
+                    } else {
+                        engine.names.sort(() => Math.random() - 0.5);
+                    }
                     els.nameInput.value = engine.names.join('\n'); 
                     engine.updateNames();
                 }
@@ -1041,9 +1049,10 @@ function initApp() {
 
         const historyBtn = document.getElementById('history-button');
         if (historyBtn) {
-            historyBtn.addEventListener('click', () => { 
+            historyBtn.addEventListener('click', () => {
+                const esc = (typeof window !== 'undefined' && window.escapeHtml) ? window.escapeHtml : (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
                 els.historyList.innerHTML = engine.winnerHistory.map((w,i) => 
-                    `<li class="border-b dark:border-gray-700 p-2">#${engine.winnerHistory.length-i} ${w}</li>`
+                    `<li class="border-b dark:border-gray-700 p-2">#${engine.winnerHistory.length-i} ${esc(w)}</li>`
                 ).join('') || '<li class="p-2 text-center text-gray-500 dark:text-gray-500">No winners yet</li>'; 
                 document.getElementById('history-modal').classList.remove('hidden'); 
             });
@@ -1069,7 +1078,11 @@ function initApp() {
         const quickShuffleBtn = document.getElementById('quick-shuffle-btn');
         if (quickShuffleBtn && els.nameInput && engine) {
             quickShuffleBtn.addEventListener('click', () => {
-                engine.names.sort(() => Math.random() - 0.5);
+                if (typeof window !== 'undefined' && typeof window.cryptoShuffle === 'function') {
+                    window.cryptoShuffle(engine.names);
+                } else {
+                    engine.names.sort(() => Math.random() - 0.5);
+                }
                 els.nameInput.value = engine.names.join('\n');
                 engine.updateNames();
                 updateTabCounts();
@@ -1167,14 +1180,15 @@ function initApp() {
             }
 
             if (emptyState) emptyState.classList.add('hidden');
+            const esc = (typeof window !== 'undefined' && window.escapeHtml) ? window.escapeHtml : (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
             list.innerHTML = engine.winnerHistoryWithMeta.map((item, idx) => `
                 <li class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-slate-100/80 transition shadow-2xs">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-400 to-amber-500 text-white text-[11px] font-black flex items-center justify-center shadow-2xs flex-shrink-0">🏆</span>
-                        <span class="font-black text-slate-800 text-xs sm:text-sm truncate">${item.name}</span>
+                        <span class="font-black text-slate-800 text-xs sm:text-sm truncate">${esc(item.name)}</span>
                     </div>
                     <div class="flex items-center gap-2 flex-shrink-0">
-                        <span class="text-[10px] text-slate-400 font-bold">${item.time || 'Just now'}</span>
+                        <span class="text-[10px] text-slate-400 font-bold">${esc(item.time || 'Just now')}</span>
                         <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Winner</span>
                     </div>
                 </li>
@@ -1367,12 +1381,14 @@ function initApp() {
                     'New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix',
                     'Philadelphia', 'San Antonio', 'San Diego', 'Dallas', 'Austin'
                 ];
-                const pickedIdea = pool[Math.floor(Math.random() * pool.length)];
+                const r = (typeof window !== 'undefined' && window.getCryptoRandom) ? window.getCryptoRandom() : Math.random();
+                const pickedIdea = pool[Math.floor(r * pool.length)];
                 const cur = els.nameInput.value.trim();
                 els.nameInput.value = cur ? `${cur}\n${pickedIdea}` : pickedIdea;
                 if (engine) engine.updateNames();
                 updateTabCounts();
-                showToast(`<span>💡</span> <span>Added idea: "${pickedIdea}"</span>`);
+                const esc = (typeof window !== 'undefined' && window.escapeHtml) ? window.escapeHtml : (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+                showToast(`<span>💡</span> <span>Added idea: "${esc(pickedIdea)}"</span>`);
             });
         }
 
@@ -2146,10 +2162,11 @@ function initApp() {
         window.addEventListener('hashchange', handleHashChange);
     }
 
-    // 2. Header & UI Listeners
+    // 2. Header & UI Listeners (deferred to nav-menu.js when loaded)
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
-    if (menuToggle && mobileMenu) {
+    if (menuToggle && mobileMenu && !(typeof window !== 'undefined' && window.__navMenuHandled) && menuToggle.dataset.navBound !== '1') {
+        menuToggle.dataset.navBound = '1';
         menuToggle.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -2161,7 +2178,8 @@ function initApp() {
     // Tools Mega Menu Click & Outside Click Listener
     const toolsBtn = document.getElementById('tools-dropdown-btn');
     const toolsMenu = document.getElementById('tools-mega-menu');
-    if (toolsBtn && toolsMenu) {
+    if (toolsBtn && toolsMenu && !(typeof window !== 'undefined' && window.__navMenuHandled) && toolsBtn.dataset.navBound !== '1') {
+        toolsBtn.dataset.navBound = '1';
         toolsBtn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();

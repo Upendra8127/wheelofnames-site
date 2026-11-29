@@ -22,7 +22,13 @@ To provide the fastest, most engaging, and feature-rich decision-making and tour
 
 ---
 
-## 🚀 Current Milestone: v2.3.0 (Enterprise Open-Source Elevation)
+## 🚀 Current Milestone: v3.1.0 (Core Web Vitals, CSPRNG Hardening & Authority Hub)
+- [x] **End-to-End CSPRNG Entropy**: Replaced remaining `Math.random()` array shuffles across main wheel, tournament brackets, multi-wheel studio, and embed view with hardware-backed `crypto.getRandomValues()`.
+- [x] **GDPR / CCPA Consent Mode v2**: Added interactive cookie preferences banner with Google Consent Mode v2 defaults and updated privacy disclosures.
+- [x] **Zero-Regression Bundling & Lazy Nav**: Deferred hashed bundles (`app.bundle.min.js`, `site-shell.bundle.min.js`, `embed.bundle.min.js`) plus on-demand navigation drawer hydration removing ~30 KB/page of repeated markup.
+- [x] **35 Deep-Dive Tool Pages & 16 Long-Form Guides**: Comprehensive unique guides, interactive fairness laboratory (`/randomness-audit`), teacher/streamer playbooks, and embed documentation.
+
+### v2.3.0 (Enterprise Open-Source Baseline)
 - [x] **CSPRNG Entropy**: Integrated `window.crypto.getRandomValues()` for cryptographically certified fairness.
 - [x] **Automated Testing Suite**: 14 unit and statistical tests using Node's native test runner (`node:test` and `node:assert/strict`).
 - [x] **Statistical Uniformity Validation**: Pearson Chi-Square Goodness-of-Fit test across 10,000 simulated spins.

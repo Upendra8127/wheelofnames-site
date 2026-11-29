@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <title>How It Works – CSPRNG Math, Canvas Physics &amp; Zero-Server Design</title>
+    <meta name="description" content="Technical deep-dive into Wheel of Names USA: Web Crypto API CSPRNG random angles, quartic easing curves, Web Audio synthesis, and client-side privacy.">
+    <link rel="canonical" href="https://wheelofnames-usa.com/how-it-works">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/how-it-works">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/how-it-works">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ff2040">
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How Wheel of Names Works – CSPRNG &amp; Canvas Engineering">
+    <meta property="og:description" content="See how our browser wheel guarantees equal odds via window.crypto.getRandomValues(), quartic deceleration physics, and deterministic pointer mapping.">
+    <meta property="og:url" content="https://wheelofnames-usa.com/how-it-works">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/og/how-it-works.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Wheel of Names Works – CSPRNG &amp; Canvas Engineering">
+    <meta name="twitter:description" content="Inside the mathematics, cryptography, physics easing, and zero-server client runtime of Wheel of Names.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/og/how-it-works.jpg">
+
+
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://wheelofnames-usa.com/how-it-works#article",
+          "headline": "How Wheel of Names Guarantees Cryptographic Fairness & Smooth Physics",
+          "author": { "@type": "Person", "name": "Upendra Yadav", "url": "https://wheelofnames-usa.com/about-us" },
+          "publisher": { "@type": "Organization", "name": "Wheel of Names" },
+          "mainEntityOfPage": "https://wheelofnames-usa.com/how-it-works"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wheelofnames-usa.com/" },
+            { "@type": "ListItem", "position": 2, "name": "How It Works", "item": "https://wheelofnames-usa.com/how-it-works" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
+    <link rel="stylesheet" href="/assets/css/fonts-mono.css?v=0019c925">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
+
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <div class="bg-gradient-to-r from-indigo-50/90 via-sky-50/90 to-emerald-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-900 font-bold">Open-Source Engineering</span>
+            <span class="text-slate-400">•</span>
+            <span class="hidden sm:inline text-slate-600">Web Crypto CSPRNG · HTML5 Canvas 2D · Zero Runtime Frameworks</span>
+        </p>
+    </div>
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center shadow-[0_4px_14px_rgba(255,32,64,0.35)] border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter">W</span>
+            </div>
+            <div class="flex flex-col font-sans justify-center">
+                <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">wheel of names</span>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">ONLINE</span>
+            </div>
+        </a>
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <div class="relative group py-6" id="tools-dropdown-container">
+                    <button id="tools-dropdown-btn" type="button" class="flex items-center gap-2 hover:text-[#ff2040] transition duration-200 text-slate-800 font-black cursor-pointer" aria-expanded="false" aria-haspopup="true">
+                        <span>Tools</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-50 text-[#ff2040] border border-rose-200 shadow-sm">35</span>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
+                </div>
+                <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Guides</a>
+                <a href="/randomness-audit" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Audit</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
+                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
+            </nav>
+            <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+                <a href="/randomness-audit" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-[0_4px_14px_rgba(255,32,64,0.35)] flex items-center gap-2 cursor-pointer">
+                    <span>🔬</span> <span>Run Live Test</span>
+                </a>
+            </div>
+        </div>
+        <div class="flex lg:hidden items-center gap-2.5">
+            <button id="menu-toggle" type="button" class="text-slate-800 hover:text-[#ff2040] p-2 cursor-pointer" aria-label="Open Navigation Menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex flex-col gap-4">
+            <a href="/randomness-audit" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black uppercase text-sm py-3 px-6 rounded-xl">🔬 Run 10,000-Spin Audit</a>
+            <div class="grid grid-cols-2 gap-2">
+                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Home</a>
+                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Tools</a>
+                <a href="/blog" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Guides</a>
+                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">About</a>
+            </div>
+            <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full text-left">
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-rose-600 transition font-bold">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">How It Works</span>
+    </nav>
+
+    <div class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
+        <header class="border-b border-slate-200 pb-6 mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-black uppercase tracking-wider mb-3">Architecture &amp; Fairness Explained</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mb-3">How Wheel of Names Guarantees Cryptographic Fairness</h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                A transparent look inside the four subsystems powering every spin on wheelofnames-usa.com: entropy generation, deceleration kinematics, Canvas 2D geometry, and zero-server privacy.
+            </p>
+        </header>
+
+        <article class="prose max-w-none">
+            <h2>1. Hardware-Backed CSPRNG Entropy</h2>
+            <p>
+                Traditional web pickers often invoke JavaScript's built-in <code>Math.random()</code>, which relies on deterministic pseudo-random generators (such as xorshift128+) seeded per runtime tab. While visually acceptable for particle effects, standard PRNGs are not designed for unpredictable selection audits.
+            </p>
+            <p>
+                Wheel of Names derives both rotational targets and Fisher-Yates array shuffles from the <a href="https://w3c.github.io/webcrypto/" target="_blank" rel="noopener noreferrer">W3C Web Cryptography API</a> via <code>window.crypto.getRandomValues()</code>, reading 32-bit unsigned integers sourced from your operating system's cryptographic entropy pool (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener noreferrer">MDN getRandomValues specification</a>):
+            </p>
+            <pre><code>function getCryptoRandom() {
+    if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] / 4294967296; // Exact division by 2^32 in [0, 1)
+    }
+    return Math.random();
+}</code></pre>
+
+            <h2>2. Angular Sector Partitioning &amp; Pointer Resolution</h2>
+            <p>
+                Given <em>N</em> active items on the wheel, every slice occupies an identical angular sweep of <code>2π / N</code> radians around the circle. The fixed top pointer rests at angle <code>3π / 2</code> radians (270 degrees in Canvas coordinates, where 0 radians points right). After the wheel completes its spin rotation <code>currentRotation</code>, the engine normalizes angular modulo arithmetic so floating-point accumulation across dozens of spins never introduces drift:
+            </p>
+            <pre><code>const norm = ((currentRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+const pointerAngle = (1.5 * Math.PI - norm + 4 * Math.PI) % (2 * Math.PI);
+// Winner satisfies slice.angleStart <= pointerAngle < slice.angleEnd</code></pre>
+            <p>
+                If a user repeats a name two or three times, each duplicate claims its own equal angular slice, yielding transparent linear weighting proportional to the number of lines entered.
+            </p>
+
+            <h2>3. Quartic Ease-Out Deceleration Physics</h2>
+            <p>
+                Instead of snapping straight to the answer, the animation engine applies between 5 and 10 full revolutions plus the CSPRNG target offset, easing smoothly over the user-selected duration (1 to 30 seconds) via a 4th-order deceleration curve:
+            </p>
+            <pre><code>const progress = 1 - Math.pow(1 - elapsed / durationMs, 4);
+const currentRotation = startRotation + progress * totalSpinDelta;</code></pre>
+            <p>
+                Because the derivative approaches zero smoothly at <code>progress = 1</code>, the wheel glides organically past near-miss wedges before resting cleanly beneath the pointer—giving classrooms and livestreams unmistakable visual clarity. Each time the wheel crosses a slice boundary, our engine synthesizes an acoustic tick in real time using pure <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener noreferrer">Web Audio API</a> oscillators and filters—requiring zero external MP3 downloads.
+            </p>
+
+            <h2>4. Public Verification via Pearson Chi-Square Testing</h2>
+            <p>
+                We test both the mathematical uniformity and rotation mapping continuously inside our open <a href="https://github.com/Upendra8127/wheelofnames-site/tree/main/tests" target="_blank" rel="noopener noreferrer">Node.js automated test suite</a> using a 10,000-spin Pearson Chi-Square (χ²) goodness-of-fit test. You can run the identical empirical experiment yourself inside your browser on the <a href="/randomness-audit">Live Randomness Audit page</a>, or read the deeper statistical walk-through in <a href="/blog/prng-vs-csprng-randomness-guide">PRNG vs CSPRNG Randomness Explained</a> and <a href="/blog/why-csprng-matters-for-fair-wheels">Why CSPRNG Matters on Prize Wheels</a>.
+            </p>
+        </article>
+    </div>
+</main>
+
+<footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-14 pb-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Wheel of Names (<a href="/" class="hover:text-indigo-400">wheelofnames-usa.com</a>) · <a href="/randomness-audit" class="hover:text-white">Randomness Audit</a> · <a href="/embed-guide" class="hover:text-white">Embed Guide</a> · <a href="/changelog" class="hover:text-white">Changelog</a> · <a href="/privacy-policy" class="hover:text-white">Privacy</a></p>
+        <button type="button" data-open-cookie-preferences class="text-indigo-300 hover:text-white font-bold cursor-pointer">🍪 Cookie Settings</button>
+    </div>
+</footer>
+
+<script defer src="/assets/js/site-shell.bundle.min.js?v=790c03d7"></script>
+</body>
+</html>

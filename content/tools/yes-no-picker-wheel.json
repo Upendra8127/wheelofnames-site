@@ -2,41 +2,105 @@
   "title": "Yes or No Wheel – Spin for an Instant Answer",
   "description": "Spin the yes or no wheel for a quick answer to small decisions. Six outcomes including Maybe and Spin Again; change them or weight the odds as you like.",
   "blocks": [
-    {"p": "Sometimes you just need an answer. The yes or no wheel gives you one in a few seconds, with more personality than a coin flip. It carries six outcomes: Yes, No, Absolutely Yes, Definitely No, Maybe and Spin Again, so a result can come with a little nuance and the occasional redo."},
-    {"h2": "How the six outcomes work"},
-    {"ul": [
-      "**Yes and No** are the plain answers, one slice each.",
-      "**Absolutely Yes and Definitely No** are the same answers with extra emphasis. They make a result feel more decisive, which helps when you are deciding as a group.",
-      "**Maybe** is the honest answer when the wheel cannot settle it. Treat it as a prompt to gather one more fact before you decide.",
-      "**Spin Again** hands the decision back to chance. Spin until you land on one of the other results."
-    ]},
-    {"p": "With the default list the wheel is even-handed. Two slices are yes-type answers, two are no-type answers and two are Maybe or Spin Again, so each group has a one-in-three chance on any spin."},
-    {"h2": "Make it your own"},
-    {"ul": [
-      "**Remove the middle.** Delete Maybe and Spin Again for a clean four-way answer, or delete everything except Yes and No to turn the wheel into a coin.",
-      "**Tilt the odds.** List Yes twice and No once if you lean toward yes. The extra slice gives it a two-in-three chance.",
-      "**Change the question.** Rename the slices to answers such as Go, Wait, Ask someone else or Sleep on it.",
-      "**Add the unusual.** For parties, add answers like Ask again after dinner or Only if you dance first."
-    ]},
-    {"h2": "Good questions for a yes or no wheel"},
-    {"ul": [
-      "Everyday: should I order dessert, or do we take the scenic route?",
-      "Family: can we have pizza tonight? Letting the wheel answer saves an argument.",
-      "Parties: Magic 8-Ball style questions that guests ask and the wheel answers.",
-      "Teams: do we run the optional retrospective this week?",
-      "Self-nudges: should I start the workout now or in an hour?"
-    ]},
-    {"h2": "Is it any fairer than flipping a coin?"},
-    {"p": "A coin is very close to fifty-fifty, though not perfectly. A 2007 analysis by the mathematician Persi Diaconis and colleagues found that a flipped coin tends to land on the side it started on slightly more than half the time, around 51 percent. That bias is tiny and irrelevant for most decisions. A wheel that takes its result from the browser's cryptographically secure random generator has no starting side to favour. More practically, a wheel is visible to everyone, and that settles arguments."},
-    {"h2": "Keep it for the small stuff"},
-    {"p": "A wheel is for light, low-stakes questions. Where a result would affect your health, finances, safety or another person's wellbeing, make the decision with real information and use the wheel only for what is truly trivial. One helpful habit is to decide quietly which answer you are hoping for before you spin. How you feel when the wheel stops can tell you what you wanted all along."},
-    {"p": "Need more than two answers? Try the [picker wheel](/tools/picker-wheel), the [truth or dare wheel](/tools/truth-or-dare) for party games, or the [number picker wheel](/tools/number-picker-wheel) for numeric choices."}
+    {
+      "p": "A coin toss settles binary questions in half a second, yet real everyday choices rarely feel strictly black and white. The Yes or No wheel brings a splash of visual suspense and a bit more nuance to quick gut checks. Right when the page opens, the dial displays six equal wedges: **YES 🟢**, **NO 🔴**, **ABSOLUTELY YES ⭐**, **DEFINITELY NO ❌**, **MAYBE 🤔**, and **SPIN AGAIN 🔄**. Within seconds you get either a clear green light, a firm red light, or a built-in nudge to pause or spin one more time."
+    },
+    {
+      "h2": "How the six default outcomes split the odds"
+    },
+    {
+      "p": "Every default slice occupies one-sixth (16.67%) of the circle, giving the starter layout a clean three-way balance across moods:"
+    },
+    {
+      "ul": [
+        "**Affirmative outcomes (33.3% combined):** **YES 🟢** and **ABSOLUTELY YES ⭐** both point forward. Having two intensities makes group decisions livelier—landing on Absolutely Yes settles playful debates with extra finality.",
+        "**Negative outcomes (33.3% combined):** **NO 🔴** and **DEFINITELY NO ❌** supply an unmistakable stop sign, sparing friends or roommates another ten minutes of polite hedging.",
+        "**Neutral and re-roll outcomes (33.3% combined):** **MAYBE 🤔** signals that one key piece of information is missing before you act, whereas **SPIN AGAIN 🔄** keeps the suspense going for another turn around the dial."
+      ]
+    },
+    {
+      "h2": "Tailoring the dial: coin-flip mode, weighted odds, and custom verdicts"
+    },
+    {
+      "p": "Because the Entries panel updates the wheel live on every keystroke, you can reshape the probability model in seconds to fit the question in front of you:"
+    },
+    {
+      "ol": [
+        "**Pure 50/50 digital coin.** Click **Clear** and type only `YES` and `NO` on two lines. The wheel transforms into an even-split coin flip with zero middle ground.",
+        "**Four-slice emphatic mode.** Delete **MAYBE 🤔** and **SPIN AGAIN 🔄** when you require a decisive answer on the very first spin while keeping the expressive Yes/Absolutely Yes and No/Definitely No split.",
+        "**Custom weighted odds.** Make sure **Remove Duplicates** is switched off in Settings, then list `YES` twice and `NO` once for a two-to-one nudge, or enter three `NO` lines against one `YES` when you want a three-in-four resistance test before making an impulse buy.",
+        "**Action-oriented prompts.** Swap binary labels for timed verdicts such as `Do It Now`, `Wait 24 Hours`, `Ask a Friend`, and `Skip It This Week`."
+      ]
+    },
+    {
+      "h2": "Physical coin flips versus cryptographic wheel spins"
+    },
+    {
+      "p": "Most people assume a metal coin flipped in the air lands evenly half the time. In a well-known 2007 dynamical analysis, mathematician Persi Diaconis alongside Susan Holmes and Richard Montgomery demonstrated that tossed physical coins precess in flight and favor landing on their starting face roughly **51 percent** of the time—an asymmetry later tested across hundreds of thousands of real flips. That tiny bias rarely alters casual bets, though human sleight-of-hand or catching a coin against a wrist certainly can."
+    },
+    {
+      "p": "On screen, the Yes or No wheel has no starting-side momentum or hidden thumb tilt. Each spin draws a fresh, uniformly distributed angle from your browser's `crypto.getRandomValues` generator, verified empirically on our [10,000-spin randomness audit](/randomness-audit). Equally helpful for groups, everyone watching the same monitor or phone sees every slice slow down past the pointer, turning a tense tie-breaker into a shared moment rather than an off-camera coin catch."
+    },
+    {
+      "h2": "Using your reaction during the slowdown as a compass"
+    },
+    {
+      "p": "Psychologists studying decision fatigue note that trivial daily choices quietly drain attention better reserved for real work; our article on [decision fatigue and choice overload](/blog/psychology-of-decision-fatigue) explores why outsourcing small forks helps conserve energy. Try a quick self-check while the wheel decelerates over the last two seconds: notice whether you silently hope the pointer stops on **YES 🟢** or crosses past into **NO 🔴**. A surge of relief confirms the match, while sudden disappointment often reveals your real preference before you even read the winner modal."
+    },
+    {
+      "h2": "Reserving the wheel for low-stakes moments"
+    },
+    {
+      "p": "Playful randomization belongs on reversible, low-consequence questions: whether to order dessert, take the scenic highway, try a new workout class, or watch a late movie. Never hand consequential choices involving medical care, financial commitments, legal agreements, workplace safety, or another person's wellbeing over to chance. Treat the dial as a tiebreaker for equally reasonable options, never as a substitute for facts or qualified advice."
+    },
+    {
+      "p": "For party games or rapid-fire Q&A rounds, adjust **Spin Duration** down to two seconds in Settings, pick **Crystal Chime Bell** or **8-Bit Arcade** sound cues, and open **Fullscreen** mode so the entire room reads every verdict from across the couch while the **Results** tab tracks your string of answers."
+    },
+    {
+      "p": "When a question has more than two or three answers, move over to the general [picker wheel](/tools/picker-wheel), settle party challenges with the [truth or dare wheel](/tools/truth-or-dare), choose tonight's meal on the [dinner decider](/tools/dinner-decider), or draw numeric ranges with the [number picker wheel](/tools/number-picker-wheel)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Coin flipping",
+      "url": "https://en.wikipedia.org/wiki/Coin_flipping",
+      "note": "Physics of tossed coins, dynamical bias research by Diaconis et al., and fair binary selection"
+    },
+    {
+      "label": "Wikipedia: Decision fatigue",
+      "url": "https://en.wikipedia.org/wiki/Decision_fatigue",
+      "note": "Why repeated minor choices deplete mental bandwidth across a day"
+    },
+    {
+      "label": "Wikipedia: Overchoice",
+      "url": "https://en.wikipedia.org/wiki/Overchoice",
+      "note": "Cognitive friction and hesitation when evaluating comparable alternatives"
+    }
   ],
   "faq": [
-    {"q": "What outcomes are on the wheel by default?", "a": "Six: Yes, No, Absolutely Yes, Definitely No, Maybe and Spin Again. Edit or delete any of them from the entries panel."},
-    {"q": "How do I turn it into a simple yes or no coin flip?", "a": "Delete every entry except Yes and No. The wheel then has two equal slices and gives each a fifty percent chance."},
-    {"q": "Can I make yes more likely than no?", "a": "Yes. Type Yes more than once. Two Yes slices against one No slice gives yes a two-in-three chance."},
-    {"q": "What should I do when it lands on Maybe?", "a": "Treat Maybe as a signal that you need one more piece of information, or simply spin again. Delete Maybe from the list if you always want a firm answer."},
-    {"q": "Should I use it for important decisions?", "a": "No. It is meant for small, low-stakes choices. For decisions about health, money, safety or other people, rely on facts and, where appropriate, a professional."}
+    {
+      "q": "What are the six options preloaded on the Yes or No wheel?",
+      "a": "The wheel opens with YES 🟢, NO 🔴, ABSOLUTELY YES ⭐, DEFINITELY NO ❌, MAYBE 🤔, and SPIN AGAIN 🔄. Each claims an equal slice, giving affirmative, negative, and neutral outcomes one-third odds apiece."
+    },
+    {
+      "q": "How do I switch it to a strict 50/50 yes or no flip?",
+      "a": "Click Clear in the Entries tab and enter YES on line one and NO on line two. The wheel redraws immediately as two equal halves with exact fifty-fifty odds."
+    },
+    {
+      "q": "Can I weight Yes to come up more often than No?",
+      "a": "Yes. Verify that Remove Duplicates is turned off in Settings, then list YES multiple times—such as three YES entries and one NO entry for a 75 percent chance of yes."
+    },
+    {
+      "q": "What does Maybe or Spin Again mean in a group tiebreaker?",
+      "a": "Before spinning, agree whether Maybe means waiting for one missing fact or re-spinning immediately, and treat Spin Again as an automatic bonus spin. Delete both entries if you prefer firm binary verdicts."
+    },
+    {
+      "q": "Is this wheel more transparent than flipping a coin in person?",
+      "a": "Yes, because every participant watches the wheel decelerate together and each spin draws its angle from crypto.getRandomValues without physical starting-face bias or sleight of hand."
+    },
+    {
+      "q": "When should I avoid using a Yes or No spinner?",
+      "a": "Keep the spinner for everyday, low-stakes forks like snacks, games, or weekend plans. Decisions involving health, finances, legal contracts, or personal safety should always be guided by careful evidence and qualified judgment."
+    }
   ]
 }

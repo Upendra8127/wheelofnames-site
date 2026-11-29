@@ -1,0 +1,105 @@
+{
+  "title": "Random Improv Prompt Wheel – Acting & Theater Games",
+  "description": "Spin for a spontaneous acting scenario, comedy setup or theater warm-up. A random improv prompt wheel for drama classes and rehearsals.",
+  "blocks": [
+    {
+      "p": "Improvisational comedy and unscripted drama thrive on genuine surprise, yet live rehearsal rooms run into the same prompt bottleneck fast. Ask an audience or drama class for a location and somebody yells Dentist Office or Bathroom for the fourth time that semester. Practicing actors need offbeat, specific springboards that spark character physicality before the brain has time to pre-write a joke. This wheel opens loaded with eight crisp comedic premises—**Mars with a Toaster**, **Bakery Secret Agent**, **Ancient Rome Tourist**, **Last Donut Detective**, **Alien at Coffee Bar**, **Knight in Elevator**, **Haunted GPS Navigator**, and **Superhero Interview**—ready to launch an instant two-minute scene."
+    },
+    {
+      "h2": "Why unexpected sparks protect the Yes, and rhythm"
+    },
+    {
+      "p": "The foundational discipline of **improvisational theatre**—accepting a scene partner's reality (**Yes, and...**) and heightening it collaboratively—breaks down whenever performers enter stage with half-baked pre-planned gags. A random spin forces every actor to listen closely and react truthfully in the moment. When the pointer drops onto **Knight in Elevator** or **Haunted GPS Navigator**, nobody on stage owns the punchline ahead of time, leveling status across veteran troupe players and first-year theater students."
+    },
+    {
+      "h2": "Building a four-part CROW scene engine in Multi-Wheel mode"
+    },
+    {
+      "p": "Drama coaches frequently teach scene grounding through **CROW**: Character, Relationship, Objective, and Where. Instead of relying on one flat prompt, click **Multi-Wheel (2–4)** above the wheel canvas to launch four simultaneous dials on a single screen:"
+    },
+    {
+      "ol": [
+        "**Wheel 1 — Relationship Dynamic:** Load high-stakes human pairings such as `New Boss & Nervous Intern`, `Estranged Siblings at an Estate Sale`, `Driving Instructor & Overconfident Teen`, or `Rival Bakers Sharing One Oven`.",
+        "**Wheel 2 — Where (Location & Activity):** Add tactile physical spaces (`Stuck Gondola Lift`, `Midnight Laundromat`, `Museum Gift Shop`, `Sinking Submarine Galley`, `Rooftop Observatory`) so actors immediately establish object work.",
+        "**Wheel 3 — Character Objective or Secret:** Feed hidden motives (`Convince Them Nothing Is Wrong`, `Hide a Missing Heirloom`, `Quit Politely Without Explaining Why`, `Impress an Undercover Critic`).",
+        "**Wheel 4 — Genre or Emotional Status:** Drop in stylistic switches (`1940s Film Noir`, `Medical Soap Opera`, `High-Status Royalty`, `Whispered Suspense`, `Overly Polite Mid-West Diner`)."
+      ]
+    },
+    {
+      "p": "One simultaneous spin can pair `Rival Bakers Sharing One Oven` + `Midnight Laundromat` + `Hide a Missing Heirloom` + `1940s Film Noir`, handing your ensemble an immediate grounded conflict with endless scenic mileage."
+    },
+    {
+      "h2": "Five drama-class and rehearsal warm-up games"
+    },
+    {
+      "ul": [
+        "**Mid-scene genre switches.** Start two actors on an ordinary household chore like folding towels. Every forty-five seconds, a moderator spins a genre list with **Spin Duration** set to two seconds; performers snap smoothly into Western, Sci-Fi, Musical, or Documentary voice without breaking eye contact.",
+        "**Secret quirk guessing.** Each performer privately peeks at a quick character quirk spin (`Terrified of Round Objects`, `Speaks Only in Questions`, `Believes Furniture Can Hear`) while pursuing an ordinary goal like returning library books.",
+        "**Solo monologue sprints.** Actors practicing alone turn on the **Voice Announcer** in Settings, spin one starter prompt, and deliver an uninterrupted sixty-second character monologue justified entirely from that cue.",
+        "**Freeze-tag rapid rotation.** Load twenty one-line prompts via **Import Roster**, click **Remove Winner** after every short tag-out scene, and push a fast pace across an entire forty-minute warm-up.",
+        "**Tournament comedy cage match.** Put eight troupe warm-up games (`One-Word Story`, `Questions Only`, `Sound Effects`, `New Choice`, `Dubbing`, `Alphabet Scene`, `Expert Interview`, `Three-Headed Broadway`) into **Tournament Bracket** mode for audience-voted showcase nights."
+      ]
+    },
+    {
+      "h2": "Rehearsal room projection and remote online troupe tips"
+    },
+    {
+      "p": "On rehearsal stages, cast the browser tab in **Fullscreen** mode with **8-Bit Arcade** or **Crystal Chime** sound alerts so performers hear cues clearly without glancing toward a laptop desk. Online troupes rehearsing over video calls can use **Share Wheel** to keep a shared ensemble prompt bank pinned in Discord, and instructors running tight classroom blocks can export completed workshop lists cleanly via the **Results** log."
+    },
+    {
+      "p": "To pace an entire sixty-minute ensemble rehearsal cleanly, open with ten minutes of rapid two-person tag-out rounds on **Spin Duration** set to two seconds, transition to twenty-five minutes of deeper four-wheel CROW relationship scenes, and finish with a high-energy **Tournament Bracket** audience vote across your cast's favorite short-form games."
+    },
+    {
+      "h2": "Writing prompts that invite physicality rather than talking heads"
+    },
+    {
+      "p": "Weak improv prompts sound like abstract debate topics (`Two People Discuss Taxes`), tempting performers to stand stiffly in the center of the stage exchanging clever one-liners. Stronger entries anchor hands, posture, and urgency right away—notice how preloaded prompts like **Mars with a Toaster** or **Last Donut Detective** invite immediate prop work, physical movement, and strong point-of-view stakes. When crafting your own scenes in the Entries box, favor vivid sensory locations, physical jobs (`Untangling Holiday Lights`, `Landing a Broken Blimp`, `Assembling Missing Furniture`), and charged relationships over vague adjectives."
+    },
+    {
+      "p": "Want more creative crossover prompts? Try story twists on our [writing prompts wheel](/tools/writing-prompts), draw single starting letters for Alphabet scenes on the [letter picker wheel](/tools/letter-picker-wheel), explore visual concepts on the [art challenges wheel](/tools/art-challenges), or spice up cast socials with the [truth or dare wheel](/tools/truth-or-dare)."
+    }
+  ],
+  "references": [
+    {
+      "label": "Wikipedia: Improvisational theatre",
+      "url": "https://en.wikipedia.org/wiki/Improvisational_theatre",
+      "note": "History, stagecraft principles, and short-form vs long-form improv game structures"
+    },
+    {
+      "label": "Wikipedia: Yes, and...",
+      "url": "https://en.wikipedia.org/wiki/Yes,_and...",
+      "note": "Core collaborative acceptance and heightening principle in unscripted acting"
+    },
+    {
+      "label": "Wikipedia: Divergent thinking",
+      "url": "https://en.wikipedia.org/wiki/Divergent_thinking",
+      "note": "How unexpected external constraints accelerate rapid spontaneous association"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which prompts come preloaded on the Improv Prompts wheel?",
+      "a": "The starter list loads eight imaginative scenarios: Mars with a Toaster, Bakery Secret Agent, Ancient Rome Tourist, Last Donut Detective, Alien at Coffee Bar, Knight in Elevator, Haunted GPS Navigator, and Superhero Interview."
+    },
+    {
+      "q": "How can we spin a character, location, and emotion at the same time?",
+      "a": "Click Multi-Wheel at the top of the wheel area to open up to four parallel wheels—ideal for assigning Relationship, Location, Objective, and Genre in a single unified spin."
+    },
+    {
+      "q": "Can I shorten the spin time for fast mid-scene games like Genre Switch?",
+      "a": "Yes. Open the Settings tab and drag Spin Duration down to one or two seconds so mid-scene moderator cues land almost instantly without interrupting performers' momentum."
+    },
+    {
+      "q": "How does Voice Announcer help actors practicing solo at home?",
+      "a": "Turning on Voice Announcer in Settings reads the winning prompt aloud through your speakers, letting solo actors stand away from the screen and react immediately on cue."
+    },
+    {
+      "q": "How do drama teachers avoid repeating the same scenes during a workshop?",
+      "a": "Click Remove Winner after each round to take finished prompts off the wheel while leaving unplayed prompts equally weighted for remaining student pairs."
+    },
+    {
+      "q": "Can our theater troupe save and share custom rehearsal lists?",
+      "a": "Yes. Paste your troupe's scenarios or import a text file via Import Roster, then click Share Wheel to copy a reusable URL loaded with your exact list."
+    }
+  ]
+}

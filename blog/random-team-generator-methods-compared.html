@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <title>Random Team Generator Methods Compared for Fair Groups</title>
+    <meta name="description" content="Compare pure random draws, round-robin dealing, tiered stratification, and snake drafts to split classrooms, sports, and hackathons fairly.">
+    <link rel="canonical" href="https://wheelofnames-usa.com/blog/random-team-generator-methods-compared">
+    <link rel="alternate" hreflang="en" href="https://wheelofnames-usa.com/blog/random-team-generator-methods-compared">
+    <link rel="alternate" hreflang="x-default" href="https://wheelofnames-usa.com/blog/random-team-generator-methods-compared">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ff2040">
+
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://wheelofnames-usa.com/blog/random-team-generator-methods-compared">
+    <meta property="og:site_name" content="Wheel of Names">
+    <meta property="og:title" content="Random Team Generator Methods Compared for Fair Groups">
+    <meta property="og:description" content="Compare pure random draws, round-robin dealing, tiered stratification, and snake drafts to split classrooms, sports, and hackathons fairly.">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/blog/random-team-generator-methods-compared-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Random Team Generator Methods Compared for Fair Groups">
+    <meta name="twitter:description" content="Compare pure random draws, round-robin dealing, tiered stratification, and snake drafts to split classrooms, sports, and hackathons fairly.">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/blog/random-team-generator-methods-compared-og.jpg">
+
+
+    <!-- Google Analytics with Default Consent Mode -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
+
+<header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+    <div class="bg-gradient-to-r from-rose-50/90 via-indigo-50/90 to-purple-50/90 border-b border-slate-200/60 py-2 px-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-900 font-bold">CSPRNG Fair Randomizer</span>
+            <span class="text-slate-400">•</span>
+            <span class="hidden sm:inline text-slate-600">Decision Science, Pedagogy &amp; Fairness Guides</span>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <span class="text-rose-600 font-black">Entries stay in your browser</span>
+        </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <a href="/" class="flex items-center gap-3 hover:opacity-95 transition group" aria-label="Wheel of Names Home">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff2040] via-[#ff3b5c] to-[#ff6b8b] flex items-center justify-center relative shadow-[0_4px_14px_rgba(255,32,64,0.35)] border border-white/40">
+                <span class="text-white font-black text-2xl sm:text-3xl italic tracking-tighter" style="text-shadow: 0 2px 4px rgba(0,0,0,0.25);">W</span>
+            </div>
+            <div class="flex flex-col font-sans justify-center">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[0.62rem] sm:text-[0.68rem] tracking-[0.22em] font-black text-slate-400 uppercase">wheel of names</span>
+                    <span class="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider rounded bg-indigo-50 text-indigo-700 border border-indigo-200">PRO</span>
+                </div>
+                <span class="text-xl sm:text-2xl font-black tracking-widest leading-none text-slate-900">ONLINE</span>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex flex-1 justify-end items-center gap-6 xl:gap-8">
+            <nav class="flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold tracking-wider uppercase text-slate-700">
+                <div class="relative group py-6" id="tools-dropdown-container">
+                    <button id="tools-dropdown-btn" type="button" class="flex items-center gap-2 hover:text-[#ff2040] transition duration-200 text-slate-800 font-black cursor-pointer" aria-expanded="false" aria-haspopup="true">
+                        <span>Tools</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-50 text-[#ff2040] border border-rose-200 shadow-sm">35</span>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
+                </div>
+                <a href="/blog" class="hover:text-[#ff2040] transition duration-200 text-[#ff2040] font-black">Guides</a>
+                <a href="/for-teachers" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Educators</a>
+                <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
+                <a href="/faq" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">FAQ</a>
+                <a href="/contact-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+                <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] hover:from-[#ff3855] hover:to-[#ff2040] text-white font-black tracking-wider uppercase text-xs sm:text-sm py-2.5 px-6 rounded-xl transition duration-300 shadow-[0_4px_14px_rgba(255,32,64,0.35)] flex items-center gap-2 cursor-pointer">
+                    <span>🎡</span> <span>Spin Wheel</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2.5">
+            <button id="menu-toggle" type="button" class="text-slate-800 hover:text-[#ff2040] focus:outline-none p-2 transition cursor-pointer" aria-label="Open Navigation Menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-16 6h16"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden flex-col bg-white border-t border-slate-200 lg:hidden text-slate-900 absolute w-full shadow-2xl z-[100] left-0 top-[100%] max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex flex-col gap-4">
+            <a href="/#wheel-container" class="bg-gradient-to-r from-[#ff2040] to-[#e61c39] text-white text-center font-black tracking-widest uppercase text-sm py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2">
+                <span>🎡</span> <span>Spin Main Wheel</span>
+            </a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="/" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Home</a>
+                <a href="/tools" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">All 35 Tools</a>
+                <a href="/blog" class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-black text-center text-[#ff2040]">Guides Hub</a>
+                <a href="/for-teachers" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Educators</a>
+                <a href="/about-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">About Us</a>
+                <a href="/faq" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">FAQ</a>
+                <a href="/contact-us" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Contact</a>
+                <a href="/privacy-policy" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-center text-slate-800">Privacy</a>
+            </div>
+            <div class="pt-3 border-t border-slate-100">
+                <div class="text-xs font-black uppercase tracking-widest text-[#ff2040] mb-3 flex items-center justify-between">
+                    <span>Explore All 35 Tools</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
+                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Schema.org Article, Author Person, FAQPage & BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://wheelofnames-usa.com/blog/random-team-generator-methods-compared#article",
+      "headline": "Random Team Generator Methods Compared: How to Split Any Group Without Bias or Clumping",
+      "description": "Compare pure random draws, round-robin dealing, tiered stratification, and snake drafts to split classrooms, sports, and hackathons fairly.",
+      "image": "https://wheelofnames-usa.com/assets/images/blog/random-team-generator-methods-compared-og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://wheelofnames-usa.com/about-us#upendra-yadav",
+        "name": "Upendra Yadav",
+        "jobTitle": "Founder & Full-Stack Developer",
+        "url": "https://wheelofnames-usa.com/about-us",
+        "image": "https://wheelofnames-usa.com/assets/images/author-upendra-yadav.jpg",
+        "sameAs": [
+          "https://github.com/Upendra8127"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Wheel of Names",
+        "url": "https://wheelofnames-usa.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://wheelofnames-usa.com/assets/icons/icon-512.png"
+        }
+      },
+      "datePublished": "2026-11-11",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://wheelofnames-usa.com/blog/random-team-generator-methods-compared"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://wheelofnames-usa.com/about-us#upendra-yadav",
+      "name": "Upendra Yadav",
+      "jobTitle": "Founder & Full-Stack Developer",
+      "url": "https://wheelofnames-usa.com/about-us",
+      "image": "https://wheelofnames-usa.com/assets/images/author-upendra-yadav.jpg",
+      "sameAs": [
+        "https://github.com/Upendra8127"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://wheelofnames-usa.com/blog/random-team-generator-methods-compared#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wheelofnames-usa.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides Hub",
+          "item": "https://wheelofnames-usa.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Random Team Methods",
+          "item": "https://wheelofnames-usa.com/blog/random-team-generator-methods-compared"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wheelofnames-usa.com/blog/random-team-generator-methods-compared#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I guarantee equal team sizes with a wheel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Load the people—not the team names—onto the team picker wheel. Spin, remove each selected player, and deal them sequentially into Team 1, Team 2, Team 3, and back to Team 1 until the roster is empty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best method if skill levels vary widely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a tiered stratified draw. Group players into two or three rough skill bands, spin and deal Tier 1 across every team first, then repeat for Tier 2 and Tier 3 so every squad ends up with balanced experience."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I deal with an odd number of players?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Round-robin dealing automatically limits the size gap to one player (for example, teams of 4, 4, and 3). If the activity strictly requires identical team counts, assign the leftover person as a rotating referee, scorekeeper, or multi-team wildcard before spinning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a wheel to generate random pairs instead of larger teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Put all participants on the wheel, spin and remove names consecutively, and pair every two consecutive winners in the Results tab (1st with 2nd, 3rd with 4th, and so on)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does clicking Shuffle give a fair split immediately?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our Shuffle button runs a Fisher-Yates permutation driven by crypto.getRandomValues(), giving every possible arrangement of your list equal probability in a fraction of a second."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full">
+    <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-rose-600 transition font-bold">Home</a>
+        <span>/</span>
+        <a href="/blog" class="hover:text-rose-600 transition font-bold">Guides</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold truncate">Random Team Methods</span>
+    </nav>
+
+    <header class="mb-8 text-left border-b border-slate-200 pb-8">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black uppercase tracking-wider">Team Strategy</span>
+            <span class="text-xs text-slate-500 font-semibold">11 Min Read</span>
+            <span class="text-xs text-slate-500">• Updated November 2026</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+            Random Team Generator Methods Compared: How to Split Any Group Without Bias or Clumping
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-5">
+            Picking teams with schoolyard captains humiliates the final picks, while naive random assignments frequently produce lopsided headcounts and stacked rosters. Compare five practical team-generation methods and discover which approach fits classrooms, pickup sports, hackathons, and game nights.
+        </p>
+        <div class="flex items-center gap-3">
+            <img src="/assets/images/author-upendra-yadav.webp" alt="Upendra Yadav, Founder &amp; Full-Stack Developer" width="44" height="44" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" decoding="async">
+            <div class="text-xs">
+                <p class="font-bold text-slate-900">Upendra Yadav <span class="text-slate-400 font-normal">• Founder &amp; Full-Stack Developer</span></p>
+                <p class="text-slate-500"><a href="/about-us" class="text-indigo-600 hover:underline font-semibold">About the author</a> · <a href="/randomness-audit" class="text-emerald-700 hover:underline font-semibold">Verified CSPRNG Methodology</a></p>
+            </div>
+        </div>
+    </header>
+
+    <figure class="mb-8">
+        <img src="/assets/images/blog/random-team-generator-methods-compared.webp" alt="Random Team Generator Methods Compared: How to Split Any Group Without Bias or Clumping editorial illustration" width="960" height="504" class="w-full h-auto rounded-2xl border border-slate-200 shadow-sm object-cover" decoding="async">
+    </figure>
+
+    <nav id="toc" aria-label="Table of Contents" class="mb-8 p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs text-left">
+        <p class="text-xs font-black uppercase tracking-widest text-rose-600 mb-3">Table of Contents</p>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm list-decimal pl-5">
+            <li><a href="#why-naive-random-team-assignment-breaks-down" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Why Naive Random Team Assignment Breaks Down</a></li>
+            <li><a href="#five-team-splitting-methods-compared-side-by-side" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Five Team-Splitting Methods Compared Side by Side</a></li>
+            <li><a href="#playbooks-by-environment-classroom-sports-tech-and-parties" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Playbooks by Environment: Classroom, Sports, Tech, and Parties</a></li>
+            <li><a href="#tracking-multi-session-rotations-without-stale-pairings" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Tracking Multi-Session Rotations Without Stale Pairings</a></li>
+            <li><a href="#handling-friend-cliques-conflicts-and-awkward-edge-cases" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Handling Friend Cliques, Conflicts, and Awkward Edge Cases</a></li>
+            <li><a href="#why-client-side-cryptographic-shuffling-matters-for-group-trust" class="text-slate-700 hover:text-rose-600 font-medium hover:underline transition">Why Client-Side Cryptographic Shuffling Matters for Group Trust</a></li>
+        </ol>
+    </nav>
+
+    <article class="prose max-w-none text-left">
+        <p>
+            Dividing people into groups looks trivial on paper until you stand in front of twenty-four students, twelve co-workers at a hackathon, or ten friends waiting on a basketball court. Let people self-select and cliques snap together instantly while newcomers hover awkwardly on the sidelines. Appoint two captains to draft in turns and the final person picked experiences an unnecessary public sting. Assign teams privately behind closed doors and someone inevitably mutters that the organizer stacked their own squad.
+        </p>
+
+        <p>
+            Transparent randomization solves the social friction of group formation, yet <strong>not every randomizer produces a fair or balanced split</strong>. Depending on whether you care most about identical headcounts, mixed skill levels, preventing social isolation, or rapid setup, five distinct algorithmic methods behave very differently in practice. Choosing the right one before launching the <a href="/tools/team-picker-wheel" class="text-rose-600 font-bold hover:underline">team picker wheel</a> saves minutes of renegotiation later.
+        </p>
+
+        <h2 id="why-naive-random-team-assignment-breaks-down">Why Naive Random Team Assignment Breaks Down</h2>
+
+        <p>
+            The most common mistake people make with a team spinner is loading the team labels—Red, Blue, Green—onto the wheel and spinning once for each player down an alphabetical roster. Mathematically, each spin is an independent uniform trial with zero memory of earlier spins. Because independent draws never rebalance themselves mid-stream, pure probability regularly creates wildly uneven rosters.
+        </p>
+
+        <p>
+            Consider twelve people split across three color teams via independent spins. Even though the theoretical average per team is four players, natural binomial variance frequently hands Red six players, Blue four players, and Green only two. When you scale up to thirty students across five groups, independent team-name spins almost never hit exact six-person headcounts without manual intervention. Re-spinning to fix an ugly split erodes trust because participants watch you override the wheel, and dragging two volunteers from a large squad to a small squad restarts debates over who gets moved.
+        </p>
+
+        <h2 id="five-team-splitting-methods-compared-side-by-side">Five Team-Splitting Methods Compared Side by Side</h2>
+
+        <p>
+            To avoid awkward manual overrides, match your group constraints to the appropriate randomization strategy from the reference table below.
+        </p>
+
+        <div class="overflow-x-auto my-6 not-prose"><table class="min-w-full text-xs sm:text-sm text-left border border-slate-200 rounded-xl overflow-hidden bg-white"><thead class="bg-slate-100 text-slate-800 font-black uppercase text-[11px] tracking-wider"><tr><th class="p-3 border-b text-left">Method</th><th class="p-3 border-b text-left">Headcount Balance</th><th class="p-3 border-b text-left">Skill Balance</th><th class="p-3 border-b text-left">Setup Effort</th><th class="p-3 border-b text-left">Best Real-World Scenarios</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="p-3 font-bold text-slate-900">Independent Bucket Spin</td><td class="p-3 text-slate-600">Poor (variable sizes)</td><td class="p-3 text-slate-600">Purely accidental</td><td class="p-3 text-slate-600">Minimal</td><td class="p-3 text-slate-600">Flexible breakouts where team headcount does not matter</td></tr>
+<tr><td class="p-3 font-bold text-slate-900">Round-Robin Deal (Shuffled Queue)</td><td class="p-3 text-slate-600">Exact (within 1 player)</td><td class="p-3 text-slate-600">Uniformly mixed</td><td class="p-3 text-slate-600">Low</td><td class="p-3 text-slate-600">Classrooms, trivia nights, party games, quick project teams</td></tr>
+<tr><td class="p-3 font-bold text-slate-900">Tiered Stratified Draw</td><td class="p-3 text-slate-600">Exact (within 1 player)</td><td class="p-3 text-slate-600">High parity across teams</td><td class="p-3 text-slate-600">Moderate</td><td class="p-3 text-slate-600">Pickup sports, hackathons, esports scrims, debate rounds</td></tr>
+<tr><td class="p-3 font-bold text-slate-900">Randomized Snake Draft</td><td class="p-3 text-slate-600">Exact</td><td class="p-3 text-slate-600">High (captain agency)</td><td class="p-3 text-slate-600">Moderate</td><td class="p-3 text-slate-600">Fantasy sports leagues, competitive intramurals, multi-week events</td></tr>
+<tr><td class="p-3 font-bold text-slate-900">Numbered Slot Wheel</td><td class="p-3 text-slate-600">Custom fixed sizes</td><td class="p-3 text-slate-600">Uniformly mixed</td><td class="p-3 text-slate-600">Low</td><td class="p-3 text-slate-600">Uneven scenario games (e.g., 2 Defenders vs. 5 Attackers)</td></tr></tbody></table></div>
+
+        <h3>1. Independent Bucket Assignment</h3>
+
+        <p>
+            In this approach, team names sit on the wheel and every participant spins for their assignment. Its sole virtue is speed when exact team sizes are irrelevant—such as dividing conference attendees randomly across four open brainstorming stations where two people or five people both function smoothly. In competitive games, relay races, or graded classroom labs, avoid this method because uneven headcounts feel unfair before play even starts.
+        </p>
+
+        <h3>2. The Round-Robin Deal Method (Fisher-Yates Queue)</h3>
+
+        <p>
+            Rather than putting team names on the wheel, <strong>put the people on the wheel</strong>. Spin once, remove the selected person from active entries, and deal them to Team 1. Spin again, remove the winner, and deal them to Team 2. Continue cycling sequentially through Team K and back to Team 1 until the wheel empties.
+        </p>
+
+        <p>
+            This simple inversion mirrors a mathematically unbiased <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Fisher-Yates shuffle</a> dealt like a deck of cards. Every participant holds an identical probability of landing on any squad, yet headcounts are guaranteed to stay exact—or differ by at most one player when the total roster does not divide evenly. For an instant single-click shuffle without spinning every individual turn, clicking the Shuffle button inside our <a href="/tools/picker-wheel" class="text-rose-600 font-bold hover:underline">universal picker wheel</a> scrambles the entire text box via our CSPRNG-backed Fisher-Yates algorithm so you can slice the shuffled rows straight into Teams 1 through K.
+        </p>
+
+        <h3>3. Tiered Stratified Drawing for Skill Parity</h3>
+
+        <p>
+            Pure shuffling solves headcount disparities, yet what happens if three varsity athletes or three senior backend engineers happen to land on Team A together? In sports, hackathons, and competitive classrooms, one stacked roster ruins the contest for everyone else.
+        </p>
+
+        <p>
+            Stratified sampling solves this cleanly without sacrificing impartiality. Before spinning, privately group participants into balanced tiers—either by skill (Experienced, Intermediate, Developing) or by functional specialty (Design, Frontend, Backend, Domain Lead). Run separate round-robin wheel draws inside each tier:
+        </p>
+
+        <ol>
+            <li><strong>Run Tier 1 first:</strong> Load your four strongest players or senior specialists onto the <a href="/tools/team-picker-wheel" class="text-rose-600 font-bold hover:underline">team picker wheel</a> and deal one to each of your four squads.</li>
+            <li><strong>Reverse starting direction for Tier 2:</strong> Load Tier 2 onto the wheel and deal in reverse order (Team 4 down to Team 1) so no team repeatedly inherits the leftover slot when numbers do not divide cleanly.</li>
+            <li><strong>Repeat through remaining tiers:</strong> Deal Tier 3 and Tier 4 sequentially until every roster is complete.</li>
+        </ol>
+
+        <p>
+            Every squad receives an identical mix of experience while chance—not personal preference—decides which specific individuals work together.
+        </p>
+
+        <h3>4. Randomized Snake Draft</h3>
+
+        <p>
+            For fantasy sports or multi-week leagues where captains want strategic input over team chemistry, combine a wheel draw with a <strong>snake draft</strong>. First, pick captains or spin the <a href="/tools/fantasy-draft" class="text-rose-600 font-bold hover:underline">fantasy draft wheel</a> to establish the Round 1 pick order (say, Picks 1 through 6). In Round 2, reverse the sequence (6 down to 1) so whoever waited longest for their first selection picks back-to-back at the turn. For extra energy at live draft parties, pair the order draw with our <a href="/tools/nfl-picker-wheel" class="text-rose-600 font-bold hover:underline">NFL</a>, <a href="/tools/nba-picker-wheel" class="text-rose-600 font-bold hover:underline">NBA</a>, or <a href="/tools/mlb-picker-wheel" class="text-rose-600 font-bold hover:underline">MLB picker wheel</a> to assign tie-breakers or challenge themes.
+        </p>
+
+        <h3>5. Numbered Slot Wheel for Asymmetric Roles</h3>
+
+        <p>
+            Sometimes teams need unequal sizes or specialized roles by design—for instance, a mock trial requiring 3 Judges, 4 Prosecutors, and 4 Defense Counsel, or a social deduction game pitting 2 Hunters against 6 Survivors. Instead of typing &quot;Hunter&quot; twice—since removing a duplicate label can clear matching lines depending on list settings—label each slot uniquely: Hunter 1, Hunter 2, and Survivor 1 through Survivor 6. Each person spins once, claims a unique numbered seat, and removes it until every slot is taken.
+        </p>
+
+        <h2 id="playbooks-by-environment-classroom-sports-tech-and-parties">Playbooks by Environment: Classroom, Sports, Tech, and Parties</h2>
+
+        <p>
+            Different communities judge fairness by different visible cues. Below is how to adapt these methods smoothly across four common settings.
+        </p>
+
+        <h3>K-12 Classrooms and University Seminars</h3>
+
+        <p>
+            Students watch group selection closely for social safety. Project the wheel on your classroom display using Fullscreen mode, run a round-robin deal or two-tier draw, and explain upfront how odd numbers will work (for example, announcing that one table of four will accompany tables of three). Over a full semester, re-spin groups every unit so quiet learners build confidence working alongside varied peers instead of locking into static cliques. Explore additional equitable routines on our <a href="/for-teachers" class="text-rose-600 font-bold hover:underline">educators resource page</a> and in our <a href="/blog/classroom-random-selection-guide" class="text-rose-600 font-bold hover:underline">classroom random selection guide</a>.
+        </p>
+
+        <h3>Engineering Hackathons and Workplace Offsites</h3>
+
+        <p>
+            Cross-functional hackathons stall rapidly when four frontend developers land together without anyone comfortable designing interfaces or scoping user problems. Use stratified draws by discipline (Engineering, Design, Product), then pair team formation with a quick spin on the <a href="/tools/coding-topics" class="text-rose-600 font-bold hover:underline">coding topics wheel</a> or <a href="/tools/team-standups" class="text-rose-600 font-bold hover:underline">team standups wheel</a> to pick project tracks and daily check-in order. Keeping the draw fast leaves maximum hours for building.
+        </p>
+
+        <h3>Pickup Sports and Physical Education</h3>
+
+        <p>
+            On a gym floor or outdoor field, pacing matters. Drag the spin-time slider down to 2 or 3 seconds rather than 10-second theatrical pauses, run a quick two-tier skill split if experience gaps are wide, and let different players tap Spin on the tablet so everyone shares ownership of the outcome.
+        </p>
+
+        <h3>Board Game Nights and Knockout Events</h3>
+
+        <p>
+            Once players have been dealt into doubles or trivia squads, switch directly inside the studio header to <strong>Tournament Bracket Mode</strong> to seed those freshly generated teams into an interactive single-elimination knockout bracket. Pair it with the <a href="/tools/board-game-starter" class="text-rose-600 font-bold hover:underline">board game starter wheel</a> to pick which squad acts first without debating house rules.
+        </p>
+
+        <h2 id="tracking-multi-session-rotations-without-stale-pairings">Tracking Multi-Session Rotations Without Stale Pairings</h2>
+
+        <p>
+            In recurring weekly clubs, youth camps, or semester-long seminar labs, pure independent re-spins can accidentally pair the same two students three weeks in a row simply by chance. To prevent stale clusters over multiple weeks, pair your wheel draws with two lightweight habits:
+        </p>
+
+        <ul>
+            <li><strong>Archive each session's Results tab:</strong> Copy the timestamped winner sequence from the Results log into a shared doc or spreadsheet tab labeled Week 1, Week 2, and Week 3.</li>
+            <li><strong>Use Multi-Wheel Mode for partner rotations:</strong> Configure Wheel 1 with Team A captains and Wheel 2 with rotating specialists or project stations, spinning both wheels synchronously to inspect pairings instantly.</li>
+            <li><strong>Apply a simple repeat-pair swap rule:</strong> Before spinning Week 2, announce that if anyone lands with the exact same partner twice in a row, you will swap them straight across with the adjacent slot in the next group.</li>
+        </ul>
+
+        <h2 id="handling-friend-cliques-conflicts-and-awkward-edge-cases">Handling Friend Cliques, Conflicts, and Awkward Edge Cases</h2>
+
+        <p>
+            True randomness occasionally places two inseparable friends at the same lab bench—turning a twenty-minute assignment into nonstop chatter—or pairs two coworkers navigating an active disagreement. The secret to adjusting those assignments without losing credibility is <strong>announcing the swap protocol before the first spin</strong>.
+        </p>
+
+        <blockquote>
+            Tell the group upfront: 'The wheel sets every roster fairly, and if any pre-agreed pair needs separating or balancing, we swap one person straight across with the matching tier slot before play starts.'
+        </blockquote>
+
+        <ul>
+            <li><strong>Separating pairs cleanly:</strong> If Maya and Ben should work apart and both land on Team 1, swap Ben specifically with the same-tier, same-round pick from Team 2—not arbitrarily with whoever sits closest to the door.</li>
+            <li><strong>Handling late arrivals:</strong> Keep a rotation tracker visible. If Teams 1 and 2 hold five players while Team 3 holds four, the next latecomer automatically joins Team 3; if all squads have identical headcounts, spin the team names once to assign the newcomer fairly.</li>
+            <li><strong>Resisting pressure for do-overs:</strong> Never re-spin the entire wheel simply because a vocal player dislikes their assignment. Selective re-rolls teach participants that complaining resets random draws. Rely on our <a href="/randomness-audit" class="text-rose-600 font-bold hover:underline">cryptographically audited picker</a> and honor the first clean split.</li>
+        </ul>
+
+        <h2 id="why-client-side-cryptographic-shuffling-matters-for-group-trust">Why Client-Side Cryptographic Shuffling Matters for Group Trust</h2>
+
+        <p>
+            Whether you are organizing a high school debate tournament or splitting a weekend golf scramble, participants accept random teams gracefully when two conditions hold: nobody secretly steered the algorithm, and every participant started with genuinely equal probability. Our browser engine computes every shuffle index and spin angle locally using the Web Crypto API (crypto.getRandomValues), avoiding predictable clock-seeded patterns. Explore the browser architecture on our <a href="/how-it-works" class="text-rose-600 font-bold hover:underline">how it works page</a> or read our engineering breakdown of <a href="/blog/why-csprng-matters-for-fair-wheels" class="text-rose-600 font-bold hover:underline">why CSPRNG matters for fair wheels</a>.
+        </p>
+        <h2 id="references">References &amp; Further Reading</h2>
+        <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Wikipedia — Fisher–Yates shuffle</a> — Mathematical overview of unbiased finite-sequence permutation shuffling.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Stratified_sampling" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Wikipedia — Stratified sampling</a> — Explanation of dividing heterogeneous populations into homogeneous tiers before random selection.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Draft_(sports)" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Wikipedia — Draft (sports)</a> — Background on linear and serpentine (snake) draft orders for competitive balance.</li>
+            <li><a href="https://www.edutopia.org/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Edutopia — Classroom Group Work Strategies</a> — Practical educator strategies on cooperative learning, equitable grouping, and classroom norms.</li>
+        </ul>
+        <section class="mt-10 pt-8 border-t border-slate-200 not-prose">
+            <h2 class="text-2xl font-black text-slate-900 mb-5">Frequently Asked Questions</h2>
+            <div class="space-y-3">
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>How do I guarantee equal team sizes with a wheel?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">Load the people—not the team names—onto the <a href="/tools/team-picker-wheel" class="text-rose-600 font-bold hover:underline">team picker wheel</a>. Spin, remove each selected player, and deal them sequentially into Team 1, Team 2, Team 3, and back to Team 1 until the roster is empty.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>What is the best method if skill levels vary widely?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">Use a tiered stratified draw. Group players into two or three rough skill bands, spin and deal Tier 1 across every team first, then repeat for Tier 2 and Tier 3 so every squad ends up with balanced experience.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>How do I deal with an odd number of players?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">Round-robin dealing automatically limits the size gap to one player (for example, teams of 4, 4, and 3). If the activity strictly requires identical team counts, assign the leftover person as a rotating referee, scorekeeper, or multi-team wildcard before spinning.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>Can I use a wheel to generate random pairs instead of larger teams?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">Yes. Put all participants on the wheel, spin and remove names consecutively, and pair every two consecutive winners in the Results tab (1st with 2nd, 3rd with 4th, and so on).</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-slate-200/80 p-5 group">
+            <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>Why does clicking Shuffle give a fair split immediately?</span>
+                <span class="text-rose-600 font-black text-lg">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed mb-0">Our Shuffle button runs a Fisher-Yates permutation driven by crypto.getRandomValues(), giving every possible arrangement of your list equal probability in a fraction of a second.</p>
+        </details>
+            </div>
+        </section>
+
+            <!-- related:start -->
+        <h2>Try the Tools Mentioned in This Guide</h2>
+        <ul>
+            <li><a href="/tools/team-picker-wheel">Random Team Generator Wheel</a>: Split people into fair teams with a spin.</li>
+            <li><a href="/tools/classroom-picker">Classroom Name Picker Wheel</a>: A free name picker for teachers.</li>
+            <li><a href="/tools/fantasy-draft">Fantasy Draft Order Wheel</a>: Set your fantasy football, basketball or baseball draft order fairly.</li>
+            <li><a href="/tools/board-game-starter">Who Goes First Wheel</a>: Stop arguing about who starts!</li>
+        </ul>
+        <!-- related:end -->
+
+            </article>
+
+    <aside class="mt-10 p-6 sm:p-7 bg-white rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-5 text-left">
+        <img src="/assets/images/author-upendra-yadav.webp" alt="Upendra Yadav" width="72" height="72" loading="lazy" decoding="async" class="w-18 h-18 rounded-2xl object-cover border border-slate-200 shrink-0">
+        <div class="space-y-1.5">
+            <p class="text-xs font-black uppercase tracking-wider text-indigo-600">Written by</p>
+            <h3 class="text-base font-black text-slate-900">Upendra Yadav — Founder &amp; Software Developer</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Upendra Yadav builds <a href="/" class="text-rose-600 font-semibold hover:underline">wheelofnames-usa.com</a>, an open-source, browser-first randomization utility powered by HTML5 Canvas, Web Audio synthesis, and the Web Crypto API. Explore our <a href="/randomness-audit" class="text-indigo-600 font-semibold hover:underline">10,000-spin fairness audit</a> or connect on <a href="https://github.com/Upendra8127" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">GitHub</a>.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Post Article CTA -->
+    <div class="mt-10 p-8 bg-rose-50 border border-rose-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+            <h3 class="text-lg font-black text-slate-900">Split your roster cleanly in one session</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Put participants on the Team Picker Wheel, remove drawn names sequentially, and deal balanced squads without manual guesswork.</p>
+        </div>
+        <a href="/tools/team-picker-wheel" class="px-6 py-3 bg-[#ff2040] hover:bg-[#e61c39] text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition flex-shrink-0">
+            Open Team Picker Wheel
+        </a>
+    </div>
+</main>
+
+<footer class="w-full bg-[#0B0628] text-gray-300 border-t border-indigo-900/40 pt-16 pb-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-indigo-900/40 text-left">
+            <div class="flex flex-col gap-4">
+                <a href="/" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2040] to-[#ff6b8b] flex items-center justify-center shadow-[0_0_20px_rgba(255,32,64,0.4)]">
+                        <span class="text-white font-black text-2xl italic">W</span>
+                    </div>
+                    <div class="flex flex-col text-white font-sans">
+                        <span class="text-[0.62rem] tracking-[0.2em] font-bold text-slate-400 uppercase">wheel of names</span>
+                        <span class="text-xl font-black tracking-widest leading-none text-white">ONLINE</span>
+                    </div>
+                </a>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Free, client-side random selection tools powered by the Web Crypto API. Built for teachers, remote engineering teams, streamers, and everyday group decisions.
+                </p>
+                <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
+                    <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Web Crypto CSPRNG)</span></div>
+                    <div class="flex items-center gap-2"><span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-rose-400">📚</span> <span>Guides &amp; Playbooks</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/blog/classroom-random-selection-guide" class="hover:text-[#ff4365] transition">Classroom Participation Guide</a></li>
+                    <li><a href="/blog/prng-vs-csprng-randomness-guide" class="hover:text-[#ff4365] transition">PRNG vs CSPRNG Randomness</a></li>
+                    <li><a href="/blog/fair-online-giveaways-compliance-guide" class="hover:text-[#ff4365] transition">Online Giveaway Compliance</a></li>
+                    <li><a href="/for-teachers" class="hover:text-[#ff4365] transition">For Teachers &amp; Schools</a></li>
+                    <li><a href="/for-streamers" class="hover:text-[#ff4365] transition">For Twitch &amp; YouTube Streamers</a></li>
+                    <li><a href="/blog" class="hover:text-[#ff4365] transition text-amber-300 font-bold">Explore All Guides →</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-emerald-400">🎡</span> <span>Popular Wheels</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/tools/classroom-picker" class="hover:text-[#ff4365] transition">Classroom Student Picker</a></li>
+                    <li><a href="/tools/team-picker-wheel" class="hover:text-[#ff4365] transition">Random Team Generator</a></li>
+                    <li><a href="/tools/yes-no-picker-wheel" class="hover:text-[#ff4365] transition">Yes or No Decision Wheel</a></li>
+                    <li><a href="/tools/number-picker-wheel" class="hover:text-[#ff4365] transition">Random Number Generator</a></li>
+                    <li><a href="/tools/dinner-decider" class="hover:text-[#ff4365] transition">Dinner &amp; Takeout Decider</a></li>
+                    <li><a href="/tools/picker-wheel" class="hover:text-[#ff4365] transition">Universal Picker Wheel</a></li>
+                    <li><a href="/tools" class="hover:text-[#ff4365] transition text-indigo-300 font-bold">Browse All 35 Wheels →</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <h4 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <span class="text-blue-400">🛡️</span> <span>Company &amp; Trust</span>
+                </h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/how-it-works" class="hover:text-[#ff4365] transition">How It Works &amp; Architecture</a></li>
+                    <li><a href="/randomness-audit" class="hover:text-[#ff4365] transition text-emerald-400 font-bold">Live 10,000-Spin Fairness Audit</a></li>
+                    <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Upendra Yadav</a></li>
+                    <li><a href="/embed-guide" class="hover:text-[#ff4365] transition">Embed Wheel Tutorial</a></li>
+                    <li><a href="/changelog" class="hover:text-[#ff4365] transition">Changelog</a></li>
+                    <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms &amp; Conditions</a></li>
+                    <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 Wheel of Names (<a href="/" class="hover:text-indigo-400 transition">wheelofnames-usa.com</a>). All rights reserved.</p>
+            <div class="flex items-center gap-4 text-[11px]">
+                <span class="inline-flex items-center gap-1 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> System Operational
+                </span>
+                <span class="hidden sm:inline text-slate-600">•</span>
+                <span>Cryptographic CSPRNG Enabled</span>
+                <span class="hidden sm:inline text-slate-600">•</span>
+                <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-indigo-400 hover:text-indigo-300 transition font-bold">Back to Top ↑</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="/assets/js/site-shell.bundle.min.js?v=790c03d7"></script>
+</body>
+</html>

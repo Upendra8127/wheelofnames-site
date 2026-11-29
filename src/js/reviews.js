@@ -369,7 +369,7 @@
         };
 
         if (typeof fetch === 'function') {
-            fetch('https://formsubmit.co/ajax/hello@wheelofnames-usa.com', {
+            fetch('https://formsubmit.co/ajax/upendrayadav8127@gmail.com', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-    <!-- Pure Luxury Light Theme Alignment -->
-    <script>
-        document.documentElement.classList.remove('dark');
-        try { localStorage.removeItem('theme'); } catch(e) {}
-    </script>
     
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2SVWNYX7NG');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <!-- Active Cache-Busting & Anti-Lag Headers -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>NFL Team Picker Wheel – Spin a Random NFL Team</title>
-    <meta name="theme-color" content="#1E90FF">
+    <meta name="theme-color" content="#ff2040">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="canonical" href="https://wheelofnames-usa.com/tools/nfl-picker-wheel">
@@ -34,112 +19,6 @@
 
     
 
-    <style>
-
-        body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
-        @keyframes inline-slide-down { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: translateY(0); } }
-        .inline-add-animate { animation: inline-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid #ef4444;
-            z-index: 20; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-        }
-        @keyframes modal-pop { 0% { opacity: 0; transform: scale(0.8) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .modal-animate { animation: modal-pop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        textarea { resize: none; }
-        #wheel-canvas { width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        
-        
-        .use-case-card:hover { transform: translateY(-4px); }
-    
-
-        body { font-family: 'Poppins', sans-serif; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #374151; font-size: 1.05rem; }
-        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #4b5563; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #1f2937; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #374151; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #111827; font-weight: 600; }
-        
-        
-    
-
-        /* Dark Mode overrides for prose typography */
-        html.dark .prose p { color: #d1d5db; }
-        html.dark .prose ul { color: #d1d5db; }
-        html.dark .prose ol { color: #d1d5db; }
-        html.dark .prose h2 { color: #f9fafb; }
-        html.dark .prose h3 { color: #f3f4f6; }
-        html.dark .prose strong { color: #f9fafb; }
-
-        /* Hypnotic Center Glow Pulse Animation */
-        @keyframes spinPulseRing {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-            60% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0), 0 6px 24px rgba(0, 0, 0, 0.4);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 18px rgba(0, 0, 0, 0.3);
-            }
-        }
-        .spin-button:not(.spinning) {
-            animation: spinPulseRing 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .spin-button.spinning {
-            animation: none !important;
-            pointer-events: none;
-        }
-
-        /* Dominant Hero Wheel Stage 2-Column Grid Layout */
-        .hero-wheel-layout {
-            display: grid;
-            grid-template-columns: 1fr 410px;
-            align-items: center;
-            max-width: 1360px;
-            margin-left: auto;
-            margin-right: auto;
-            gap: 2.5rem;
-            width: 100%;
-        }
-        @media (max-width: 991px) {
-            .hero-wheel-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        /* Dynamic Wheel Canvas scaling */
-        .wheel-stage-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: min(600px, 78vh);
-            aspect-ratio: 1 / 1;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        body.zen-mode .wheel-stage-wrapper,
-        :fullscreen .wheel-stage-wrapper {
-            max-width: min(720px, 85vh);
-        }
-
-        /* Studio Card Styling */
-        .studio-card {
-            width: 100%;
-            max-width: 410px;
-        }
-        @media (max-width: 991px) {
-            .studio-card {
-                max-width: 100%;
-            }
-        }
-
-    </style>
 
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -153,18 +32,18 @@
 
     
 
-    <meta name="google-adsense-account" content="ca-pub-2762548960215918">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="NFL Team Picker Wheel – Spin a Random NFL Team">
     <meta property="og:description" content="Spin a random NFL team for fantasy draft order, Madden franchise challenges, pick'em pools and game-day fun. Starts with 12 teams; add all 32 in seconds.">
     <meta property="og:url" content="https://wheelofnames-usa.com/tools/nfl-picker-wheel">
-    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/nfl-picker-wheel_step2_wheel.png">
+    <meta property="og:image" content="https://wheelofnames-usa.com/assets/images/tools/nfl-picker-wheel-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NFL Team Picker Wheel – Spin a Random NFL Team">
     <meta name="twitter:description" content="Spin a random NFL team for fantasy draft order, Madden franchise challenges, pick'em pools and game-day fun. Starts with 12 teams; add all 32 in seconds.">
-    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/nfl-picker-wheel_step2_wheel.png">
+    <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/tools/nfl-picker-wheel-og.jpg">
 
     <!-- Schema.org JSON-LD for Nfl Picker Wheel -->
     <script type="application/ld+json">
@@ -213,7 +92,7 @@
         {
           "@type": "HowTo",
           "@id": "https://wheelofnames-usa.com/tools/nfl-picker-wheel#howto",
-          "name": "How to Use the Nfl Picker Wheel",
+          "name": "How to Use the NFL Picker Wheel",
           "description": "Learn how to use the nfl picker wheel in 3 easy steps.",
           "image": "https://wheelofnames-usa.com/assets/images/tools/nfl-picker-wheel_step2_wheel.png",
           "step": [
@@ -246,42 +125,50 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Which NFL teams are on the wheel at the start?",
+              "name": "Which 12 NFL teams are preloaded on the wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It begins with twelve popular teams, including the Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills and Baltimore Ravens. Add or delete names to match the league you want."
+                "text": "The default list features Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills, Baltimore Ravens, Detroit Lions, Green Bay Packers, Miami Dolphins, Pittsburgh Steelers, Cincinnati Bengals, and Houston Texans."
               }
             },
             {
               "@type": "Question",
-              "name": "How do I add all 32 teams?",
+              "name": "How do I load all 32 NFL clubs at once?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Type or paste the team names into the entries box, one per line, or import a TXT or CSV file. The wheel redraws instantly with the new list."
+                "text": "Paste all 32 franchise names one per line into the Entries box, or click Import Roster to load a local CSV/TXT file or published Google Sheet."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I use it for fantasy football draft order?",
+              "name": "How do commissioners run a fantasy football draft order with this wheel?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Enter the managers' names, spin once for each draft position and remove each name after it is drawn. The results tab lists the order so you can copy it into your league settings."
+                "text": "Clear the NFL clubs, enter your managers' names, click Shuffle, and spin once per draft slot while clicking Remove after each name so every manager receives one unique pick."
               }
             },
             {
               "@type": "Question",
-              "name": "Does it favour good teams over bad ones?",
+              "name": "Can I weight draft lottery odds so last place gets more chances?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Every slice is equal unless you duplicate names yourself, so a rebuilding team has exactly the same chance as a champion."
+                "text": "Yes. Add a weight after any manager or team name—such as Jordan * 4 or Alex (3x)—to expand that slice proportionally while keeping the spin live and visible."
               }
             },
             {
               "@type": "Question",
-              "name": "Is this an official NFL tool?",
+              "name": "Why doesn't the wheel show all 32 teams by default?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. It is an independent tool with no affiliation to the NFL or its teams."
+                "text": "Twelve teams keep the starter canvas clean and readable on smaller screens right away, while letting serious leagues paste all 32 clubs or isolate a single 16-team conference whenever needed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this tool affiliated with the NFL?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It is an independent randomizer built for fans and fantasy leagues, with no official affiliation or endorsement from the National Football League."
               }
             }
           ]
@@ -289,20 +176,15 @@
       ]
     }
     </script>
-    <style id="custom-theme-overrides">
-        body { font-family: 'Poppins', sans-serif; }
-        select option { background-color: #ffffff !important; color: #0f172a !important; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #334155; font-size: 1.05rem; }
-        .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; }
-        .prose li { margin-bottom: 0.75rem; }
-        .prose h2 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1.25rem; }
-        .prose h3 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose strong { color: #0f172a; font-weight: 600; }
-        #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('config','G-2SVWNYX7NG');</script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>
     <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <link rel="preload" href="/assets/css/site.css?v=b471c6f3" as="style">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b471c6f3">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -348,219 +230,7 @@
                     </button>
                     
                     <!-- Mega Dropdown Panel (100% High-Contrast, Crystal Clear Light Cards) -->
-                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl">
-                        
-                        <!-- Mega Menu Top Bar -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span class="text-xs font-black uppercase tracking-widest text-slate-800">
-                                    35 Free Specialized Decision Wheels • 100% Client-Side Random
-                                </span>
-                            </div>
-                            <a href="/tools" class="text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition">
-                                <span>Explore All 35 Tools Directory</span>
-                                <span>→</span>
-                            </a>
-                        </div>
-
-                        <!-- 4 Columns Grid (All 35 Tools Distinctly Categorized) -->
-                        <div class="grid grid-cols-4 gap-6 text-left">
-                            
-                            <!-- Column 1: Classroom & Numbers (9 Tools) -->
-                            <div class="bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-sm">🏫</span>
-                                    <span>Classroom &amp; Edu</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/classroom-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧑‍🏫</span>
-                                        <span>Classroom Picker</span>
-                                    </a>
-                                    <a href="/tools/team-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👥</span>
-                                        <span>Team Picker Wheel</span>
-                                    </a>
-                                    <a href="/tools/yes-no-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚖️</span>
-                                        <span>Yes No Picker</span>
-                                    </a>
-                                    <a href="/tools/number-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔢</span>
-                                        <span>Number Picker</span>
-                                    </a>
-                                    <a href="/tools/letter-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🔠</span>
-                                        <span>Letter Picker</span>
-                                    </a>
-                                    <a href="/tools/country-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🌍</span>
-                                        <span>Country Picker</span>
-                                    </a>
-                                    <a href="/tools/state-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗺️</span>
-                                        <span>US State Picker</span>
-                                    </a>
-                                    <a href="/tools/flag-quiz-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🚩</span>
-                                        <span>Flag Quiz Picker</span>
-                                    </a>
-                                    <a href="/tools/writing-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-emerald-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✍️</span>
-                                        <span>Writing Prompts</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 2: Teams & Workplace (9 Tools) -->
-                            <div class="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shadow-sm">💼</span>
-                                    <span>Teams &amp; Office</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/team-standups" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🗣️</span>
-                                        <span>Team Standups</span>
-                                    </a>
-                                    <a href="/tools/picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎯</span>
-                                        <span>Classic Picker</span>
-                                    </a>
-                                    <a href="/tools/secret-santa" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎅</span>
-                                        <span>Secret Santa</span>
-                                    </a>
-                                    <a href="/tools/coding-topics" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">💻</span>
-                                        <span>Coding Topics</span>
-                                    </a>
-                                    <a href="/tools/fantasy-draft" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏆</span>
-                                        <span>Fantasy Draft</span>
-                                    </a>
-                                    <a href="/tools/board-game-starter" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎲</span>
-                                        <span>Board Game Starter</span>
-                                    </a>
-                                    <a href="/tools/date-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📅</span>
-                                        <span>Date Decider</span>
-                                    </a>
-                                    <a href="/tools/improv-prompts" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎭</span>
-                                        <span>Improv Prompts</span>
-                                    </a>
-                                    <a href="/tools/image-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-indigo-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖼️</span>
-                                        <span>Image Picker</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 3: Gaming & Streams (9 Tools) -->
-                            <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-sm">🎮</span>
-                                    <span>Gaming &amp; Streams</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/streamer-giveaways" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎁</span>
-                                        <span>Streamer Giveaways</span>
-                                    </a>
-                                    <a href="/tools/instagram-comment-picker" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📸</span>
-                                        <span>Instagram Picker</span>
-                                    </a>
-                                    <a href="/tools/truth-or-dare" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">😜</span>
-                                        <span>Truth or Dare</span>
-                                    </a>
-                                    <a href="/tools/nba-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏀</span>
-                                        <span>NBA Picker</span>
-                                    </a>
-                                    <a href="/tools/nfl-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏈</span>
-                                        <span>NFL Picker</span>
-                                    </a>
-                                    <a href="/tools/mlb-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">⚾</span>
-                                        <span>MLB Picker</span>
-                                    </a>
-                                    <a href="/tools/color-picker-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎨</span>
-                                        <span>Color Picker</span>
-                                    </a>
-                                    <a href="/tools/art-challenges" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🖌️</span>
-                                        <span>Art Challenges</span>
-                                    </a>
-                                    <a href="/tools/travel-destination" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-purple-700 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">✈️</span>
-                                        <span>Travel Destination</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Column 4: Everyday Decisions & Food (8 Tools) -->
-                            <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-100">
-                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-900 mb-3 px-1">
-                                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-sm shadow-sm">🍽️</span>
-                                    <span>Everyday &amp; Food</span>
-                                </div>
-                                <div class="space-y-1">
-                                    <a href="/tools/dinner-decider" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍔</span>
-                                        <span>Dinner Decider</span>
-                                    </a>
-                                    <a href="/tools/movie-night" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍿</span>
-                                        <span>Movie Night</span>
-                                    </a>
-                                    <a href="/tools/pizza-toppings" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🍕</span>
-                                        <span>Pizza Toppings</span>
-                                    </a>
-                                    <a href="/tools/chore-wheel" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🧹</span>
-                                        <span>Chore Wheel</span>
-                                    </a>
-                                    <a href="/tools/workout-roulette" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🏋️</span>
-                                        <span>Workout Roulette</span>
-                                    </a>
-                                    <a href="/tools/outfit-planner" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">👗</span>
-                                        <span>Outfit Planner</span>
-                                    </a>
-                                    <a href="/tools/book-club" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">📚</span>
-                                        <span>Book Club</span>
-                                    </a>
-                                    <a href="/tools/music-practice" class="group/item flex items-center gap-2.5 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-white hover:text-amber-800 hover:shadow-sm transition">
-                                        <span class="text-base group-hover/item:scale-110 transition">🎵</span>
-                                        <span>Music Practice</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mega Menu Footer Banner -->
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 rounded-2xl p-4">
-                            <div class="flex items-center gap-2 text-xs text-slate-700">
-                                <span class="text-amber-500 text-sm">⚡</span>
-                                <span><strong>Need a custom list?</strong> You can edit any wheel in seconds and share with your team.</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
-                                <span class="text-emerald-600">✓ No Login Required</span>
-                                <span class="text-emerald-600">✓ 100% Free Forever</span>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div id="tools-mega-menu" class="absolute left-1/2 -translate-x-1/2 top-full w-[96vw] max-w-6xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200 p-7 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto backdrop-blur-2xl"><!-- hydrated lazily by nav-menu.js --></div>
                 </div>
 
                 <a href="/about-us" class="hover:text-[#ff2040] transition duration-200 text-slate-700 font-bold">About</a>
@@ -628,43 +298,7 @@
                     <span>Explore All 35 Tools</span>
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 font-bold">Free</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1">
-                    <a href="/tools/classroom-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏫</span> Classroom Picker</a>
-                    <a href="/tools/team-standups" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗣️</span> Team Standups</a>
-                    <a href="/tools/streamer-giveaways" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎁</span> Streamer Giveaways</a>
-                    <a href="/tools/dinner-decider" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍔</span> Dinner Decider</a>
-                    <a href="/tools/yes-no-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚖️</span> Yes No Picker</a>
-                    <a href="/tools/number-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔢</span> Number Picker</a>
-                    <a href="/tools/team-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👥</span> Team Picker</a>
-                    <a href="/tools/secret-santa" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎅</span> Secret Santa</a>
-                    <a href="/tools/movie-night" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍿</span> Movie Night</a>
-                    <a href="/tools/workout-roulette" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏋️</span> Workout Roulette</a>
-                    <a href="/tools/truth-or-dare" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>😜</span> Truth or Dare</a>
-                    <a href="/tools/nba-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏀</span> NBA Picker</a>
-                    <a href="/tools/nfl-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏈</span> NFL Picker</a>
-                    <a href="/tools/mlb-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>⚾</span> MLB Picker</a>
-                    <a href="/tools/fantasy-draft" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🏆</span> Fantasy Draft</a>
-                    <a href="/tools/country-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🌍</span> Country Picker</a>
-                    <a href="/tools/state-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🗺️</span> US State Picker</a>
-                    <a href="/tools/color-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎨</span> Color Picker</a>
-                    <a href="/tools/picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎯</span> All Slices Picker</a>
-                    <a href="/tools/letter-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🔠</span> Letter Picker</a>
-                    <a href="/tools/flag-quiz-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🚩</span> Flag Quiz Picker</a>
-                    <a href="/tools/writing-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✍️</span> Writing Prompts</a>
-                    <a href="/tools/coding-topics" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>💻</span> Coding Topics</a>
-                    <a href="/tools/board-game-starter" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎲</span> Board Game Starter</a>
-                    <a href="/tools/date-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📅</span> Date Decider</a>
-                    <a href="/tools/improv-prompts" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎭</span> Improv Prompts</a>
-                    <a href="/tools/image-picker-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖼️</span> Image Picker</a>
-                    <a href="/tools/instagram-comment-picker" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📸</span> Instagram Picker</a>
-                    <a href="/tools/art-challenges" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🖌️</span> Art Challenges</a>
-                    <a href="/tools/pizza-toppings" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🍕</span> Pizza Toppings</a>
-                    <a href="/tools/chore-wheel" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🧹</span> Chore Wheel</a>
-                    <a href="/tools/outfit-planner" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>👗</span> Outfit Planner</a>
-                    <a href="/tools/book-club" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>📚</span> Book Club</a>
-                    <a href="/tools/music-practice" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>🎵</span> Music Practice</a>
-                    <a href="/tools/travel-destination" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-bold flex items-center gap-2 text-slate-800"><span>✈️</span> Travel Destination</a>
-                </div>
+                <div id="mobile-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[45vh] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -1062,22 +696,31 @@ Houston Texans</textarea>
             </div>
 
             <div class="prose max-w-none">
-    <p>Football fans make a surprising number of team decisions that nobody wants to own: whose turn it is to pick first in the fantasy draft, which franchise to take in a Madden career, which team the new coworker gets in the office pool. This wheel puts a dozen popular NFL teams on the spin so the choice is made for you, and you can extend it to all 32 clubs by pasting in the rest.</p>
-    <h2>What fans use an NFL team wheel for</h2>
+    <p>Every football autumn kicks off with low-stakes choices nobody wants to make unilaterally: who drafts first in the neighborhood fantasy league, which struggling roster to rescue in Madden NFL, or which visiting club a coworker roots for in a casual office pool. This NFL picker wheel opens with twelve prominent clubs—<strong>Kansas City Chiefs</strong>, <strong>San Francisco 49ers</strong>, <strong>Dallas Cowboys</strong>, <strong>Philadelphia Eagles</strong>, <strong>Buffalo Bills</strong>, <strong>Baltimore Ravens</strong>, <strong>Detroit Lions</strong>, <strong>Green Bay Packers</strong>, <strong>Miami Dolphins</strong>, <strong>Pittsburgh Steelers</strong>, <strong>Cincinnati Bengals</strong>, and <strong>Houston Texans</strong>—all sharing identical slice probability.</p>
+    <h2>Inside the 32-Team NFL Conference and Division Map</h2>
+    <p>Since the <a href="https://en.wikipedia.org/wiki/2002_NFL_season" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">2002 NFL realignment</a> welcomed the expansion Houston Texans, the league has maintained an exceptionally symmetrical <strong>32-team structure</strong>: 16 teams in the <strong>American Football Conference (AFC)</strong> and 16 in the <strong>National Football Conference (NFC)</strong>, organized into eight four-team divisions (East, North, South, and West in each conference). Teams play a <strong>17-game regular season</strong> across eighteen weeks before fourteen clubs (seven per conference, with only the top seed earning a first-round bye) enter the single-elimination postseason, as tracked on the <a href="https://www.nfl.com/standings/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">official NFL standings</a>.</p>
+    <p>Paste all 32 team names one per line—or load them via <strong>Import Roster</strong>—whenever you want full-league coverage. If 32 slices look dense on a smartphone screen, spin <strong>AFC</strong> vs. <strong>NFC</strong> first in <strong>Multi-Wheel</strong> mode, or isolate a single four-team division like the AFC North or NFC West for crisp, unmistakable typography.</p>
+    <h2>High-Value Football Workflows for Leagues and Game Days</h2>
+    <h3>Drama-Free Fantasy Football Draft Orders and Consolation Lotteries</h3>
+    <p>Commissioners catch flak whenever a randomizer feels opaque. Replace the football clubs with your league managers' names, click <strong>Shuffle</strong> on screen, and spin once for every slot from pick twelve down to pick one—removing each winner right away so nobody gets drawn twice. Running a dynasty or keeper league that discourages late-season tanking? Award extra draft lottery weight to your consolation-bracket champion using inline syntax such as <strong>Consolation Champ * 4</strong>, <strong>Runner-Up * 3</strong>, and <strong>Bottom Seed * 2</strong>, then download the <strong>Certificate</strong> PNG to post in your league chat.</p>
+    <h3>Real NFL Draft Order Rules vs. Random Wheel Simulators</h3>
+    <p>In the real league, order is strictly merit-inverse rather than random: under the <a href="https://operations.nfl.com/journey-to-the-nfl/the-nfl-draft/the-rules-of-the-draft/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">NFL Rules of the Draft</a>, picks 1 through 18 go to the eighteen non-playoff clubs in reverse order of regular-season winning percentage, with <strong>strength of schedule</strong> serving as the primary tiebreaker (the club that faced easier opponents picks earlier). Playoff clubs fill picks 19 through 32 based on elimination round. For mock-draft chaos, trade-down simulators, or fantasy parity, however, spinning a weighted or unweighted wheel brings genuine unpredictability back to draft night.</p>
+    <h3>Madden Franchise Rebuilds and Multi-Wheel Constraints</h3>
+    <p>Rebuilding a cap-strapped franchise is half the joy of football video games. Load all 32 clubs onto Wheel 1 in <strong>Multi-Wheel</strong> mode and stack challenge rules onto Wheel 2 (<strong>No Free Agents Over 80 OVR</strong>, <strong>Run-First Playbook Only</strong>, <strong>Rebuild Through Draft Picks</strong>, or <strong>Rookie Quarterback Required</strong>). A single dual spin sets up an entire offseason narrative.</p>
+    <h3>Sunday Watch-Party Touchdown Games and New-Fan Adoption</h3>
+    <p>Hosting friends with no hometown allegiance on RedZone Sundays? Spin to assign every guest a random AFC or NFC squad before kickoff and hand out bragging rights or snacks for first defensive interception, longest touchdown drive, or highest fourth-quarter comeback. Keep watch-party pools strictly social and non-monetary unless permitted under local regulations. New fans without a local NFL team can also spin once in September and commit to watching that club through January.</p>
+    <h3>Playoff Bracket Simulations and Divisional Rivalry Prompts</h3>
+    <p>During Wild Card weekend or slow offseason weeks, switch to <strong>Tournament Bracket</strong> mode with sixteen clubs to seed a quick single-elimination simulation. Using <strong>Share Wheel</strong>, you can encode a custom AFC North or NFC West rivalry roster straight into a URL and text it to your watch-party thread before kickoff so everyone follows the exact same spin history.</p>
+    <h2>Browser Randomness and Fan-Tool Disclaimer</h2>
+    <p>Slice selection relies on the browser's cryptographic random API (window.crypto.getRandomValues) without external network calls—every team starts equal unless you apply weights directly. Remember to verify any custom weights don't linger between leagues by toggling <strong>Remove Duplicates</strong> or clearing your textarea. This utility is an independent fan resource and is neither affiliated with nor endorsed by the National Football League or any of its 32 member franchises.</p>
+    <h2>Related Sports, Draft &amp; Team Wheels</h2>
+    <p>Lock in draft positions cleanly with the <a href="/tools/fantasy-draft" class="text-indigo-600 hover:underline font-medium">fantasy draft order wheel</a>, spin across other major leagues on the <a href="/tools/nba-picker-wheel" class="text-indigo-600 hover:underline font-medium">NBA team picker wheel</a> and <a href="/tools/mlb-picker-wheel" class="text-indigo-600 hover:underline font-medium">MLB team picker wheel</a>, divide backyard flag-football squads fairly via the <a href="/tools/team-picker-wheel" class="text-indigo-600 hover:underline font-medium">team picker wheel</a>, or draw raffle numbers with the <a href="/tools/number-picker-wheel" class="text-indigo-600 hover:underline font-medium">number picker wheel</a>.</p>
+    <h2>References &amp; Further Reading</h2>
     <ul>
-        <li><strong>Fantasy football draft order.</strong> Put the managers' names on the wheel instead of the teams and spin once per draft slot, removing each name as it is drawn. The order is settled in a minute, everyone watches it happen, and nobody argues that the commissioner favoured a friend.</li>
-        <li><strong>Madden franchise challenges.</strong> Spin a team, then play a full season with it however weak the roster is. A random-team rebuild is a long-running way to keep a franchise mode fresh.</li>
-        <li><strong>Pick'em pools and office games.</strong> Assign each coworker a random team for a season-long points contest so luck, not allegiance, decides who gets the strong clubs.</li>
-        <li><strong>Adopting a team.</strong> New fans, or kids without a local club, can spin for a team and follow it for a season.</li>
-        <li><strong>Game-day party games.</strong> Hand each guest a team on arrival and award small prizes for the first team to score or the biggest winning margin.</li>
+        <li><a href="https://operations.nfl.com/journey-to-the-nfl/the-nfl-draft/the-rules-of-the-draft/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">NFL Football Operations: The Rules of the Draft</a> — Official explanation of how NFL draft slots 1–32 are determined via win percentage, playoff finish, and strength of schedule.</li>
+        <li><a href="https://www.nfl.com/standings/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">NFL Official Standings</a> — Current AFC and NFC division standings across all 32 National Football League clubs.</li>
+        <li><a href="https://en.wikipedia.org/wiki/2002_NFL_season" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">Wikipedia: 2002 NFL Season and Realignment</a> — Historical record of the 32-team eight-division structure adopted upon the arrival of the Houston Texans.</li>
     </ul>
-    <h2>Getting all 32 teams on the wheel</h2>
-    <p>The NFL has 32 clubs, split between the AFC and the NFC, with four divisions in each conference (East, North, South and West) and four teams per division. The preloaded wheel holds a dozen popular franchises, so for the complete league paste or import all 32 names, one per line. If the labels get cramped, spin a 16-team conference or a 4-team division at a time instead.</p>
-    <h2>Weighted spins for a more realistic draw</h2>
-    <p>Every slice starts the same size, which suits most uses. If you are mocking up a draft lottery, or you want stronger clubs to show up more often, type a team's name twice. A team listed twice has twice the slices, and so twice the chance, of a team listed once.</p>
-    <h2>Fair play and a quick disclaimer</h2>
-    <p>The winning slice is chosen by the browser's cryptographically secure random number generator, so every team on the list has the same chance and earlier spins never influence later ones. This wheel is an independent fan tool and is not affiliated with or endorsed by the NFL or any of its clubs. Team names only identify the entries.</p>
-    <p>For other leagues, try the <a href="/tools/nba-picker-wheel" class="text-indigo-600 hover:underline">NBA team wheel</a> or the <a href="/tools/mlb-picker-wheel" class="text-indigo-600 hover:underline">MLB team wheel</a>. The <a href="/tools/fantasy-draft" class="text-indigo-600 hover:underline">fantasy draft wheel</a> is built specifically for draft-order decisions among friends.</p>
 </div>
             
         
@@ -1085,7 +728,7 @@ Houston Texans</textarea>
             <div class="mt-14 mb-10 pt-10 border-t border-slate-100 ">
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-xs font-bold text-indigo-600  uppercase tracking-widest">Visual Tutorial</span>
-                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900  mt-1">How to Use the Nfl Picker Wheel</h3>
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900  mt-1">How to Use the NFL Picker Wheel</h3>
                     <p class="text-sm text-slate-600  mt-2">Follow these three simple steps to randomize and pick a winner in seconds.</p>
                 </div>
 
@@ -1143,47 +786,56 @@ Houston Texans</textarea>
                 <div class="space-y-4">
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Which NFL teams are on the wheel at the start?</span>
+                            <span>Which 12 NFL teams are preloaded on the wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            It begins with twelve popular teams, including the Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills and Baltimore Ravens. Add or delete names to match the league you want.
+                            The default list features Kansas City Chiefs, San Francisco 49ers, Dallas Cowboys, Philadelphia Eagles, Buffalo Bills, Baltimore Ravens, Detroit Lions, Green Bay Packers, Miami Dolphins, Pittsburgh Steelers, Cincinnati Bengals, and Houston Texans.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>How do I add all 32 teams?</span>
+                            <span>How do I load all 32 NFL clubs at once?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Type or paste the team names into the entries box, one per line, or import a TXT or CSV file. The wheel redraws instantly with the new list.
+                            Paste all 32 franchise names one per line into the Entries box, or click Import Roster to load a local CSV/TXT file or published Google Sheet.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Can I use it for fantasy football draft order?</span>
+                            <span>How do commissioners run a fantasy football draft order with this wheel?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            Yes. Enter the managers' names, spin once for each draft position and remove each name after it is drawn. The results tab lists the order so you can copy it into your league settings.
+                            Clear the NFL clubs, enter your managers' names, click Shuffle, and spin once per draft slot while clicking Remove after each name so every manager receives one unique pick.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Does it favour good teams over bad ones?</span>
+                            <span>Can I weight draft lottery odds so last place gets more chances?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            No. Every slice is equal unless you duplicate names yourself, so a rebuilding team has exactly the same chance as a champion.
+                            Yes. Add a weight after any manager or team name—such as Jordan * 4 or Alex (3x)—to expand that slice proportionally while keeping the spin live and visible.
                         </div>
                     </div>
                     <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
                         <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
-                            <span>Is this an official NFL tool?</span>
+                            <span>Why doesn't the wheel show all 32 teams by default?</span>
                             <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
-                            No. It is an independent tool with no affiliation to the NFL or its teams.
+                            Twelve teams keep the starter canvas clean and readable on smaller screens right away, while letting serious leagues paste all 32 clubs or isolate a single 16-team conference whenever needed.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-slate-50  rounded-xl p-5 border border-slate-200 ">
+                        <button class="faq-toggle-btn w-full text-left font-bold text-slate-900  flex justify-between items-center">
+                            <span>Is this tool affiliated with the NFL?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer mt-3 text-sm text-slate-600  leading-relaxed hidden">
+                            No. It is an independent randomizer built for fans and fantasy leagues, with no official affiliation or endorsement from the National Football League.
                         </div>
                     </div>
                 </div>
@@ -1210,6 +862,7 @@ Houston Texans</textarea>
                         <span class="block text-sm text-slate-600 mt-1">Split people into fair teams with a spin.</span>
                     </a>
                 </div>
+                <p class="mt-4 text-sm text-slate-600">Further reading: <a href="/blog/why-csprng-matters-for-fair-wheels" class="text-indigo-600 hover:underline">Why CSPRNG Matters for Fair Picker Wheels (Deep Dive)</a> &middot; <a href="/blog/twitch-streamer-wheel-engagement-ideas" class="text-indigo-600 hover:underline">Twitch Streamer Wheel Ideas to Boost Live Chat Engagement</a></p>
             </div>
             <!-- related:end -->
 
@@ -1350,6 +1003,7 @@ Houston Texans</textarea>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
                     <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
+                    <li><button type="button" data-open-cookie-preferences class="hover:text-[#ff4365] transition text-left cursor-pointer">Cookie Settings</button></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>
@@ -1634,5 +1288,5 @@ Houston Texans</textarea>
     <script src="../src/js/reviews.js?v=3.0.1"></script>
     <script src="../src/js/app.js?v=3.0.1"></script>
 
-<script src="/src/js/sw-register.js?v=3.0.1"></script>
+<script defer src="/assets/js/app.bundle.min.js?v=7cd1ff26"></script>
 </body></html>
