@@ -36,11 +36,6 @@
     </script>
 
     <!-- Fonts & Tailwind -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
-    </script>
 
     <style>
         body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
@@ -56,6 +51,9 @@
         .prose pre code { background: transparent; color: inherit; padding: 0; }
         #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -68,7 +66,7 @@
             <span class="text-slate-400">•</span>
             <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
-            <span class="text-rose-600 font-black">Zero Server Tracking</span>
+            <span class="text-rose-600 font-black">Entries stay in your browser</span>
         </p>
     </div>
 
@@ -155,7 +153,7 @@
         }
       },
       "datePublished": "2026-09-16",
-      "dateModified": "2026-09-22",
+      "dateModified": "2026-11-28",
       "mainEntityOfPage": "https://wheelofnames-usa.com/blog/fair-online-giveaways-compliance-guide"
     },
     {
@@ -202,6 +200,7 @@
     </header>
 
     <article class="prose max-w-none text-left">
+        <p><em>This guide is general information, not legal advice. Rules differ by country and state and platform policies change, so check the current official rules before you run a giveaway.</em></p>
         <h2>The Fine Line: Sweepstakes, Contests, and Illegal Lotteries</h2>
         <p>
             When a streamer or brand decides to host a promotional giveaway to celebrate a subscriber milestone or sponsor campaign, they frequently assume that calling the event a "fun community raffle" shields them from regulatory scrutiny. In reality, promotional draws in the United States, United Kingdom, and European Union are governed by strict commercial trade regulations.
@@ -220,7 +219,7 @@
 
         <h2>FTC Disclosures & Platform Specific Terms</h2>
         <p>
-            Whenever hosting promotional draws, transparency is legally non-negotiable:
+            Whenever hosting promotional draws, disclosure matters, and in many cases it is a legal requirement:
         </p>
         <ul>
             <li><strong>YouTube Guidelines:</strong> Under YouTube Contest Policies, creators must clearly state that YouTube is not a sponsor, provide a link to official rules, and prohibit entry methods that violate Community Guidelines (e.g. artificial metric inflation).</li>
@@ -269,7 +268,17 @@
         <p>
             A well-orchestrated giveaway turns casual viewers into lifelong advocates. Conversely, an opaque or disputed contest can permanently tarnish a creator's brand. By grounding your community promotions in transparent legal compliance, robust anti-bot hygiene, and verifiable cryptographic tools, you guarantee that your events are celebrated for their generosity, integrity, and genuine fairness.
         </p>
-    </article>
+    <!-- related:start -->
+        <h2>Try the Tools Mentioned in This Guide</h2>
+        <ul>
+            <li><a href="/tools/instagram-comment-picker">Instagram Giveaway Wheel</a>: Pick an Instagram giveaway winner from your entry list with a transparent spin.</li>
+            <li><a href="/tools/streamer-giveaways">Streamer Giveaway Wheel</a>: Draw raffle winners for your Twitch or YouTube viewers.</li>
+            <li><a href="/tools/number-picker-wheel">Number Picker Wheel</a>: Spin a random number for raffles, classroom turns and games.</li>
+            <li><a href="/tools/secret-santa">Secret Santa Wheel</a>: Organize a holiday gift exchange.</li>
+        </ul>
+        <!-- related:end -->
+
+            </article>
 
     <div class="mt-12 p-8 bg-purple-50 border border-purple-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
@@ -301,7 +310,7 @@
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
@@ -349,7 +358,7 @@
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
-                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Logs)</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
                     <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>

@@ -99,5 +99,8 @@
   },
   "es/index.html": {
     "description": "Rueda de nombres gratis para sorteos, clases y decisiones. Ruleta aleatoria con sonido, confeti y modo torneo. Sin registro."
+  },
+  "privacy-policy.html": {
+    "description": "Learn how Wheel of Names handles your data. Wheel entries stay in your browser, and we explain the analytics and advertising cookies we use."
   }
 }

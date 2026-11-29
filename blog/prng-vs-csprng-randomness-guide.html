@@ -36,11 +36,6 @@
     </script>
 
     <!-- Fonts & Tailwind -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
-    </script>
 
     <style>
         body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
@@ -56,6 +51,9 @@
         .prose pre code { background: transparent; color: inherit; padding: 0; }
         #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -68,7 +66,7 @@
             <span class="text-slate-400">•</span>
             <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
-            <span class="text-rose-600 font-black">Zero Server Tracking</span>
+            <span class="text-rose-600 font-black">Entries stay in your browser</span>
         </p>
     </div>
 
@@ -156,7 +154,7 @@
         }
       },
       "datePublished": "2026-09-17",
-      "dateModified": "2026-09-22",
+      "dateModified": "2026-11-28",
       "mainEntityOfPage": "https://wheelofnames-usa.com/blog/prng-vs-csprng-randomness-guide"
     },
     {
@@ -223,7 +221,7 @@
             Nearly all novice developers build decision wheels and sweepstakes pickers using JavaScript's native <code>Math.random()</code>. While suitable for simple visual oscillations, <code>Math.random()</code> is structurally unsafe for competitive draws, lotteries, or high-value giveaways:
         </p>
         <ul>
-            <li><strong>Predictable Internal State:</strong> In Google Chrome's V8 engine, <code>Math.random()</code> is powered by an algorithm named <strong>Xoroshiro128+</strong>. While exceptionally fast, its internal state consists of only two 64-bit integers. An observer who records merely a few consecutive outputs can reconstruct the state matrix and predict every subsequent number with 100% mathematical precision.</li>
+            <li><strong>Predictable Internal State:</strong> In Google Chrome's V8 engine, <code>Math.random()</code> is powered by an algorithm named <strong>xorshift128+</strong>. While exceptionally fast, its internal state consists of only two 64-bit integers. Researchers have shown that an observer who records a handful of consecutive outputs can reconstruct the generator's state and predict every subsequent number.</li>
             <li><strong>Non-Cryptographic Seeding:</strong> Most browser engines seed their PRNG upon process initialization using simple timestamp derivatives. If two clients execute near-identical thread schedules, subtle bias patterns emerge.</li>
             <li><strong>Vulnerability to Exploit Scripts:</strong> In competitive community lotteries or esports giveaways, malicious participants can manipulate seed inputs or anticipate output clusters to secure unfair advantages.</li>
         </ul>
@@ -308,7 +306,17 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
         <p>
             By adhering strictly to client-side CSPRNG entropy and verified geometric angular mapping, Wheel of Names delivers a transparent, verifiable, and zero-compromise foundation for educators, developers, and organizers worldwide.
         </p>
-    </article>
+    <!-- related:start -->
+        <h2>Try the Tools Mentioned in This Guide</h2>
+        <ul>
+            <li><a href="/tools/picker-wheel">Picker Wheel</a>: Spin the picker wheel to make a choice for you.</li>
+            <li><a href="/tools/number-picker-wheel">Number Picker Wheel</a>: Spin a random number for raffles, classroom turns and games.</li>
+            <li><a href="/tools/yes-no-picker-wheel">Yes or No Wheel</a>: Spin the yes or no wheel for a quick answer to small decisions.</li>
+            <li><a href="/randomness-audit">Live Randomness Audit</a>: Run a live 10,000-spin test in your browser to check the wheel's fairness, with a chi-square result and a printable audit...</li>
+        </ul>
+        <!-- related:end -->
+
+            </article>
 
     <!-- Post Article CTA -->
     <div class="mt-12 p-8 bg-blue-50 border border-blue-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -341,7 +349,7 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
@@ -389,7 +397,7 @@ const winningIndex = Math.floor(relativePointerAngle / sliceAngle);</code></pre>
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
-                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Logs)</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
                     <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>

@@ -36,11 +36,6 @@
     </script>
 
     <!-- Fonts & Tailwind -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
-    </script>
 
     <style>
         body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
@@ -56,6 +51,9 @@
         .prose pre code { background: transparent; color: inherit; padding: 0; }
         #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -68,7 +66,7 @@
             <span class="text-slate-400">•</span>
             <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
-            <span class="text-rose-600 font-black">Zero Server Tracking</span>
+            <span class="text-rose-600 font-black">Entries stay in your browser</span>
         </p>
     </div>
 
@@ -155,7 +153,7 @@
         }
       },
       "datePublished": "2026-09-14",
-      "dateModified": "2026-09-22",
+      "dateModified": "2026-11-28",
       "mainEntityOfPage": "https://wheelofnames-usa.com/blog/psychology-of-decision-fatigue"
     },
     {
@@ -207,7 +205,7 @@
             Every morning from the instant your alarm rings, your prefrontal cortex engages in a continuous battery of micro-evaluations: <em>Do I snooze or rise? Which outfit do I wear? Cold brew or pour-over? Reply to this email immediately or flag for later?</em>
         </p>
         <p>
-            Pioneering research in behavioral psychology demonstrates that human willpower and executive decision-making operate like a biological battery. Psychologists term this phenomenon <strong>Ego Depletion</strong> or <strong>Decision Fatigue</strong>. Unlike a computer that can execute billions of logical comparisons without degradation, every conscious choice you make expends glucose and neurochemical bandwidth in the anterior cingulate cortex.
+            Many people describe willpower and decision-making as a battery that drains over the course of a day, and the everyday experience is familiar: by evening, even a simple choice such as what to cook can feel like too much. Researchers have proposed explanations under names such as <strong>ego depletion</strong> and <strong>decision fatigue</strong>, but the strongest claims, including the idea that choices literally use up a limited supply of glucose, have not held up well in large replication studies. It is safer to treat decision fatigue as a useful description of how tiring constant choosing feels than as an established biological mechanism.
         </p>
         <p>
             Crucially, the brain does not distinguish between profound existential decisions and trivial administrative quandaries. Deliberating for twenty agonizing minutes over whether to eat Thai takeout or sushi consumes the exact same cognitive energy as editing a financial budget or refactoring a production software module.
@@ -215,7 +213,7 @@
 
         <h2>Barry Schwartz and the Paradox of Choice</h2>
         <p>
-            Modern consumer capitalism promises that limitless choice equals ultimate freedom. Yet in his seminal work <em>The Paradox of Choice</em>, psychologist Barry Schwartz demonstrated that beyond a modest threshold, an abundance of options generates acute paralysis, anxiety, and post-decision regret.
+            Modern consumer capitalism promises that limitless choice equals ultimate freedom. In <em>The Paradox of Choice</em>, psychologist Barry Schwartz argued that beyond a modest threshold, an abundance of options can bring paralysis, anxiety and regret. Later research on so-called choice overload suggests the effect depends on the situation rather than applying everywhere, so use it as a prompt to simplify, not as a law.
         </p>
         <p>
             When faced with thirty restaurant menus or six streaming video queues, individuals encounter <strong>Opportunity Cost Rumination</strong>:
@@ -269,7 +267,17 @@
         <p>
             However, by ruthlessly externalizing trivial, low-stakes friction to transparent digital chance mechanics, you liberate thousands of precious cognitive cycles every single week—leaving your mind sharp, rested, and ready for the moments that truly define your life.
         </p>
-    </article>
+    <!-- related:start -->
+        <h2>Try the Tools Mentioned in This Guide</h2>
+        <ul>
+            <li><a href="/tools/picker-wheel">Picker Wheel</a>: Spin the picker wheel to make a choice for you.</li>
+            <li><a href="/tools/dinner-decider">Dinner Decider Wheel</a>: Cannot agree on dinner?</li>
+            <li><a href="/tools/yes-no-picker-wheel">Yes or No Wheel</a>: Spin the yes or no wheel for a quick answer to small decisions.</li>
+            <li><a href="/tools/outfit-planner">Random Outfit Wheel</a>: Tired of staring at your closet?</li>
+        </ul>
+        <!-- related:end -->
+
+            </article>
 
     <div class="mt-12 p-8 bg-rose-50 border border-rose-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
@@ -301,7 +309,7 @@
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
@@ -349,7 +357,7 @@
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
-                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Logs)</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
                     <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>

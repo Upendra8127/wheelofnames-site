@@ -36,11 +36,6 @@
     </script>
 
     <!-- Fonts & Tailwind -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
-    </script>
 
     <style>
         body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
@@ -56,6 +51,9 @@
         .prose pre code { background: transparent; color: inherit; padding: 0; }
         #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -68,7 +66,7 @@
             <span class="text-slate-400">•</span>
             <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
-            <span class="text-rose-600 font-black">Zero Server Tracking</span>
+            <span class="text-rose-600 font-black">Entries stay in your browser</span>
         </p>
     </div>
 
@@ -156,7 +154,7 @@
         }
       },
       "datePublished": "2026-09-18",
-      "dateModified": "2026-09-22",
+      "dateModified": "2026-11-28",
       "mainEntityOfPage": "https://wheelofnames-usa.com/blog/classroom-random-selection-guide"
     },
     {
@@ -211,7 +209,7 @@
             Every educator—from elementary school teachers handling thirty energetic eight-year-olds to university professors lecturing to lecture halls of three hundred undergraduates—confronts the identical systemic dilemma during discussions: <strong>the participation monopoly</strong>.
         </p>
         <p>
-            When a teacher poses an inquiry and requests voluntary responses by a show of hands, empirical classroom studies show that roughly 10% to 15% of students contribute over 80% of all verbal answers. Psychologists term these frequent contributors "the vocal minority." While their enthusiasm is valuable, their dominance creates an inadvertent classroom bystander effect. The remaining 85% of students disengage, mentally concluding that someone else will always carry the intellectual weight of the discussion.
+            When a teacher poses an inquiry and requests voluntary responses by a show of hands, in most classrooms a small group of eager students ends up supplying most of the answers. Teachers sometimes call this group the vocal minority. While their enthusiasm is valuable, their dominance creates an inadvertent classroom bystander effect. The rest of the class can disengage, mentally concluding that someone else will always carry the intellectual weight of the discussion.
         </p>
         <p>
             Conversely, raw and unassisted "cold-calling" often backfires. When an introverted or less confident student is singled out abruptly without preparation time, the brain's amygdala triggers an acute stress response (the classic "freeze" reflex). Instead of encouraging cognitive engagement, abrasive cold-calling induces chronic social evaluation anxiety, causing vulnerable students to dread class entirely.
@@ -315,7 +313,17 @@
         <p>
             By combining predictable wait times with the uncompromised mathematical fairness of digital random selection, educators transform quiet hesitation into shared enthusiasm—ensuring every student understands that their voice has equal value in the learning community.
         </p>
-    </article>
+    <!-- related:start -->
+        <h2>Try the Tools Mentioned in This Guide</h2>
+        <ul>
+            <li><a href="/tools/classroom-picker">Classroom Name Picker Wheel</a>: A free name picker for teachers.</li>
+            <li><a href="/tools/team-picker-wheel">Random Team Generator Wheel</a>: Split people into fair teams with a spin.</li>
+            <li><a href="/tools/letter-picker-wheel">Random Letter Generator Wheel</a>: Spin a random letter from A to Z for Scattergories, Name Place Animal Thing, spelling practice and writing games.</li>
+            <li><a href="/tools/number-picker-wheel">Number Picker Wheel</a>: Spin a random number for raffles, classroom turns and games.</li>
+        </ul>
+        <!-- related:end -->
+
+            </article>
 
     <!-- Post Article CTA -->
     <div class="mt-12 p-8 bg-rose-50 border border-rose-200 rounded-3xl text-left flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -348,7 +356,7 @@
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
@@ -396,7 +404,7 @@
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
-                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Logs)</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
                     <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>

@@ -1,0 +1,55 @@
+{
+  "title": "White Elephant Gift Exchange: Rules, Steals and How to Play",
+  "description": "How to play white elephant: the standard rules, how steals work, house-rule options, a fair way to draw the turn order and tips for big and small groups.",
+  "h1": "White Elephant Gift Exchange: Rules, Steals and How to Play",
+  "dek": "A white elephant is easy to play and easy to argue about. Here are the standard rules, the house rules that settle the usual disputes, and a fair way to decide who goes first.",
+  "tag": "Holiday Guide",
+  "read": "8 Min Read",
+  "published": "2026-11-28",
+  "updated": "2026-11-28",
+  "breadcrumb": "White Elephant Rules",
+  "cta": { "title": "Draw the turn order fairly", "text": "Put numbers on a wheel and let each guest spin for their turn.", "href": "/tools/number-picker-wheel", "label": "Open the Number Picker Wheel" },
+  "blocks": [
+    { "p": "White elephant is the party game of gift exchanges. Everyone brings one wrapped present, players take turns, and on each turn you either open a new gift or steal one that someone has already opened. The same game goes by other names depending on where you are, including Yankee swap and Dirty Santa. The rules below are the common baseline. The big differences between groups are how many times a gift can be stolen and whether you may steal straight back." },
+    { "h2": "Before the party: the basics" },
+    { "ul": [
+      "**Budget.** Set a limit and share it with the guests, and ask for gifts that would suit almost anyone. A mix of useful, fun and funny presents makes stealing more interesting.",
+      "**Wrapping.** Wrap every gift so the contents are hidden, and avoid giveaway shapes. Use similar wrapping so that nobody can tell who brought what.",
+      "**Group size.** The game works well with roughly 8 to 25 people. With very large groups the later players have too many gifts to choose from and the game drags, so consider two separate circles.",
+      "**Time.** Allow two to three minutes per player. Fifteen players will take around 45 minutes."
+    ]},
+    { "h2": "The standard rules, step by step" },
+    { "ol": [
+      "Each guest draws a number from a hat, or spins a wheel, to set the turn order. Number 1 goes first.",
+      "Player 1 picks a wrapped gift and opens it for everyone to see.",
+      "Player 2 may either open a new wrapped gift or steal Player 1's gift. If they steal, Player 1 then takes a turn immediately, opening a new gift or stealing a different one.",
+      "Every later player does the same: open a wrapped gift, or steal any gift that has already been opened.",
+      "A gift that has been stolen a set number of times, commonly three, is frozen and stays with its current owner for the rest of the game.",
+      "After the last player has gone, many groups let Player 1 swap with anyone. Player 1 had no chance to steal, so this final swap makes the first position fairer."
+    ]},
+    { "h2": "House rules that settle the usual arguments" },
+    { "ul": [
+      "**Steal limit per gift.** Three steals is the common cap. Two makes a faster game, and one makes it close to an ordinary exchange.",
+      "**No immediate steal-back.** If your gift is stolen, you cannot take it straight back on the same turn. You must open a new gift or steal a different one.",
+      "**Chains of steals.** When a gift is stolen the victim acts right away. Agree beforehand whether the chain can continue until someone opens a wrapped gift, or ends after one steal.",
+      "**Gag gifts and re-gifts.** Say up front whether they are allowed, so nobody feels cheated.",
+      "**Remote play.** For a video-call game, post the gifts ahead of time or use e-gift cards. Describe each gift on screen instead of unwrapping it, and keep a shared list of who owns what."
+    ]},
+    { "h2": "Drawing the order fairly" },
+    { "p": "Turn order matters. Going first is a disadvantage because you cannot steal, and going last is an advantage because you have seen every gift and can take the best one. That is why the draw should be random and visible. Put the numbers 1 to N on a wheel, where N is the number of guests. The [number picker wheel](/tools/number-picker-wheel) starts at 1 to 20 and you can edit the list to match your group. Have each guest spin for a number and remove each number once it is drawn, so nobody shares a turn. If you would rather draw names, put the guests on the [picker wheel](/tools/picker-wheel) and read the results list as the turn order." },
+    { "h2": "Etiquette and strategy" },
+    { "ul": [
+      "Bring a gift you would be happy to receive, because you might be the one who ends up keeping it.",
+      "Keep the stealing playful. Agree at the start that nobody is forced to steal, and that no one should be put on the spot.",
+      "Do not shake, squeeze or peek at wrapped gifts.",
+      "Take photos of each unwrapping. Reactions are half the fun."
+    ]},
+    { "h2": "Variations to try" },
+    { "ul": [
+      "**Themed exchange.** Everyone brings a gift that fits a theme, such as books, local snacks, kitchen tools or anything under ten dollars.",
+      "**Second round.** After every gift has been opened, hold one more swap round in reverse order for a final reshuffle.",
+      "**Team version.** Split a large office into groups with the [team picker wheel](/tools/team-picker-wheel) and run one white elephant per group."
+    ]},
+    { "p": "If you would rather buy for one specific person, read our [Secret Santa guide](/blog/secret-santa-rules-and-name-drawing-guide), which covers rules, budgets and a name-drawing method that stops anyone picking themselves." }
+  ]
+}

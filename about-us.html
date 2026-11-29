@@ -31,8 +31,6 @@
     
 
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
     
     <style>
         body { font-family: 'Poppins', sans-serif; touch-action: manipulation; overflow-x: hidden; }
@@ -58,13 +56,9 @@
     
 
     
-    <script src="https://cdn.tailwindcss.com"></script>
 
-    <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
-    </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
     <meta name="google-adsense-account" content="ca-pub-2762548960215918">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
@@ -111,10 +105,12 @@
         .prose strong { color: #0f172a; font-weight: 600; }
         #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
-<div id="google_translate_element" style="display:none; height:0; width:0; overflow:hidden;"></div>
 
 
             <header class="w-full relative z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
@@ -124,7 +120,7 @@
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="text-slate-900 font-bold">100% Fair Random PRNG</span>
             <span class="text-slate-400">•</span>
-            <span class="hidden sm:inline text-slate-600">Zero Server Tracking &amp; Instant Spin Results</span>
+            <span class="hidden sm:inline text-slate-600">Entries Stay in Your Browser &amp; Instant Spin Results</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
             <span class="text-rose-600 font-black">35 Free Decision Wheels</span>
         </p>
@@ -577,7 +573,7 @@
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
@@ -649,7 +645,7 @@
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Wheel of Names</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
-                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Data Retention)</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Disclaimer & Fairness Standards</a></li>
                     <li><a href="/sitemap.xml" class="hover:text-[#ff4365] transition">XML Sitemap</a></li>

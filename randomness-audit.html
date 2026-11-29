@@ -38,27 +38,6 @@
     <meta name="twitter:image" content="https://wheelofnames-usa.com/assets/images/how_to_spin_wheel.png">
 
     <!-- Preconnect Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: '#ff2040',
-              brandDark: '#cc1933',
-              brandBg: '#ffffff'
-            },
-            fontFamily: {
-              mono: ['JetBrains Mono', 'monospace'],
-              sans: ['Poppins', 'sans-serif']
-            }
-          }
-        }
-      };
-    </script>
 
     <meta name="google-adsense-account" content="ca-pub-2762548960215918">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2762548960215918" crossorigin="anonymous"></script>
@@ -149,6 +128,10 @@
             #printable-certificate { position: absolute; left: 0; top: 0; width: 100%; }
         }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
+    <style data-font-override>html{font-family:'Poppins',ui-sans-serif,system-ui,sans-serif}.font-mono{font-family:'JetBrains Mono',ui-monospace,monospace}</style>
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -219,7 +202,7 @@
                 <span class="text-emerald-500">✓</span> 256-Bit Hardware Entropy
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
-                <span class="text-indigo-500">⚡</span> Zero Server Tracking
+                <span class="text-indigo-500">⚡</span> Entries stay in your browser
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
                 <span class="text-amber-500">📊</span> Pearson Chi-Square Verified

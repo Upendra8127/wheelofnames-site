@@ -36,11 +36,6 @@
     </script>
 
     <!-- Fonts & Tailwind -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = { theme: { extend: { colors: { brand: '#ff2040', brandDark: '#cc1933', brandBg: '#ffffff' } } } };
-    </script>
 
     <style>
         body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
@@ -56,6 +51,9 @@
         .prose pre code { background: transparent; color: inherit; padding: 0; }
         #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     </style>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=8e1b4866">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-rose-500 selection:text-white">
 
@@ -68,7 +66,7 @@
             <span class="text-slate-400">•</span>
             <span class="hidden sm:inline text-slate-600">Free Decision Science & Educational Guides</span>
             <span class="text-slate-400 hidden sm:inline">•</span>
-            <span class="text-rose-600 font-black">Zero Server Tracking</span>
+            <span class="text-rose-600 font-black">Entries stay in your browser</span>
         </p>
     </div>
 
@@ -183,7 +181,7 @@
             <div class="lg:col-span-5 bg-gradient-to-tr from-emerald-50 to-teal-50 rounded-2xl p-8 border border-emerald-100 flex flex-col items-center justify-center text-center space-y-3">
                 <span class="text-6xl">🧑‍🏫</span>
                 <p class="text-sm font-bold text-slate-800">Classroom Participation Framework</p>
-                <p class="text-xs text-slate-500">Research-backed methods for K-12 and university educators.</p>
+                <p class="text-xs text-slate-500">Practical methods for K-12 and university teachers.</p>
                 <a href="/tools/classroom-picker" class="text-xs font-black text-emerald-700 hover:underline pt-2">Try Classroom Picker Wheel →</a>
             </div>
         </div>
@@ -191,6 +189,50 @@
 
     <!-- Article Grid: Remaining 4 Guides -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <!-- guides:start -->
+        <article class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between text-left">
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black uppercase tracking-wider">Holiday Guide</span>
+                    <span class="text-xs text-slate-400 font-semibold">9 Min Read</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 leading-snug">
+                    <a href="/blog/secret-santa-rules-and-name-drawing-guide" class="hover:text-rose-600 transition">
+                        How to Run a Secret Santa: Rules, Budget and Fair Name Drawing
+                    </a>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Everything you need to organize a gift exchange people enjoy: clear rules, a sensible budget, a draw nobody can pick themselves in, and a plan for the awkward cases.
+                </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs text-slate-500 font-medium">By the Wheel of Names team</span>
+                <a href="/blog/secret-santa-rules-and-name-drawing-guide" class="text-xs font-black text-rose-600 hover:text-rose-800 transition">Read Article →</a>
+            </div>
+        </article>
+
+        <article class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between text-left">
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black uppercase tracking-wider">Holiday Guide</span>
+                    <span class="text-xs text-slate-400 font-semibold">8 Min Read</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 leading-snug">
+                    <a href="/blog/white-elephant-gift-exchange-rules" class="hover:text-rose-600 transition">
+                        White Elephant Gift Exchange: Rules, Steals and How to Play
+                    </a>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    A white elephant is easy to play and easy to argue about. Here are the standard rules, the house rules that settle the usual disputes, and a fair way to decide who goes first.
+                </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs text-slate-500 font-medium">By the Wheel of Names team</span>
+                <a href="/blog/white-elephant-gift-exchange-rules" class="text-xs font-black text-rose-600 hover:text-rose-800 transition">Read Article →</a>
+            </div>
+        </article>
+        <!-- guides:end -->
+
         
         <!-- Post 2: PRNG vs CSPRNG -->
         <article class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between text-left">
@@ -271,7 +313,7 @@
                     </a>
                 </h3>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    The neuroscience of ego depletion, Barry Schwartz's Paradox of Choice, and how externalizing low-stakes choices (dinner, chores) restores mental willpower.
+                    What decision fatigue does and does not tell us, Barry Schwartz's Paradox of Choice, and how handing small choices to a wheel saves attention for the ones that matter.
                 </p>
             </div>
             <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
@@ -318,7 +360,7 @@
                 </p>
                 <div class="flex flex-col gap-2 pt-2 text-[11px] font-semibold text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="text-emerald-400">✓</span> <span>100% Client-Side PRNG (Zero Logs)</span>
+                        <span class="text-emerald-400">✓</span> <span>Runs in Your Browser (Client-Side PRNG)</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-indigo-400">⚡</span> <span>No Registration or Subscription Needed</span>
@@ -366,7 +408,7 @@
                     <li><a href="/about-us" class="hover:text-[#ff4365] transition">About Us & Developer Bio</a></li>
                     <li><a href="/faq" class="hover:text-[#ff4365] transition">Frequently Asked Questions</a></li>
                     <li><a href="/contact-us" class="hover:text-[#ff4365] transition">Contact Support Team</a></li>
-                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy (Zero Logs)</a></li>
+                    <li><a href="/privacy-policy" class="hover:text-[#ff4365] transition">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions" class="hover:text-[#ff4365] transition">Terms & Conditions</a></li>
                     <li><a href="/disclaimer" class="hover:text-[#ff4365] transition">Fairness Disclaimer</a></li>
                     <li><a href="/wheel-of-names-alternative" class="hover:text-[#ff4365] transition">Alternatives Comparison</a></li>
