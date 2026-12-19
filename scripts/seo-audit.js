@@ -44,7 +44,7 @@ function listPages() {
 
 function urlFor(rel) {
     if (rel === 'index.html') return SITE + '/';
-    if (rel.endsWith('/index.html')) return SITE + '/' + rel.replace(/\/index\.html$/, '');
+    if (rel.endsWith('/index.html')) return SITE + '/' + rel.replace(/index\.html$/, '');
     return SITE + '/' + rel.replace(/\.html$/, '');
 }
 

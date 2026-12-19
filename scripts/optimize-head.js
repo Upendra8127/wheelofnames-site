@@ -193,7 +193,7 @@ function transform(html, rel, hashes) {
     headAdditions.push('    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">');
     if (!NOINDEX_PAGES.has(rel)) {
         headAdditions.push(
-            '    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'denied\',functionality_storage:\'granted\',security_storage:\'granted\',wait_for_update:500});gtag(\'js\',new Date());gtag(\'config\',\'G-2SVWNYX7NG\');</script>',
+            '    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'denied\',functionality_storage:\'granted\',security_storage:\'granted\',wait_for_update:500,region:[\'AT\',\'BE\',\'BG\',\'HR\',\'CY\',\'CZ\',\'DK\',\'EE\',\'FI\',\'FR\',\'DE\',\'GR\',\'HU\',\'IS\',\'IE\',\'IT\',\'LV\',\'LI\',\'LT\',\'LU\',\'MT\',\'NL\',\'NO\',\'PL\',\'PT\',\'RO\',\'SK\',\'SI\',\'ES\',\'SE\',\'GB\',\'CH\']});gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'granted\',functionality_storage:\'granted\',security_storage:\'granted\'});gtag(\'js\',new Date());gtag(\'config\',\'G-2SVWNYX7NG\');</script>',
             '    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-2SVWNYX7NG"></script>'
         );
     }
@@ -208,11 +208,20 @@ function transform(html, rel, hashes) {
 
     out = out.replace(/[ \t]*<\/head>/i, () => headAdditions.join('\n') + '\n</head>');
 
-    // 7. Fix minor capitalization typos inside tool How-To headings
+    // 7. Normalize trailing slashes on directory hubs (/blog/, /tools/, /es/, /pt/) & clean tool CTA/typos
+    out = out.replace(/(https:\/\/wheelofnames-usa\.com\/(?:blog|tools|es|pt))(?=["'<#])/g, '$1/');
+    out = out.replace(/(href=["']\/(?:blog|tools|es|pt))(?=["'#])/g, '$1/');
+
     if (rel.startsWith('tools/')) {
         out = out.replace(/\bHow to Use the Nba\b/g, 'How to Use the NBA');
         out = out.replace(/\bHow to Use the Nfl\b/g, 'How to Use the NFL');
         out = out.replace(/\bHow to Use the Mlb\b/g, 'How to Use the MLB');
+        if (rel !== 'tools/index.html') {
+            out = out.replace(
+                /<a\s+href="\/\?list=[^"]+"\s+rel="nofollow"(\s+class="[^"]*")>\s*🚀\s*Open Fullscreen Wheel\s*<\/a>/g,
+                '<a href="#wheel-container"$1>\n                    🚀 Spin This Wheel Now\n                </a>'
+            );
+        }
     }
 
     // 8. Slim down mega-menu & mobile-menu 35-tool grids for lazy JS hydration

@@ -75,6 +75,15 @@ function handler(req, res) {
 
     if (rel === '/sw.js' && !WITH_SW) return send(res, 200, SW_STUB, MIME['.js']);
 
+    if (rel === '/index.html') {
+        res.writeHead(301, { Location: '/' + url.search });
+        return res.end();
+    }
+    if (/^\/(tools|blog|es|pt)$/i.test(rel)) {
+        res.writeHead(301, { Location: rel + '/' + url.search });
+        return res.end();
+    }
+
     const htmlMatch = rel.match(/^(.*)\.html$/i);
     if (htmlMatch && !/(^|\/)index\.html$/i.test(rel) && fs.existsSync(abs)) {
         res.writeHead(301, { Location: (htmlMatch[1] || '/') + url.search });

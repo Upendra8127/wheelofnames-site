@@ -109,14 +109,14 @@ test('Statistical Fairness & Uniform Randomness', async (t) => {
 
     // Check canonical and hreflangs in es
     assert.ok(esHtml.includes('lang="es"'), 'es must have lang=es');
-    assert.ok(esHtml.includes('canonical" href="https://wheelofnames-usa.com/es"'), 'es canonical');
-    assert.ok(esHtml.includes('hreflang="es" href="https://wheelofnames-usa.com/es"'), 'es self hreflang');
+    assert.ok(esHtml.includes('canonical" href="https://wheelofnames-usa.com/es/"'), 'es canonical');
+    assert.ok(esHtml.includes('hreflang="es" href="https://wheelofnames-usa.com/es/"'), 'es self hreflang');
     assert.ok(esHtml.includes('hreflang="en" href="https://wheelofnames-usa.com/"'), 'es link to en');
 
     // Check canonical and hreflangs in pt
     assert.ok(ptHtml.includes('lang="pt"'), 'pt must have lang=pt');
-    assert.ok(ptHtml.includes('canonical" href="https://wheelofnames-usa.com/pt"'), 'pt canonical');
-    assert.ok(ptHtml.includes('hreflang="pt" href="https://wheelofnames-usa.com/pt"'), 'pt self hreflang');
+    assert.ok(ptHtml.includes('canonical" href="https://wheelofnames-usa.com/pt/"'), 'pt canonical');
+    assert.ok(ptHtml.includes('hreflang="pt" href="https://wheelofnames-usa.com/pt/"'), 'pt self hreflang');
     assert.ok(ptHtml.includes('hreflang="en" href="https://wheelofnames-usa.com/"'), 'pt link to en');
   });
 });

@@ -58,6 +58,9 @@ RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/blog/([^/]+)\.html [NC]
 RewriteCond %1 !^index$ [NC]
 RewriteRule ^ blog/%1 [R=301,L]
 
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+index\.html(?:[\s?]|$) [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/([^/]+)\.html [NC]
 RewriteCond %1 !^index$ [NC]
 RewriteRule ^ %1 [R=301,L]
@@ -67,7 +70,7 @@ RewriteRule ^ %1 [R=301,L]
 # ----------------------------------------------------------------------
 RewriteRule ^tools/?$ tools/index.html [L,QSA]
 RewriteRule ^blog/?$ blog/index.html [L,QSA]
-RewriteRule ^guides/?$ /blog [R=301,L,NC]
+RewriteRule ^guides/?$ /blog/ [R=301,L,NC]
 
 # ----------------------------------------------------------------------
 # 7. INTERNAL REWRITE: Extensionless URLs to .html files

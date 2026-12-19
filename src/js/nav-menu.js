@@ -108,7 +108,7 @@
         topBar.appendChild(leftStatus);
 
         const allLink = el('a', 'text-xs font-black text-[#ff2040] hover:text-rose-700 flex items-center gap-1 transition');
-        allLink.href = '/tools';
+        allLink.href = '/tools/';
         allLink.appendChild(el('span', '', 'Explore All 35 Tools Directory'));
         allLink.appendChild(el('span', '', '→'));
         topBar.appendChild(allLink);

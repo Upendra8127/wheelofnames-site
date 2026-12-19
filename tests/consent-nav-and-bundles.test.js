@@ -105,9 +105,25 @@ test('Bundled JS Syntax & Production HTML Hygiene', async (t) => {
         assert.ok(htmlFiles.length >= 60, `Expected 60+ HTML pages, got ${htmlFiles.length}`);
         for (const file of htmlFiles) {
             const html = fs.readFileSync(file, 'utf8');
-            assert.equal(/adsbygoogle\.js|google-adsense-account/.test(html), false, `${path.relative(ROOT, file)} must not contain AdSense scripts/meta pre-approval`);
-            assert.equal(/hello@wheelofnames-usa\.com/i.test(html), false, `${path.relative(ROOT, file)} must not contain removed placeholder domain email`);
-            assert.ok(/<meta[^>]*name=["']robots["']/i.test(html), `${path.relative(ROOT, file)} must include a robots meta tag`);
+            const rel = path.relative(ROOT, file);
+            assert.equal(/adsbygoogle\.js|google-adsense-account/.test(html), false, `${rel} must not contain AdSense scripts/meta pre-approval`);
+            assert.equal(/hello@wheelofnames-usa\.com/i.test(html), false, `${rel} must not contain removed placeholder domain email`);
+            assert.equal(/<a\b[^>]*href=["']\/\?list=/i.test(html), false, `${rel} must not link internally to robots-blocked /?list= URLs`);
+            assert.ok(/<meta[^>]*name=["']robots["']/i.test(html), `${rel} must include a robots meta tag`);
+            if (rel !== 'embed.html') {
+                assert.ok(/region:\['AT'/.test(html) && /analytics_storage:'granted'/.test(html), `${rel} must configure region-based Consent Mode v2`);
+            }
+        }
+        for (const hub of ['blog/index.html', 'tools/index.html', 'es/index.html', 'pt/index.html']) {
+            const html = fs.readFileSync(path.join(ROOT, hub), 'utf8');
+            const expected = 'https://wheelofnames-usa.com/' + hub.replace(/index\.html$/, '');
+            assert.ok(html.includes(`rel="canonical" href="${expected}"`), `${hub} canonical must use trailing slash ${expected}`);
+        }
+        for (const f of fs.readdirSync(path.join(ROOT, 'tools')).filter((x) => x.endsWith('.html') && x !== 'index.html')) {
+            const html = fs.readFileSync(path.join(ROOT, 'tools', f), 'utf8');
+            const h1Idx = html.indexOf('<h1 ');
+            const wheelIdx = html.indexOf('<!-- Live Interactive Wheel Component');
+            assert.ok(h1Idx > 0 && wheelIdx > 0 && h1Idx < wheelIdx, `tools/${f} must render its unique <h1> above the wheel stage`);
         }
         const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8');
         assert.ok(adsTxt.includes('pub-2762548960215918'), 'ads.txt must retain valid publisher record');
