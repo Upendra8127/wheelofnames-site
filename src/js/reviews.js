@@ -369,7 +369,7 @@
         };
 
         if (typeof fetch === 'function') {
-            fetch('https://formsubmit.co/ajax/upendrayadav8127@gmail.com', {
+            fetch('https://formsubmit.co/ajax/ed16538c4fb9239583834f32cdd64c8a', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
