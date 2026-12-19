@@ -109,6 +109,7 @@ test('Bundled JS Syntax & Production HTML Hygiene', async (t) => {
             assert.equal(/adsbygoogle\.js|google-adsense-account/.test(html), false, `${rel} must not contain AdSense scripts/meta pre-approval`);
             assert.equal(/hello@wheelofnames-usa\.com/i.test(html), false, `${rel} must not contain removed placeholder domain email`);
             assert.equal(/<a\b[^>]*href=["']\/\?list=/i.test(html), false, `${rel} must not link internally to robots-blocked /?list= URLs`);
+            assert.equal(/<script[^>]*src=["'][^"']*src\/js\//i.test(html), false, `${rel} must not load unbundled src/js/ scripts alongside the bundle`);
             assert.ok(/<meta[^>]*name=["']robots["']/i.test(html), `${rel} must include a robots meta tag`);
             if (rel !== 'embed.html') {
                 assert.ok(/region:\['AT'/.test(html) && /analytics_storage:'granted'/.test(html), `${rel} must configure region-based Consent Mode v2`);

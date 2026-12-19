@@ -266,8 +266,8 @@ function transform(html, rel, hashes) {
         });
     }
 
-    // 10. Replace individual /src/js/* scripts with deferred hashed bundles
-    out = out.replace(/^[ \t]*<script[^>]*src=["']\/src\/js\/[^"']+["'][^>]*><\/script>[ \t]*\r?\n?/gim, '');
+    // 10. Replace individual /src/js/* (or relative ../src/js/*) scripts with deferred hashed bundles
+    out = out.replace(/^[ \t]*<script[^>]*src=["'](?:\.\.?\/|\/)?src\/js\/[^"']+["'][^>]*><\/script>[ \t]*\r?\n?/gim, '');
     out = out.replace(/^[ \t]*<script[^>]*src=["']\/assets\/js\/(?:app|site-shell|embed)\.bundle\.min\.js[^"']*["'][^>]*><\/script>[ \t]*\r?\n?/gim, '');
 
     const isWheelPage =
