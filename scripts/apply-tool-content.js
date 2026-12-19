@@ -98,7 +98,7 @@ function transform(html, c, page) {
     if (c.faq) {
         const chevron = (out.match(/<svg class="faq-chevron[\s\S]*?<\/svg>/) || [])[0];
         if (!chevron) throw new Error(`${page}: FAQ chevron icon not found`);
-        const re = /(<!-- Tailored FAQ Section -->[\s\S]*?<div class="space-y-4">)[\s\S]*?(\s*<\/div>\s*<\/div>\s*(?:<!-- related:start -->[\s\S]*?<!-- related:end -->\s*)?<!-- Bottom Action CTA)/;
+        const re = /(<!-- Tailored FAQ Section -->[\s\S]*?<div class="space-y-4">)[\s\S]*?(\s*<\/div>\s*<\/div>\s*(?:<!-- related:start -->[\s\S]*?<!-- related:end -->\s*)?(?:<!-- author:start -->[\s\S]*?<!-- author:end -->\s*)?<!-- Bottom Action CTA)/;
         if (!re.test(out)) throw new Error(`${page}: FAQ block not found`);
         const items = c.faq
             .map(
@@ -132,6 +132,21 @@ function transform(html, c, page) {
                 .join('\n');
             return `${a}\n${body}\n    ${b}`;
         });
+    }
+    if (page.startsWith('tools/') && page !== 'tools/index.html') {
+        const authorCard = [
+            '<!-- author:start -->',
+            '            <div class="mt-8 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 not-prose">',
+            '                <img src="/assets/images/author-upendra-yadav.webp" alt="Upendra Yadav" width="36" height="36" class="w-9 h-9 shrink-0 rounded-full border border-slate-200 object-cover" loading="lazy" decoding="async">',
+            '                <p>Built &amp; maintained by <a href="/about-us" class="font-bold text-slate-900 hover:text-indigo-600 hover:underline">Upendra Yadav</a> &middot; <a href="/randomness-audit" class="text-emerald-700 hover:underline">CSPRNG Audit</a></p>',
+            '            </div>',
+            '            <!-- author:end -->'
+        ].join('\n');
+        if (/<!-- author:start -->[\s\S]*?<!-- author:end -->/.test(out)) {
+            out = out.replace(/<!-- author:start -->[\s\S]*?<!-- author:end -->/, authorCard);
+        } else if (out.includes('<!-- Bottom Action CTA -->')) {
+            out = out.replace('<!-- Bottom Action CTA -->', `${authorCard}\n\n            <!-- Bottom Action CTA -->`);
+        }
     }
     return out;
 }
