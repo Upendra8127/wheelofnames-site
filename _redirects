@@ -98,13 +98,11 @@
 
 # ----------------------------------------------------------------------
 # 3. DIRECTORY HUB CANONICALIZATION
+#    (Netlify already 301s /tools -> /tools/, /blog -> /blog/, /es -> /es/, /pt -> /pt/;
+#     never add forced 301! self-rules for them or Netlify will loop.)
 # ----------------------------------------------------------------------
 /guides/                     /blog/                 301!
 /guides                      /blog/                 301!
-/tools                       /tools/                301!
-/blog                        /blog/                 301!
-/es                          /es/                   301!
-/pt                          /pt/                   301!
 
 # ----------------------------------------------------------------------
 # 4. LEGACY ROOT TOOL URLS -> /tools/<slug>

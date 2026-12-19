@@ -168,6 +168,11 @@ test('Cache-Busting & Anti-Lag Standards', async (t) => {
             false,
             '_redirects must not redirect to literal :slug targets'
         );
+        assert.equal(
+            activeRules.some(l => /^\/(?:tools|blog|es|pt)\s+\/(?:tools|blog|es|pt)\/\s+301!/.test(l)),
+            false,
+            '_redirects must not force 301! on bare directory hubs (Netlify loops on trailing slash normalization)'
+        );
         assert.match(redirects, /^\/package\.json\s+\/404\.html\s+404!$/m, '_redirects must block /package.json');
         assert.match(redirects, /^\/scripts\/\*\s+\/404\.html\s+404!$/m, '_redirects must block /scripts/*');
         assert.ok(
