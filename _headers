@@ -1,0 +1,46 @@
+# Netlify Security, SEO & Caching Headers (Parity with .htaccess)
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-DNS-Prefetch-Control: on
+  Content-Security-Policy: frame-ancestors *
+
+# Versioned hashed JS & CSS bundles (1-year immutable caching)
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static media & fonts
+/assets/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/icons/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# Service Worker & Web Manifest: never cache-lock
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate, max-age=0
+  Pragma: no-cache
+  Expires: 0
+  Service-Worker-Allowed: /
+
+/manifest.json
+  Cache-Control: no-cache, no-store, must-revalidate, max-age=0
+  Pragma: no-cache
+  Expires: 0
+
+# Allow crawling sitemap links without indexing raw XML
+/sitemap.xml
+  X-Robots-Tag: noindex, follow
+
+# Keep ads.txt plain text and quickly refreshable
+/ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600

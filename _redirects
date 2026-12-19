@@ -1,0 +1,177 @@
+# Netlify Redirects & Access Control Rules (Parity with .htaccess)
+# Order matters: first match wins. Keep legacy 301s above /src/* 404 blocks.
+
+# ----------------------------------------------------------------------
+# 1. LEGACY REDIRECTS: /pages/use-cases/* -> /tools/*
+# ----------------------------------------------------------------------
+/pages/use-cases/:slug.html  /tools/:slug  301!
+/pages/use-cases/:slug       /tools/:slug  301!
+/pages/use-cases/            /tools/       301!
+/pages/use-cases             /tools/       301!
+
+# ----------------------------------------------------------------------
+# 2. LEGACY REDIRECTS: /pages/info/* & /src/pages/info/* -> clean URLs
+# ----------------------------------------------------------------------
+/pages/info/contact.html     /contact-us            301!
+/pages/info/contact          /contact-us            301!
+/pages/info/terms.html       /terms-and-conditions  301!
+/pages/info/terms            /terms-and-conditions  301!
+/pages/info/privacy.html     /privacy-policy        301!
+/pages/info/privacy          /privacy-policy        301!
+/pages/info/about.html       /about-us              301!
+/pages/info/about            /about-us              301!
+/pages/info/faq.html         /faq                   301!
+/pages/info/faq              /faq                   301!
+/pages/info/disclaimer.html  /disclaimer            301!
+/pages/info/disclaimer       /disclaimer            301!
+/pages/info/feedback.html    /contact-us            301!
+/pages/info/feedback         /contact-us            301!
+/src/pages/info/*            /contact-us            301!
+
+# ----------------------------------------------------------------------
+# 3. DIRECTORY HUB CANONICALIZATION
+# ----------------------------------------------------------------------
+/guides/                     /blog/                 301!
+/guides                      /blog/                 301!
+/tools                       /tools/                301!
+/blog                        /blog/                 301!
+/es                          /es/                   301!
+/pt                          /pt/                   301!
+
+# ----------------------------------------------------------------------
+# 4. LEGACY ROOT TOOL URLS -> /tools/<slug>
+# ----------------------------------------------------------------------
+/art-challenges              /tools/art-challenges           301!
+/art-challenges.html         /tools/art-challenges           301!
+/board-game-starter          /tools/board-game-starter       301!
+/board-game-starter.html     /tools/board-game-starter       301!
+/book-club                   /tools/book-club                301!
+/book-club.html              /tools/book-club                301!
+/chore-wheel                 /tools/chore-wheel              301!
+/chore-wheel.html            /tools/chore-wheel              301!
+/classroom-picker            /tools/classroom-picker         301!
+/classroom-picker.html       /tools/classroom-picker         301!
+/coding-topics               /tools/coding-topics            301!
+/coding-topics.html          /tools/coding-topics            301!
+/color-picker-wheel          /tools/color-picker-wheel       301!
+/color-picker-wheel.html     /tools/color-picker-wheel       301!
+/country-picker-wheel        /tools/country-picker-wheel     301!
+/country-picker-wheel.html   /tools/country-picker-wheel     301!
+/date-picker-wheel           /tools/date-picker-wheel        301!
+/date-picker-wheel.html      /tools/date-picker-wheel        301!
+/dinner-decider              /tools/dinner-decider           301!
+/dinner-decider.html         /tools/dinner-decider           301!
+/fantasy-draft               /tools/fantasy-draft            301!
+/fantasy-draft.html          /tools/fantasy-draft            301!
+/flag-quiz-picker-wheel      /tools/flag-quiz-picker-wheel   301!
+/flag-quiz-picker-wheel.html /tools/flag-quiz-picker-wheel   301!
+/image-picker-wheel          /tools/image-picker-wheel       301!
+/image-picker-wheel.html     /tools/image-picker-wheel       301!
+/improv-prompts              /tools/improv-prompts           301!
+/improv-prompts.html         /tools/improv-prompts           301!
+/instagram-comment-picker      /tools/instagram-comment-picker 301!
+/instagram-comment-picker.html /tools/instagram-comment-picker 301!
+/letter-picker-wheel         /tools/letter-picker-wheel      301!
+/letter-picker-wheel.html    /tools/letter-picker-wheel      301!
+/mlb-picker-wheel            /tools/mlb-picker-wheel         301!
+/mlb-picker-wheel.html       /tools/mlb-picker-wheel         301!
+/movie-night                 /tools/movie-night              301!
+/movie-night.html            /tools/movie-night              301!
+/music-practice              /tools/music-practice           301!
+/music-practice.html         /tools/music-practice           301!
+/nba-picker-wheel            /tools/nba-picker-wheel         301!
+/nba-picker-wheel.html       /tools/nba-picker-wheel         301!
+/nfl-picker-wheel            /tools/nfl-picker-wheel         301!
+/nfl-picker-wheel.html       /tools/nfl-picker-wheel         301!
+/number-picker-wheel         /tools/number-picker-wheel      301!
+/number-picker-wheel.html    /tools/number-picker-wheel      301!
+/outfit-planner              /tools/outfit-planner           301!
+/outfit-planner.html         /tools/outfit-planner           301!
+/picker-wheel                /tools/picker-wheel             301!
+/picker-wheel.html           /tools/picker-wheel             301!
+/pizza-toppings              /tools/pizza-toppings           301!
+/pizza-toppings.html         /tools/pizza-toppings           301!
+/secret-santa                /tools/secret-santa             301!
+/secret-santa.html           /tools/secret-santa             301!
+/state-picker-wheel          /tools/state-picker-wheel       301!
+/state-picker-wheel.html     /tools/state-picker-wheel       301!
+/streamer-giveaways          /tools/streamer-giveaways       301!
+/streamer-giveaways.html     /tools/streamer-giveaways       301!
+/team-picker-wheel           /tools/team-picker-wheel        301!
+/team-picker-wheel.html      /tools/team-picker-wheel        301!
+/team-standups               /tools/team-standups            301!
+/team-standups.html          /tools/team-standups            301!
+/travel-destination          /tools/travel-destination       301!
+/travel-destination.html     /tools/travel-destination       301!
+/truth-or-dare               /tools/truth-or-dare            301!
+/truth-or-dare.html          /tools/truth-or-dare            301!
+/workout-roulette            /tools/workout-roulette         301!
+/workout-roulette.html       /tools/workout-roulette         301!
+/writing-prompts             /tools/writing-prompts          301!
+/writing-prompts.html        /tools/writing-prompts          301!
+/yes-no-picker-wheel         /tools/yes-no-picker-wheel      301!
+/yes-no-picker-wheel.html    /tools/yes-no-picker-wheel      301!
+
+# ----------------------------------------------------------------------
+# 5. CANONICALIZATION: Redirect direct .html requests to extensionless
+#    (Keep /embed.html accessible as 200 to avoid breaking external iframes)
+# ----------------------------------------------------------------------
+/index.html                        /                          301!
+/tools/index.html                  /tools/                    301!
+/blog/index.html                   /blog/                     301!
+/es/index.html                     /es/                       301!
+/pt/index.html                     /pt/                       301!
+/tools/:slug.html                  /tools/:slug               301!
+/blog/:slug.html                   /blog/:slug                301!
+/about-us.html                     /about-us                  301!
+/changelog.html                    /changelog                 301!
+/contact-us.html                   /contact-us                301!
+/disclaimer.html                   /disclaimer                301!
+/embed-guide.html                  /embed-guide               301!
+/faq.html                          /faq                       301!
+/for-streamers.html                /for-streamers             301!
+/for-teachers.html                 /for-teachers              301!
+/how-it-works.html                 /how-it-works              301!
+/privacy-policy.html               /privacy-policy            301!
+/randomness-audit.html             /randomness-audit          301!
+/terms-and-conditions.html         /terms-and-conditions      301!
+/wheel-of-names-alternative.html   /wheel-of-names-alternative 301!
+
+# ----------------------------------------------------------------------
+# 6. SECURITY: Block public access to internal source, build & dev files
+# ----------------------------------------------------------------------
+/src/*                             /404.html                  404!
+/content/*                         /404.html                  404!
+/scripts/*                         /404.html                  404!
+/tests/*                           /404.html                  404!
+/reports/*                         /404.html                  404!
+/docs/*                            /404.html                  404!
+/.github/*                         /404.html                  404!
+/.git/*                            /404.html                  404!
+/package.json                      /404.html                  404!
+/package-lock.json                 /404.html                  404!
+/tailwind.config.js                /404.html                  404!
+/eslint.config.mjs                 /404.html                  404!
+/CITATION.cff                      /404.html                  404!
+/LICENSE                           /404.html                  404!
+/AGENTS.md                         /404.html                  404!
+/README.md                         /404.html                  404!
+/README-LOCAL.md                   /404.html                  404!
+/CHANGELOG.md                      /404.html                  404!
+/CONTRIBUTING.md                   /404.html                  404!
+/CODE_OF_CONDUCT.md                /404.html                  404!
+/GOVERNANCE.md                     /404.html                  404!
+/ROADMAP.md                        /404.html                  404!
+/SECURITY.md                       /404.html                  404!
+/SUPPORT.md                        /404.html                  404!
+/build-seo.bat                     /404.html                  404!
+/check-live.bat                    /404.html                  404!
+/run-local.bat                     /404.html                  404!
+/run-tests.bat                     /404.html                  404!
+/setup-local.bat                   /404.html                  404!
+/.htaccess                         /404.html                  404!
+/.editorconfig                     /404.html                  404!
+/.gitignore                        /404.html                  404!
+/.prettierrc                       /404.html                  404!
+/.prettierignore                   /404.html                  404!
+/netlify.toml                      /404.html                  404!

@@ -143,6 +143,33 @@ test('Cache-Busting & Anti-Lag Standards', async (t) => {
         );
     });
 
+    await t.test('Netlify _redirects, _headers, and netlify.toml enforce redirects, dev-file blocking, and caching', () => {
+        const redirects = fs.readFileSync(path.join(rootDir, '_redirects'), 'utf8');
+        const headers = fs.readFileSync(path.join(rootDir, '_headers'), 'utf8');
+        const netlifyToml = fs.readFileSync(path.join(rootDir, 'netlify.toml'), 'utf8');
+
+        const activeRules = redirects.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));
+        assert.ok(netlifyToml.includes('publish = "."'), 'netlify.toml must publish repo root');
+        assert.match(redirects, /^\/index\.html\s+\/\s+301!$/m, '_redirects must 301 /index.html to /');
+        assert.match(redirects, /^\/src\/pages\/info\/\*\s+\/contact-us\s+301!$/m, '_redirects must 301 legacy /src/pages/info/* before blocking /src/*');
+        const infoIdx = activeRules.findIndex(l => l.startsWith('/src/pages/info/*'));
+        const srcBlockIdx = activeRules.findIndex(l => l.startsWith('/src/*'));
+        assert.ok(
+            infoIdx !== -1 && srcBlockIdx !== -1 && infoIdx < srcBlockIdx,
+            'legacy /src/pages/info/* redirect must precede /src/* 404 block'
+        );
+        assert.match(redirects, /^\/package\.json\s+\/404\.html\s+404!$/m, '_redirects must block /package.json');
+        assert.match(redirects, /^\/scripts\/\*\s+\/404\.html\s+404!$/m, '_redirects must block /scripts/*');
+        assert.ok(
+            headers.includes('X-Content-Type-Options: nosniff') &&
+            headers.includes('max-age=31536000, immutable') &&
+            headers.includes('/sw.js') &&
+            headers.includes('/manifest.json') &&
+            headers.includes('X-Robots-Tag: noindex, follow'),
+            '_headers must set security, immutable asset caching, SW/manifest no-cache, and sitemap X-Robots-Tag'
+        );
+    });
+
     await t.test('index.html, es, pt, and tools load hashed deferred app.bundle.min.js cleanly', () => {
         ['index.html', 'es/index.html', 'pt/index.html'].forEach(f => {
             const content = fs.readFileSync(path.join(rootDir, f), 'utf8');

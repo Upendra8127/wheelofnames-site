@@ -1,0 +1,7 @@
+# Netlify static deployment configuration
+# Redirects and access rules live in _redirects (single source of truth).
+# Security and cache headers live in _headers (single source of truth).
+
+[build]
+  publish = "."
+  command = ""
