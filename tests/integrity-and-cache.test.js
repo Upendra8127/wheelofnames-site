@@ -158,6 +158,16 @@ test('Cache-Busting & Anti-Lag Standards', async (t) => {
             infoIdx !== -1 && srcBlockIdx !== -1 && infoIdx < srcBlockIdx,
             'legacy /src/pages/info/* redirect must precede /src/* 404 block'
         );
+        assert.equal(
+            activeRules.some(l => /:\w+\.html\b/.test(l)),
+            false,
+            '_redirects must not use unsupported partial-segment :slug.html placeholders on Netlify'
+        );
+        assert.equal(
+            activeRules.some(l => /\s\/(?:tools|blog)\/:slug\b/.test(l)),
+            false,
+            '_redirects must not redirect to literal :slug targets'
+        );
         assert.match(redirects, /^\/package\.json\s+\/404\.html\s+404!$/m, '_redirects must block /package.json');
         assert.match(redirects, /^\/scripts\/\*\s+\/404\.html\s+404!$/m, '_redirects must block /scripts/*');
         assert.ok(
