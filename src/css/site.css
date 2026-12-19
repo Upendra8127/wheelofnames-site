@@ -55,6 +55,17 @@ body.zen-mode .wheel-stage-wrapper,
 :fullscreen .wheel-stage-wrapper { max-width: min(720px, 85vh); }
 .studio-card { width: 100%; max-width: 410px; }
 @media (max-width: 991px) { .studio-card { max-width: 100%; } }
+/* Anchor mega-menu to full-width <header> so it centers cleanly without left-edge clipping */
+#tools-dropdown-container { position: static; }
+#tools-dropdown-container:hover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 12px);
+    height: 16px;
+}
+#tools-mega-menu { max-height: calc(100vh - 130px); overflow-y: auto; }
 #tools-mega-menu.active { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
 
 /* Editorial prose typography */
